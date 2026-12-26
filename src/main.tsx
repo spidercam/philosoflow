@@ -19,7 +19,7 @@ import {
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-500.css";
 import "@fontsource/eb-garamond/latin-500-italic.css";
-import { people, links, byId, type Person } from "./data";
+import { people, chapters, links, byId, type Person } from "./data";
 import "./style.css";
 
 function Portrait({ p }: { p: Person }) {
@@ -27,11 +27,7 @@ function Portrait({ p }: { p: Person }) {
     <span className={"portrait " + p.tradition}>
       <span
         style={{
-          backgroundPosition:
-            ((p.id % 4) * 100) / 3 +
-            "% " +
-            (Math.floor(p.id / 4) * 100) / 3 +
-            "%",
+          backgroundImage: `url(/portraits/${p.id}.webp)`,
         }}
       />
     </span>
@@ -45,6 +41,22 @@ function App() {
   const selected = history.at(-1);
   const [trad, setTrad] = useState("All"),
     [kind, setKind] = useState("All");
+  const [chapter, setChapter] = useState(0);
+  const current = chapters[chapter];
+  const [target, setTarget] = useState<number>();
+  function switchMap(i: number, focus?: Person) {
+    setChapter(i);
+    setHover(undefined);
+    setPanel("");
+    setIndex(false);
+    setTrad("All");
+    setKind("All");
+    reset();
+    setTarget(focus?.id);
+  }
+  function center(width: number, i: number) {
+    return width < 950 ? (i === 0 ? 895 : 550) : 700;
+  }
   const [schools, setSchools] = useState(false);
   const [hover, setHover] = useState<number>();
   const [zoom, setZoom] = useState(1),
@@ -86,13 +98,18 @@ function App() {
   const [w, h] = size;
   const fit = Math.min(w / 1400, h / 640);
   const scale = Math.max(0.82, fit) * zoom;
-  const left = w / 2 - (w < 950 ? 895 : 700) * scale;
-  const top = (h - 640 * scale) / 2;
+  const [cx, cy] =
+    target === undefined
+      ? [center(w, chapter), 320]
+      : current.positions[target];
+  const left = w / 2 - cx * scale;
+  const top = h / 2 - cy * scale;
   function changeZoom(next: number) {
     setOffset(offset.map((v) => (v * next) / zoom));
     setZoom(next);
   }
   function reset() {
+    setTarget(undefined);
     setOffset([0, 0]);
     setZoom(1);
   }
@@ -101,8 +118,12 @@ function App() {
     setPanel("Thinker");
     setHover(undefined);
   }
-  const visible = people.filter((p) => trad === "All" || trad === p.tradition);
-  const edges = links.filter(
+  const visible = people.filter(
+    (p) =>
+      (index || p.id in current.positions) &&
+      (trad === "All" || trad === p.tradition),
+  );
+  const edges = current.links.filter(
     ([a, b, , , d]) =>
       [a, b].every((id) => visible.includes(byId(id))) &&
       (kind === "All" || (kind === "Shared") === !!d),
@@ -134,7 +155,7 @@ function App() {
         <button
           className="brand"
           onClick={() => {
-            reset();
+            switchMap(0);
             setIndex(false);
             setSchools(false);
             setTrad("All");
@@ -168,6 +189,19 @@ function App() {
       </header>
       <main>
         <section className="tools">
+          {!index && (
+            <div className="chapters" role="group" aria-label="Maps">
+              {chapters.map((c, i) => (
+                <button
+                  key={c.title}
+                  aria-pressed={chapter === i}
+                  onClick={() => switchMap(i)}
+                >
+                  {c.title}
+                </button>
+              ))}
+            </div>
+          )}
           <button className="box" onClick={() => setPanel("Filters")}>
             <SlidersHorizontal />
             Filters{kind !== "All" ? " •" : ""}
@@ -268,10 +302,11 @@ function App() {
                 ))}
               </defs>
               {edges.map(([a, b, c, , d]) => {
-                const from = byId(a),
-                  to = byId(b);
+                const from = byId(a);
+                const [fx, fy] = current.positions[a],
+                  [tx, ty] = current.positions[b];
                 const [x, y] = c.split(" ").slice(-2).map(Number);
-                const angle = Math.atan2(to.y - y, to.x - x);
+                const angle = Math.atan2(ty - y, tx - x);
                 return (
                   <path
                     key={a + "-" + b}
@@ -281,14 +316,14 @@ function App() {
                     }
                     d={
                       "M" +
-                      from.x +
+                      fx +
                       " " +
-                      from.y +
+                      fy +
                       c +
                       " " +
-                      (to.x - 53 * Math.cos(angle)) +
+                      (tx - 53 * Math.cos(angle)) +
                       " " +
-                      (to.y - 53 * Math.sin(angle))
+                      (ty - 53 * Math.sin(angle))
                     }
                     stroke="var(--line)"
                     strokeWidth="1.65"
@@ -299,24 +334,25 @@ function App() {
                 );
               })}
             </svg>
-            {visible.map((p) => (
-              <button
-                className="node"
-                key={p.id}
-                style={{
-                  left: p.x,
-                  top: p.y,
-                  opacity: related(p.id) ? 1 : 0.34,
-                }}
-                onPointerEnter={() => setHover(p.id)}
-                onPointerLeave={() => setHover(undefined)}
-                onClick={() => open(p)}
-              >
-                <Portrait p={p} />
-                <strong>{schools ? p.school : p.name}</strong>
-                <small>{schools ? p.name : p.date}</small>
-              </button>
-            ))}
+            {!index &&
+              visible.map((p) => (
+                <button
+                  className="node"
+                  key={p.id}
+                  style={{
+                    left: current.positions[p.id][0],
+                    top: current.positions[p.id][1],
+                    opacity: related(p.id) ? 1 : 0.34,
+                  }}
+                  onPointerEnter={() => setHover(p.id)}
+                  onPointerLeave={() => setHover(undefined)}
+                  onClick={() => open(p)}
+                >
+                  <Portrait p={p} />
+                  <strong>{schools ? p.school : p.name}</strong>
+                  <small>{schools ? p.name : p.date}</small>
+                </button>
+              ))}
           </div>
         </div>
         {index ? (
@@ -392,9 +428,28 @@ function App() {
               <a href={selected.url} target="_blank" rel="noreferrer">
                 {selected.url.includes("usccb")
                   ? "Read the biblical text"
-                  : "Stanford Encyclopedia of Philosophy"}{" "}
+                  : selected.url.includes("iep.utm.edu")
+                    ? "Internet Encyclopedia of Philosophy"
+                    : selected.url.includes("stanford.edu")
+                      ? "Stanford Encyclopedia of Philosophy"
+                      : "Further reading"}{" "}
                 <ArrowUpRight />
               </a>
+              <div className="locate">
+                {chapters.map(
+                  (c, i) =>
+                    selected.id in c.positions && (
+                      <button
+                        key={c.title}
+                        className="box"
+                        onClick={() => switchMap(i, selected)}
+                      >
+                        <Network />
+                        {c.title}
+                      </button>
+                    ),
+                )}
+              </div>
               <h2>Connections</h2>
               {links
                 .filter(([a, b]) => [a, b].includes(selected.id))
@@ -476,10 +531,13 @@ function App() {
                 <>
                   <h2>How to read the map</h2>
                   <p>
-                    Turn on Schools to see the traditions and themes associated
-                    with each thinker. Select a portrait to explore a thinker’s
-                    ideas and follow their connections. Drag the map to move
-                    around. Use the Index for an alphabetical list.
+                    Choose a map above the portraits. Foundations follows early
+                    Greek and Hebrew thought. The Good Life explores virtue,
+                    pleasure and wisdom. Turn on Schools to see the traditions
+                    and themes associated with each thinker. Select a portrait
+                    to explore a thinker’s ideas and follow their connections.
+                    Drag the map to move around. Use the Index for an
+                    alphabetical list.
                   </p>
                   <p>
                     Arrows trace influence, including teaching, criticism and

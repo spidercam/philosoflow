@@ -1,0 +1,60 @@
+import { existsSync } from "node:fs";
+import assert from "node:assert/strict";
+import { people, chapters, links } from "../src/data.ts";
+
+const ids = new Set();
+for (const p of people) {
+  assert(
+    Number.isInteger(p.id) && p.id >= 0 && !ids.has(p.id),
+    "Invalid or duplicate ID " + p.id,
+  );
+  ids.add(p.id);
+  assert(
+    [p.name, p.school, p.date, p.summary].every((v) => v.trim()),
+    "Incomplete profile " + p.id,
+  );
+  assert(new URL(p.url).protocol === "https:", "Check reading for " + p.name);
+  assert(
+    existsSync("public/portraits/" + p.id + ".webp"),
+    "Missing portrait for " + p.name,
+  );
+  assert(
+    chapters.some((c) => p.id in c.positions),
+    "Missing map position for " + p.name,
+  );
+}
+const pairs = new Set();
+for (const { title, positions, links } of chapters) {
+  for (const [id, [x, y]] of Object.entries(positions)) {
+    assert(
+      ids.has(+id) && x >= 50 && x <= 1350 && y >= 50 && y <= 530,
+      title + " invalid position for " + id,
+    );
+    assert(
+      links.some(([a, b]) => a === +id || b === +id),
+      title + " disconnected thinker " + id,
+    );
+  }
+  for (const [a, b, path, note] of links) {
+    const pair = [a, b].sort((x, y) => x - y).join("–");
+    assert(
+      a !== b && a in positions && b in positions,
+      title + " missing or invalid endpoint " + pair,
+    );
+    assert(!pairs.has(pair), "Duplicate relationship " + pair);
+    pairs.add(pair);
+    assert(
+      note.trim() &&
+        /^C(?:\d+ ){3}\d+(?: \d+ \d+ C(?:\d+ ){3}\d+)*$/.test(path),
+      "Check curve or note for " + pair,
+    );
+  }
+}
+console.log(
+  people.length +
+    " profiles, " +
+    chapters.length +
+    " maps, " +
+    links.length +
+    " connections verified",
+);

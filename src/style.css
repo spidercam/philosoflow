@@ -172,7 +172,7 @@ b {
   border-radius: 50%;
   background: var(--tone);
 }
-.tools button:not(.schools)[aria-pressed="false"] {
+.tools > button:not(.schools)[aria-pressed="false"] {
   opacity: 0.55;
   text-decoration: line-through;
 }
@@ -213,8 +213,8 @@ b {
 }
 .portrait span {
   display: block;
-  background: var(--tint) url(/portraits.webp);
-  background-size: 400%;
+  background-color: var(--tint);
+  background-size: cover;
   background-blend-mode: multiply;
   border-radius: 50%;
   height: 100%;
@@ -590,5 +590,54 @@ h2 + .option {
     :is(article, dialog)::-webkit-scrollbar-thumb:active {
       background-color: #73341e;
     }
+  }
+}
+
+.chapters,
+.locate {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chapters {
+  border: 1px solid var(--border);
+  background: #ede5d6;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+}
+.chapters button {
+  padding: 0 14px;
+  border-radius: 7px;
+  min-height: 34px;
+}
+.chapters [aria-pressed="true"] {
+  background: #fffbf3;
+  box-shadow: 0 1px 4px #563b1925;
+  color: var(--rust);
+}
+.locate button {
+  font-size: var(--caption);
+}
+@media (max-width: 1020px) {
+  .tools {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 0;
+  }
+  .chapters {
+    margin-inline: auto;
+  }
+  .tools:has(.chapters)::before {
+    content: "";
+    width: 100%;
+    order: -1;
+  }
+  .chapters {
+    order: -2;
+  }
+  .chapters button {
+    min-height: 28px;
   }
 }
