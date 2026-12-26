@@ -1,6 +1,8 @@
+import { flows } from "../src/flows.ts";
+import { later } from "../src/later.ts";
 import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
-import { people, chapters, links } from "../src/data.ts";
+import { people, chapters, links, bridges } from "../src/data.ts";
 
 const ids = new Set();
 for (const p of people) {
@@ -72,4 +74,34 @@ console.log(
     " maps, " +
     links.length +
     " connections verified",
+);
+
+for (const [a, b, note] of bridges) {
+  const key = [a, b].sort((x, y) => x - y).join("–");
+  assert(
+    ids.has(a) && ids.has(b) && a !== b && !pairs.has(key) && note.trim(),
+    "Invalid cross-map connection " + key,
+  );
+  pairs.add(key);
+}
+for (const { title, steps } of flows) {
+  const used = new Set();
+  for (const [id, label, summary] of steps) {
+    assert(
+      ids.has(id) && !used.has(id) && label.trim() && summary.trim(),
+      title + " invalid step " + id,
+    );
+    used.add(id);
+  }
+}
+for (const [id] of later)
+  assert(
+    flows.some((f) => f.steps.some(([p]) => p === id)),
+    "Missing flow for " + id,
+  );
+console.log(
+  flows.length +
+    " flows, " +
+    flows.flatMap((f) => f.steps).length +
+    " entries verified",
 );

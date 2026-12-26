@@ -1,6 +1,10 @@
 # Philosophy Flow
 
-An interactive atlas of ancient Greek philosophy and Hebrew prophetic and wisdom traditions. Explore by thinker or school, follow an influence, or compare two approaches to a shared question.
+An interactive atlas of philosophical traditions from antiquity through the twentieth century. Explore by thinker or school, follow an influence, or compare two approaches to a shared question.
+
+## Five flows
+
+Explore [Metaphysics](https://www.philosoflow.org/#reality), [Epistemology](https://www.philosoflow.org/#knowledge), [Ethics](https://www.philosoflow.org/#morality), [Political and Social Philosophy](https://www.philosoflow.org/#justice) and [Logic](https://www.philosoflow.org/#reasoning). The timeline orders perspectives historically. Follow links trace selected influences across the collection.
 
 ## Local development
 

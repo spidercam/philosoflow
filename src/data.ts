@@ -1,11 +1,17 @@
+import { later } from "./later.ts";
 const sep = "https://plato.stanford.edu/entries/";
 const bible = "https://bible.usccb.org/bible/";
 function person(
   id: number,
-  tradition: "Greek" | "Hebrew",
+  tradition:
+    | "Greek"
+    | "Hebrew"
+    | "Late Antiquity"
+    | "Medieval"
+    | "Early Modern"
+    | "Modern",
   name: string,
   date: string,
-
   school: string,
   summary: string,
   reading: string,
@@ -14,7 +20,6 @@ function person(
     id,
     name,
     date,
-
     school,
     summary,
     tradition,
@@ -26,6 +31,23 @@ function person(
   };
 }
 export const people = [
+  ...later.map(([id, name, date, school, summary, reading]) =>
+    person(
+      id,
+      id <= 26
+        ? "Late Antiquity"
+        : id <= 31
+          ? "Medieval"
+          : id <= 40
+            ? "Early Modern"
+            : "Modern",
+      name,
+      date,
+      school,
+      summary,
+      reading,
+    ),
+  ),
   person(
     12,
     "Hebrew",
@@ -515,4 +537,313 @@ export const chapters: Chapter[] = [
     ],
   },
 ];
-export const links = chapters.flatMap((c) => c.links);
+
+// Each strand begins with a thinker and follows links in reading order.
+// A final true flag marks a comparison rather than historical transmission.
+type Strand = [number, ...[number, string, boolean?][]];
+function strands(title: string, ...lines: Strand[]): Chapter {
+  const positions: Chapter["positions"] = {};
+  const rows: number[][] = [];
+  const links: Chapter["links"] = [];
+  lines.forEach(([first, ...steps], row) => {
+    const ids = [first, ...steps.map((s) => s[0])];
+    const spacing = Math.min(360, 1120 / steps.length);
+    ids.forEach((id, i) => {
+      const x = Math.round(700 + (i - steps.length / 2) * spacing);
+      const y = 100 + row * 202 + (i % 2) * 22;
+      positions[id] = [x, y];
+      if (i) {
+        const from = ids[i - 1],
+          [px, py] = positions[from];
+        const mid = Math.round((x + px) / 2);
+        const [, note, shared] = steps[i - 1];
+        links.push([from, id, `C${mid} ${py} ${mid} ${y}`, note, shared]);
+      }
+    });
+    for (let i = 0; i < ids.length; i += 2) {
+      const pair = ids.slice(i, i + 2);
+      rows.push(i % 4 ? pair.reverse() : pair);
+    }
+  });
+  return { title, positions, links, rows, routes: {} };
+}
+chapters.push(
+  strands(
+    "Late Antiquity & Medieval",
+    [
+      6,
+      [
+        25,
+        "Plotinus interprets Plato’s Good as the source of intelligibility and of being itself.",
+      ],
+      [
+        26,
+        "Augustine credits Platonist writings, including works associated with Plotinus, with helping him conceive an immaterial reality.",
+      ],
+    ],
+    [
+      7,
+      [
+        27,
+        "Avicenna reconstructs Aristotle’s account of being around the distinction between what is necessary and what is possible.",
+      ],
+      [
+        28,
+        "In The Incoherence of the Philosophers, Al-Ghazali challenges claims of demonstrative certainty in the tradition of Avicenna.",
+      ],
+    ],
+    [
+      15,
+      [
+        29,
+        "Both read scripture philosophically and resist picturing God in human form. This is a comparison across centuries.",
+        true,
+      ],
+      [
+        30,
+        "Aquinas engages the Guide of the Perplexed on the limits of what human language can say about God.",
+      ],
+      [
+        31,
+        "Compare Aquinas’s account of a common nature with Ockham’s account of universals as mental signs.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "Early Modern",
+    [
+      33,
+      [
+        34,
+        "Spinoza wrote an exposition of Cartesian philosophy before developing his own account of one substance.",
+      ],
+      [
+        36,
+        "Leibniz met Spinoza and resisted the idea that everything follows from one substance with strict necessity.",
+      ],
+    ],
+    [
+      35,
+      [
+        37,
+        "Berkeley challenges Locke’s distinction between primary qualities such as shape and secondary qualities such as color.",
+      ],
+      [
+        38,
+        "Hume praises Berkeley’s attack on abstract ideas while drawing different skeptical conclusions.",
+      ],
+      [
+        40,
+        "Kant credits Hume’s challenge about causation with prompting him to rethink the limits of metaphysics.",
+      ],
+    ],
+    [
+      32,
+      [
+        39,
+        "Rousseau challenges Hobbes’s portrait of natural humanity, arguing that social conditions help produce the rivalries Hobbes describes.",
+      ],
+      [
+        42,
+        "Wollstonecraft directly criticizes the education Rousseau prescribes for Sophie in Émile.",
+      ],
+    ],
+  ),
+  strands(
+    "The 19th Century",
+    [
+      40,
+      [
+        43,
+        "Hegel inherits Kant’s question about the conditions of knowledge and challenges the limits Kant places on it.",
+      ],
+      [
+        45,
+        "Marx reworks Hegelian ideas about conflict and development through the history of social production.",
+      ],
+    ],
+    [
+      41,
+      [
+        44,
+        "Mill defends Bentham’s utility principle while revising how pleasures should be compared.",
+      ],
+    ],
+    [
+      46,
+      [
+        48,
+        "Both challenge unthinking conformity. Kierkegaard explores Christian commitment while Nietzsche questions the value of Christian morality.",
+        true,
+      ],
+      [
+        53,
+        "Beauvoir engages Nietzsche’s critiques of inherited values while developing an ethics of freedom with others.",
+      ],
+    ],
+  ),
+  strands(
+    "Modern Logic & Society",
+    [
+      47,
+      [
+        49,
+        "Frege compared his logical notation with Boole’s algebra, emphasizing the expression of relations and multiple quantifiers.",
+      ],
+      [
+        50,
+        "Russell took up Frege’s project of grounding arithmetic in logic and identified a contradiction in his system.",
+      ],
+      [
+        51,
+        "Wittgenstein studied with Russell and developed a distinct account of logical form in the Tractatus.",
+      ],
+      [
+        56,
+        "Anscombe studied with Wittgenstein and translated his Philosophical Investigations into English.",
+      ],
+    ],
+    [
+      45,
+      [
+        52,
+        "Du Bois engages Marxian accounts of labor and class in Black Reconstruction, giving the actions of enslaved workers a central place.",
+      ],
+    ],
+    [
+      54,
+      [
+        55,
+        "Arendt asks what makes collective action possible. Rawls asks what makes the institutions people share fair.",
+        true,
+      ],
+    ],
+  ),
+);
+
+// Connections between strands use explicit control points and phone routes.
+function branch(
+  chapter: number,
+  from: number,
+  to: number,
+  curve: string,
+  route: string,
+  note: string,
+  comparison = false,
+) {
+  const c = chapters[chapter];
+  c.links.push([from, to, curve, note, comparison]);
+  c.routes[from + "-" + to] = route;
+}
+branch(
+  2,
+  27,
+  30,
+  "C870 324 800 415",
+  "M300 450 C391 450 394 527 394 673 V872 Q394 1020 349 1020",
+  "Aquinas takes up Avicenna’s distinction between essence and existence in On Being and Essence.",
+);
+branch(
+  3,
+  39,
+  40,
+  "C915 526 1083 430",
+  "M300 830 C300 751 10 802 10 735 Q10 640 51 640",
+  "Kant credits Rousseau with changing his estimate of the worth of ordinary people. Both make self-legislation central to freedom.",
+);
+branch(
+  3,
+  33,
+  35,
+  "C178 100 140 184",
+  "M100 70 Q10 70 10 170 V340 Q10 450 51 450",
+  "Locke challenges the appeal to innate ideas associated with Cartesian rationalism. He traces the materials of thought to experience.",
+);
+branch(
+  4,
+  43,
+  46,
+  "C486 175 198 252",
+  "M300 70 Q393 70 393 220 V490 Q393 575 245 575 Q149 575 130 602",
+  "Kierkegaard’s pseudonymous authors challenge the ambition of Hegelian philosophy to capture existence in a system.",
+);
+branch(
+  5,
+  45,
+  54,
+  "C350 302 356 474",
+  "M100 735 V781",
+  "Arendt engages Marx’s account of labor in The Human Condition, distinguishing labor from the fabrication of objects and from political action.",
+);
+// Cross-map relationships stay accessible from profiles and the timelines.
+export const bridges: [number, number, string, boolean?][] = [
+  [
+    7,
+    30,
+    "Aquinas wrote commentaries on Aristotle and reworked his account of virtue within a Christian account of happiness.",
+  ],
+  [
+    7,
+    56,
+    "Anscombe returns to Aristotle’s account of practical reasoning to explain what people know when acting intentionally.",
+  ],
+  [
+    7,
+    29,
+    "Maimonides uses Aristotelian physics and metaphysics while disputing whether the eternity of the world has been proved.",
+  ],
+  [
+    35,
+    36,
+    "Leibniz’s New Essays replies to Locke chapter by chapter, arguing that the mind has native dispositions.",
+  ],
+  [
+    38,
+    41,
+    "Bentham credits reading Hume with helping him recognize the importance of utility for moral judgment.",
+  ],
+  [
+    40,
+    55,
+    "Rawls draws on Kant’s idea of autonomy to explain how free and equal people could give themselves principles of justice.",
+  ],
+  [
+    43,
+    53,
+    "Beauvoir uses Hegel’s analysis of recognition to ask why women have so often been cast as the Other.",
+  ],
+  [
+    44,
+    55,
+    "Rawls develops justice as fairness as an alternative to the utilitarian tradition represented by Mill.",
+  ],
+  [
+    46,
+    53,
+    "Kierkegaard and Beauvoir both explore the responsibility of choosing a life under conditions of uncertainty.",
+    true,
+  ],
+  [
+    28,
+    38,
+    "Both ask whether repeated observation reveals necessary connections. Their explanations differ sharply. No transmission is assumed.",
+    true,
+  ],
+  [
+    8,
+    55,
+    "Amos condemns injustice toward the poor. Rawls asks what terms of cooperation the least advantaged could accept.",
+    true,
+  ],
+];
+export const links: Chapter["links"] = [
+  ...chapters.flatMap((c) => c.links),
+  ...bridges.map(([a, b, note, d]): Chapter["links"][number] => [
+    a,
+    b,
+    "",
+    note,
+    d,
+  ]),
+];
