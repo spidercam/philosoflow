@@ -24,7 +24,27 @@ input {
   font: inherit;
   color: inherit;
 }
-button {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+button,
+a.brand,
+a.node,
+a.option,
+a.connection,
+.listing a,
+.locate a,
+.subjects a,
+.stream li a.step-link,
+a.next-flow {
   background: none;
   border: none;
   cursor: pointer;
@@ -33,12 +53,27 @@ button {
   gap: 9px;
   padding: 0;
   font-weight: 500;
+  color: inherit;
+  text-decoration: none;
 }
 button:hover,
 a,
 .brand i,
 nav [aria-pressed="true"] {
   color: var(--rust);
+}
+a.brand:hover,
+a.node:hover,
+a.option:hover,
+a.connection:hover,
+.listing a:hover,
+.locate a:hover,
+.subjects a:hover,
+a.next-flow:hover {
+  color: var(--rust);
+}
+a.node {
+  color: var(--ink);
 }
 button:disabled {
   opacity: 0.4;
@@ -224,13 +259,20 @@ b {
   box-shadow: 0 3px 6px #644e3120;
   transition: transform 0.18s;
 }
-.portrait span {
+.portrait-frame {
   display: block;
   background-color: var(--tint);
-  background-size: cover;
-  background-blend-mode: multiply;
   border-radius: 50%;
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
 }
 .node:hover .portrait,
 .node:focus-visible .portrait {
@@ -367,6 +409,7 @@ input,
   color: white !important;
 }
 .listing button,
+.listing a,
 .connection,
 .option {
   width: 100%;
@@ -386,13 +429,52 @@ input,
   display: block;
   color: var(--ink);
 }
-.listing button {
+.listing button,
+.listing a {
   font-size: var(--caption);
   gap: 14px;
+  color: var(--ink);
+}
+.listing a.active {
+  background: #f2e8d4;
+  border-radius: 8px;
+  padding-inline: 10px;
+  margin-inline: -10px;
+  width: calc(100% + 20px);
+}
+.listing a.active strong {
+  color: var(--rust);
+}
+.result-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.match-context {
+  display: block;
+  margin-top: 2px;
+  color: var(--rust);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.result-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fffaf0;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
 }
 .listing svg,
 .option svg {
   margin-left: auto;
+}
+.result-icon svg {
+  margin-left: 0;
 }
 .connection {
   display: block;
@@ -629,8 +711,15 @@ h2 + .option {
   box-shadow: 0 1px 4px #563b1925;
   color: var(--rust);
 }
-.locate button {
+.locate button,
+.locate a {
   font-size: var(--caption);
+  border: 1px solid var(--border);
+  background: #fffbf3ed;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px #563b1910;
+  min-height: 40px;
+  padding: 0 14px;
 }
 @media (max-width: 1020px) {
   .tools {
@@ -800,7 +889,8 @@ h2 + .option {
     margin: 0;
     padding: 16px 5vw max(24px, env(safe-area-inset-bottom));
   }
-  .listing button {
+  .listing button,
+  .listing a {
     min-height: 82px;
   }
   dialog {
@@ -833,7 +923,8 @@ h2 + .option {
   }
   .flow input,
   .flow .option,
-  .locate button {
+  .locate button,
+  .locate a {
     min-height: 46px;
   }
 }
@@ -946,14 +1037,16 @@ h2 + .option {
   display: grid;
   gap: 5px;
 }
-.subjects button {
+.subjects button,
+.subjects a {
   gap: 16px;
   text-align: left;
   padding: 14px 12px;
   border-radius: 8px;
   border: 1px solid transparent;
 }
-.subjects [aria-pressed="true"] {
+.subjects [aria-pressed="true"],
+.subjects [aria-current="page"] {
   color: var(--rust);
   background: #fffaf1;
   border-color: var(--border);
@@ -1028,7 +1121,8 @@ h2 + .option {
   box-sizing: border-box;
   transform: rotate(45deg);
 }
-.stream li button {
+.stream li button,
+.stream li a.step-link {
   width: 100%;
   align-items: flex-start;
   gap: 20px;
@@ -1037,6 +1131,7 @@ h2 + .option {
   padding: 18px 0;
 }
 .stream li button:hover .passage strong,
+.stream li a.step-link:hover .passage strong,
 .stream li[data-focus="true"] strong {
   color: var(--rust);
 }
@@ -1069,6 +1164,13 @@ h2 + .option {
 .next-flow {
   margin: 25px auto 0;
   color: var(--rust);
+  border: 1px solid var(--border);
+  background: #fffbf3ed;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px #563b1910;
+  min-height: 40px;
+  padding: 0 14px;
+  width: fit-content;
 }
 @media (min-width: 901px) and (max-width: 1120px) {
   nav {
@@ -1107,7 +1209,8 @@ h2 + .option {
     grid-template-columns: repeat(5, 1fr);
     gap: 0;
   }
-  .subjects button {
+  .subjects button,
+  .subjects a {
     flex-direction: column;
     justify-content: center;
     gap: 4px;
@@ -1138,7 +1241,8 @@ h2 + .option {
   .stream h2:before {
     top: 24px;
   }
-  .stream li button {
+  .stream li button,
+  .stream li a.step-link {
     gap: 12px;
     padding: 14px 0;
   }
@@ -1185,7 +1289,8 @@ h2 + .option {
     justify-content: space-between;
     gap: 0;
   }
-  .subjects button {
+  .subjects button,
+  .subjects a {
     font-size: 0.8rem;
     letter-spacing: -0.02em;
   }
@@ -1198,7 +1303,8 @@ h2 + .option {
   .subjects svg.lucide {
     display: none;
   }
-  .subjects button {
+  .subjects button,
+  .subjects a {
     font-size: 0.735rem;
     min-height: 42px;
   }
@@ -1210,7 +1316,8 @@ h2 + .option {
   .subjects svg.lucide {
     display: none;
   }
-  .subjects button {
+  .subjects button,
+  .subjects a {
     min-height: 40px;
   }
 }
@@ -1252,7 +1359,8 @@ h2 + .option {
 .responses:not(:empty) {
   margin: -16px 0 6px 96px;
 }
-.stream li button:focus-visible {
+.stream li button:focus-visible,
+.stream li a.step-link:focus-visible {
   outline: 2px solid var(--rust);
   outline-offset: 2px;
   border-radius: 5px;

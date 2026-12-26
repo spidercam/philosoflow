@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check && tsc --noEmit && vite build",
+    "build": "npm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview",
     "check": "node --experimental-strip-types scripts/check-data.mjs"
   },

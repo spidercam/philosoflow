@@ -4,6 +4,7 @@ import { later } from "../src/later.ts";
 import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
+import { mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
 const ids = new Set();
 for (const p of people) {
@@ -119,4 +120,31 @@ console.log(
     " flows, " +
     flows.flatMap((f) => f.steps).length +
     " entries verified",
+);
+
+const thinkerSlugs = new Set();
+for (const p of people) {
+  const s = thinkerSlug(p.name);
+  assert(s && !thinkerSlugs.has(s), "Duplicate or empty thinker slug " + s);
+  thinkerSlugs.add(s);
+}
+const mapSlugs = new Set();
+for (const c of chapters) {
+  const s = mapSlug(c.title);
+  assert(s && !mapSlugs.has(s), "Duplicate or empty map slug " + s);
+  mapSlugs.add(s);
+}
+const flowSlugs = new Set();
+for (const f of flows) {
+  const s = flowSlug(f.theme);
+  assert(s && !flowSlugs.has(s), "Duplicate or empty flow slug " + s);
+  flowSlugs.add(s);
+}
+console.log(
+  thinkerSlugs.size +
+    " thinker slugs, " +
+    mapSlugs.size +
+    " map slugs, " +
+    flowSlugs.size +
+    " flow slugs verified",
 );

@@ -1,5 +1,5 @@
-// Stable portrait ID, name, lifespan, school, overview, Stanford entry
-export const later: [number, string, string, string, string, string][] = [
+// Stable portrait ID, name, lifespan, school, overview, Stanford entry, optional search aliases
+export const later: [number, string, string, string, string, string, string?][] = [
   [
     25,
     "Plotinus",
@@ -15,6 +15,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Christian Platonism",
     "If creation is good, where does evil come from? Augustine understood evil as a loss of goodness. In the Confessions, even a childhood theft becomes an inquiry into why we choose badly.",
     "augustine",
+    "Saint Augustine St Augustine",
   ],
   [
     27,
@@ -23,6 +24,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Islamic Peripateticism",
     "Ibn Sina asks us to distinguish what a thing is from whether it exists. We can understand a triangle without knowing whether there is one nearby. He argues that contingent beings ultimately depend on a necessary existent.",
     "ibn-sina",
+    "Ibn Sina Ibn-Sina",
   ],
   [
     28,
@@ -31,6 +33,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Islamic theology",
     "Does fire have to burn cotton? Al-Ghazali argues that seeing the two events together cannot establish an unbreakable bond. In his account God can bring about a different result.",
     "al-ghazali",
+    "Ghazali Algazel",
   ],
   [
     29,
@@ -39,6 +42,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Jewish Aristotelianism",
     "When scripture speaks of God’s hand, what kind of language is it using? In the Guide of the Perplexed, Moses Maimonides argues that literal readings can make God sound misleadingly human.",
     "maimonides",
+    "Rambam Moses Maimonides Moshe ben Maimon",
   ],
   [
     30,
@@ -47,6 +51,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Scholasticism",
     "Aquinas asks how far human reason can take us toward truths also taught by faith. In his account of natural law, practical reasoning begins with goods such as life, knowledge and living together.",
     "aquinas",
+    "Saint Thomas St Thomas Thomism Summa Theologiae",
   ],
   [
     31,
@@ -55,6 +60,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Nominalism",
     "A rose and a tulip are both flowers. Does that mean there is also a universal thing called flower? Ockham explains generality through signs and concepts that can stand for many individual things.",
     "ockham",
+    "Occam Ockham's razor Occam's razor",
   ],
   [
     32,
@@ -63,6 +69,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Social contract theory",
     "Two people who want peace may still arm themselves because neither can trust the other. In Leviathan, Hobbes argues that a common authority makes agreements credible by enforcing them.",
     "hobbes",
+    "Leviathan",
   ],
   [
     33,
@@ -71,6 +78,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Rationalism",
     "Imagine that even your arithmetic is being manipulated by a deceiver. In the Meditations, Descartes finds one certainty that survives the experiment. While doubting, he must exist as a thinker.",
     "descartes",
+    "Cartesian cogito dualism",
   ],
   [
     34,
@@ -79,6 +87,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Substance monism",
     "Spinoza argues that everything exists in one infinite substance, God or Nature. Mind and body express the same individual under different attributes. Understanding what determines us becomes a route to freedom.",
     "spinoza",
+    "Benedict Spinoza Benedictus pantheism",
   ],
   [
     35,
@@ -87,6 +96,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Empiricism",
     "Locke traces ideas to sensation and reflection on our own mental activity. His political works ask a different question about origins. What gives anyone the right to govern another person?",
     "locke",
+    "tabula rasa liberalism",
   ],
   [
     36,
@@ -95,6 +105,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Rationalism",
     "Leibniz pictures reality as a multitude of simple substances called monads. Each expresses the universe from its own perspective. Their agreement resembles clocks set in harmony from the beginning.",
     "leibniz",
+    "Gottfried Wilhelm Leibniz monadology",
   ],
   [
     37,
@@ -103,6 +114,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Immaterialism",
     "Try to picture an apple stripped of color, smell, taste, shape and texture. Berkeley asks what would remain for an invisible material substance to explain. His world contains perceiving spirits and ideas.",
     "berkeley",
+    "Bishop Berkeley idealism",
   ],
   [
     38,
@@ -127,6 +139,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Critical philosophy",
     "Kant asks what the mind must contribute for experience to be possible. In ethics he asks what rules a rational agent could consistently will for everyone, even when breaking a rule would be convenient.",
     "kant",
+    "Kantian deontology categorical imperative",
   ],
   [
     41,
@@ -135,6 +148,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Utilitarianism",
     "Bentham proposed judging laws by the pleasures and pains they produce for everyone affected. His approach forces a reformer to count suffering even when those who suffer have little political power.",
     "bentham",
+    "consequentialism felicific calculus",
   ],
   [
     42,
@@ -143,6 +157,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Feminist philosophy",
     "If girls are trained to please and boys to reason, what can their differences as adults tell us about nature? Wollstonecraft argues that equal moral responsibility requires an education that cultivates independent judgment.",
     "wollstonecraft",
+    "Vindication of the Rights of Woman",
   ],
   [
     43,
@@ -151,6 +166,7 @@ export const later: [number, string, string, string, string, string][] = [
     "German idealism",
     "Hegel asks what it takes to recognize oneself as free. His account of lordship and bondage shows why recognition from someone denied independence cannot fully satisfy the person who dominates them.",
     "hegel",
+    "Georg Wilhelm Friedrich Hegel Hegelian dialectic",
   ],
   [
     44,
@@ -159,6 +175,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Liberal utilitarianism",
     "Mill defends the freedom to try different ways of life. Even a mistaken opinion can be useful if defending the truth against it keeps a society from repeating its beliefs by rote.",
     "mill",
+    "J. S. Mill On Liberty harm principle",
   ],
   [
     45,
@@ -167,6 +184,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Historical materialism",
     "Who controls what workers produce, and what does that do to their relation to work? Marx connects alienation and class conflict to the organization of production and ownership.",
     "marx",
+    "Marxism Das Kapital Communist Manifesto",
   ],
   [
     46,
@@ -175,6 +193,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Existential thought",
     "Knowing every argument for a way of life still leaves the task of choosing it. Through fictional authors, Kierkegaard explores anxiety, commitment and what it means to live a religious conviction.",
     "kierkegaard",
+    "Soren Kierkegaard existentialism leap of faith",
   ],
   [
     47,
@@ -223,6 +242,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Africana philosophy",
     "Du Bois describes double consciousness as the tension of knowing oneself while also seeing oneself through the eyes of a society structured by racism. His social investigations connect that experience to institutions.",
     "dubois",
+    "William Edward Burghardt Du Bois Souls of Black Folk",
   ],
   [
     53,
@@ -231,6 +251,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Existential feminism",
     "The Second Sex asks how social practices make man the assumed human norm and woman the Other. Beauvoir examines how freedom is lived under concrete conditions of work, embodiment and dependence.",
     "beauvoir",
+    "Second Sex existentialism",
   ],
   [
     54,
@@ -239,6 +260,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Political theory",
     "Arendt locates political freedom in acting and speaking with others. Because people see the world from different positions, a shared public space makes it possible to begin something no one can entirely control.",
     "arendt",
+    "Human Condition totalitarianism",
   ],
   [
     55,
@@ -247,6 +269,7 @@ export const later: [number, string, string, string, string, string][] = [
     "Justice as fairness",
     "Imagine choosing the rules of a society without knowing your place in it. Rawls uses this veil of ignorance to ask which liberties and inequalities people could justify to one another.",
     "rawls",
+    "Theory of Justice veil of ignorance",
   ],
   [
     56,
@@ -255,5 +278,6 @@ export const later: [number, string, string, string, string, string][] = [
     "Action theory",
     "Someone moves an arm, pumps water and replenishes a supply. Anscombe asks under which descriptions the action is intentional. Asking why the person is acting helps distinguish intention from a side effect.",
     "anscombe",
+    "Elizabeth Anscombe Gertrude Elizabeth Margaret Anscombe virtue ethics",
   ],
 ];

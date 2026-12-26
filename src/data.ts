@@ -41,7 +41,7 @@ export const people = [
     ([id, region, era, name, date, school, summary, source, aliases]) =>
       person(id, region, name, date, school, summary, source, era, aliases),
   ),
-  ...later.map(([id, name, date, school, summary, reading]) =>
+  ...later.map(([id, name, date, school, summary, reading, aliases = ""]) =>
     person(
       id,
       id <= 26
@@ -56,6 +56,8 @@ export const people = [
       school,
       summary,
       reading,
+      undefined,
+      aliases,
     ),
   ),
   person(
@@ -75,6 +77,8 @@ export const people = [
     "Wisdom literature",
     "If the wise and the foolish both die, what can wisdom achieve? The speaker of Ecclesiastes keeps returning to the value of a meal, companionship and satisfying work. Qohelet is a literary voice. The author’s identity is unknown.",
     "ecclesiastes/0",
+    undefined,
+    "Ecclesiastes Koheleth",
   ),
   person(
     16,
@@ -219,6 +223,8 @@ export const people = [
     "Platonism",
     "What do beautiful things have in common? In several dialogues Plato asks whether changing things can be understood through stable Forms, such as Beauty itself. His Academy became a place to argue about the answers.",
     "plato",
+    undefined,
+    "Platonic Forms Republic Academy",
   ),
   person(
     7,
@@ -228,6 +234,8 @@ export const people = [
     "Peripatetic school",
     "Aristotle studied living creatures alongside logic, ethics and politics. To explain an acorn, he would ask what it is made of, what gives it structure, what produced it and what it can become.",
     "aristotle",
+    undefined,
+    "Aristotelian Nicomachean Ethics Lyceum virtue ethics",
   ),
   person(
     8,
@@ -273,6 +281,8 @@ export const people = [
     "Wisdom literature",
     "A teacher in Jerusalem, Ben Sira brings practical advice about friendship, speech and work into conversation with the Torah. In chapter 24, Wisdom speaks in her own voice and finds a home in Israel.",
     "sirach/24",
+    undefined,
+    "Sirach Ecclesiasticus",
   ),
   person(
     15,
@@ -282,6 +292,8 @@ export const people = [
     "Hellenistic Judaism",
     "Philo read the Greek translation of the Torah with the tools of Greek philosophy. In his account of creation, an architect’s plan helps explain how an intelligible model could precede the visible world.",
     "philo",
+    undefined,
+    "Philo Judaeus",
   ),
 ];
 export const byId = (id: number) => people.find((p) => p.id === id)!;

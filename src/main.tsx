@@ -1,4 +1,4 @@
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Orbit,
@@ -30,18 +30,43 @@ import "@fontsource/eb-garamond/latin-500-italic.css";
 import { people, chapters, links, byId, type Person } from "./data";
 import "./style.css";
 import { flows } from "./flows";
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  mapSlug,
+  flowSlug,
+  thinkerSlug,
+  mapPath,
+  flowPath,
+  thinkerPath,
+  truncateDescription,
+} from "./slugs";
+import { runSearch, type SearchResult } from "./search";
 
-function Portrait({ p }: { p: Person }) {
+function Portrait({ p, eager = false }: { p: Person; eager?: boolean }) {
   return (
     <span className={"portrait " + p.tradition}>
-      <span
-        style={{
-          backgroundImage: `url(/portraits/${p.id}.webp)`,
-        }}
-      />
+      <span className="portrait-frame">
+        <img
+          src={`/portraits/${p.id}.webp`}
+          alt={p.name}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </span>
     </span>
   );
 }
+
+function navClick(e: React.MouseEvent, fn: () => void) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+    return;
+  e.preventDefault();
+  fn();
+}
+
 // Map coordinates use a 400-unit column on phones. Start descending
 // lines below the caption and stop short of the destination portrait.
 function phonePath(x: number, y: number, u: number, v: number) {
@@ -65,6 +90,7 @@ function phonePath(x: number, y: number, u: number, v: number) {
     (v - 49)
   );
 }
+
 const icons = [Orbit, Eye, HeartHandshake, Scale, Waypoints];
 const periods = [
   "Ancient",
@@ -80,17 +106,57 @@ const periods = [
   "Modern",
 ];
 const era = (who: Person) => who.era;
-const mapSlug = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-function initialMap() {
-  return Math.max(
-    0,
-    chapters.findIndex((c) => "#" + mapSlug(c.title) === location.hash),
-  );
+
+type ParsedRoute =
+  | { kind: "home"; chapterIndex: 0; fromLegacyHash?: boolean }
+  | { kind: "map"; chapterIndex: number; fromLegacyHash?: boolean }
+  | { kind: "flow"; flowIndex: number; fromLegacyHash?: boolean }
+  | { kind: "thinker"; person: Person; chapterIndex: number };
+
+function parseLocation(pathname: string, hash: string): ParsedRoute {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+
+  const mapMatch = clean.match(/^\/maps\/([^/]+)$/);
+  if (mapMatch) {
+    const idx = chapters.findIndex((c) => mapSlug(c.title) === mapMatch[1]);
+    if (idx >= 0) return { kind: "map", chapterIndex: idx };
+  }
+
+  const flowMatch = clean.match(/^\/flows\/([^/]+)$/);
+  if (flowMatch) {
+    const idx = flows.findIndex((f) => flowSlug(f.theme) === flowMatch[1]);
+    if (idx >= 0) return { kind: "flow", flowIndex: idx };
+  }
+
+  const thinkerMatch = clean.match(/^\/thinkers\/([^/]+)$/);
+  if (thinkerMatch) {
+    const person = people.find((p) => thinkerSlug(p.name) === thinkerMatch[1]);
+    if (person) {
+      const chIdx = Math.max(
+        0,
+        chapters.findIndex((c) => person.id in c.positions),
+      );
+      return { kind: "thinker", person, chapterIndex: chIdx };
+    }
+  }
+
+  if (hash && hash.length > 1) {
+    const h = hash.slice(1).toLowerCase();
+    const fIdx = flows.findIndex((f) => flowSlug(f.theme) === h);
+    if (fIdx >= 0)
+      return { kind: "flow", flowIndex: fIdx, fromLegacyHash: true };
+    const mIdx = chapters.findIndex((c) => mapSlug(c.title) === h);
+    if (mIdx >= 0)
+      return { kind: "map", chapterIndex: mIdx, fromLegacyHash: true };
+  }
+
+  return { kind: "home", chapterIndex: 0 };
 }
+
 function matches(p: Person, filter: string) {
   return filter === "All" || p.tradition === filter || p.era === filter;
 }
+
 function Timeline({
   category,
   focus,
@@ -109,7 +175,9 @@ function Timeline({
     const node = el.querySelector<HTMLElement>(`[data-id="${id}"]`);
     if (node) {
       el.scrollTop = node.offsetTop - 12;
-      node.querySelector("button")?.focus({ preventScroll: true });
+      node.querySelector<HTMLElement>("a, button")?.focus({
+        preventScroll: true,
+      });
     }
   }
   const list = useRef<HTMLElement>(null);
@@ -118,6 +186,7 @@ function Timeline({
     const node = el.querySelector<HTMLElement>('[data-focus="true"]');
     el.scrollTop = node ? node.offsetTop - 24 : 0;
   }, [category, focus]);
+  const nextIdx = (category + 1) % flows.length;
   return (
     <div className="timeline">
       <aside>
@@ -126,21 +195,24 @@ function Timeline({
           {flows.map(({ theme, title }, i) => {
             const Icon = icons[i];
             return (
-              <button
+              <a
                 key={title}
+                href={flowPath(theme)}
                 aria-label={title + " · " + theme}
-                aria-pressed={category === i}
-                onClick={() => {
-                  choose(i);
-                  list.current?.scrollTo(0, 0);
-                }}
+                aria-current={category === i ? "page" : undefined}
+                onClick={(e) =>
+                  navClick(e, () => {
+                    choose(i);
+                    list.current?.scrollTo(0, 0);
+                  })
+                }
               >
                 <Icon />
                 <span>
                   {theme}
                   <small>{title}</small>
                 </span>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -174,7 +246,11 @@ function Timeline({
             return (
               <li key={id} data-id={id} data-focus={focus === id}>
                 {(!prev || era(prev) !== era(p)) && <h2>{era(p)}</h2>}
-                <button onClick={() => open(p)}>
+                <a
+                  className="step-link"
+                  href={thinkerPath(p.name)}
+                  onClick={(e) => navClick(e, () => open(p))}
+                >
                   <Portrait p={p} />
                   <span className="passage">
                     <span className="who">
@@ -185,7 +261,7 @@ function Timeline({
                     <span>{description}</span>
                   </span>
                   <ArrowRight />
-                </button>
+                </a>
                 <div className="responses">
                   {links
                     .filter(
@@ -205,85 +281,203 @@ function Timeline({
             );
           })}
         </ol>
-        <button
+        <a
           className="box next-flow"
-          onClick={() => choose((category + 1) % flows.length)}
+          href={flowPath(flows[nextIdx].theme)}
+          onClick={(e) => navClick(e, () => choose(nextIdx))}
         >
-          Next · {flows[(category + 1) % flows.length].title}
+          Next · {flows[nextIdx].title}
           <ArrowRight />
-        </button>
+        </a>
       </article>
     </div>
   );
 }
 
-function App() {
-  const initial = flows.findIndex(
-    (f) => location.hash === "#" + f.theme.toLowerCase(),
+function updateHead(title: string, description: string, canonicalPath: string) {
+  document.title = title;
+  const desc = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]',
   );
-  const [timeline, setTimeline] = useState(initial >= 0);
-  const [category, setCategory] = useState(Math.max(initial, 0));
-  useEffect(() => {
-    function handleHash() {
-      const i = flows.findIndex(
-        (f) => location.hash === "#" + f.theme.toLowerCase(),
-      );
-      if (i >= 0) showFlow(i);
-      else switchMap(initialMap());
-    }
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
+  if (desc) desc.content = description;
+  const canonical = document.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]',
+  );
+  if (canonical) canonical.href = SITE_URL + canonicalPath;
+}
+
+function App() {
+  const initialRoute = useMemo(
+    () => parseLocation(location.pathname, location.hash),
+    [],
+  );
+
+  const [timeline, setTimeline] = useState(initialRoute.kind === "flow");
+  const [category, setCategory] = useState(
+    initialRoute.kind === "flow" ? initialRoute.flowIndex : 0,
+  );
   const [focus, setFocus] = useState<number>();
+  const [index, setIndex] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [panel, setPanel] = useState(
+    initialRoute.kind === "thinker" ? "Thinker" : "",
+  );
+  const [history, setHistory] = useState<Person[]>(
+    initialRoute.kind === "thinker" ? [initialRoute.person] : [],
+  );
+  const selected = history.at(-1);
+  const [trad, setTrad] = useState("All");
+  const [kind, setKind] = useState("All");
+  const [chapter, setChapter] = useState(
+    initialRoute.kind === "map" || initialRoute.kind === "thinker"
+      ? initialRoute.chapterIndex
+      : 0,
+  );
+  const [isHome, setIsHome] = useState(initialRoute.kind === "home");
+  const current = chapters[chapter];
+  const [target, setTarget] = useState<number | undefined>(
+    initialRoute.kind === "thinker" ? initialRoute.person.id : undefined,
+  );
+
+  const skipNextPush = useRef(true);
+  const searchListRef = useRef<HTMLDivElement>(null);
+
+  // Normalize legacy #hash URLs on initial load
+  useEffect(() => {
+    if (
+      (initialRoute.kind === "flow" || initialRoute.kind === "map") &&
+      initialRoute.fromLegacyHash
+    ) {
+      const normalized =
+        initialRoute.kind === "flow"
+          ? flowPath(flows[initialRoute.flowIndex].theme)
+          : mapPath(chapters[initialRoute.chapterIndex].title);
+      window.history.replaceState(null, "", normalized);
+    }
+  }, [initialRoute]);
+
+  function applyRoute(route: ParsedRoute) {
+    skipNextPush.current = true;
+    if (route.kind === "flow") {
+      setPanel("");
+      setHistory([]);
+      setIndex(false);
+      setIsHome(false);
+      setTimeline(true);
+      setCategory(route.flowIndex);
+      setFocus(undefined);
+    } else if (route.kind === "thinker") {
+      setTimeline(false);
+      setIndex(false);
+      setIsHome(false);
+      setChapter(route.chapterIndex);
+      setTarget(route.person.id);
+      setHistory([route.person]);
+      setPanel("Thinker");
+    } else {
+      setTimeline(false);
+      setPanel("");
+      setHistory([]);
+      setIndex(false);
+      setChapter(route.chapterIndex);
+      setIsHome(route.kind === "home");
+      setTrad("All");
+      setKind("All");
+      setTarget(undefined);
+      setOffset([0, 0]);
+      setZoom(1);
+    }
+  }
+
+  useEffect(() => {
+    function onPopState() {
+      applyRoute(parseLocation(location.pathname, location.hash));
+    }
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onPopState);
+    };
+  }, []);
+
+  // Compute current canonical path + head metadata
+  const currentPath =
+    panel === "Thinker" && selected
+      ? thinkerPath(selected.name)
+      : timeline
+        ? flowPath(flows[category].theme)
+        : isHome || index
+          ? "/"
+          : mapPath(current.title);
+
+  useEffect(() => {
+    if (skipNextPush.current) {
+      skipNextPush.current = false;
+    } else if (location.pathname !== currentPath) {
+      window.history.pushState(null, "", currentPath);
+    }
+
+    if (panel === "Thinker" && selected) {
+      updateHead(
+        `${selected.name} (${selected.date}) — ${selected.school} | ${SITE_NAME}`,
+        truncateDescription(selected.summary),
+        thinkerPath(selected.name),
+      );
+    } else if (timeline) {
+      const f = flows[category];
+      updateHead(
+        `${f.theme} (${f.title}) — ${SITE_NAME}`,
+        `${f.question} Trace ${f.title.toLowerCase()} across ${f.steps.length} thinkers from antiquity to modern thought.`,
+        flowPath(f.theme),
+      );
+    } else if (isHome || index) {
+      updateHead(DEFAULT_TITLE, DEFAULT_DESCRIPTION, "/");
+    } else {
+      const ids = Object.keys(current.positions).map(Number);
+      const sample = ids
+        .slice(0, 4)
+        .map((id) => byId(id).name)
+        .join(", ");
+      updateHead(
+        `${current.title} — ${SITE_NAME}`,
+        `Explore ${ids.length} thinkers in ${current.title} (${sample}, and more) on Philosophy Flow’s interactive philosophy map.`,
+        mapPath(current.title),
+      );
+    }
+  }, [currentPath, panel, selected, timeline, category, isHome, index, current]);
+
   function showFlow(i: number, id?: number) {
     setPanel("");
     setTimeline(true);
+    setIsHome(false);
     setCategory(i);
     setFocus(id);
   }
 
-  const [index, setIndex] = useState(false),
-    [query, setQuery] = useState("");
-  const [panel, setPanel] = useState(""),
-    [history, setHistory] = useState<Person[]>([]);
-  const selected = history.at(-1);
-  const [trad, setTrad] = useState("All"),
-    [kind, setKind] = useState("All");
-  const [chapter, setChapter] = useState(initialMap);
-  const current = chapters[chapter];
-  useEffect(() => {
-    const slug = timeline
-      ? flows[category].theme.toLowerCase()
-      : index || !chapter
-        ? ""
-        : mapSlug(current.title);
-    window.history.replaceState(
-      null,
-      "",
-      location.pathname + location.search + (slug ? "#" + slug : ""),
-    );
-  }, [timeline, category, index, chapter, current]);
-  const [target, setTarget] = useState<number>();
-  function switchMap(i: number, focus?: Person) {
+  function switchMap(i: number, focusPerson?: Person, asHome = false) {
     setTimeline(false);
     setChapter(i);
+    setIsHome(asHome);
     setHover(undefined);
     setPanel("");
     setIndex(false);
     setTrad("All");
     setKind("All");
     reset();
-    setTarget(focus?.id);
+    setTarget(focusPerson?.id);
   }
+
   function center(width: number, i: number) {
     return width < 950 && i < 2 ? (i === 0 ? 895 : 550) : 700;
   }
   const [schools, setSchools] = useState(false);
   const [hover, setHover] = useState<number>();
-  const [zoom, setZoom] = useState(1),
-    [offset, setOffset] = useState([0, 0]);
-  const map = useRef<HTMLDivElement>(null),
-    modal = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState([0, 0]);
+  const map = useRef<HTMLDivElement>(null);
+  const modal = useRef<HTMLDialogElement>(null);
   const drag = useRef<number[]>([]);
   const [size, setSize] = useState([innerWidth, innerHeight]);
   useEffect(() => {
@@ -305,17 +499,66 @@ function App() {
       window.removeEventListener("keydown", keys);
     };
   }, [timeline]);
+
   useEffect(() => {
     if (panel) {
-      modal.current?.showModal();
+      if (!modal.current?.open) modal.current?.showModal();
       modal.current?.scrollTo(0, 0);
-      modal.current?.querySelector("input")?.focus();
+      if (panel === "Search") {
+        setActiveIdx(0);
+        modal.current?.querySelector("input")?.focus();
+      }
     } else {
-      modal.current?.close();
+      if (modal.current?.open) modal.current?.close();
       setHistory([]);
       setQuery("");
+      setActiveIdx(0);
     }
   }, [panel, selected]);
+
+  const searchResults = useMemo(
+    () => (panel === "Search" ? runSearch(query) : []),
+    [panel, query],
+  );
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [query]);
+
+  function openSearchResult(item: SearchResult) {
+    if (item.kind === "thinker") {
+      open(item.person);
+    } else if (item.kind === "map") {
+      switchMap(item.index);
+      map.current?.scrollTo(0, 0);
+    } else {
+      showFlow(item.index);
+    }
+  }
+
+  function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (!searchResults.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = (activeIdx + 1) % searchResults.length;
+      setActiveIdx(next);
+      searchListRef.current
+        ?.querySelectorAll<HTMLElement>("a")
+        [next]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev =
+        (activeIdx - 1 + searchResults.length) % searchResults.length;
+      setActiveIdx(prev);
+      searchListRef.current
+        ?.querySelectorAll<HTMLElement>("a")
+        [prev]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      openSearchResult(searchResults[activeIdx] ?? searchResults[0]);
+    }
+  }
+
   const [w, h] = size;
   const phone = w <= 740 || (w <= 1020 && h < 355);
   const phoneScale = Math.min(w / 400, h < 355 ? 0.96 : 1.2);
@@ -332,7 +575,7 @@ function App() {
   const fit = Math.min(w / 1400, h / 640);
   const scale = Math.max(0.82, fit) * zoom;
   const [cx, cy] =
-    target === undefined
+    target === undefined || !(target in current.positions)
       ? [center(w, chapter), 320]
       : current.positions[target];
   const left = w / 2 - cx * scale;
@@ -364,7 +607,10 @@ function App() {
   useLayoutEffect(() => {
     if (!phone || index || !map.current) return;
     const el = map.current;
-    const y = target === undefined ? 0 : phonePositions[target][1] - start;
+    const y =
+      target === undefined || !(target in phonePositions)
+        ? 0
+        : phonePositions[target][1] - start;
     el.scrollTop = y * phoneScale - el.clientHeight / 2;
   }, [phone, index, chapter, trad, target, w, timeline]);
   const edges = current.links.filter(
@@ -376,66 +622,91 @@ function App() {
     hover === undefined ||
     id === hover ||
     edges.some(([a, b]) => [a, b].includes(hover) && [a, b].includes(id));
+
   function listing(list: Person[]) {
     return (
       <div className="listing">
         {list.map((p) => (
-          <button key={p.id} onClick={() => open(p)}>
+          <a
+            key={p.id}
+            href={thinkerPath(p.name)}
+            onClick={(e) => navClick(e, () => open(p))}
+          >
             <Portrait p={p} />
             <span>
               <strong>{p.name}</strong>
               {p.school} · {p.date}
             </span>
             <ArrowRight />
-          </button>
+          </a>
         ))}
         {!list.length && <p>No matches. Try a name, school or idea.</p>}
       </div>
     );
   }
+
   return (
     <>
       <header>
-        <button
+        <a
           className="brand"
-          onClick={() => {
-            switchMap(0);
-            setIndex(false);
-            setSchools(false);
-            setTrad("All");
-            setKind("All");
-          }}
+          href="/"
+          onClick={(e) =>
+            navClick(e, () => {
+              switchMap(0, undefined, true);
+              setIndex(false);
+              setSchools(false);
+              setTrad("All");
+              setKind("All");
+            })
+          }
         >
-          <img src="./temple.svg" alt="" />
+          <img src="/temple.svg" alt="" />
           Philosophy <i>Flow</i>
-        </button>
+        </a>
         <nav>
-          {["Map", "Flows", "Index", "About"].map((v, i) => (
-            <button
-              key={v}
-              aria-pressed={(timeline ? 1 : index ? 2 : 0) === i}
-              onClick={() => {
-                if (i === 3) return setPanel("About");
-                if (i === 1) return showFlow(category);
+          <a
+            href={isHome ? "/" : mapPath(current.title)}
+            aria-current={!timeline && !index ? "page" : undefined}
+            onClick={(e) =>
+              navClick(e, () => {
                 setTimeline(false);
-                if (index !== (i === 2)) {
+                if (index) {
                   setTrad("All");
                   setKind("All");
                   reset();
                 }
-                setIndex(i === 2);
-              }}
-            >
-              {i === 0 ? (
-                <Network />
-              ) : i === 1 ? (
-                <GitBranch />
-              ) : i === 2 ? (
-                <List />
-              ) : null}
-              {v}
-            </button>
-          ))}
+                setIndex(false);
+              })
+            }
+          >
+            <Network />
+            Map
+          </a>
+          <a
+            href={flowPath(flows[category].theme)}
+            aria-current={timeline ? "page" : undefined}
+            onClick={(e) => navClick(e, () => showFlow(category))}
+          >
+            <GitBranch />
+            Flows
+          </a>
+          <button
+            aria-pressed={index && !timeline}
+            onClick={() => {
+              setTimeline(false);
+              if (!index) {
+                setTrad("All");
+                setKind("All");
+                reset();
+              }
+              setIndex(true);
+            }}
+          >
+            <List />
+            Index
+          </button>
+          <button onClick={() => setPanel("About")}>About</button>
           <a href="/support/">Support</a>
         </nav>
         <button
@@ -458,6 +729,11 @@ function App() {
           />
         ) : (
           <>
+            {!index && (
+              <h1 className="sr-only">
+                Philosophy Flow — {current.title}
+              </h1>
+            )}
             <section className="tools">
               {!index && (
                 <div className="chapters" role="group" aria-label="Maps">
@@ -529,7 +805,7 @@ function App() {
               hidden={index}
               ref={map}
               onPointerDown={(e) => {
-                if (phone || (e.target as Element).closest("button")) return;
+                if (phone || (e.target as Element).closest("button, a")) return;
                 e.currentTarget.setPointerCapture(e.pointerId);
                 drag.current = [e.clientX - offset[0], e.clientY - offset[1]];
               }}
@@ -646,9 +922,10 @@ function App() {
                           .filter((p) => visible.includes(p))
                       : visible
                     ).map((p) => (
-                      <button
+                      <a
                         className="node"
                         key={p.id}
+                        href={thinkerPath(p.name)}
                         style={{
                           left: positions[p.id][0],
                           top: positions[p.id][1],
@@ -658,12 +935,12 @@ function App() {
                           if (e.pointerType === "mouse") setHover(p.id);
                         }}
                         onPointerLeave={() => setHover(undefined)}
-                        onClick={() => open(p)}
+                        onClick={(e) => navClick(e, () => open(p))}
                       >
                         <Portrait p={p} />
                         <strong>{schools ? p.school : p.name}</strong>
                         <small>{schools ? p.name : p.date}</small>
-                      </button>
+                      </a>
                     ))}
                 </div>
               </div>
@@ -724,7 +1001,10 @@ function App() {
       </main>
       <dialog
         ref={modal}
-        onCancel={() => setPanel("")}
+        onCancel={(e) => {
+          e.preventDefault();
+          setPanel("");
+        }}
         onClick={(e) => {
           if (e.target === modal.current) setPanel("");
         }}
@@ -746,7 +1026,7 @@ function App() {
                   {history.at(-2)?.name}
                 </button>
               )}
-              <Portrait p={selected} />
+              <Portrait p={selected} eager />
               <h1>{selected.name}</h1>
               <p className="meta">
                 {selected.date} · {selected.tradition} · {selected.school}
@@ -768,27 +1048,33 @@ function App() {
                 {chapters.map(
                   (c, i) =>
                     selected.id in c.positions && (
-                      <button
+                      <a
                         key={c.title}
                         className="box"
-                        onClick={() => switchMap(i, selected)}
+                        href={mapPath(c.title)}
+                        onClick={(e) =>
+                          navClick(e, () => switchMap(i, selected))
+                        }
                       >
                         <Network />
                         {c.title}
-                      </button>
+                      </a>
                     ),
                 )}
                 {flows.map(
                   (f, i) =>
                     f.steps.some(([id]) => id === selected.id) && (
-                      <button
+                      <a
                         key={f.theme}
                         className="box"
-                        onClick={() => showFlow(i, selected.id)}
+                        href={flowPath(f.theme)}
+                        onClick={(e) =>
+                          navClick(e, () => showFlow(i, selected.id))
+                        }
                       >
                         <GitBranch />
                         {f.theme}
-                      </button>
+                      </a>
                     ),
                 )}
               </div>
@@ -798,10 +1084,11 @@ function App() {
                 .map(([a, b, , note, d]) => {
                   const other = byId(a === selected.id ? b : a);
                   return (
-                    <button
+                    <a
                       key={other.id}
                       className="connection"
-                      onClick={() => open(other)}
+                      href={thinkerPath(other.name)}
+                      onClick={(e) => navClick(e, () => open(other))}
                     >
                       <span>
                         {d
@@ -812,7 +1099,7 @@ function App() {
                         <strong>{other.name}</strong> <ArrowRight />
                       </span>
                       {note}
-                    </button>
+                    </a>
                   );
                 })}
             </>
@@ -824,66 +1111,89 @@ function App() {
                   <input
                     type="search"
                     aria-label="Search"
-                    placeholder="Name, school or idea"
+                    placeholder="Thinker, school, map, flow, or idea"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={handleSearchKeyDown}
                   />
-                  {listing(
-                    people.filter((p) =>
-                      [
-                        p.name,
-                        p.school,
-                        p.summary,
-                        p.tradition,
-                        p.era,
-                        p.aliases,
-                        p.tradition === "South Asian"
-                          ? "Indian philosophy"
-                          : p.tradition === "Chinese"
-                            ? "China"
-                            : p.tradition === "Japanese"
-                              ? "Japan"
-                              : p.tradition === "Korean"
-                                ? "Korea"
-                                : "",
-                        ...flows.flatMap((f) =>
-                          f.steps
-                            .filter(([id]) => id === p.id)
-                            .flatMap(([, concept]) => [
-                              concept,
-                              f.title,
-                              f.theme,
-                            ]),
-                        ),
-                      ]
-                        .join(" ")
-                        .normalize("NFD")
-                        .replace(/\p{M}/gu, "")
-                        .toLowerCase()
-                        .includes(
-                          query
-                            .trim()
-                            .normalize("NFD")
-                            .replace(/\p{M}/gu, "")
-                            .toLowerCase(),
-                        ),
-                    ),
-                  )}
+                  <div className="listing" ref={searchListRef} role="listbox">
+                    {searchResults.map((item, i) => {
+                      const isActive = i === activeIdx;
+                      if (item.kind === "thinker") {
+                        const p = item.person;
+                        return (
+                          <a
+                            key={`t-${p.id}`}
+                            href={item.href}
+                            role="option"
+                            aria-selected={isActive}
+                            className={isActive ? "active" : undefined}
+                            onMouseEnter={() => setActiveIdx(i)}
+                            onClick={(e) =>
+                              navClick(e, () => openSearchResult(item))
+                            }
+                          >
+                            <Portrait p={p} />
+                            <span className="result-body">
+                              <strong>{p.name}</strong>
+                              <span>
+                                {p.school} · {p.date}
+                              </span>
+                              {item.context && (
+                                <small className="match-context">
+                                  {item.context}
+                                </small>
+                              )}
+                            </span>
+                            <ArrowRight />
+                          </a>
+                        );
+                      }
+                      return (
+                        <a
+                          key={`${item.kind}-${item.index}`}
+                          href={item.href}
+                          role="option"
+                          aria-selected={isActive}
+                          className={isActive ? "active" : undefined}
+                          onMouseEnter={() => setActiveIdx(i)}
+                          onClick={(e) =>
+                            navClick(e, () => openSearchResult(item))
+                          }
+                        >
+                          <span className="result-icon">
+                            {item.kind === "map" ? <Network /> : <GitBranch />}
+                          </span>
+                          <span className="result-body">
+                            <strong>{item.title}</strong>
+                            <span>{item.subtitle}</span>
+                          </span>
+                          <ArrowRight />
+                        </a>
+                      );
+                    })}
+                    {!searchResults.length && (
+                      <p>No matches. Try a name, school, map, flow or idea.</p>
+                    )}
+                  </div>
                 </>
               ) : panel === "Choose map" ? (
                 <>
                   {chapters.map((c, i) => (
-                    <button
+                    <a
                       className="option"
                       key={c.title}
-                      onClick={() => {
-                        switchMap(i);
-                        map.current?.scrollTo(0, 0);
-                      }}
+                      href={mapPath(c.title)}
+                      onClick={(e) =>
+                        navClick(e, () => {
+                          switchMap(i);
+                          map.current?.scrollTo(0, 0);
+                        })
+                      }
                     >
                       {c.title}
                       {chapter === i && <Check />}
-                    </button>
+                    </a>
                   ))}
                 </>
               ) : panel === "Filters" ? (
