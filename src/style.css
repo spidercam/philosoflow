@@ -546,3 +546,49 @@ h2 + .option {
     display: none;
   }
 }
+
+/* Keep native scrolling and leave high-contrast colors to the browser. */
+@media (forced-colors: none) {
+  :is(article, dialog) {
+    --scroll-thumb: #a45f40;
+    --scroll-track: #efe6d6;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-width: thin;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    :is(article, dialog) {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+
+    :is(article, dialog)::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+
+    :is(article, dialog)::-webkit-scrollbar-track,
+    :is(article, dialog)::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 999px;
+      background: var(--scroll-track) padding-box;
+    }
+
+    :is(article, dialog)::-webkit-scrollbar-track {
+      margin-block: 12px;
+    }
+
+    :is(article, dialog)::-webkit-scrollbar-thumb {
+      min-height: 40px;
+      background-color: var(--scroll-thumb);
+    }
+
+    :is(article, dialog)::-webkit-scrollbar-thumb:hover {
+      background-color: var(--rust);
+    }
+
+    :is(article, dialog)::-webkit-scrollbar-thumb:active {
+      background-color: #73341e;
+    }
+  }
+}
