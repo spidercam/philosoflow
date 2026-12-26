@@ -24,7 +24,22 @@ for (const p of people) {
   );
 }
 const pairs = new Set();
-for (const { title, positions, links } of chapters) {
+for (const { title, positions, links, rows, routes } of chapters) {
+  assert.deepEqual(
+    rows.flat().sort((a, b) => a - b),
+    Object.keys(positions).map(Number),
+    title + " mobile and desktop IDs must match",
+  );
+  assert(
+    rows.every((row) => row.length === 1 || row.length === 2),
+    title + " needs one or two portraits per mobile row",
+  );
+  for (const key of Object.keys(routes)) {
+    assert(
+      links.some(([a, b]) => key === a + "-" + b),
+      title + " unused mobile route " + key,
+    );
+  }
   for (const [id, [x, y]] of Object.entries(positions)) {
     assert(
       ids.has(+id) && x >= 50 && x <= 1350 && y >= 50 && y <= 530,

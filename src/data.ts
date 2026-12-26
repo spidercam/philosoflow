@@ -257,12 +257,24 @@ export type Person = ReturnType<typeof person>;
 // Controls give each curve a clear path around intervening labels.
 type Chapter = {
   title: string;
+  rows: number[][];
+  routes: Record<string, string>;
   positions: Record<number, [number, number]>;
   links: [number, number, string, string, boolean?][];
 };
 export const chapters: Chapter[] = [
   {
     title: "Foundations",
+    rows: [[0, 1], [4, 2], [5, 3], [6], [7, 8], [10, 9], [11, 14], [15]],
+    routes: {
+      "2-6": "M300 355 C300 392 200 358 200 448 V591",
+      "5-6": "M100 545 Q100 576 165 605",
+      "3-6": "M300 545 Q300 576 235 605",
+      "4-6": "M100 260 C4 260 9 314 9 444 S13 640 151 640",
+      "6-15": "M200 640 C392 640 393 697 393 838 V1280 Q393 1400 249 1400",
+      "6-7": "M200 735 C200 776 100 737 100 781",
+      "10-14": "M100 1115 C100 1160 245 1128 274 1169",
+    },
     positions: {
       0: [107, 206],
       1: [322, 99],
@@ -387,6 +399,14 @@ export const chapters: Chapter[] = [
   },
   {
     title: "The Good Life",
+    rows: [[3, 16], [18, 17], [20, 19], [21, 23], [22, 24], [14, 13], [12]],
+    routes: {
+      "18-19": "M100 355 C100 398 272 370 280 405",
+      "24-19": "M300 830 C392 830 392 771 392 650 S394 450 349 450",
+      "19-14": "M300 545 C300 586 200 553 200 644 V894 Q200 987 148 1010",
+      "12-13": "M200 1210 Q300 1210 300 1117",
+      "12-14": "M200 1210 Q100 1210 100 1117",
+    },
     positions: {
       3: [100, 115],
       16: [300, 85],

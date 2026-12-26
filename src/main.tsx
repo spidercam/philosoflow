@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ArrowUp,
   Network,
   List,
   Search,
@@ -31,6 +32,29 @@ function Portrait({ p }: { p: Person }) {
         }}
       />
     </span>
+  );
+}
+// Map coordinates use a 400-unit column on phones. Start descending
+// lines below the caption and stop short of the destination portrait.
+function phonePath(x: number, y: number, u: number, v: number) {
+  if (y === v) return "M" + x + " " + y + "H" + (u - Math.sign(u - x) * 49);
+  return (
+    "M" +
+    x +
+    " " +
+    (y + 95) +
+    " C" +
+    x +
+    " " +
+    (y + 130) +
+    " " +
+    u +
+    " " +
+    (v - 82) +
+    " " +
+    u +
+    " " +
+    (v - 49)
   );
 }
 function App() {
@@ -96,6 +120,18 @@ function App() {
     }
   }, [panel, selected]);
   const [w, h] = size;
+  const phone = w <= 740 || (w <= 1020 && h < 355);
+  const phoneScale = Math.min(w / 400, h < 355 ? 0.96 : 1.2);
+  const phonePositions: Record<number, [number, number]> = {};
+  current.rows.forEach((row, i) =>
+    row.forEach((id, j) => {
+      phonePositions[id] = [
+        row.length === 1 ? 200 : 100 + j * 200,
+        70 + i * 190,
+      ];
+    }),
+  );
+  const positions = phone ? phonePositions : current.positions;
   const fit = Math.min(w / 1400, h / 640);
   const scale = Math.max(0.82, fit) * zoom;
   const [cx, cy] =
@@ -123,6 +159,15 @@ function App() {
       (index || p.id in current.positions) &&
       (trad === "All" || trad === p.tradition),
   );
+  const ys = index ? [70] : visible.map((p) => phonePositions[p.id][1]);
+  const start = Math.min(...ys) - 70;
+  const height = Math.max(...ys) + 125 - start;
+  useLayoutEffect(() => {
+    if (!phone || index || !map.current) return;
+    const el = map.current;
+    const y = target === undefined ? 0 : phonePositions[target][1] - start;
+    el.scrollTop = y * phoneScale - el.clientHeight / 2;
+  }, [phone, index, chapter, trad, target, w]);
   const edges = current.links.filter(
     ([a, b, , , d]) =>
       [a, b].every((id) => visible.includes(byId(id))) &&
@@ -195,16 +240,24 @@ function App() {
                 <button
                   key={c.title}
                   aria-pressed={chapter === i}
-                  onClick={() => switchMap(i)}
+                  onClick={() => {
+                    switchMap(i);
+                    map.current?.scrollTo(0, 0);
+                  }}
                 >
                   {c.title}
                 </button>
               ))}
             </div>
           )}
-          <button className="box" onClick={() => setPanel("Filters")}>
+          <button
+            className="box filters"
+            aria-label="Filters"
+            onClick={() => setPanel("Filters")}
+          >
             <SlidersHorizontal />
-            Filters{kind !== "All" ? " •" : ""}
+            <span>Filters</span>
+            {kind !== "All" ? " •" : ""}
           </button>
           {["Greek", "Hebrew"].map((t) => (
             <button
@@ -242,16 +295,17 @@ function App() {
           </button>
         </section>
         <div
-          className="map"
+          className={phone ? "map vertical" : "map"}
           hidden={index}
           ref={map}
           onPointerDown={(e) => {
-            if ((e.target as Element).closest("button")) return;
+            if (phone || (e.target as Element).closest("button")) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             drag.current = [e.clientX - offset[0], e.clientY - offset[1]];
           }}
           onPointerMove={(e) => {
-            if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+            if (phone || !e.currentTarget.hasPointerCapture(e.pointerId))
+              return;
             const clamp = (v: number, min: number, max: number) =>
               Math.min(max, Math.max(min, v));
             setOffset([
@@ -269,90 +323,111 @@ function App() {
           }}
         >
           <div
-            className="world"
-            style={{
-              transform:
-                "translate(" +
-                (left + offset[0]) +
-                "px," +
-                (top + offset[1]) +
-                "px) scale(" +
-                scale +
-                ")",
-            }}
+            className="page-frame"
+            style={phone ? { height: height * phoneScale } : undefined}
           >
-            <svg width="1400" height="640" aria-hidden="true">
-              <defs>
-                {["Greek", "Hebrew"].map((t) => (
-                  <marker
-                    key={t}
-                    id={t}
-                    orient="auto"
-                    markerWidth="10"
-                    markerHeight="10"
-                    refX="9"
-                    refY="5"
-                  >
+            <div
+              className="world"
+              style={{
+                transform: phone
+                  ? `translate(${(w - 400 * phoneScale) / 2}px,${-start * phoneScale}px) scale(${phoneScale})`
+                  : "translate(" +
+                    (left + offset[0]) +
+                    "px," +
+                    (top + offset[1]) +
+                    "px) scale(" +
+                    scale +
+                    ")",
+              }}
+            >
+              <svg
+                width={phone ? 400 : 1400}
+                height={phone ? current.rows.length * 190 : 640}
+                aria-hidden="true"
+              >
+                <defs>
+                  {["Greek", "Hebrew"].map((t) => (
+                    <marker
+                      key={t}
+                      id={t}
+                      orient="auto"
+                      markerWidth="10"
+                      markerHeight="10"
+                      refX="9"
+                      refY="5"
+                    >
+                      <path
+                        className={t}
+                        fill="var(--line)"
+                        d="M0 1 10 5 0 9 3 5Z"
+                      />
+                    </marker>
+                  ))}
+                </defs>
+                {edges.map(([a, b, c, , d]) => {
+                  const from = byId(a);
+                  const [fx, fy] = positions[a],
+                    [tx, ty] = positions[b];
+                  const [x, y] = c.split(" ").slice(-2).map(Number);
+                  const angle = Math.atan2(ty - y, tx - x);
+                  return (
                     <path
-                      className={t}
-                      fill="var(--line)"
-                      d="M0 1 10 5 0 9 3 5Z"
+                      key={a + "-" + b}
+                      className={from.tradition}
+                      opacity={
+                        hover === undefined || [a, b].includes(hover) ? 1 : 0.16
+                      }
+                      d={
+                        phone
+                          ? (current.routes[a + "-" + b] ??
+                            phonePath(fx, fy, tx, ty))
+                          : "M" +
+                            fx +
+                            " " +
+                            fy +
+                            c +
+                            " " +
+                            (tx - 53 * Math.cos(angle)) +
+                            " " +
+                            (ty - 53 * Math.sin(angle))
+                      }
+                      stroke="var(--line)"
+                      strokeWidth="1.65"
+                      fill="none"
+                      strokeDasharray={d ? "6 6" : ""}
+                      markerEnd={d ? undefined : "url(#" + from.tradition + ")"}
                     />
-                  </marker>
+                  );
+                })}
+              </svg>
+              {!index &&
+                (phone
+                  ? current.rows
+                      .flat()
+                      .map(byId)
+                      .filter((p) => visible.includes(p))
+                  : visible
+                ).map((p) => (
+                  <button
+                    className="node"
+                    key={p.id}
+                    style={{
+                      left: positions[p.id][0],
+                      top: positions[p.id][1],
+                      opacity: related(p.id) ? 1 : 0.34,
+                    }}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setHover(p.id);
+                    }}
+                    onPointerLeave={() => setHover(undefined)}
+                    onClick={() => open(p)}
+                  >
+                    <Portrait p={p} />
+                    <strong>{schools ? p.school : p.name}</strong>
+                    <small>{schools ? p.name : p.date}</small>
+                  </button>
                 ))}
-              </defs>
-              {edges.map(([a, b, c, , d]) => {
-                const from = byId(a);
-                const [fx, fy] = current.positions[a],
-                  [tx, ty] = current.positions[b];
-                const [x, y] = c.split(" ").slice(-2).map(Number);
-                const angle = Math.atan2(ty - y, tx - x);
-                return (
-                  <path
-                    key={a + "-" + b}
-                    className={from.tradition}
-                    opacity={
-                      hover === undefined || [a, b].includes(hover) ? 1 : 0.16
-                    }
-                    d={
-                      "M" +
-                      fx +
-                      " " +
-                      fy +
-                      c +
-                      " " +
-                      (tx - 53 * Math.cos(angle)) +
-                      " " +
-                      (ty - 53 * Math.sin(angle))
-                    }
-                    stroke="var(--line)"
-                    strokeWidth="1.65"
-                    fill="none"
-                    strokeDasharray={d ? "6 6" : ""}
-                    markerEnd={d ? undefined : "url(#" + from.tradition + ")"}
-                  />
-                );
-              })}
-            </svg>
-            {!index &&
-              visible.map((p) => (
-                <button
-                  className="node"
-                  key={p.id}
-                  style={{
-                    left: current.positions[p.id][0],
-                    top: current.positions[p.id][1],
-                    opacity: related(p.id) ? 1 : 0.34,
-                  }}
-                  onPointerEnter={() => setHover(p.id)}
-                  onPointerLeave={() => setHover(undefined)}
-                  onClick={() => open(p)}
-                >
-                  <Portrait p={p} />
-                  <strong>{schools ? p.school : p.name}</strong>
-                  <small>{schools ? p.name : p.date}</small>
-                </button>
-              ))}
+            </div>
           </div>
         </div>
         {index ? (
@@ -362,25 +437,35 @@ function App() {
           </article>
         ) : (
           <footer>
-            <div className="box zoom">
+            {phone ? (
               <button
-                aria-label="Zoom out"
-                disabled={zoom <= 0.5}
-                onClick={() => changeZoom(zoom - 0.25)}
+                className="box help"
+                aria-label="Back to top"
+                onClick={() => map.current?.scrollTo(0, 0)}
               >
-                <Minus />
+                <ArrowUp />
               </button>
-              <button
-                aria-label="Zoom in"
-                disabled={zoom >= 2}
-                onClick={() => changeZoom(zoom + 0.25)}
-              >
-                <Plus />
-              </button>
-              <button aria-label="Reset view" onClick={reset}>
-                <Maximize />
-              </button>
-            </div>
+            ) : (
+              <div className="box zoom">
+                <button
+                  aria-label="Zoom out"
+                  disabled={zoom <= 0.5}
+                  onClick={() => changeZoom(zoom - 0.25)}
+                >
+                  <Minus />
+                </button>
+                <button
+                  aria-label="Zoom in"
+                  disabled={zoom >= 2}
+                  onClick={() => changeZoom(zoom + 0.25)}
+                >
+                  <Plus />
+                </button>
+                <button aria-label="Reset view" onClick={reset}>
+                  <Maximize />
+                </button>
+              </div>
+            )}
             <button className="legend" onClick={() => setPanel("Filters")}>
               <span hidden={kind === "Shared"}>Influence</span>
               <span hidden={kind === "Influence"}>Shared ideas</span>
@@ -502,7 +587,10 @@ function App() {
                     <button
                       className="option"
                       key={t}
-                      onClick={() => setTrad(t)}
+                      onClick={() => {
+                        setTrad(t);
+                        reset();
+                      }}
                     >
                       {t}
                       {trad === t && <Check />}
@@ -536,8 +624,10 @@ function App() {
                     pleasure and wisdom. Turn on Schools to see the traditions
                     and themes associated with each thinker. Select a portrait
                     to explore a thinker’s ideas and follow their connections.
-                    Drag the map to move around. Use the Index for an
-                    alphabetical list.
+                    {phone
+                      ? "Scroll down to follow connections."
+                      : "Drag the map to move around."}{" "}
+                    Use the Index for an alphabetical list.
                   </p>
                   <p>
                     Arrows trace influence, including teaching, criticism and
@@ -548,8 +638,11 @@ function App() {
                   <p>
                     This first collection follows ancient Greek philosophy and
                     Hebrew prophetic and wisdom traditions into Alexandria. Read
-                    roughly from left to right within each strand. Spacing
-                    follows connections, so check the dates for chronology.
+                    {phone
+                      ? "down the map, following the arrows within each strand."
+                      : "roughly from left to right within each strand."}{" "}
+                    Spacing follows connections, so check the dates for
+                    chronology.
                   </p>
                   <p>
                     Dates may indicate a lifetime or a period of activity. The

@@ -641,3 +641,237 @@ h2 + .option {
     min-height: 28px;
   }
 }
+
+.vertical {
+  overflow-y: auto;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+  cursor: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.vertical .page-frame {
+  position: relative;
+  overflow: clip;
+}
+.vertical .portrait {
+  width: 84px;
+  height: 84px;
+}
+.vertical .node {
+  transform: translate(-50%, -42px);
+  width: 190px;
+}
+.vertical .node strong {
+  font-size: var(--label);
+  margin-top: 5px;
+}
+.vertical .node small {
+  font-size: var(--body);
+}
+.vertical .node strong,
+.vertical .node small {
+  text-shadow:
+    0 0 4px var(--paper),
+    0 0 6px var(--paper);
+}
+@media (max-width: 740px) {
+  header {
+    padding: 6px 4vw 0;
+  }
+  .search,
+  .random,
+  .tools .filters,
+  .help {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+  nav {
+    gap: 10vw;
+  }
+  .tools:has(.chapters) {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 0 8px;
+    align-items: center;
+    padding: 8px 3vw 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .tools:has(.chapters)::before,
+  .tools:has(.chapters) .filters span {
+    display: none;
+  }
+  .tools:has(.chapters) .filters {
+    grid-area: 1/1;
+  }
+  .tools .filters svg {
+    display: block;
+  }
+  .tools .chapters {
+    grid-area: 1/2;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 350px;
+  }
+  .tools .chapters button {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0 3px;
+    min-height: 37px;
+    font-size: var(--body);
+  }
+  .tools:has(.chapters) .random {
+    grid-area: 1/3;
+  }
+  .tools:has(.chapters) .Greek,
+  .tools:has(.chapters) .Hebrew,
+  .tools .schools {
+    grid-row: 2;
+    grid-column: 1/-1;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+  .tools .Greek {
+    justify-self: start;
+  }
+  .tools .Hebrew {
+    justify-self: center;
+  }
+  .tools .schools {
+    justify-self: end;
+  }
+  .tools b {
+    width: 11px;
+    height: 11px;
+  }
+  .tools:not(:has(.chapters)) {
+    justify-content: space-between;
+    padding: 8px 4vw;
+    gap: 4px;
+  }
+  .tools:not(:has(.chapters)) .filters {
+    width: auto;
+    padding-inline: 10px;
+  }
+  .random {
+    margin: 0;
+  }
+  footer {
+    padding: 8px 4vw max(8px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: #faf6ebc9;
+    gap: 4px;
+  }
+  .legend {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    padding: 0 8px;
+    background: none;
+    border: 0;
+  }
+  .legend span:before {
+    width: 22px;
+    margin-right: 6px;
+  }
+  main:before {
+    background-size: auto 210px;
+    background-position: bottom right;
+    opacity: 0.18;
+  }
+  article {
+    margin: 0;
+    padding: 16px 5vw max(24px, env(safe-area-inset-bottom));
+  }
+  .listing button {
+    min-height: 82px;
+  }
+  dialog {
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: auto auto 0;
+    border-radius: 20px 20px 0 0;
+    max-height: 91dvh;
+    overscroll-behavior: contain;
+  }
+  .flow {
+    padding: 12px 6vw max(30px, env(safe-area-inset-bottom));
+  }
+  .flow .close {
+    position: sticky;
+    top: 8px;
+    margin-left: auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .flow .close + * {
+    margin-top: -36px;
+    max-width: calc(100% - 52px);
+  }
+  .flow .close + button {
+    min-height: 36px;
+  }
+  .flow input,
+  .flow .option,
+  .locate button {
+    min-height: 46px;
+  }
+}
+@media (max-width: 374px) {
+  .tools .chapters button {
+    font-size: var(--caption);
+  }
+  .tools:has(.chapters) {
+    gap: 0 3px;
+  }
+  .legend {
+    gap: 8px;
+    padding: 0;
+  }
+  .legend span:before {
+    width: 16px;
+  }
+}
+@media (min-width: 560px) and (max-height: 500px) and (max-width: 1020px) {
+  header {
+    min-height: 48px;
+    padding: 0 2vw;
+    flex-wrap: nowrap;
+  }
+  nav {
+    order: 0;
+    width: auto;
+    gap: 16px;
+    margin: auto;
+  }
+  .search {
+    margin: 0;
+  }
+  .tools:has(.chapters)::before {
+    display: none;
+  }
+  .tools:has(.chapters) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 2vw;
+  }
+  .tools .chapters {
+    max-width: 234px;
+    margin: 0 auto 0 0;
+  }
+  .tools .chapters button {
+    font-size: var(--caption);
+    min-height: 32px;
+  }
+  footer {
+    padding-block: 4px;
+  }
+}
