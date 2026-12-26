@@ -436,6 +436,7 @@ function App() {
               {v}
             </button>
           ))}
+          <a href="/support/">Support</a>
         </nav>
         <button
           className="search box"
@@ -963,6 +964,10 @@ function App() {
                       Sirach 49
                     </a>
                     .
+                  </p>
+                  <p>
+                    Philosophy Flow is free and ad-free.{" "}
+                    <a href="/support/">Support the site</a>.
                   </p>
                 </>
               )}

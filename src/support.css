@@ -1,0 +1,213 @@
+body:has(.support-shell) #root {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.support-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.support-shell .brand {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.support-shell .brand:hover {
+  color: var(--rust);
+}
+
+.support-main {
+  flex: 1;
+  display: block;
+}
+
+.support {
+  text-align: center;
+  width: min(640px, 90%);
+  margin: clamp(36px, 6vw, 80px) auto;
+}
+
+.support-back {
+  display: flex;
+  justify-content: center;
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.support-back a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fffbf3ed;
+  box-shadow: 0 2px 4px #563b1910;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.support-back a svg {
+  width: 15px;
+  height: 15px;
+  color: var(--rust);
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .support-back a:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+    box-shadow: 0 4px 12px #563b1918;
+    text-decoration: none;
+  }
+
+  .support-back a:is(:hover, :focus-visible) svg {
+    transform: translateX(-2px);
+  }
+}
+
+.support h1 {
+  font: 500 clamp(2.25rem, 4.5vw, 3.2rem)/1.1 var(--serif);
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.support em {
+  color: var(--rust);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.support .intro {
+  font: 400 clamp(1.2rem, 2vw, 1.45rem)/1.4 var(--serif);
+  max-width: 52ch;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+.giving {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0 18px;
+}
+
+.giving > a {
+  width: min(220px, 100%);
+  height: 60px;
+  padding: 0 20px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: #fffbf3ed;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.giving > a:hover {
+  border-color: var(--rust);
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.giving svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.giving .coffee {
+  width: auto;
+  min-width: 210px;
+  max-width: 100%;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: none;
+  gap: 8px;
+  color: #000000;
+  background: #ffdd00;
+  font-family: "Cookie", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 27px;
+  text-decoration: none;
+}
+
+.giving .coffee svg {
+  width: auto;
+  height: 32px;
+  transform: scale(0.9);
+  flex-shrink: 0;
+}
+
+.giving .coffee span {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .giving .coffee:hover {
+    color: #000000;
+    background: #ffcd00;
+    border-color: transparent;
+    text-decoration: none;
+  }
+}
+
+.support-note {
+  margin: 0 auto 32px;
+  font-size: 0.9rem;
+  color: #62594e;
+  max-width: 48ch;
+}
+
+.support-section {
+  display: block;
+  text-align: left;
+  border-block: 1px solid var(--border);
+  padding: 28px 0;
+}
+
+.support-section h2 {
+  font: 500 1.65rem/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.support-section p {
+  margin-top: 12px;
+  max-width: none;
+  color: #5b5247;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.support .thanks {
+  font: italic 1.35rem/1.4 var(--serif);
+  max-width: none;
+  margin: 24px auto 0;
+  color: var(--ink);
+}
