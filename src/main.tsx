@@ -67,6 +67,11 @@ function phonePath(x: number, y: number, u: number, v: number) {
 }
 const icons = [Orbit, Eye, HeartHandshake, Scale, Waypoints];
 const periods = [
+  "Ancient",
+  "Chinese",
+  "South Asian",
+  "Japanese",
+  "Korean",
   "Greek",
   "Hebrew",
   "Late Antiquity",
@@ -74,8 +79,18 @@ const periods = [
   "Early Modern",
   "Modern",
 ];
-const era = (who: Person) =>
-  ["Greek", "Hebrew"].includes(who.tradition) ? "Ancient" : who.tradition;
+const era = (who: Person) => who.era;
+const mapSlug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function initialMap() {
+  return Math.max(
+    0,
+    chapters.findIndex((c) => "#" + mapSlug(c.title) === location.hash),
+  );
+}
+function matches(p: Person, filter: string) {
+  return filter === "All" || p.tradition === filter || p.era === filter;
+}
 function Timeline({
   category,
   focus,
@@ -214,20 +229,11 @@ function App() {
         (f) => location.hash === "#" + f.theme.toLowerCase(),
       );
       if (i >= 0) showFlow(i);
-      else switchMap(0);
+      else switchMap(initialMap());
     }
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
-  useEffect(() => {
-    window.history.replaceState(
-      null,
-      "",
-      location.pathname +
-        location.search +
-        (timeline ? "#" + flows[category].theme.toLowerCase() : ""),
-    );
-  }, [timeline, category]);
   const [focus, setFocus] = useState<number>();
   function showFlow(i: number, id?: number) {
     setPanel("");
@@ -243,8 +249,20 @@ function App() {
   const selected = history.at(-1);
   const [trad, setTrad] = useState("All"),
     [kind, setKind] = useState("All");
-  const [chapter, setChapter] = useState(0);
+  const [chapter, setChapter] = useState(initialMap);
   const current = chapters[chapter];
+  useEffect(() => {
+    const slug = timeline
+      ? flows[category].theme.toLowerCase()
+      : index || !chapter
+        ? ""
+        : mapSlug(current.title);
+    window.history.replaceState(
+      null,
+      "",
+      location.pathname + location.search + (slug ? "#" + slug : ""),
+    );
+  }, [timeline, category, index, chapter, current]);
   const [target, setTarget] = useState<number>();
   function switchMap(i: number, focus?: Person) {
     setTimeline(false);
@@ -334,14 +352,11 @@ function App() {
     setHover(undefined);
   }
   const visible = people.filter(
-    (p) =>
-      (index || p.id in current.positions) &&
-      (trad === "All" || trad === p.tradition),
+    (p) => (index || p.id in current.positions) && matches(p, trad),
   );
   const options = periods.filter(
     (t) =>
-      index ||
-      people.some((p) => p.tradition === t && p.id in current.positions),
+      index || people.some((p) => matches(p, t) && p.id in current.positions),
   );
   const ys = index ? [70] : visible.map((p) => phonePositions[p.id][1]);
   const start = Math.min(...ys) - 70;
@@ -743,7 +758,9 @@ function App() {
                     ? "Internet Encyclopedia of Philosophy"
                     : selected.url.includes("stanford.edu")
                       ? "Stanford Encyclopedia of Philosophy"
-                      : "Further reading"}{" "}
+                      : selected.url.includes("columbia.edu")
+                        ? "Annihilation of Caste · Columbia University"
+                        : "Further reading"}{" "}
                 <ArrowUpRight />
               </a>
               <div className="locate">
@@ -817,6 +834,17 @@ function App() {
                         p.school,
                         p.summary,
                         p.tradition,
+                        p.era,
+                        p.aliases,
+                        p.tradition === "South Asian"
+                          ? "Indian philosophy"
+                          : p.tradition === "Chinese"
+                            ? "China"
+                            : p.tradition === "Japanese"
+                              ? "Japan"
+                              : p.tradition === "Korean"
+                                ? "Korea"
+                                : "",
                         ...flows.flatMap((f) =>
                           f.steps
                             .filter(([id]) => id === p.id)
@@ -915,11 +943,11 @@ function App() {
                   </p>
                   <h2>Scope and sources</h2>
                   <p>
-                    The maps trace selected Greek, Hebrew, Islamic, Jewish,
-                    Christian and modern philosophical traditions through the
-                    twentieth century. Each flow follows a recurring question.
-                    Timeline order shows chronology, not necessarily influence.
-                    Read
+                    The maps trace selected Chinese, South Asian, Korean,
+                    Japanese, Greek, Hebrew, Islamic, Jewish, Christian and
+                    modern philosophical traditions through the twentieth
+                    century. Each flow follows a recurring question. Timeline
+                    order shows chronology, not necessarily influence. Read
                     {phone
                       ? "down the map, following the arrows within each strand."
                       : "roughly from left to right within each strand."}{" "}

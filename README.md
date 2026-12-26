@@ -2,6 +2,12 @@
 
 An interactive atlas of philosophical traditions from antiquity through the twentieth century. Explore by thinker or school, follow an influence, or compare two approaches to a shared question.
 
+## Asian philosophy maps
+
+- [Chinese Philosophy](https://www.philosoflow.org/#chinese-philosophy) follows debates over human nature, knowledge, ritual and government.
+- [South Asian Philosophy](https://www.philosoflow.org/#south-asian-philosophy) compares Jain, Buddhist and Vedānta accounts of selfhood and includes Ambedkar’s anti-caste thought.
+- [Korea & Japan](https://www.philosoflow.org/#korea-japan) connects Korean and Japanese thinkers with Chinese Chan and Neo-Confucian thought.
+
 ## Five flows
 
 Explore [Metaphysics](https://www.philosoflow.org/#reality), [Epistemology](https://www.philosoflow.org/#knowledge), [Ethics](https://www.philosoflow.org/#morality), [Political and Social Philosophy](https://www.philosoflow.org/#justice) and [Logic](https://www.philosoflow.org/#reasoning). The timeline orders perspectives historically. Follow links trace selected influences across the collection.

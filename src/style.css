@@ -1287,3 +1287,24 @@ h2 + .option {
     min-width: 245px;
   }
 }
+
+.Chinese {
+  --tone: #914832;
+  --line: #b87552;
+  --tint: #f6d9c1;
+}
+.South.Asian {
+  --tone: #885b16;
+  --line: #b18c4c;
+  --tint: #f4dfb8;
+}
+.Korean {
+  --tone: #416954;
+  --line: #67937d;
+  --tint: #dbe9d8;
+}
+.Japanese {
+  --tone: #455a83;
+  --line: #748fba;
+  --tint: #d4e0ef;
+}

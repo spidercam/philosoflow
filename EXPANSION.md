@@ -14,6 +14,10 @@ Start with a question a visitor can follow. Choose one or two thinkers already o
 
 Start batch 1 with Parmenides, Zeno of Elea and Aristotle. Look up Zeno’s arguments about motion and Aristotle’s response in the *Physics*. Then branch from Parmenides to the pluralists and atomists. Keep Zeno of Elea distinct from Zeno of Citium. Before batch 5, add Roman tradition support to the profile type, filter controls, arrow markers and color palette.
 
+## Extending the Asian maps
+
+Use [asia.ts](src/asia.ts) for these profiles. Keep region and timeline period separate. Period labels provide shared navigation across the collection and are approximate. Add common alternate spellings and original-script names to the search aliases. Use the text’s approximate date when an attribution is traditional. For comparisons across distant traditions, use dashed links unless a source documents transmission. Each map’s public URL uses its lowercased English title with punctuation and spaces replaced by a single hyphen.
+
 ## Extending the later periods and flows
 
 Use [later.ts](src/later.ts) for post-antique profiles. The record contains an ID, name, dates, philosophy, summary and Stanford entry slug. Assign the appropriate period in [data.ts](src/data.ts) when adding a record outside the modern period. In the same file, use `strands` to generate chapter layouts, `branch` to join strands, and `bridges` to connect profiles across maps.
@@ -24,7 +28,7 @@ Add one or more entries to [flows.ts](src/flows.ts) for each later profile. Inse
 
 1. **Research.** Find a specific passage and a reliable overview. Start with the [Stanford Encyclopedia](https://plato.stanford.edu/), [Internet Encyclopedia](https://iep.utm.edu/) or [biblical books and introductions](https://bible.usccb.org/bible). Record uncertainties about dates, attribution and reported anecdotes. Distinguish characters, authors, schools and later interpreters.
 2. **Write.** Open with a concrete puzzle. Explain one answer in two or three sentences. Link the reading that best supports it. Name the work or passage inside the connection note when possible.
-3. **Add a profile.** Copy a nearby entry in [src/data.ts](src/data.ts) inside `people`. Use the next unused integer ID (currently 57). Keep IDs stable. The example below is already in the collection.
+3. **Add a profile.** Copy a nearby entry in [src/data.ts](src/data.ts) inside `people`. Use the next unused integer ID (currently 84). Keep IDs stable. The example below is already in the collection.
 4. **Add a portrait.** Save a square WebP as `public/portraits/<id>.webp`. Match the existing 256 × 256 engravings with dark ink on white, no text or border, and a face centered inside a circular crop. Verify reuse rights and record any required credit. The interface supplies the background color.
 5. **Place it.** Add the ID to a chapter’s `positions`. Coordinates mark portrait centers on a 1400 × 640 canvas, measured from the upper left. Allow roughly 200 units between neighbors and 185 units between rows. For a new map, append a chapter with a title, positions and links. Reuse existing IDs. For mobile, add each ID once to `rows`, with one or two IDs per row. Portrait centers sit at x = 100 and 300 (200 for a single portrait), starting at y = 70 and advancing by 190. Horizontal and descending links are automatic. For longer, upward or crossing links, supply a full SVG path in `routes` keyed by the starting and ending IDs, such as `"6-15"`. Use an empty object for a map without overrides. A new map appears in the selector automatically.
 6. **Connect it.** Use an arrow for documented reception, including criticism. Use a dashed link for a comparison. Explain what the two ideas share and where they diverge. Each pair belongs to one map. Profiles show connections across maps.

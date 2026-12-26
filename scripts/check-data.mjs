@@ -1,3 +1,4 @@
+import { asia } from "../src/asia.ts";
 import { flows } from "../src/flows.ts";
 import { later } from "../src/later.ts";
 import { existsSync } from "node:fs";
@@ -86,15 +87,29 @@ for (const [a, b, note] of bridges) {
 }
 for (const { title, steps } of flows) {
   const used = new Set();
+  const periods = [
+    "Ancient",
+    "Late Antiquity",
+    "Medieval",
+    "Early Modern",
+    "Modern",
+  ];
+  let last = -1;
   for (const [id, label, summary] of steps) {
     assert(
       ids.has(id) && !used.has(id) && label.trim() && summary.trim(),
       title + " invalid step " + id,
     );
+    const current = periods.indexOf(people.find((p) => p.id === id).era);
+    assert(
+      current >= 0 && current >= last,
+      title + " out-of-order period for " + id,
+    );
+    last = current;
     used.add(id);
   }
 }
-for (const [id] of later)
+for (const [id] of [...later, ...asia])
   assert(
     flows.some((f) => f.steps.some(([p]) => p === id)),
     "Missing flow for " + id,

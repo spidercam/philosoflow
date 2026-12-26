@@ -22,6 +22,11 @@ export const flows: Flow[] = [
         "Parmenides presses the opposite difficulty. If something comes to be, must it come from what is not?",
       ],
       [
+        66,
+        "A self in motion",
+        "A body changes, and so do feelings and perceptions. The Buddha asks whether any of these changing processes can be identified as a permanent self under our control.",
+      ],
+      [
         6,
         "The Forms",
         "Plato gives stability a home in the Forms. Beautiful objects alter and decay, yet beauty itself remains an object of thought.",
@@ -32,9 +37,24 @@ export const flows: Flow[] = [
         "Aristotle brings form into the individual. An acorn can become an oak because of the kind of thing it already is.",
       ],
       [
+        62,
+        "The use of emptiness",
+        "The Daodejing points to the hollow hub of a wheel. An absence can be as important to what something does as the material we can touch.",
+      ],
+      [
+        68,
+        "Dependent arising",
+        "Nāgārjuna asks what it would mean for a thing to exist entirely on its own. If it depended on nothing, how could conditions ever bring it about or change it?",
+      ],
+      [
         25,
         "The One",
         "Plotinus asks why there are many forms at all. He traces their unity to a source beyond even intellect.",
+      ],
+      [
+        72,
+        "Nonduality",
+        "Śaṅkara argues that the distinction we ordinarily draw between our deepest self and Brahman rests on a misunderstanding. Knowledge can undo it.",
       ],
       [
         27,
@@ -42,9 +62,24 @@ export const flows: Flow[] = [
         "Avicenna separates two questions. What is this thing? What accounts for its existing at all?",
       ],
       [
+        73,
+        "Unity with difference",
+        "For Rāmānuja, a body depends on a self without being identical to it. He uses this relationship to explain how a diverse world can belong to one ultimate reality.",
+      ],
+      [
+        64,
+        "Pattern and material force",
+        "Zhu Xi asks how different things can share an intelligible order. He distinguishes the pattern of a thing from the material force through which that pattern takes shape.",
+      ],
+      [
         30,
         "The act of existing",
         "Aquinas takes up Avicenna’s distinction. In created things, existence is something received. In God, essence and existence coincide.",
+      ],
+      [
+        76,
+        "Being and time",
+        "Dōgen asks us to consider a mountain, a bamboo stalk or a person as an expression of time. Time is woven into what each thing is.",
       ],
       [
         33,
@@ -81,6 +116,11 @@ export const flows: Flow[] = [
         "Logical atomism",
         "Russell takes analysis in another direction. Can complex facts be understood by finding their simplest constituents?",
       ],
+      [
+        78,
+        "Before subject and object",
+        "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
+      ],
     ],
   },
   {
@@ -104,14 +144,44 @@ export const flows: Flow[] = [
         "Experience gathers cases. Aristotle asks how we advance from knowing that something happens to understanding why.",
       ],
       [
+        63,
+        "The butterfly’s perspective",
+        "Zhuangzi’s dream reverses the usual question. What gives the waking person authority to decide which experience is the real one?",
+      ],
+      [
         26,
         "Illumination",
         "How can a changing mind recognize an unchanging truth? Augustine turns inward and asks what role divine illumination plays.",
       ],
       [
+        69,
+        "Dreams and appearances",
+        "Vasubandhu notes that a dream can present an orderly world. How much can we conclude about external objects from the way experience is organized?",
+      ],
+      [
+        70,
+        "Perception and concepts",
+        "Dignāga separates a particular flash of color from the judgment that it is a blue flower. What does perception supply before we classify what we see?",
+      ],
+      [
+        75,
+        "Sudden awakening",
+        "The Platform Sutra associates Huineng with seeing one’s nature directly. What kind of understanding can emerge in a moment rather than accumulate one lesson at a time?",
+      ],
+      [
         28,
         "The limits of certainty",
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
+      ],
+      [
+        64,
+        "Investigating things",
+        "Zhu Xi recommends sustained inquiry into concrete cases. Understanding a principle in a familiar relationship prepares us to recognize it elsewhere.",
+      ],
+      [
+        65,
+        "Knowing and acting",
+        "Wang Yangming asks whether someone who can describe filial care but never practices it really understands it. Genuine moral knowledge is already active.",
       ],
       [
         33,
@@ -127,6 +197,11 @@ export const flows: Flow[] = [
         36,
         "Innate dispositions",
         "Replying to Locke, Leibniz compares the mind to veined marble. Its internal structure favors some shapes before a sculptor begins.",
+      ],
+      [
+        77,
+        "The limits of an answer",
+        "Hakuin’s kōans invite a student to demonstrate understanding. A clever explanation memorized from a teacher may leave the original difficulty untouched.",
       ],
       [
         37,
@@ -161,6 +236,21 @@ export const flows: Flow[] = [
     question: "What makes a life good or an action right?",
     steps: [
       [
+        67,
+        "How far does nonviolence reach?",
+        "The Jain commitment to nonviolence extends moral attention to the smallest living beings. Even an ordinary step can demand care.",
+      ],
+      [
+        57,
+        "Learning to care",
+        "For Confucius, practicing a ritual gives concern for others a concrete form. A flawless gesture without humaneness misses its point.",
+      ],
+      [
+        66,
+        "Intention and suffering",
+        "The Buddha directs attention to the intention behind an act. Training attention can change the craving and hostility from which harmful actions arise.",
+      ],
+      [
         3,
         "Care of the soul",
         "Socrates asks whether doing wrong harms the wrongdoer more deeply than suffering it harms the victim.",
@@ -169,6 +259,16 @@ export const flows: Flow[] = [
         7,
         "Character through practice",
         "For Aristotle we become just by doing just things. Practical wisdom helps us see what a particular situation calls for.",
+      ],
+      [
+        58,
+        "The sprouts of virtue",
+        "Mencius finds an unplanned impulse to help in the sight of a child in danger. The next question is how to extend that concern beyond the immediate encounter.",
+      ],
+      [
+        59,
+        "Virtue as an achievement",
+        "Xunzi challenges the image of a sprout. Teachers and rituals reshape spontaneous desires much as a craftsperson straightens bent wood.",
       ],
       [
         24,
@@ -194,6 +294,16 @@ export const flows: Flow[] = [
         30,
         "Practical reason",
         "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
+      ],
+      [
+        81,
+        "The beginnings of morality",
+        "Yi Hwang asks what distinguishes compassion from a feeling like anger. He gives moral principle a distinctive role in the emergence of the four moral beginnings.",
+      ],
+      [
+        82,
+        "One emotional life",
+        "Yi I argues that the same process produces ordinary emotions and moral impulses. Cultivation helps us respond in the right measure to a particular situation.",
       ],
       [
         38,
@@ -226,6 +336,11 @@ export const flows: Flow[] = [
         "Nietzsche turns the inquiry back on moral ideals. Under what conditions did people come to praise self-denial?",
       ],
       [
+        79,
+        "Between people",
+        "Watsuji asks what a promise would mean without someone to whom it is made. Ethical life takes shape in relations of trust and responsibility.",
+      ],
+      [
         53,
         "Situated freedom",
         "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
@@ -248,6 +363,16 @@ export const flows: Flow[] = [
         "Amos measures public life by what happens to the poor where disputes are heard. Religious observance cannot excuse a corrupt court.",
       ],
       [
+        57,
+        "Governing by example",
+        "Confucius contrasts a ruler who relies on punishment with one who cultivates virtue. What would encourage citizens to judge their own conduct when nobody is watching?",
+      ],
+      [
+        60,
+        "Whose loss counts?",
+        "Mozi asks why a ruler who punishes a thief should celebrate the capture of another state. Inclusive care makes the victims across the border morally visible.",
+      ],
+      [
         6,
         "A just city",
         "Plato’s Republic asks whether a city can model a well-ordered soul. Its answer assigns authority to those trained to understand the good.",
@@ -256,6 +381,16 @@ export const flows: Flow[] = [
         7,
         "Citizens and constitutions",
         "Aristotle distinguishes governments serving a common good from those serving their rulers. His own account excludes many inhabitants from citizenship.",
+      ],
+      [
+        58,
+        "When a ruler loses authority",
+        "For Mencius a ruler who destroys humaneness can forfeit the moral standing of a king. A title alone cannot settle whether obedience is owed.",
+      ],
+      [
+        61,
+        "Holding officials to account",
+        "Han Fei wants the ruler to compare promises with results. This may curb self-serving ministers, but who then holds the ruler accountable?",
       ],
       [
         29,
@@ -288,6 +423,11 @@ export const flows: Flow[] = [
         "Hegel locates freedom in relationships and institutions. A claim to independence depends on recognition by other people.",
       ],
       [
+        83,
+        "The ethics of public office",
+        "Jeong Yakyong brings the question of justice to the local magistrate. Decisions about famine relief and taxation reveal whose welfare administration serves.",
+      ],
+      [
         44,
         "The harm principle",
         "Mill asks when society may compel an individual. Disapproval alone gives too little reason to interfere with a person’s choices.",
@@ -301,6 +441,11 @@ export const flows: Flow[] = [
         52,
         "The color line",
         "Du Bois examines how racial exclusion shapes political participation, education and the distribution of economic power.",
+      ],
+      [
+        74,
+        "Democracy beyond the ballot",
+        "Ambedkar asks whether equal votes can sustain democracy in a society divided by caste. Political equality needs social relationships in which people can meet as equals.",
       ],
       [
         54,
@@ -325,14 +470,39 @@ export const flows: Flow[] = [
     question: "What makes a conclusion follow?",
     steps: [
       [
+        60,
+        "Testing a claim",
+        "The Mohists ask how a doctrine measures up against precedent, what people can observe and what happens when it guides policy. Each test exposes a different way to go wrong.",
+      ],
+      [
         7,
         "The syllogism",
         "If every poet is a writer and every writer is a reader, every poet is a reader. Aristotle isolates the pattern that guarantees the inference.",
       ],
       [
+        59,
+        "Correcting names",
+        "Xunzi asks how words can guide collective action. If a speaker changes which things a term picks out halfway through an argument, apparent agreement can hide confusion.",
+      ],
+      [
         22,
         "Reasoning with statements",
         "Chrysippus works with whole propositions. If it is day, it is light. It is day. So it is light.",
+      ],
+      [
+        70,
+        "A sign that supports inference",
+        "For Dignāga a good reason must apply to the case, occur in relevant similar cases and be absent from counterexamples. Smoke on a hill becomes a test of how we reason to fire.",
+      ],
+      [
+        71,
+        "Why the sign works",
+        "Dharmakīrti asks what prevents an exception. An effect can indicate its cause because it depends on it. Mere coincidence gives us no such guarantee.",
+      ],
+      [
+        80,
+        "Reconciling a dispute",
+        "Wŏnhyo asks whether two claims that seem contradictory answer the same question under the same assumptions. Recovering their different contexts can dissolve the conflict.",
       ],
       [
         27,

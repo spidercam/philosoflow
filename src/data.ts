@@ -1,9 +1,11 @@
+import { asia } from "./asia.ts";
 import { later } from "./later.ts";
 const sep = "https://plato.stanford.edu/entries/";
 const bible = "https://bible.usccb.org/bible/";
 function person(
   id: number,
   tradition:
+    | (typeof asia)[number][1]
     | "Greek"
     | "Hebrew"
     | "Late Antiquity"
@@ -15,6 +17,8 @@ function person(
   school: string,
   summary: string,
   reading: string,
+  era: string = ["Greek", "Hebrew"].includes(tradition) ? "Ancient" : tradition,
+  aliases = "",
 ) {
   return {
     id,
@@ -23,6 +27,8 @@ function person(
     school,
     summary,
     tradition,
+    era,
+    aliases,
     url: reading.startsWith("https://")
       ? reading
       : reading.includes("/")
@@ -31,6 +37,10 @@ function person(
   };
 }
 export const people = [
+  ...asia.map(
+    ([id, region, era, name, date, school, summary, source, aliases]) =>
+      person(id, region, name, date, school, summary, source, era, aliases),
+  ),
   ...later.map(([id, name, date, school, summary, reading]) =>
     person(
       id,
@@ -722,6 +732,129 @@ chapters.push(
   ),
 );
 
+chapters.push(
+  strands(
+    "Chinese Philosophy",
+    [
+      57,
+      [
+        58,
+        "Mencius presents himself as a defender of Confucius and develops an account of how humaneness can grow from compassion.",
+      ],
+      [
+        64,
+        "Zhu Xi made the Mencius one of the Four Books at the heart of his curriculum. His commentary connects the moral sprouts to human nature.",
+      ],
+      [
+        65,
+        "Wang challenges a reading of Zhu Xi that puts investigation before action. For Wang the two belong to one process of moral learning.",
+      ],
+    ],
+    [
+      60,
+      [
+        59,
+        "Xunzi defends ritual and music against Mohist objections that they waste resources.",
+      ],
+      [
+        61,
+        "The Han Feizi shares Xunzi’s concern with conflicting desires but places greater weight on impersonal rules. The traditional account of a teacher and pupil is uncertain.",
+        true,
+      ],
+    ],
+    [
+      62,
+      [
+        63,
+        "The Daodejing and Zhuangzi both question the wisdom of imposing a rigid plan. The texts have complex histories, so the link compares their approaches.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "South Asian Philosophy",
+    [
+      67,
+      [
+        66,
+        "Both traditions seek release from rebirth. Jain thought affirms enduring souls while early Buddhist texts challenge the search for a permanent self.",
+        true,
+      ],
+      [
+        74,
+        "Ambedkar reinterprets the Buddha’s teachings around dignity and social equality in The Buddha and His Dhamma.",
+      ],
+    ],
+    [
+      68,
+      [
+        69,
+        "Madhyamaka and Yogācāra both question how things appear independent. Compare Nāgārjuna’s analysis of dependence with Vasubandhu’s investigation of experience.",
+        true,
+      ],
+      [
+        70,
+        "Dignāga develops questions about perception and inference already explored in Vasubandhu’s work on debate.",
+      ],
+      [
+        71,
+        "Dharmakīrti’s Commentary on Valid Cognition reworks Dignāga’s account of what makes a reason conclusive.",
+      ],
+    ],
+    [
+      72,
+      [
+        73,
+        "Rāmānuja attacks the nondual interpretation of Vedānta associated with Śaṅkara. He argues that unity can include real differences.",
+      ],
+    ],
+  ),
+  strands(
+    "Korea & Japan",
+    [
+      80,
+      [
+        75,
+        "Wŏnhyo asks how rival teachings can be reconciled. The Platform Sutra asks how attachment to a teaching can itself become an obstacle.",
+        true,
+      ],
+      [
+        76,
+        "Dōgen receives the Chinese Chan tradition and discusses the Sixth Ancestor Huineng in his writings on practice.",
+      ],
+      [
+        77,
+        "Dōgen and Hakuin both engage kōans. Compare Dōgen’s emphasis on sitting as realization with Hakuin’s systematic training through kōan practice.",
+        true,
+      ],
+    ],
+    [
+      64,
+      [
+        81,
+        "Yi Hwang draws on Zhu Xi’s vocabulary of principle and material force to explain how the beginnings of virtue arise.",
+      ],
+      [
+        82,
+        "Yi I responds to Yi Hwang’s account of the Four Beginnings and Seven Feelings by arguing for one process behind both.",
+      ],
+      [
+        83,
+        "Yi I and Jeong Yakyong both connect a ruler’s moral training with the practical work of improving people’s lives.",
+        true,
+      ],
+    ],
+    [
+      78,
+      [
+        79,
+        "Nishida starts with experience before the split between subject and object. Watsuji starts with relations between people. Both approaches question the isolated individual as a starting point.",
+        true,
+      ],
+    ],
+  ),
+);
+
 // Connections between strands use explicit control points and phone routes.
 function branch(
   chapter: number,
@@ -776,8 +909,112 @@ branch(
   "M100 735 V781",
   "Arendt engages Marx’s account of labor in The Human Condition, distinguishing labor from the fabrication of objects and from political action.",
 );
+branch(
+  6,
+  58,
+  59,
+  "C625 131 717 176",
+  "M300 70 Q393 70 393 179 V365 Q393 450 349 450",
+  "Xunzi explicitly challenges Mencius on human nature. Is virtue a growth from what is already within us or the result of deliberate transformation?",
+);
+branch(
+  7,
+  66,
+  68,
+  "C527 219 490 238 355 238 C274 238 222 249",
+  "M300 165 C300 182 10 140 10 342 Q10 450 51 450",
+  "Nāgārjuna interprets the Buddha’s teaching of dependent arising as a challenge to any account of things as self-sufficient.",
+);
+branch(
+  6,
+  62,
+  61,
+  "C770 504 889 339",
+  "M100 830 Q10 830 10 715 Q10 640 151 640",
+  "Chapters 20 and 21 of the Han Feizi interpret passages of the Laozi. They show how teachings about the Way could be read as advice on government, though the authorship of the chapters is debated.",
+);
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [
+    60,
+    58,
+    "Mencius rejects Mohist inclusive care when it seems to erase the special claims of parents and family.",
+  ],
+  [
+    57,
+    59,
+    "Xunzi defends the Confucian emphasis on ritual while explaining its value as a means of transforming our desires.",
+  ],
+  [
+    58,
+    81,
+    "The Korean Four–Seven debate takes up the four moral beginnings in the Mencius, including compassion and a sense of shame.",
+  ],
+  [
+    63,
+    75,
+    "The Zhuangzi and Chan teaching both use unexpected reversals to unsettle fixed judgments. Their goals and religious settings differ.",
+    true,
+  ],
+  [
+    68,
+    80,
+    "Wŏnhyo engages Madhyamaka arguments about emptiness in reconciling competing Buddhist interpretations.",
+  ],
+  [
+    66,
+    76,
+    "The Buddha’s awakening is a central reference point for Dōgen’s account of practice and realization.",
+  ],
+  [
+    76,
+    78,
+    "Dōgen and Nishida each challenge a sharp division between a perceiving subject and its world.",
+    true,
+  ],
+  [
+    7,
+    57,
+    "Aristotle and Confucius both ask how repeated practice can educate emotions. Their accounts of a good life arise in different social worlds.",
+    true,
+  ],
+  [
+    60,
+    41,
+    "Mozi and Bentham both test policies by their effects on people beyond the decision maker’s immediate circle.",
+    true,
+  ],
+  [
+    63,
+    33,
+    "Zhuangzi’s butterfly and Descartes’ dream both unsettle waking certainty. Descartes uses doubt to seek a secure foundation.",
+    true,
+  ],
+  [
+    69,
+    37,
+    "Vasubandhu and Berkeley both ask what the order of experience proves about external objects. They develop different accounts of the mind.",
+    true,
+  ],
+  [
+    71,
+    38,
+    "What makes one event a sign of another? Dharmakīrti looks for a necessary relation while Hume examines the habit of expectation.",
+    true,
+  ],
+  [
+    74,
+    55,
+    "Ambedkar examines how caste blocks social equality. Rawls asks what institutions we would choose without knowing our social rank.",
+    true,
+  ],
+  [
+    52,
+    74,
+    "Du Bois and Ambedkar examine how inherited social hierarchies can survive formal political equality. Race and caste have distinct histories.",
+    true,
+  ],
+
   [
     7,
     30,
