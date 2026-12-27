@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "test:browser": "node scripts/browser-check.mjs",
     "dev": "vite",
     "build": "pnpm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview",
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright": "1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }

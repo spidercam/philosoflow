@@ -25,6 +25,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm run test:browser
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
