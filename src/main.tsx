@@ -1329,30 +1329,46 @@ function App() {
                     ),
                 )}
               </div>
-              <h2>Connections</h2>
-              {links
-                .filter(([a, b]) => [a, b].includes(selected.id))
-                .map(([a, b, , note, d]) => {
-                  const other = byId(a === selected.id ? b : a);
-                  return (
-                    <a
-                      key={other.id}
-                      className="connection"
-                      href={thinkerPath(other.name)}
-                      onClick={(e) => navClick(e, () => open(other))}
-                    >
-                      <span>
-                        {d
-                          ? "Shared ideas with"
-                          : a === selected.id
-                            ? "Influenced"
-                            : "Influenced by"}{" "}
-                        <strong>{other.name}</strong> <ArrowRight />
-                      </span>
-                      {note}
-                    </a>
-                  );
-                })}
+              <h2 className="connections-heading">Connections</h2>
+              <div className="connections">
+                {links
+                  .filter(([a, b]) => [a, b].includes(selected.id))
+                  .map(([a, b, , note, d]) => {
+                    const other = byId(a === selected.id ? b : a);
+                    const relation = d
+                      ? "Shared ideas"
+                      : a === selected.id
+                        ? "Influenced"
+                        : "Influenced by";
+                    return (
+                      <a
+                        key={other.id}
+                        className="connection"
+                        href={thinkerPath(other.name)}
+                        onClick={(e) => navClick(e, () => open(other))}
+                      >
+                        <span className="connection-head">
+                          <span className="connection-meta">
+                            <span
+                              className={
+                                d
+                                  ? "connection-rel shared"
+                                  : "connection-rel"
+                              }
+                            >
+                              {relation}
+                            </span>
+                            <strong className="connection-name">
+                              {other.name}
+                            </strong>
+                          </span>
+                          <ArrowRight className="connection-arrow" />
+                        </span>
+                        <span className="connection-note">{note}</span>
+                      </a>
+                    );
+                  })}
+              </div>
             </>
           ) : (
             <>

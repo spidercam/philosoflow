@@ -476,15 +476,89 @@ input,
 .result-icon svg {
   margin-left: 0;
 }
-.connection {
-  display: block;
+.connections-heading {
+  margin-top: 1.75rem;
+  color: var(--ink);
 }
-.connection span {
-  display: block;
+.connections {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+a.connection {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding: 15px 12px;
+  margin-inline: -12px;
+  width: calc(100% + 24px);
+  border-radius: 0;
+  color: var(--ink);
+  transition: background-color 0.14s;
+}
+a.connection:hover,
+a.connection:focus-visible {
+  background: #f5ecdb;
+  border-top-color: transparent;
+  border-radius: 8px;
+  color: var(--ink);
+}
+a.connection:hover + a.connection,
+a.connection:focus-visible + a.connection {
+  border-top-color: transparent;
+}
+.connection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.connection-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.connection-rel {
+  font:
+    600 0.72rem/1.2 "Source Sans 3 Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--rust);
-  margin-bottom: 6px;
 }
-h2 + .connection,
+.connection-rel.shared {
+  color: #6b6155;
+}
+.connection-name {
+  font: 500 var(--label)/1.2 var(--serif);
+  color: var(--ink);
+  transition: color 0.14s;
+}
+a.connection:hover .connection-name,
+a.connection:focus-visible .connection-name {
+  color: var(--rust);
+}
+.connection-arrow {
+  color: #9b8d7a;
+  transition:
+    color 0.14s,
+    transform 0.14s;
+}
+a.connection:hover .connection-arrow,
+a.connection:focus-visible .connection-arrow {
+  color: var(--rust);
+  transform: translateX(2px);
+}
+.connection-note {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #4f483f;
+  font-weight: 400;
+  text-wrap: pretty;
+}
 h2 + .option,
 h1 + .option {
   margin-top: 12px;
