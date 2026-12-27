@@ -103,7 +103,7 @@ export const people = [
           ? "Late Antiquity"
           : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142)
             ? "Medieval"
-            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148)
+            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178)
               ? "Early Modern"
               : "Modern",
       name,
@@ -1354,6 +1354,42 @@ chapters.push(
       [166, "Quine’s Two Dogmas challenges the distinction between truths grounded in meaning and those grounded in fact, a distinction central to Carnap’s account of linguistic frameworks."],
     ],
   ),
+  strands(
+    "Power, Recognition and Critique",
+    [
+      114,
+      [167, "Merleau-Ponty builds on Husserl’s phenomenology of the lifeworld, arguing that perception is rooted in an active, embodied perspective rather than pure consciousness."],
+      [168, "Both draw on phenomenology to challenge a detached spectator model of the self. Merleau-Ponty starts from bodily perception; Levinas starts from the ethical demand of another person’s face.", true],
+    ],
+    [
+      116,
+      [169, "In Black Skin, White Masks, Fanon engages Sartre’s account of the gaze and anti-Semitism, showing how colonial racism traps the colonized subject in an imposed image."],
+      [170, "Fanon examines how colonial institutions and clinics shape subjectivity. Foucault traces how hospitals, prisons and norms produce modern subjects.", true],
+    ],
+    [
+      45,
+      [171, "Adorno draws on Marx’s analysis of commodity fetishism to show how mass culture and instrumental reason turn even art and leisure into standardized products."],
+      [172, "Habermas was Adorno’s assistant at Frankfurt. Where Adorno grew skeptical of Enlightenment reason, Habermas looks to everyday communicative agreement for a fairer ground of critique."],
+    ],
+  ),
+  strands(
+    "Cause, Custom and Liberty",
+    [
+      33,
+      [173, "Malebranche takes up Descartes’s sharp distinction between mind and body, arguing that finite creatures have no causal power of their own and God alone moves both bodies and thoughts."],
+      [174, "Malebranche asks how finite minds know eternal truths in God. Vico turns away from Cartesian geometry to argue that we understand history best because human beings made it.", true],
+    ],
+    [
+      35,
+      [175, "Montesquieu adapts Locke’s case for limited government into a comparative study of laws, arguing that separating legislative, executive and judicial powers guards liberty."],
+      [176, "Both satirized French absolutism and admired English liberties. Montesquieu looked to institutional checks and local customs, while Voltaire championed religious toleration and sharp public critique.", true],
+    ],
+    [
+      38,
+      [177, "Reid responds directly to Hume’s skepticism by rejecting the assumption that we perceive only mental ideas rather than objects in the world."],
+      [178, "Both appealed to inherited judgment against radical theory. Reid defended common-sense beliefs in perception and agency, while Burke defended gradual institutional wisdom against revolutionary redesign.", true],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -1445,6 +1481,15 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [52, 169, "Du Bois’s double consciousness and Fanon’s analysis of colonial alienation both examine what happens when a marginalized person is forced to see themselves through a dominant gaze.", true],
+  [115, 168, "Levinas studied with Heidegger at Freiburg, then argued that Western ontology’s focus on Being subordinated our responsibility to the concrete other person."],
+  [48, 170, "Foucault adapts Nietzsche’s genealogical method to show that institutions like the asylum and prison have contingent histories rather than inevitable rational progress."],
+  [55, 172, "In their 1995 exchange, Rawls and Habermas debate whether principles of justice should be tested by a hypothetical original position or by actual public discourse.", true],
+  [116, 167, "Once collaborators on Les Temps Modernes, Merleau-Ponty challenges Sartre’s sharp contrast between absolute freedom and inert things by emphasizing situated, habitual freedom.", true],
+  [173, 38, "Hume cites Malebranche’s critique of necessary connection in the Enquiry, adopting his doubts about perceiving causal power while dropping his appeal to divine agency."],
+  [175, 39, "Rousseau engages Montesquieu’s Spirit of the Laws in The Social Contract, agreeing that climate and custom shape institutions while insisting that legitimate authority rests on the general will."],
+  [36, 176, "Voltaire’s Candide lampoons the claim, associated with Leibniz, that this is the best of all possible worlds after the 1755 Lisbon earthquake."],
+  [178, 42, "Wollstonecraft wrote A Vindication of the Rights of Men in direct reply to Burke’s Reflections on the Revolution in France, challenging his defense of inherited rank and property."],
   [131, 3, "In Plato’s Protagoras the two speakers argue over whether virtue can be taught. Protagoras points to the way an entire city trains children in justice, while Socrates asks why accomplished statesmen cannot pass their excellence to their sons.", true],
   [135, 63, "Pyrrho’s followers and the Zhuangzi both question how securely we can rank things as good or bad. Compare their responses to uncertainty without assuming any contact between the traditions.", true],
   [7, 137, "Al-Kindi’s On First Philosophy takes up Aristotle’s search for first causes. It also challenges the Aristotelian view that the world has always existed."],

@@ -770,4 +770,64 @@ export const later: [number, string, string, string, string, string, string?][] 
     "When an experiment goes wrong, did the theory fail, or was a measuring instrument faulty? Quine argues that experience tests interconnected claims together, leaving us choices about which belief to revise.",
     "quine", "Willard Van Orman Quine Two Dogmas holism",
   ],
+  [
+    167, "Maurice Merleau-Ponty", "1908–1961", "Phenomenology of perception",
+    "When you reach for a doorknob in the dark, how does your hand know where to go without measuring the room? Merleau-Ponty argues that perception begins in an active, lived body rather than a detached mind inspecting snapshots.",
+    "merleau-ponty", "Phenomenology of Perception embodiment lived body",
+  ],
+  [
+    168, "Emmanuel Levinas", "1906–1995", "Ethics of alterity",
+    "What happens when you meet another person whom your categories cannot fully contain? Levinas argues that ethics comes before metaphysics because the vulnerability of the other’s face places a demand on us prior to any theory.",
+    "levinas", "Lévinas Totality and Infinity the Other face",
+  ],
+  [
+    169, "Frantz Fanon", "1925–1961", "Africana philosophy",
+    "What happens to self-understanding when an empire defines whose voice counts as human? Drawing on psychiatry and political struggle, Fanon examines how colonial domination distorts identity and what liberation requires to rebuild it.",
+    "frantz-fanon", "Black Skin White Masks The Wretched of the Earth anticolonialism",
+  ],
+  [
+    170, "Michel Foucault", "1926–1984", "Post-structuralism",
+    "Why did modern societies replace public spectacles of punishment with timetables, prisons and clinical files? Foucault traces how knowledge and power work together to define what counts as normal, mad or delinquent.",
+    "foucault", "Discipline and Punish biopolitics genealogy archaeology",
+  ],
+  [
+    171, "Theodor W. Adorno", "1903–1969", "Critical theory",
+    "When entertainment is mass-produced like any other factory good, does leisure still offer an escape from work? Adorno examines how instrumental reason and the culture industry narrow imagination and blunt social critique.",
+    "adorno", "Theodor Wiesengrund Adorno Frankfurt School Dialectic of Enlightenment Negative Dialectics",
+  ],
+  [
+    172, "Jürgen Habermas", "b. 1929", "Critical theory",
+    "What makes a law legitimate when citizens hold deeply different beliefs? Habermas locates the test of reason in open public deliberation where claims must survive criticism without coercion.",
+    "habermas", "Jurgen Habermas communicative action public sphere discourse ethics",
+  ],
+  [
+    173, "Nicolas Malebranche", "1638–1715", "Occasionalism",
+    "When one billiard ball strikes another, do you ever actually see a force pass between them? Malebranche argues that finite bodies and minds have no causal power of their own; God acts on every occasion.",
+    "malebranche", "The Search After Truth vision in God",
+  ],
+  [
+    174, "Giambattista Vico", "1668–1744", "Philosophy of history",
+    "Why might we understand human laws, myths and cities more deeply than the inner workings of nature? Vico argues that we fully know only what we ourselves make, turning history into a rigorous science of human institutions.",
+    "vico", "Giovanni Battista Vico New Science verum factum",
+  ],
+  [
+    175, "Montesquieu", "1689–1755", "Constitutional theory",
+    "If anyone entrusted with power is tempted to abuse it, how can a constitution protect liberty? In The Spirit of the Laws, Montesquieu argues that power must check power by separating legislative, executive and judicial functions.",
+    "montesquieu", "Charles-Louis de Secondat Spirit of the Laws separation of powers",
+  ],
+  [
+    176, "Voltaire", "1694–1778", "Enlightenment skepticism",
+    "After an earthquake destroys a crowded city, what comfort is there in calling this the best of all possible worlds? Voltaire uses satire and historical polemic to challenge dogmatism, intolerance and complacent optimism.",
+    "voltaire", "François-Marie Arouet Candide Treatise on Tolerance",
+  ],
+  [
+    177, "Thomas Reid", "1710–1796", "Common sense realism",
+    "If philosophy leads you to doubt that the table in front of you exists, should you doubt the table or the premise that produced the puzzle? Reid argues that perception puts us directly in touch with the world rather than with mental pictures.",
+    "reid", "Scottish common sense philosophy Inquiry into the Human Mind",
+  ],
+  [
+    178, "Edmund Burke", "1729–1797", "Political conservatism",
+    "Can a single generation tear down inherited institutions and design a stable society from abstract principles alone? Burke argues that custom, precedent and gradual reform preserve hard-won liberties that radical blueprints destroy.",
+    "burke", "Reflections on the Revolution in France sublime",
+  ],
 ];

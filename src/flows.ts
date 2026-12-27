@@ -182,6 +182,11 @@ export const flows: Flow[] = [
         "Berkeley asks what work material substance does once we have described perceivers and everything perceived.",
       ],
       [
+        173,
+        "God as sole cause",
+        "Malebranche denies that bodies or minds move one another directly; every regular sequence is sustained by divine agency.",
+      ],
+      [
         40,
         "Appearance and reality",
         "Kant asks how much of the world as we experience it reflects the structure of human cognition.",
@@ -235,6 +240,11 @@ export const flows: Flow[] = [
         88,
         "Wonder at existence",
         "In Orthodoxy, Chesterton argues that treating the world’s order as mere mechanical habit blinds us to the astonishment that anything exists at all.",
+      ],
+      [
+        167,
+        "Embodied perception",
+        "Merleau-Ponty argues that our body is not an object among others, but the living standpoint through which a world appears at all.",
       ],
     ],
   },
@@ -389,6 +399,16 @@ export const flows: Flow[] = [
         "Hume asks what warrants projecting past regularities into the future. Appealing to past successes already assumes the principle at stake.",
       ],
       [
+        174,
+        "Knowing what we make",
+        "Vico argues that human beings grasp history, language and law from the inside because human activity created them.",
+      ],
+      [
+        177,
+        "Direct perception",
+        "Reid challenges the theory of ideas by arguing that sensation immediately acquaints us with external objects rather than mental copies.",
+      ],
+      [
         40,
         "Conditions of experience",
         "Kant replies that the mind contributes rules, including causality, that let us experience an objective succession of events.",
@@ -467,6 +487,11 @@ export const flows: Flow[] = [
         90,
         "Natural theology and reason",
         "Sproul defends the classical view that human reason can recognize objective order in creation, preparing the ground for faith rather than bypassing logic.",
+      ],
+      [
+        170,
+        "Power and knowledge",
+        "Foucault examines how historical regimes of classification and expertise determine which claims count as true or normal.",
       ],
     ],
   },
@@ -685,6 +710,11 @@ export const flows: Flow[] = [
         "Rational egoism",
         "Rand rejects ethics grounded in self-sacrifice, arguing that each individual’s own life and rational flourishing is their highest moral purpose.",
       ],
+      [
+        168,
+        "Responsibility to the Other",
+        "Levinas argues that ethics begins before rules or reciprocity, in the unchosen responsibility awakened by encountering another person.",
+      ],
     ],
   },
   {
@@ -788,6 +818,21 @@ export const flows: Flow[] = [
         "In The Wealth of Nations, Adam Smith examines how division of labor and voluntary trade generate prosperity, while warning against monopolies and asking what public duties remain for the state.",
       ],
       [
+        175,
+        "Separation of powers",
+        "Montesquieu argues that political liberty depends on institutional design so that legislative, executive and judicial authorities restrain one another.",
+      ],
+      [
+        176,
+        "Toleration and critique",
+        "Voltaire challenges religious persecution and arbitrary authority, using public satire to expose cruelty justified in the name of orthodoxy.",
+      ],
+      [
+        178,
+        "Tradition and reform",
+        "Burke warns that sweeping away inherited institutions in the name of abstract rights destroys the slow trust that keeps liberty stable.",
+      ],
+      [
         42,
         "Who counts as an equal?",
         "Wollstonecraft challenges Rousseau’s different educational ideals for boys and girls. How can women exercise civic judgment if they are trained for dependence?",
@@ -857,6 +902,21 @@ export const flows: Flow[] = [
         88,
         "Distributism",
         "Rejecting both concentrated corporate capitalism and state socialism, Chesterton argues that widespread ownership of property and small institutions best guards ordinary liberty.",
+      ],
+      [
+        169,
+        "Decolonization and recognition",
+        "Fanon examines how colonial rule relies on both material force and psychological domination, asking what new humanity must emerge after empire.",
+      ],
+      [
+        171,
+        "The culture industry",
+        "Adorno argues that standardized mass media trains citizens to accept the existing order by turning even leisure and dissent into commodities.",
+      ],
+      [
+        172,
+        "Deliberative democracy",
+        "Habermas argues that laws earn legitimacy when all affected can test them through free and equal public debate.",
       ],
     ],
   },

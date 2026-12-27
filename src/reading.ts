@@ -168,6 +168,18 @@ export const reading: Record<number,[string,string]> = {
 164:["The Semantic Conception of Truth, §§3–4", "Which occurrence of the words names a sentence and which describes snow?"],
 165:["Empiricism, Semantics, and Ontology, §2", "What practical reasons could favor adopting a language of numbers?"],
 166:["Two Dogmas of Empiricism, §6", "Which belief would you give up first when a prediction fails?"],
+167:["Phenomenology of Perception, preface", "What does your body already understand about a room before you start describing it?"],
+168:["Totality and Infinity, section III.B, Ethics and the Face", "What changes when you treat another person as someone who questions you rather than an object to classify?"],
+169:["Black Skin, White Masks, chapter 5", "How does being reduced to a stereotype alter the way you experience your own body in public?"],
+170:["Discipline and Punish, part III, Panopticism", "How does knowing you might be observed at any moment change the way you govern yourself?"],
+171:["Dialectic of Enlightenment, The Culture Industry", "When every song or film follows a tested formula, what happens to your expectations of art?"],
+172:["Between Facts and Norms, chapter 3", "What conditions would a public debate have to meet for its outcome to count as fair to everyone affected?"],
+173:["The Search After Truth VI.2.3", "If you never observe a hidden power transferring motion between objects, what justifies saying one caused the other?"],
+174:["New Science, §331", "Why might the institutions people built be easier to understand deeply than the stars above them?"],
+175:["The Spirit of the Laws XI.6", "Why is good character in a ruler not enough to keep concentrated power from turning abusive?"],
+176:["Candide, chapters 5–6", "How should a philosophy respond when real suffering collides with a neat theory of cosmic order?"],
+177:["An Inquiry into the Human Mind, chapter 1", "When an argument concludes that you cannot trust your senses, which should you question first: the senses or the argument?"],
+178:["Reflections on the Revolution in France, on the social contract across generations", "What obligations do the living owe to the institutions they inherited and to the generations not yet born?"],
 };
 export const excerpts:Record<number,[string,string,string]>={
 6:["they see only their own shadows, or the shadows of one another","Republic VII · translated by Benjamin Jowett","https://www.gutenberg.org/files/1497/1497-h/1497-h.htm"],
