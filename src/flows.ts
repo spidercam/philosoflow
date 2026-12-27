@@ -137,6 +137,11 @@ export const flows: Flow[] = [
         "In the Proslogion, Anselm argues that conceiving of a greatest possible being already implies its existence in reality, not merely in thought.",
       ],
       [
+        239,
+        "Universal Buddhahood",
+        "Saichō defends the Lotus Sutra’s claim that every sentient being shares Buddha-nature, rejecting doctrines that permanently divide beings into fixed spiritual ranks.",
+      ],
+      [
         73,
         "Unity with difference",
         "For Rāmānuja, a body depends on a self without being identical to it. He uses this relationship to explain how a diverse world can belong to one ultimate reality.",
@@ -275,6 +280,11 @@ export const flows: Flow[] = [
         78,
         "Before subject and object",
         "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
+      ],
+      [
+        247,
+        "The problem of contingency",
+        "Kuki examines the encounter that had no necessity of occurring yet alters a life, asking how contingency belongs to reality alongside necessity.",
       ],
       [
         237,
@@ -449,6 +459,11 @@ export const flows: Flow[] = [
         "A reader seeking prestige and one seeking to act rightly can study the same words. Lu asks how the aim of study shapes what the reader comes to know.",
       ],
       [
+        242,
+        "Seeing from the audience’s eyes",
+        "Zeami teaches the actor to cultivate detached sight, observing one’s own posture and timing from the spectators’ vantage point rather than from private feeling alone.",
+      ],
+      [
         65,
         "Knowing and acting",
         "Wang Yangming asks whether someone who can describe filial care but never practices it really understands it. Genuine moral knowledge is already active.",
@@ -487,6 +502,11 @@ export const flows: Flow[] = [
         77,
         "The limits of an answer",
         "Hakuin’s kōans invite a student to demonstrate understanding. A clever explanation memorized from a teacher may leave the original difficulty untouched.",
+      ],
+      [
+        245,
+        "Knowing mono no aware",
+        "Norinaga treats literary responsiveness as a form of knowing: to grasp the poignancy of things requires feeling them directly rather than forcing them under abstract moral formulas.",
       ],
       [
         37,
@@ -592,6 +612,11 @@ export const flows: Flow[] = [
         203,
         "Learning to look",
         "A camera can slow a gesture or magnify a detail. New techniques of seeing can make familiar actions available for investigation.",
+      ],
+      [
+        248,
+        "Logic of the imagination",
+        "Miki argues that myth, technology and institutions arise through the creative imagination, which mediates between bodily feeling and conceptual reason in history.",
       ],
       [
         204,
@@ -761,6 +786,11 @@ export const flows: Flow[] = [
         "Recognizing a harmful impulse does not make it disappear. Jinul gives continued practice a role even after a decisive moment of awakening.",
       ],
       [
+        240,
+        "Entrusting to the vow",
+        "Hōnen asks what path remains open when strict monastic perfection seems unattainable, placing single-minded reliance on Amida’s vow at the center of religious life.",
+      ],
+      [
         235,
         "The limits of merit",
         "Keeping a tally of good acts can strengthen the very self-concern a religious practice seeks to loosen. Shinran asks what action looks like when the tally falls away.",
@@ -789,6 +819,11 @@ export const flows: Flow[] = [
         82,
         "One emotional life",
         "Yi I argues that the same process produces ordinary emotions and moral impulses. Cultivation helps us respond in the right measure to a particular situation.",
+      ],
+      [
+        243,
+        "Living humaneness",
+        "Itō Jinsai turns away from metaphysical theories of principle to locate virtue in everyday affection, loyalty and care practiced among concrete people.",
       ],
       [
         220,
@@ -993,6 +1028,11 @@ export const flows: Flow[] = [
         "Maimonides asks how law can provide both the social peace needed for life together and conditions for intellectual growth.",
       ],
       [
+        241,
+        "Right teaching and the realm",
+        "Nichiren links natural disasters and political turmoil to spiritual error, insisting that rulers bear responsibility for upholding the teaching that secures public peace.",
+      ],
+      [
         141,
         "Group solidarity",
         "Ibn Khaldun treats the ability to act together as a source of political power that changes over a dynasty’s life.",
@@ -1016,6 +1056,11 @@ export const flows: Flow[] = [
         35,
         "Government on trust",
         "Locke gives political power limits. A government that attacks the rights it was entrusted to protect can lose its claim to obedience.",
+      ],
+      [
+        244,
+        "The Way created by sages",
+        "Ogyū Sorai treats the Way as a political achievement rather than a law of nature: rites, music and institutions were crafted by ancient sages to bring peace to the realm.",
       ],
       [
         148,
@@ -1071,6 +1116,11 @@ export const flows: Flow[] = [
         44,
         "The harm principle",
         "Mill asks when society may compel an individual. Disapproval alone gives too little reason to interfere with a person’s choices.",
+      ],
+      [
+        246,
+        "Independence and self-respect",
+        "Fukuzawa argues that a free nation cannot be built on passive subjects: citizens must cultivate independent judgment and equal standing rather than relying on hereditary rank.",
       ],
       [
         45,

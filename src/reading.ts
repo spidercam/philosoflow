@@ -240,6 +240,16 @@ export const reading: Record<number,[string,string]> = {
 236:["Philosophy as Metanoetics, preface", "How would you distinguish a change of mind from an excuse for a past mistake?"],
 237:["Religion and Nothingness, chapter 3, on nihilism and emptiness", "What changes when you stop asking what a thing is worth to you?"],
 238:["Secrets on Cultivating the Mind, on sudden awakening and gradual cultivation", "How could an insight be complete while its effects on conduct remain unfinished?"],
+239:["Regulations for Students of the Mountain School, opening vows", "What does a teacher owe to a community beyond mastering a difficult text?"],
+240:["Senchakushū, chapter 1, on choosing the exclusive nembutsu", "Why might lowering the barrier to a practice make it harder for scholars to accept?"],
+241:["Risshō Ankokuron, opening dialogue between host and guest", "When public crises multiply, how much blame can be placed on the ideas people trust?"],
+242:["Fūshikaden, book 7, on the flower and freshness", "Why can a familiar performance still surprise an audience that knows every movement?"],
+243:["Gomō Jigi, on the Way and humaneness", "What changes when you treat virtue as something nurtured in daily life rather than an abstract rule?"],
+244:["Bendō, sections 1–5, on the Way of the early kings", "If social harmony depends on crafted institutions, what happens when we mistake them for nature?"],
+245:["Shibun Yōryō, on The Tale of Genji and mono no aware", "What does a strict moral verdict miss when applied to a story about grief or longing?"],
+246:["An Encouragement of Learning, section 1, on equality and study", "How can practical education change the relationship between citizens and their government?"],
+247:["The Structure of Iki, introduction, on cultural sensibility", "Can a subtle aesthetic mood be analyzed systematically without losing what makes it vivid?"],
+248:["The Logic of the Imagination, introduction", "Where do new social forms come from when neither habit nor pure logic can supply them?"],
 };
 export const excerpts:Record<number,[string,string,string]>={
 6:["they see only their own shadows, or the shadows of one another","Republic VII · translated by Benjamin Jowett","https://www.gutenberg.org/files/1497/1497-h/1497-h.htm"],

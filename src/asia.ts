@@ -415,4 +415,54 @@ export const asia: [
     "A newborn has all its limbs but still needs time to learn to walk. Jinul uses the image to explain how a sudden insight into one’s nature can coexist with years of practice to change ingrained habits.",
     "korean-buddhism", "Chinul Chinul Pojo Bojo Guksa 지눌 知訥 Sŏn sudden awakening gradual cultivation",
   ],
+  [
+    239, "Japanese", "Medieval", "Saichō", "767–822", "Tendai Buddhism",
+    "Can every living being attain Buddhahood, or are some permanently excluded? Saichō founded Japanese Tendai on Mount Hiei and defended the Lotus Sutra’s teaching of universal Buddhahood against rival Nara schools.",
+    "buddhism-tiantai", "Saicho Dengyo Daishi Dengyō Daishi 最澄 伝教大師 天台 Tendai Mount Hiei",
+  ],
+  [
+    240, "Japanese", "Medieval", "Hōnen", "1133–1212", "Pure Land Buddhism",
+    "In a troubled age, what if traditional monastic disciplines lie beyond most people’s reach? Hōnen taught that entrusting oneself to Amida Buddha through reciting the nembutsu alone opens liberation to scholars and ordinary people alike.",
+    "japanese-pure-land", "Honen Genku Genkū 法然 浄土宗 Jodo-shu nembutsu Senchakushu",
+  ],
+  [
+    241, "Japanese", "Medieval", "Nichiren", "1222–1282", "Nichiren Buddhism",
+    "When famines and earthquakes strike a nation, what responsibility do religious teachers bear? Nichiren argued that devotion to the Lotus Sutra alone could heal both individual life and a fractured realm, openly confronting rulers and rival schools.",
+    "japanese-philosophy", "Nichiren Shonin 日蓮 法華経 Lotus Sutra Daimoku Rissho Ankokuron",
+  ],
+  [
+    242, "Japanese", "Medieval", "Zeami Motokiyo", "c. 1363–c. 1443", "Japanese Aesthetics",
+    "How can an actor keep a familiar play alive for an audience that already knows every line? Zeami describes performance as cultivating a fresh flower through disciplined training and learning to see one’s own body from the spectators’ point of view.",
+    "japanese-aesthetics", "Zeami Kanze Motokiyo 世阿弥 能 Noh yugen hana Fushikaden",
+  ],
+  [
+    243, "Japanese", "Early Modern", "Itō Jinsai", "1627–1705", "Ancient Learning",
+    "Does abstract cosmology clarify moral life or pull us away from it? Itō Jinsai broke with Song Neo-Confucian metaphysics, returning to the Analects and Mencius to find the Way in ordinary humaneness and living relationships.",
+    "japanese-confucian", "Ito Jinsai 古学 Kogaku 伊藤仁斎 Analects Mencius qi",
+  ],
+  [
+    244, "Japanese", "Early Modern", "Ogyū Sorai", "1666–1728", "Ancient Learning",
+    "Is the moral Way built into nature, or was it crafted to let people live together? Ogyū Sorai argued that the ancient sage-kings created rites, music and institutions to bring peace, and that recovering their meaning requires studying ancient language.",
+    "japanese-confucian", "Ogyu Sorai 古文辞学 Kobunjigaku 荻生徂徠 sage-kings rites",
+  ],
+  [
+    245, "Japanese", "Early Modern", "Motoori Norinaga", "1730–1801", "National Learning",
+    "What happens when we judge a moving poem by a rigid moral rule? Motoori Norinaga drew on classical Japanese literature to defend mono no aware—a sensitive responsiveness to the passing world—against rigid Confucian moralizing.",
+    "japanese-aesthetics", "Norinaga 国学 Kokugaku 本居宣長 mono no aware Genji Kojiki",
+  ],
+  [
+    246, "Japanese", "Modern", "Fukuzawa Yukichi", "1835–1901", "Meiji Enlightenment",
+    "Can a nation stand independent if its citizens wait passively to be guided by officials? Fukuzawa Yukichi argued in An Encouragement of Learning that political freedom begins with personal independence, practical inquiry and equal standing.",
+    "japanese-philosophy", "Yukichi Fukuzawa 福澤諭吉 福沢諭吉 Gakumon no susume dokuritsu jison",
+  ],
+  [
+    247, "Japanese", "Modern", "Kuki Shūzō", "1888–1941", "Aesthetics & Contingency",
+    "Why does a chance encounter feel both completely unnecessary and deeply meaningful? Kuki Shūzō examined the Edo aesthetic sensibility of iki and went on to study contingency itself—the fragile fact that things might always have been otherwise.",
+    "japanese-aesthetics", "Shuzo Kuki Kuki Shuzo 九鬼周造 いき iki contingency guzensei",
+  ],
+  [
+    248, "Japanese", "Modern", "Miki Kiyoshi", "1897–1945", "Philosophical Anthropology",
+    "How do human beings create new forms of culture and history out of material conditions? Miki Kiyoshi brought Kyoto School philosophy into dialogue with phenomenology and Marxism, centering on the creative imagination that mediates between feeling and reason.",
+    "kyoto-school", "Kiyoshi Miki 三木清 Kyoto School imagination kosoryoku humanism",
+  ],
 ];

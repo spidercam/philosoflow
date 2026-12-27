@@ -1583,6 +1583,43 @@ chapters.push(
       [237, "In The Self-Overcoming of Nihilism, Nishitani studies Nietzsche’s attempt to affirm life after the collapse of inherited values. He asks how far this affirmation overcomes nihilism."],
     ],
   ),
+  strands(
+    "Lotus, Vow and Aesthetics",
+    [
+      229,
+      [239, "Saichō traveled to China to study Zhiyi’s Tiantai teachings and established Japanese Tendai on Mount Hiei, bringing Zhiyi’s Lotus Sutra framework into Japanese Buddhism."],
+      [240, "Hōnen trained for decades in the Tendai monastery founded by Saichō on Mount Hiei before departing from its comprehensive practices to advocate exclusive recitation of the nembutsu."],
+      [235, "Shinran became Hōnen’s disciple in Kyoto and shared his exile in 1207. He radicalized Hōnen’s teaching of Other Power by treating even the trusting heart as Amida’s gift."],
+    ],
+    [
+      234,
+      [241, "In his polemical treatises, Nichiren sharply challenged Shingon esotericism founded by Kūkai, arguing that devotion to the Lotus Sutra should supersede esoteric rituals in protecting the realm."],
+    ],
+    [
+      76,
+      [242, "Dōgen treats seated meditation and daily monastic work as embodying awakening, while Zeami trains the actor’s body until performance achieves effortless grace. Both ground insight in disciplined bodily practice.", true],
+      [247, "Zeami examines yūgen as subtle grace realized in disciplined Noh performance, while Kuki analyzes iki as an Edo urban aesthetic balancing allure, pride and resignation.", true],
+    ],
+  ),
+  strands(
+    "Way, Feeling and Modernity",
+    [
+      64,
+      [243, "Itō Jinsai rejected Zhu Xi’s dualism of static principle and material force, returning to the Analects and Mencius to locate the Way in living humaneness and everyday relationships."],
+      [244, "Ogyū Sorai praised Jinsai’s turn to ancient texts but criticized his account of the Way as natural, arguing instead that the ancient sage-kings instituted rites and language to bring social peace."],
+      [245, "Motoori Norinaga adopted Ogyū Sorai’s philological rigor in reading ancient classics, yet turned it against Confucianism itself to recover mono no aware in Japanese literature."],
+    ],
+    [
+      44,
+      [246, "Fukuzawa Yukichi engaged Mill’s writings on liberty and representative government while adapting ideals of personal independence and civic equality to Meiji Japan."],
+      [79, "Fukuzawa urges citizens to cultivate individual independence against feudal deference, whereas Watsuji argues that Western individualism overlooks the relational betweenness that makes human life possible.", true],
+    ],
+    [
+      78,
+      [248, "Miki studied under Nishida at Kyoto University and extended his inquiry into historical reality by bringing Kyoto School philosophy into dialogue with phenomenology and Marxism."],
+      [236, "Both Nishida’s students wrestled with history and political crisis in wartime Japan: Miki turned to the creative imagination and humanism, while Tanabe later called for philosophical repentance.", true],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -1674,6 +1711,12 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [239, 234, "Saichō and Kūkai sailed on the same 804 embassy to Tang China and shaped Heian Buddhism, though they later parted ways over esoteric initiation and the supremacy of the Lotus Sutra.", true],
+  [240, 241, "In Risshō Ankokuron, Nichiren sharply criticized Hōnen’s Senchakushū for setting aside the Lotus Sutra in favor of exclusive recitation of the nembutsu."],
+  [115, 247, "Kuki studied with Heidegger in Marburg and Freiburg, engaging phenomenology in his analysis of iki while their conversations helped inspire Heidegger’s later dialogue on Japanese aesthetics."],
+  [115, 248, "Miki studied with Heidegger at Marburg in 1923–1924 and drew on his hermeneutics of facticity in developing philosophical anthropology."],
+  [58, 243, "Itō Jinsai treated the Mencius alongside the Analects as the clearest guide to moral cultivation, locating virtue in the growth of innate moral beginnings rather than abstract principle."],
+  [245, 247, "Norinaga’s mono no aware and Kuki’s iki both analyze how Japanese aesthetic sensibilities organize feeling without reducing it to abstract moral rules.", true],
   [224, 71, "Dharmakīrti develops Dignāga’s account of exclusion in response to objections from Kumārila. He asks why distinct objects can prompt the same judgment when they serve the same purpose."],
   [71, 225, "Dharmakīrti and Gaṅgeśa both test what makes smoke evidence for fire. Dharmakīrti looks to causal dependence, while Gaṅgeśa examines how a reasoner knows that the sign never strays from what it indicates.", true],
   [232, 64, "Zhu Xi draws on Cheng Yi in his reconstruction of the missing discussion of investigating things in the Great Learning. Patient inquiry into particular cases prepares the way for wider understanding."],
