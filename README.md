@@ -2,6 +2,8 @@
 
 An interactive atlas of philosophical traditions from antiquity through the twentieth century. Explore by thinker or school, follow an influence, or compare two approaches to a shared question.
 
+The site uses React and TypeScript for the interface and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
+
 ## Asian philosophy maps
 
 - [Chinese Philosophy](https://www.philosoflow.org/#chinese-philosophy) follows debates over human nature, knowledge, ritual and government.
@@ -30,10 +32,14 @@ Readings include the [Stanford Encyclopedia of Philosophy](https://plato.stanfor
 
 Raphael’s *School of Athens* inspired the limestone, blue and terracotta palette. The landscape and portraits are AI-generated illustrations. EB Garamond and Source Sans 3 are bundled locally through Fontsource. The layout uses [Piccalilli’s flow utility](https://piccalil.li/blog/my-favourite-3-lines-of-css/) and a named type scale informed by [Figur’s typography guide](https://figur.fit/blog/ui-typography-rules-ai-agents). [MovieDive](https://moviedive.org/moviedive/) inspired navigation by connected subjects.
 
-## Blood graph experiment
+## How the site uses Blood
 
-[Blood](https://blood-lang.org/) builds the connection index used by profiles, search, neighborhood maps, map highlighting and static thinker pages. React still renders the site. Add thinkers and connections to the existing TypeScript data as usual. No compiler is needed for content changes.
+When you open a thinker’s profile, the site looks up incoming and outgoing connections without scanning every link in the collection. Search uses the same index to find matches in connection notes. Neighborhood maps and static thinker pages also use it. Filtered maps build a separate index so highlighting follows only visible connections.
 
-The browser and Node both load the same small WebAssembly module embedded in `src/graph-wasm.ts`. The adapter in `src/graph.ts` maps stable IDs to dense indices. Blood counts endpoints and groups edge numbers by thinker in linear time, keeping the original order, direction and comparison flags. The full collection is indexed once and filtered maps have their own index.
+The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutive numbers. The [Blood function `index_edges`](graph/lib.blood) groups links by both endpoints in linear time, preserving their original order. The adapter then retrieves the original links, including their direction, comparison flags and editorial notes.
 
-To edit the engine in `graph/lib.blood`, install Blood (tested with 0.0.24) and LLVM's `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, compile and regenerate the embedded module, and test it against the collection and a synthetic graph. Include the generated file with source changes. The regular `pnpm check` checks the source fingerprint and runs the WebAssembly tests without a compiler.
+### Working on the graph engine
+
+The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit [the collection](src/data.ts) and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
+
+To change the Blood code, install Blood (tested with 0.0.24) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
