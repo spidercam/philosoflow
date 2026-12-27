@@ -99,11 +99,11 @@ export const people = [
       id,
       id >= 102 && id <= 106
         ? "Roman"
-        : id <= 26 || id === 85
+        : id <= 26 || id === 85 || (id >= 209 && id <= 212)
           ? "Late Antiquity"
-          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142)
+          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142) || (id >= 213 && id <= 218)
             ? "Medieval"
-            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178)
+            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178) || id === 220
               ? "Early Modern"
               : "Modern",
       name,
@@ -1480,6 +1480,57 @@ chapters.push(
       [208, "Deleuze asks what a concept leaves out when it treats different things as instances of the same kind. Lyotard asks what happens when a dispute must be judged in the language of just one party.", true],
     ],
   ),
+  strands(
+    "Scripture and the Infinite",
+    [
+      15,
+      [209, "Philo reads the stories of Genesis as accounts of the soul as well as the world. Origen draws on this Alexandrian tradition when he looks for spiritual instruction in difficult passages."],
+      [210, "Gregory takes up Origen’s practice of reading a biblical journey as the education of a soul. In The Life of Moses, the ascent of Sinai becomes a model of growth in virtue."],
+    ],
+    [
+      25,
+      [211, "Proclus develops Plotinus’s account of how many things can depend on the One. His Elements of Theology traces a pattern of remaining, proceeding and returning at each level of reality."],
+      [212, "The Divine Names draws on Proclus’s account of evil as a lack of good. Its Christian author asks how anything could be wholly evil if it depends on divine goodness for its existence."],
+    ],
+    [
+      26,
+      [213, "Augustine asks whether we love God for God’s own sake. Eckhart’s sermon on the temple merchants asks what we are trying to buy when we expect a return for our devotion.", true],
+    ],
+  ),
+  strands(
+    "Testimony and Definition",
+    [
+      84,
+      [214, "Deuteronomy 4 asks witnesses at Horeb to teach their children what they saw. Saadia’s account of reliable reports asks how later generations can know what happened there."],
+      [215, "Saadia examines the grounds for trusting a report. Halevi’s rabbi puts a particular report at the center of his case by recalling the exodus before discussing creation.", true],
+    ],
+    [
+      27,
+      [218, "Al-Razi challenges Avicenna’s account of essential definition. If you can already tell that a proposed definition includes every essential feature, what does the definition teach you?"],
+      [217, "Al-Razi doubts that definitions can reveal essences. Ibn Taymiyya also asks how a definition could be necessary for learning when people acquire concepts by seeing examples.", true],
+    ],
+    [
+      216,
+      [30, "In the Summa Theologiae I.50.2, Aquinas rejects the view he attributes to Avicebron, the Latin name for Ibn Gabirol. He argues that an angel can receive existence without being made of matter."],
+    ],
+  ),
+  strands(
+    "Faith, Judgment and Encounter",
+    [
+      35,
+      [220, "Edwards adapts Locke’s language of simple ideas to religious experience. Hearing that honey is sweet differs from tasting it, just as hearing about holiness differs from sensing its beauty."],
+      [219, "Edwards asks how to distinguish a genuine religious affection from excitement. Newman asks how a person judges that several individually uncertain signs warrant firm assent.", true],
+    ],
+    [
+      221,
+      [222, "Buber and Rosenzweig collaborated on a German translation of the Hebrew Bible. Their attention to repeated words and the rhythm of speech invited readers to hear a voice addressing them."],
+      [168, "Rosenzweig describes revelation as an address that calls for an answer. Levinas acknowledges The Star of Redemption in the preface to Totality and Infinity as he asks how another person interrupts a closed system of thought."],
+    ],
+    [
+      223,
+      [193, "Murdoch draws on Weil’s account of attention in The Idea of Perfection. She asks how looking patiently at another person can loosen the hold of a flattering story about oneself."],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -1571,6 +1622,10 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [212, 30, "Aquinas wrote a commentary on The Divine Names. He asks how names such as good can apply to both God and creatures without meaning exactly the same thing in each case."],
+  [212, 213, "Dionysius asks the reader to let go of familiar ways of naming God. Eckhart asks the listener to let go of the wish to possess God as a reward.", true],
+  [221, 168, "In his essay Martin Buber and the Theory of Knowledge, Levinas asks whether the reciprocity of I–Thou captures the responsibility I owe another person even if they never respond."],
+  [94, 219, "Pascal’s reflections on the heart and Newman’s account of practiced judgment both explore convictions that outrun a formal proof. Newman focuses on how particular pieces of evidence converge.", true],
   [49, 184, "In Naming and Necessity, Kripke challenges the idea he associates with Frege and Russell that a description gives the meaning of an ordinary name."],
   [180, 206, "Derrida returns to Austin’s treatment of words spoken on stage. He argues that the possibility of quotation belongs to everyday speech as well as theatrical performance."],
   [55, 198, "In Equality of What?, Sen argues that Rawls’s index of primary goods can miss differences in what people are actually able to do with the same resources."],

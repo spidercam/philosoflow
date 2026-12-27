@@ -87,6 +87,11 @@ export const flows: Flow[] = [
         "Guo Xiang questions the need for an independent maker behind the changing world.",
       ],
       [
+        211,
+        "Return to the source",
+        "Proclus treats dependence as an enduring relation. Even after something comes to be, its activity is directed back toward the source of its being.",
+      ],
+      [
         85,
         "Eternity and time",
         "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
@@ -105,6 +110,11 @@ export const flows: Flow[] = [
         27,
         "Essence and existence",
         "Avicenna separates two questions. What is this thing? What accounts for its existing at all?",
+      ],
+      [
+        216,
+        "Spiritual matter",
+        "If a thing can receive a form, must there be something in it that receives that form? Ibn Gabirol follows this question beyond the physical world.",
       ],
       [
         159,
@@ -334,6 +344,11 @@ export const flows: Flow[] = [
         "Sextus sets rival arguments side by side. When neither outweighs the other, the skeptic leaves the question open.",
       ],
       [
+        209,
+        "A stumbling block in the text",
+        "An apparent impossibility can be evidence about how a passage asks to be read. Origen tests a literal interpretation against the rest of the narrative.",
+      ],
+      [
         26,
         "Illumination",
         "How can a changing mind recognize an unchanging truth? Augustine turns inward and asks what role divine illumination plays.",
@@ -342,6 +357,11 @@ export const flows: Flow[] = [
         69,
         "Dreams and appearances",
         "Vasubandhu notes that a dream can present an orderly world. How much can we conclude about external objects from the way experience is organized?",
+      ],
+      [
+        212,
+        "The limits of naming",
+        "Calling God wise may import the limits of human wisdom. Withdrawing the description can check that error without supplying a better definition.",
       ],
       [
         70,
@@ -354,9 +374,19 @@ export const flows: Flow[] = [
         "The Platform Sutra associates Huineng with seeing one’s nature directly. What kind of understanding can emerge in a moment rather than accumulate one lesson at a time?",
       ],
       [
+        214,
+        "Knowledge by report",
+        "Much of what we know comes from other people. Saadia asks how perception and reasoning can establish when a report deserves trust.",
+      ],
+      [
         28,
         "The limits of certainty",
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
+      ],
+      [
+        215,
+        "A community as witness",
+        "Halevi contrasts the reach of an abstract argument with the authority a community gives to an event it remembers together.",
       ],
       [
         139,
@@ -452,6 +482,11 @@ export const flows: Flow[] = [
         96,
         "The art of interpretation",
         "Schleiermacher turns epistemology toward understanding texts and speech, showing how grasping a part depends on anticipating the whole in a hermeneutic circle.",
+      ],
+      [
+        219,
+        "Converging reasons",
+        "Several independent clues can warrant assent together. Newman asks how we judge when the combined evidence is sufficient without a rule that covers every case.",
       ],
       [
         120,
@@ -641,6 +676,11 @@ export const flows: Flow[] = [
         "Ben Sira brings moral judgment into ordinary exchanges. How should one speak about an absent friend or respond to a request for help?",
       ],
       [
+        210,
+        "Unfinished virtue",
+        "A finish line makes sense for a race. Gregory asks whether love of the good can have a point beyond which further growth would be a defect.",
+      ],
+      [
         26,
         "Ordered love",
         "Augustine asks whether we love things in the right order. Even a genuine good can become destructive when treated as the highest good.",
@@ -666,6 +706,11 @@ export const flows: Flow[] = [
         "Abelard argues that moral goodness and blame rest not in the outward deed alone, but in what a person knowingly consents to do.",
       ],
       [
+        213,
+        "Acting without a bargain",
+        "A generous deed can conceal a claim on the recipient. Eckhart asks what becomes possible when we release even the hope of being thanked.",
+      ],
+      [
         100,
         "The philosophy of Christ",
         "Erasmus turns ethics away from technical disputes toward humane conduct, peace and moral self-examination, using irony in The Praise of Folly to expose vanity.",
@@ -684,6 +729,11 @@ export const flows: Flow[] = [
         82,
         "One emotional life",
         "Yi I argues that the same process produces ordinary emotions and moral impulses. Cultivation helps us respond in the right measure to a particular situation.",
+      ],
+      [
+        220,
+        "Two kinds of inability",
+        "A locked door and a refusal can both keep someone from helping. Edwards asks why only one of these obstacles ordinarily excuses the failure.",
       ],
       [
         38,
@@ -731,6 +781,16 @@ export const flows: Flow[] = [
         "Nietzsche turns the inquiry back on moral ideals. Under what conditions did people come to praise self-denial?",
       ],
       [
+        221,
+        "Meeting a Thou",
+        "Knowing many facts about someone can coexist with failing to address them as a person. Buber asks what changes in the speaker when a genuine meeting occurs.",
+      ],
+      [
+        222,
+        "A command in the present",
+        "A personal appeal calls for an answer now. Rosenzweig explores how a response to divine love can extend into love of a neighbor.",
+      ],
+      [
         79,
         "Between people",
         "Watsuji asks what a promise would mean without someone to whom it is made. Ethical life takes shape in relations of trust and responsibility.",
@@ -739,6 +799,11 @@ export const flows: Flow[] = [
         53,
         "Situated freedom",
         "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
+      ],
+      [
+        223,
+        "Making room for another",
+        "Someone else’s pain can disappear behind our own urge to be helpful. Weil treats the ability to wait and listen as a moral achievement.",
       ],
       [
         116,
@@ -1104,6 +1169,16 @@ export const flows: Flow[] = [
         27,
         "Time and necessity",
         "Avicenna asks how the force of an inference changes when a predicate holds sometimes, always or necessarily.",
+      ],
+      [
+        218,
+        "Checking a definition",
+        "A definition can unpack the meaning we attach to a word. Al-Razi questions the further inference that we have discovered every essential feature of its object.",
+      ],
+      [
+        217,
+        "Learning from particulars",
+        "A strict definition uses words a learner must already understand. Ibn Taymiyya asks how encounters with particular things supply that understanding.",
       ],
       [
         31,

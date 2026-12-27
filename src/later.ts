@@ -980,4 +980,79 @@ export const later: [number, string, string, string, string, string, string?][] 
     "What makes a discovery worth pursuing? Lyotard describes a loss of confidence in sweeping stories that justify knowledge by promising universal progress. In their place, institutions increasingly ask how efficiently research performs.",
     "lyotard", "Jean Francois Lyotard metanarratives performativity",
   ],
+  [
+    209, "Origen", "c. 185–253", "Biblical interpretation",
+    "How could Genesis count days before the creation of the sun? Origen takes puzzles like this as invitations to look for a spiritual meaning. He thinks scripture can teach through the very difficulties that interrupt a literal reading.",
+    "origen", "Origen of Alexandria Origenes Adamantius allegory",
+  ],
+  [
+    210, "Gregory of Nyssa", "c. 335–395", "Cappadocian theology",
+    "Why does Moses ask to see God after he has already spoken with God? Gregory thinks that each encounter with infinite goodness enlarges our desire for it. A perfect life could consist in always growing.",
+    "https://iep.utm.edu/gregoryn/", "Saint Gregory Nyssen epektasis Cappadocian Fathers",
+  ],
+  [
+    211, "Proclus", "412–485", "Neoplatonism",
+    "Can a cause give rise to something new without losing anything itself? Proclus describes three aspects of the relation. An effect remains rooted in its cause, proceeds from it and turns back toward it for its fulfillment.",
+    "proclus", "Proclus of Athens Proklos Diadochus procession reversion",
+  ],
+  [
+    212, "Pseudo-Dionysius", "c. 500", "Negative theology",
+    "What do we mean when we call God good? For this anonymous Christian author, the name points to the source of goodness but cannot capture what God is. Even the denial of a name has its limits.",
+    "pseudo-dionysius-areopagite", "Dionysius the Areopagite Denys apophatic theology via negativa",
+  ],
+  [
+    213, "Meister Eckhart", "c. 1260–1328", "Dominican theology",
+    "Would you still serve God if there were no reward? Eckhart compares a person who expects payment for good deeds to a merchant. Detachment means giving up the bargain, even when the payment sought is spiritual consolation.",
+    "meister-eckhart", "Eckhart von Hochheim Abgeschiedenheit mysticism",
+  ],
+  [
+    214, "Saadia Gaon", "c. 882–942", "Jewish theology",
+    "How do you know where you were born? Saadia counts reliable reports among our sources of knowledge. He asks what gives a community grounds to trust testimony about events that no living member witnessed.",
+    "saadya", "Saadya Saadiah ben Joseph al-Fayyumi Emunot ve-Deot",
+  ],
+  [
+    215, "Judah Halevi", "c. 1075–1141", "Jewish philosophy",
+    "A king asks a rabbi what he believes. The rabbi begins with the exodus from Egypt. In Halevi’s Kuzari, a people’s memory of a public event gives the discussion of God a different starting point from a proof about the cosmos.",
+    "halevi", "Yehuda ha-Levi Judah ha-Levi Kuzari Khazars",
+  ],
+  [
+    216, "Solomon ibn Gabirol", "c. 1021–1058", "Jewish Neoplatonism",
+    "Could a soul be made of matter without taking up space? Ibn Gabirol argues that even spiritual substances have a receptive aspect he calls matter. Bodily extension belongs to only one kind of matter.",
+    "ibn-gabirol", "Avicebron Avencebrol Shelomo Ibn Gabirol universal hylomorphism",
+  ],
+  [
+    217, "Ibn Taymiyya", "1263–1328", "Hanbali theology",
+    "Does a child need a formal definition to recognize a horse? Ibn Taymiyya argues that people acquire concepts in many ways, including through experience. A definition that helps one learner may tell another nothing new.",
+    "ibn-taymiyya", "Taqi al-Din Ahmad ibn Taymiyyah critique of logic",
+  ],
+  [
+    218, "Fakhr al-Din al-Razi", "1149–1210", "Ashʿari theology",
+    "Does defining a human as a rational animal reveal a human being’s essence? Al-Razi asks how we could check the definition without already knowing what it aims to teach. It may clarify a phrase while leaving the nature of the thing unsettled.",
+    "al-din-al-razi", "Fakhruddin al-Razi Fakhr al-Dīn al-Rāzī kalam",
+  ],
+  [
+    219, "John Henry Newman", "1801–1890", "Theology of assent",
+    "How can a jury be sure when no single clue settles the case? Newman calls the practiced judgment that weighs converging reasons the illative sense. Its reliability depends in part on experience in the subject at hand.",
+    "https://www.newmanreader.org/works/grammar/chapter9.html", "Cardinal Newman Saint John Henry Newman illative sense",
+  ],
+  [
+    220, "Jonathan Edwards", "1703–1758", "Reformed theology",
+    "Is a choice free if it follows your strongest inclination? Edwards distinguishes being prevented from doing what you want from being unwilling to do it. He argues that a settled desire can explain an action without excusing it.",
+    "edwards", "Jonathan Edwards Calvinism moral necessity Great Awakening",
+  ],
+  [
+    221, "Martin Buber", "1878–1965", "Dialogue",
+    "A tree can be classified by species or measured for timber. Buber asks what changes when we meet it as a presence in its own right. He calls these different ways of relating I–It and I–Thou.",
+    "buber", "Martin Mordechai Buber Ich und Du I and Thou",
+  ],
+  [
+    222, "Franz Rosenzweig", "1886–1929", "Jewish theology",
+    "Can love be commanded? Rosenzweig asks us to hear “Love me” as words spoken by a lover in the present. Their force depends on the relationship between the one who speaks and the one who hears.",
+    "rosenzweig", "Franz Rosenzweig Star of Redemption new thinking",
+  ],
+  [
+    223, "Simone Weil", "1909–1943", "Ethics of attention",
+    "Can struggling with a geometry problem help you care for a stranger? Weil thinks that waiting patiently for a solution trains a kind of attention. It can help us hear an afflicted person before rushing to supply an answer.",
+    "simone-weil", "Simone Adolphine Weil affliction gravity grace attention",
+  ],
 ];
