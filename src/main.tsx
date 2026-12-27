@@ -894,7 +894,10 @@ function App() {
             </div>
             {index ? (
               <article>
-                <h1>Thinker index</h1>
+                <h1 className="index-title">
+                  <span>Thinker index</span>
+                  <span className="index-count">{visible.length}</span>
+                </h1>
                 {listing(
                   [...visible].sort((a, b) => a.name.localeCompare(b.name)),
                 )}

@@ -353,6 +353,22 @@ article > * {
   max-width: 980px;
   margin: auto;
 }
+article > h1.index-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+.index-count {
+  font: 500 var(--caption)/1 "Source Sans 3 Variable", sans-serif;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--wash);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
 article .listing {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr));
