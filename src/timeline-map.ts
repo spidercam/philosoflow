@@ -25,7 +25,7 @@ const ERA_ORDER = [
   { name: "Late Antiquity", years: "200 – 550 CE" },
   { name: "Medieval", years: "600 – 1350" },
   { name: "Early Modern", years: "1470 – 1800" },
-  { name: "Modern", years: "1750 – 2002" },
+  { name: "Modern", years: "1750 – 2017" },
 ] as const;
 
 const ROW_YS = [164, 354, 544] as const;

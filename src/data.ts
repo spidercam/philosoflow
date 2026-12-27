@@ -44,7 +44,7 @@ export const people = [
   ...later.map(([id, name, date, school, summary, reading, aliases = ""]) =>
     person(
       id,
-      id <= 26
+      id <= 26 || id === 85
         ? "Late Antiquity"
         : id <= 31
           ? "Medieval"
@@ -619,6 +619,10 @@ chapters.push(
         26,
         "Augustine credits Platonist writings, including works associated with Plotinus, with helping him conceive an immaterial reality.",
       ],
+      [
+        85,
+        "Boethius draws on Augustine’s theology and Neoplatonism to examine providence, evil and divine foreknowledge in The Consolation of Philosophy.",
+      ],
     ],
     [
       7,
@@ -882,6 +886,34 @@ chapters.push(
       ],
     ],
   ),
+  strands(
+    "Faith, Myth & Modernity",
+    [
+      88,
+      [
+        86,
+        "Lewis credited Chesterton’s The Everlasting Man with helping him see Christianity as a coherent story, and echoed Chesterton’s use of paradox and ordinary wonder.",
+      ],
+      [
+        87,
+        "Lewis encouraged Tolkien to finish The Lord of the Rings, and their Inklings discussions sharpened Tolkien’s account of myth and sub-creation in On Fairy-Stories.",
+      ],
+    ],
+    [
+      46,
+      [
+        89,
+        "In Escape from Reason, Schaeffer criticizes Kierkegaard’s leap of faith as a turning point that divorced religious meaning from rational inquiry.",
+      ],
+    ],
+    [
+      30,
+      [
+        90,
+        "Sproul drew on Aquinas’s natural theology and cosmological reasoning to argue that philosophy and logic can point toward the existence of God.",
+      ],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -961,6 +993,15 @@ branch(
   "C770 504 889 339",
   "M100 830 Q10 830 10 715 Q10 640 151 640",
   "Chapters 20 and 21 of the Han Feizi interpret passages of the Laozi. They show how teachings about the Way could be read as advice on government, though the authorship of the chapters is debated.",
+);
+branch(
+  9,
+  89,
+  90,
+  "C930 390 930 460",
+  "M300 545 V591",
+  "Both founded twentieth-century Reformed study centers, L’Abri and Ligonier, while differing over presuppositional versus classical apologetics.",
+  true,
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
@@ -1116,6 +1157,63 @@ export const bridges: [number, number, string, boolean?][] = [
     84,
     34,
     "In the Theological-Political Treatise, Spinoza reads Mosaic law as a historical political constitution and questions traditional authorship of the Pentateuch.",
+  ],
+  [
+    7,
+    85,
+    "Boethius translated Aristotle’s Categories and On Interpretation into Latin and wrote commentaries that shaped the medieval logic curriculum.",
+  ],
+  [
+    85,
+    30,
+    "Aquinas wrote commentaries on Boethius’s theological tractates and drew on his accounts of eternity and personhood in the Summa Theologiae.",
+  ],
+  [
+    85,
+    86,
+    "In The Discarded Image and Mere Christianity, Lewis draws on Boethius’s Consolation of Philosophy to explain divine timelessness and human freedom.",
+  ],
+  [
+    6,
+    86,
+    "Lewis draws on Plato’s imagery of shadow and reality throughout his essays and fiction, notably in The Abolition of Man and The Last Battle.",
+  ],
+  [
+    30,
+    86,
+    "Both defend an objective natural law accessible to human reason, which Lewis calls the Tao in The Abolition of Man.",
+    true,
+  ],
+  [
+    26,
+    87,
+    "Tolkien’s legendarium echoes Augustine’s view of evil as a corruption of good rather than an independent creative power.",
+    true,
+  ],
+  [
+    56,
+    86,
+    "In a 1948 Oxford Socratic Club debate, Anscombe challenged Lewis’s argument against naturalism in Miracles, prompting him to revise his case for reason.",
+  ],
+  [
+    30,
+    88,
+    "In Saint Thomas Aquinas, Chesterton championed Aquinas’s common-sense realism and gratitude for concrete existence.",
+  ],
+  [
+    88,
+    87,
+    "In On Fairy-Stories, Tolkien cites Chesterton’s idea of seeing the familiar as strange to explain how fantasy recovers wonder at ordinary things.",
+  ],
+  [
+    38,
+    90,
+    "Sproul engaged Hume’s skepticism about causality and miracles, defending the principle of causality as indispensable to both science and theology.",
+  ],
+  [
+    26,
+    90,
+    "Sproul grounded his Reformed account of grace and divine sovereignty in Augustine’s debates with Pelagius.",
   ],
 ];
 export const links: Chapter["links"] = [

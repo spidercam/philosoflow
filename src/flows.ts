@@ -52,6 +52,11 @@ export const flows: Flow[] = [
         "Plotinus asks why there are many forms at all. He traces their unity to a source beyond even intellect.",
       ],
       [
+        85,
+        "Eternity and time",
+        "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
+      ],
+      [
         72,
         "Nonduality",
         "Śaṅkara argues that the distinction we ordinarily draw between our deepest self and Brahman rests on a misunderstanding. Knowledge can undo it.",
@@ -120,6 +125,16 @@ export const flows: Flow[] = [
         78,
         "Before subject and object",
         "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
+      ],
+      [
+        87,
+        "Myth and sub-creation",
+        "In On Fairy-Stories, Tolkien argues that inventing coherent secondary worlds does not escape reality; it mirrors creation and helps us see familiar things afresh.",
+      ],
+      [
+        88,
+        "Wonder at existence",
+        "In Orthodoxy, Chesterton argues that treating the world’s order as mere mechanical habit blinds us to the astonishment that anything exists at all.",
       ],
     ],
   },
@@ -227,6 +242,21 @@ export const flows: Flow[] = [
         51,
         "Background certainties",
         "In On Certainty, Wittgenstein asks what must stand fast for doubt and investigation to make sense in the first place.",
+      ],
+      [
+        86,
+        "Reason and naturalism",
+        "In Miracles, Lewis asks whether human reasoning can be trusted if every thought is explained solely by non-rational physical causes.",
+      ],
+      [
+        89,
+        "Presuppositions and truth",
+        "In The God Who Is There, Schaeffer argues that every worldview rests on basic assumptions and asks whether a philosophy can be lived out consistently in daily life.",
+      ],
+      [
+        90,
+        "Natural theology and reason",
+        "Sproul defends the classical view that human reason can recognize objective order in creation, preparing the ground for faith rather than bypassing logic.",
       ],
     ],
   },
@@ -344,6 +374,16 @@ export const flows: Flow[] = [
         53,
         "Situated freedom",
         "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
+      ],
+      [
+        86,
+        "Objective value",
+        "In The Abolition of Man, Lewis argues that reducing moral judgments to private feelings leaves people with no rational ground to resist manipulation.",
+      ],
+      [
+        87,
+        "Power and renunciation",
+        "Across his essays and fiction, Tolkien asks why the urge to dominate corrupts even good intentions, making restraint and pity harder than conquest.",
       ],
       [
         56,
@@ -467,6 +507,11 @@ export const flows: Flow[] = [
         "Fair institutions",
         "Rawls asks which basic institutions we would choose if we did not know our own talents, wealth or social standing.",
       ],
+      [
+        88,
+        "Distributism",
+        "Rejecting both concentrated corporate capitalism and state socialism, Chesterton argues that widespread ownership of property and small institutions best guards ordinary liberty.",
+      ],
     ],
   },
   {
@@ -498,6 +543,11 @@ export const flows: Flow[] = [
         70,
         "A sign that supports inference",
         "For Dignāga a good reason must apply to the case, occur in relevant similar cases and be absent from counterexamples. Smoke on a hill becomes a test of how we reason to fire.",
+      ],
+      [
+        85,
+        "Translating logic",
+        "Boethius’s Latin translations and commentaries on Aristotle’s Categories and On Interpretation preserved the study of logic and the problem of universals for medieval philosophy.",
       ],
       [
         71,
@@ -548,6 +598,11 @@ export const flows: Flow[] = [
         56,
         "Practical reasoning",
         "Anscombe returns to Aristotle’s question about reasoning toward action. What happens when a conclusion takes the form of doing something?",
+      ],
+      [
+        90,
+        "First principles",
+        "In Classical Apologetics, Sproul argues that coherent thought and theology alike depend on the law of non-contradiction and the principle of causality.",
       ],
     ],
   },

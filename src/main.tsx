@@ -1292,7 +1292,11 @@ function App() {
                       ? "Stanford Encyclopedia of Philosophy"
                       : selected.url.includes("columbia.edu")
                         ? "Annihilation of Caste · Columbia University"
-                        : "Further reading"}{" "}
+                        : selected.url.includes("britannica.com")
+                          ? "Encyclopædia Britannica"
+                          : selected.url.includes("wikipedia.org")
+                            ? "Wikipedia"
+                            : "Further reading"}{" "}
                 <ArrowUpRight />
               </a>
               <div className="locate">
