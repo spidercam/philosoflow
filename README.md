@@ -1,32 +1,50 @@
-# Philosophy Flow
+# Philosoflow
 
-An interactive atlas of philosophical traditions from antiquity through the twentieth century. Explore by thinker or school, follow an influence, or compare two approaches to a shared question.
+An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 179 thinkers, 273 explained connections, 27 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
 
-The site uses React and TypeScript for the interface and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
+The site uses React, TypeScript and Vite for the interface, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
 
-## Asian philosophy maps
+## Exploring the atlas
 
-- [Chinese Philosophy](https://www.philosoflow.org/#chinese-philosophy) follows debates over human nature, knowledge, ritual and government.
-- [South Asian Philosophy](https://www.philosoflow.org/#south-asian-philosophy) compares Jain, Buddhist and Vedānta accounts of selfhood and includes Ambedkar’s anti-caste thought.
-- [Korea & Japan](https://www.philosoflow.org/#korea-japan) connects Korean and Japanese thinkers with Chinese Chan and Neo-Confucian thought.
-
-## Five flows
-
-Explore [Metaphysics](https://www.philosoflow.org/#reality), [Epistemology](https://www.philosoflow.org/#knowledge), [Ethics](https://www.philosoflow.org/#morality), [Political and Social Philosophy](https://www.philosoflow.org/#justice) and [Logic](https://www.philosoflow.org/#reasoning). The timeline orders perspectives historically. Follow links trace selected influences across the collection.
+- **Maps & Full Timeline.** Open on the Full Timeline or switch between 27 curated maps spanning Greek, Hebrew, Roman, Chinese, South Asian, Korean, Japanese, Late Antiquity, Medieval, Early Modern and Modern thought—including [Foundations](https://www.philosoflow.org/maps/foundations/), [Chinese Philosophy](https://www.philosoflow.org/maps/chinese-philosophy/), [South Asian Philosophy](https://www.philosoflow.org/maps/south-asian-philosophy/), [Korea & Japan](https://www.philosoflow.org/maps/korea-japan/), [Philosophy in Rome](https://www.philosoflow.org/maps/philosophy-in-rome/) and [Proof and Computation](https://www.philosoflow.org/maps/proof-and-computation/). Filter by tradition, period or connection type, open a thinker’s Focus map to inspect their immediate neighborhood, or browse the full Thinker index.
+- **Five flows.** Trace shared questions chronologically across [Metaphysics](https://www.philosoflow.org/flows/reality/), [Epistemology](https://www.philosoflow.org/flows/knowledge/), [Ethics](https://www.philosoflow.org/flows/morality/), [Political & Social Philosophy](https://www.philosoflow.org/flows/justice/) and [Logic](https://www.philosoflow.org/flows/reasoning/). Follow links trace documented influences across the collection.
+- **Library & search.** Press `/` to run ranked multi-word search across names, alternate spellings, schools, maps, flows and connection notes. Open the Library for guided reading journeys, side-by-side thinker comparisons, a glossary, a day/evening theme toggle, and a local notebook (bookmarks, saved journeys and recent reading trail stored in `localStorage`).
 
 ## Local development
 
-Use Node 22.12+ and pnpm. Run `pnpm install --frozen-lockfile` and `pnpm dev`. Run `pnpm build` for a type check and static production build. Serve `dist/` at the domain root. No accounts, database or API keys are required.
+Use Node 22.12+ and pnpm (matching `mise` tasks are defined in [mise.toml](mise.toml)). No accounts, database or API keys are required.
 
-## Growing the collection
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-See the [expansion plan and worked example](EXPANSION.md) for suggested batches and a publishing checklist. Run `pnpm check` to validate the map data and portrait files.
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the Vite development server |
+| `pnpm build` | Validate data and graph, typecheck, build and prerender static routes to `dist/` |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm check` | Verify the Blood WASM fingerprint, collection data, portraits, maps, flows and graph tests |
+| `pnpm test:browser` | Run Playwright end-to-end and `axe-core` WCAG checks against `dist/` (`ALL_BROWSERS=1` for Chromium, Firefox and WebKit) |
+| `pnpm check:readings` | Optional online check for external reading URLs |
+| `pnpm build:graph` | Run Blood native tests, rebuild [src/graph-wasm.ts](src/graph-wasm.ts) and test the WASM module |
+| `pnpm bench:graph` | Benchmark the Blood/WASM indexer against TypeScript implementations |
 
-## Editorial model
+Serve `dist/` at the domain root. The build prerenders static HTML with canonical links, Open Graph tags, JSON-LD and a sitemap for every map, flow and thinker, plus a standalone [support page](https://www.philosoflow.org/support/).
 
-Edit `src/data.ts` to expand the collection. Each record has a stable ID, tradition, dates, school or theme, summary and reading link. Each chapter defines its own map positions and connections. Edges carry a reading note and SVG curve controls. Arrows describe reception, including indirect reception and criticism. Dashed connections mark comparisons. Positions prioritize legibility over proportional time. Dates are approximate. Individual biblical voices are distinguished from the later books that preserve their teachings.
+## Collection & editorial model
 
-Readings include the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [USCCB biblical texts](https://bible.usccb.org/bible), particularly [Sirach 49](https://bible.usccb.org/bible/sirach/49). This is a starter collection, not a comprehensive historical survey.
+See the [expansion plan and worked example](EXPANSION.md) for suggested batches and a publishing checklist. Collection data is organized across:
+
+- [src/data.ts](src/data.ts) — ancient Western profiles, authored map chapters, cross-map bridges and the combined index
+- [src/asia.ts](src/asia.ts) — Chinese, South Asian, Korean and Japanese profiles
+- [src/later.ts](src/later.ts) — Roman, Late Antiquity, Medieval, Early Modern and Modern profiles
+- [src/flows.ts](src/flows.ts), [src/journeys.ts](src/journeys.ts), [src/reading.ts](src/reading.ts) — thematic flows, guided journeys, reading guides, excerpts and glossary
+- `public/portraits/<id>.webp` — 256 × 256 thinker portraits
+
+Each profile has a stable integer ID, tradition, era, dates, school or theme, summary, search aliases and reading link. Each chapter defines its own desktop positions, mobile rows and connections. Edges carry an editorial note and SVG curve controls. Solid arrows describe reception, including indirect reception and criticism; dashed links mark comparisons. Positions prioritize legibility over proportional time, and dates are approximate. Individual biblical voices are distinguished from the later books that preserve their teachings.
+
+Readings draw primarily from the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/), [Internet Encyclopedia of Philosophy](https://iep.utm.edu/) and [USCCB biblical texts](https://bible.usccb.org/bible), particularly [Sirach 49](https://bible.usccb.org/bible/sirach/49). This is a growing curated collection, not an exhaustive historical survey.
 
 ## Design
 
@@ -40,6 +58,6 @@ The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutiv
 
 ### Working on the graph engine
 
-The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit [the collection](src/data.ts) and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
+The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
 
 To change the Blood code, install Blood (tested with 0.0.24) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
