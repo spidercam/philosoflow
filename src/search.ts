@@ -1,4 +1,5 @@
 import { people, chapters, links, type Person } from "./data.ts";
+import { fullTimeline } from "./timeline-map.ts";
 import { flows } from "./flows.ts";
 import {
   normalizeText,
@@ -141,9 +142,10 @@ const indexedThinkers: IndexedThinker[] = people.map((p) => {
   };
 });
 
-const indexedMaps: IndexedMap[] = chapters.map((c, index) => {
+const indexedMaps: IndexedMap[] = [fullTimeline, ...chapters].map((c, index) => {
   const count = Object.keys(c.positions).length;
   const titleNorm = normalizeText(c.title);
+  const extra = index === 0 ? " all eras chronological overview" : "";
   return {
     index,
     title: c.title,
@@ -151,7 +153,7 @@ const indexedMaps: IndexedMap[] = chapters.map((c, index) => {
     href: mapPath(c.title),
     titleNorm,
     titleWords: titleNorm.split(/[^a-z0-9]+/).filter(Boolean),
-    all: normalizeText(`map chapter ${c.title}`),
+    all: normalizeText(`map chapter ${c.title}${extra}`),
   };
 });
 

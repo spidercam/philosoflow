@@ -299,7 +299,7 @@ export const people = [
 export const byId = (id: number) => people.find((p) => p.id === id)!;
 export type Person = ReturnType<typeof person>;
 // Controls give each curve a clear path around intervening labels.
-type Chapter = {
+export type Chapter = {
   title: string;
   rows: number[][];
   routes: Record<string, string>;

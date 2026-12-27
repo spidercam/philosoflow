@@ -4,6 +4,7 @@ import { later } from "../src/later.ts";
 import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
+import { fullTimeline } from "../src/timeline-map.ts";
 import { mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
 const ids = new Set();
@@ -129,10 +130,40 @@ for (const p of people) {
   thinkerSlugs.add(s);
 }
 const mapSlugs = new Set();
-for (const c of chapters) {
+for (const c of [fullTimeline, ...chapters]) {
   const s = mapSlug(c.title);
   assert(s && !mapSlugs.has(s), "Duplicate or empty map slug " + s);
   mapSlugs.add(s);
+}
+assert.equal(
+  Object.keys(fullTimeline.positions).length,
+  people.length,
+  "Full Timeline must include every thinker",
+);
+assert.deepEqual(
+  fullTimeline.rows.flat().sort((a, b) => a - b),
+  Object.keys(fullTimeline.positions).map(Number),
+  "Full Timeline mobile and desktop IDs must match",
+);
+for (const [id, [x, y]] of Object.entries(fullTimeline.positions)) {
+  assert(
+    ids.has(+id) &&
+      x >= 50 &&
+      x <= fullTimeline.width - 50 &&
+      y >= 50 &&
+      y <= fullTimeline.height - 50,
+    "Full Timeline invalid position for " + id,
+  );
+}
+for (const [a, b, path, note] of fullTimeline.links) {
+  assert(
+    a !== b && a in fullTimeline.positions && b in fullTimeline.positions,
+    "Full Timeline invalid link endpoint " + a + "-" + b,
+  );
+  assert(
+    note.trim() && /^C(?:\d+ ){3}\d+$/.test(path),
+    "Full Timeline invalid curve or note for " + a + "-" + b,
+  );
 }
 const flowSlugs = new Set();
 for (const f of flows) {

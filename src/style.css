@@ -485,8 +485,78 @@ input,
   margin-bottom: 6px;
 }
 h2 + .connection,
-h2 + .option {
+h2 + .option,
+h1 + .option {
   margin-top: 12px;
+}
+.map-options {
+  --flow-space: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.map-options .option {
+  border-top: none;
+  padding: 11px 14px;
+  margin-inline: -14px;
+  width: calc(100% + 28px);
+  border-radius: 8px;
+  transition: background-color 0.14s;
+}
+.map-options .option:hover {
+  background: #f5ecdb;
+}
+.map-options .option.active {
+  background: #efe3cc;
+  color: var(--rust);
+}
+.map-options .option.active strong {
+  color: var(--rust);
+}
+.map-option-featured {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.map-option-featured .option {
+  border: 1px solid var(--border);
+  background: #fffaf0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-inline: 0;
+  width: 100%;
+}
+.map-option-featured .option:hover {
+  background: #f7efdf;
+}
+.map-option-featured .option.active {
+  background: #f1e5ce;
+  border-color: #ccb99b;
+}
+.map-options-heading {
+  margin: 18px 0 8px;
+  color: #6b6155;
+  font: 600 var(--caption)/1.2 "Source Sans 3 Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.option-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.option-label strong {
+  font-family: inherit;
+  font-size: var(--body);
+  font-weight: 500;
+  color: var(--ink);
+}
+.option-label small {
+  color: #776d60;
+  font-size: var(--caption);
+  white-space: nowrap;
 }
 @media (max-width: 900px) {
   header {
@@ -1428,4 +1498,116 @@ h2 + .option {
   --tone: #455a83;
   --line: #748fba;
   --tint: #d4e0ef;
+}
+
+.world.gliding {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-ruler .era-title {
+  fill: var(--rust);
+  font: 600 13px/1 "Source Sans 3 Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.timeline-ruler .era-years {
+  fill: #706659;
+  font: 450 12px/1 "Source Sans 3 Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-ruler .era-divider {
+  stroke: var(--border);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 6;
+  opacity: 0.9;
+}
+.timeline-ruler .axis-line {
+  stroke: var(--border);
+  stroke-width: 1.25;
+}
+.timeline-ruler .tick-line {
+  stroke: #b5a68e;
+  stroke-width: 1.25;
+}
+.timeline-ruler .tick-label {
+  fill: #74695c;
+  font: 500 11px/1 "Source Sans 3 Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #fffbf3e8;
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #563b1914;
+  padding: 7px 16px 9px;
+  width: min(560px, calc(100% - 32px));
+  cursor: default;
+}
+.timeline-eras {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.timeline-eras button {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #6b6155;
+  padding: 2px 4px;
+  border-radius: 5px;
+  white-space: nowrap;
+  gap: 0;
+}
+.timeline-eras button:hover {
+  color: var(--rust);
+}
+.timeline-eras button.active {
+  color: var(--rust);
+  font-weight: 600;
+}
+.timeline-scrubber {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #e8dec8;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.timeline-scrubber:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+.timeline-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--rust);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.timeline-scrubber:hover .timeline-thumb,
+.timeline-scrubber:active .timeline-thumb {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .timeline-bar {
+    bottom: 6px;
+    padding: 6px 12px 8px;
+  }
+  .timeline-eras {
+    gap: 6px;
+  }
+  .timeline-eras button {
+    font-size: 0.75rem;
+  }
 }

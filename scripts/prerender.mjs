@@ -1,7 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { people, chapters, links, byId } from "../src/data.ts";
+import { fullTimeline } from "../src/timeline-map.ts";
 import { flows } from "../src/flows.ts";
+
+const allMaps = [fullTimeline, ...chapters];
 import {
   SITE_URL,
   SITE_NAME,
@@ -124,7 +127,7 @@ const sitemapUrls = [
     <h1>Philosophy Flow — From antiquity to modern thought</h1>
     <p>${esc(DEFAULT_DESCRIPTION)}</p>
     <h2>Historical Maps</h2>
-    <ul>${chapters
+    <ul>${allMaps
       .map(
         (c) =>
           `<li><a href="${mapPath(c.title)}">${esc(c.title)}</a> (${Object.keys(c.positions).length} thinkers)</li>`,
@@ -161,7 +164,7 @@ const sitemapUrls = [
       url: `${SITE_URL}/`,
       description: DEFAULT_DESCRIPTION,
       hasPart: [
-        ...chapters.map((c) => ({
+        ...allMaps.map((c) => ({
           "@type": "CollectionPage",
           name: c.title,
           url: `${SITE_URL}${mapPath(c.title)}`,
@@ -188,7 +191,7 @@ const sitemapUrls = [
 }
 
 // 2. Maps: dist/maps/<slug>/index.html
-for (const c of chapters) {
+for (const c of allMaps) {
   const slug = mapSlug(c.title);
   const path = mapPath(c.title);
   const canonical = `${SITE_URL}${path}`;
@@ -215,7 +218,7 @@ for (const c of chapters) {
       )
       .join("")}</ul>
     <h2>Other Maps</h2>
-    <ul>${chapters
+    <ul>${allMaps
       .map((other) => `<li><a href="${mapPath(other.title)}">${esc(other.title)}</a></li>`)
       .join("")}</ul>
   </article></main>`;
@@ -512,5 +515,5 @@ const notFoundHtml = `<!doctype html>
 writeHtml("404.html", notFoundHtml);
 
 console.log(
-  `Prerendered 1 home, ${chapters.length} maps, ${flows.length} flows, ${people.length} thinkers, 404.html, and sitemap.xml (${sitemapUrls.length} URLs)`,
+  `Prerendered 1 home, ${allMaps.length} maps, ${flows.length} flows, ${people.length} thinkers, 404.html, and sitemap.xml (${sitemapUrls.length} URLs)`,
 );

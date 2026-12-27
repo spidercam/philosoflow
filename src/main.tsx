@@ -27,7 +27,8 @@ import {
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-500.css";
 import "@fontsource/eb-garamond/latin-500-italic.css";
-import { people, chapters, links, byId, type Person } from "./data";
+import { people, chapters, links, byId, type Chapter, type Person } from "./data";
+import { fullTimeline, type FullTimelineMap } from "./timeline-map";
 import "./style.css";
 import { flows } from "./flows";
 import {
@@ -107,8 +108,15 @@ const periods = [
 ];
 const era = (who: Person) => who.era;
 
+type MapEntry = Chapter | FullTimelineMap;
+const allMaps: MapEntry[] = [fullTimeline, ...chapters];
+const DEFAULT_MAP_INDEX = 0; // Full Timeline (Foundations sits right below it)
+function isFullTimelineMap(m: MapEntry): m is FullTimelineMap {
+  return "isFullTimeline" in m && m.isFullTimeline;
+}
+
 type ParsedRoute =
-  | { kind: "home"; chapterIndex: 0; fromLegacyHash?: boolean }
+  | { kind: "home"; chapterIndex: number; fromLegacyHash?: boolean }
   | { kind: "map"; chapterIndex: number; fromLegacyHash?: boolean }
   | { kind: "flow"; flowIndex: number; fromLegacyHash?: boolean }
   | { kind: "thinker"; person: Person; chapterIndex: number };
@@ -118,7 +126,7 @@ function parseLocation(pathname: string, hash: string): ParsedRoute {
 
   const mapMatch = clean.match(/^\/maps\/([^/]+)$/);
   if (mapMatch) {
-    const idx = chapters.findIndex((c) => mapSlug(c.title) === mapMatch[1]);
+    const idx = allMaps.findIndex((c) => mapSlug(c.title) === mapMatch[1]);
     if (idx >= 0) return { kind: "map", chapterIndex: idx };
   }
 
@@ -132,11 +140,12 @@ function parseLocation(pathname: string, hash: string): ParsedRoute {
   if (thinkerMatch) {
     const person = people.find((p) => thinkerSlug(p.name) === thinkerMatch[1]);
     if (person) {
-      const chIdx = Math.max(
-        0,
-        chapters.findIndex((c) => person.id in c.positions),
-      );
-      return { kind: "thinker", person, chapterIndex: chIdx };
+      const chIdx = chapters.findIndex((c) => person.id in c.positions);
+      return {
+        kind: "thinker",
+        person,
+        chapterIndex: chIdx >= 0 ? chIdx + 1 : DEFAULT_MAP_INDEX,
+      };
     }
   }
 
@@ -145,12 +154,12 @@ function parseLocation(pathname: string, hash: string): ParsedRoute {
     const fIdx = flows.findIndex((f) => flowSlug(f.theme) === h);
     if (fIdx >= 0)
       return { kind: "flow", flowIndex: fIdx, fromLegacyHash: true };
-    const mIdx = chapters.findIndex((c) => mapSlug(c.title) === h);
+    const mIdx = allMaps.findIndex((c) => mapSlug(c.title) === h);
     if (mIdx >= 0)
       return { kind: "map", chapterIndex: mIdx, fromLegacyHash: true };
   }
 
-  return { kind: "home", chapterIndex: 0 };
+  return { kind: "home", chapterIndex: DEFAULT_MAP_INDEX };
 }
 
 function matches(p: Person, filter: string) {
@@ -332,10 +341,13 @@ function App() {
   const [chapter, setChapter] = useState(
     initialRoute.kind === "map" || initialRoute.kind === "thinker"
       ? initialRoute.chapterIndex
-      : 0,
+      : DEFAULT_MAP_INDEX,
   );
   const [isHome, setIsHome] = useState(initialRoute.kind === "home");
-  const current = chapters[chapter];
+  const current = allMaps[chapter];
+  const isTimelineMap = isFullTimelineMap(current);
+  const isGreekHebrewMap =
+    current.title === "Foundations" || current.title === "The Good Life";
   const [target, setTarget] = useState<number | undefined>(
     initialRoute.kind === "thinker" ? initialRoute.person.id : undefined,
   );
@@ -352,7 +364,7 @@ function App() {
       const normalized =
         initialRoute.kind === "flow"
           ? flowPath(flows[initialRoute.flowIndex].theme)
-          : mapPath(chapters[initialRoute.chapterIndex].title);
+          : mapPath(allMaps[initialRoute.chapterIndex].title);
       window.history.replaceState(null, "", normalized);
     }
   }, [initialRoute]);
@@ -469,16 +481,21 @@ function App() {
     setTarget(focusPerson?.id);
   }
 
-  function center(width: number, i: number) {
-    return width < 950 && i < 2 ? (i === 0 ? 895 : 550) : 700;
+  function center(width: number, title: string) {
+    if (width < 950 && title === "Foundations") return 895;
+    if (width < 950 && title === "The Good Life") return 550;
+    return 700;
   }
   const [schools, setSchools] = useState(false);
   const [hover, setHover] = useState<number>();
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState([0, 0]);
+  const [gliding, setGliding] = useState(false);
+  const glideTimer = useRef<number | undefined>(undefined);
   const map = useRef<HTMLDivElement>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const drag = useRef<number[]>([]);
+  const scrubTrack = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState([innerWidth, innerHeight]);
   useEffect(() => {
     const observer = new ResizeObserver(
@@ -559,6 +576,9 @@ function App() {
     }
   }
 
+  const visible = people.filter(
+    (p) => (index || p.id in current.positions) && matches(p, trad),
+  );
   const [w, h] = size;
   const phone = w <= 740 || (w <= 1020 && h < 355);
   const phoneScale = Math.min(w / 400, h < 355 ? 0.96 : 1.2);
@@ -572,16 +592,70 @@ function App() {
     }),
   );
   const positions = phone ? phonePositions : current.positions;
-  const fit = Math.min(w / 1400, h / 640);
+  const worldW = isTimelineMap ? current.width : 1400;
+  const worldH = isTimelineMap ? current.height : 640;
+  const fit = Math.min(w / 1400, h / worldH);
   const scale = Math.max(0.82, fit) * zoom;
+  const defaultTimelineX = useMemo(() => {
+    if (!isTimelineMap) return 700;
+    if (trad !== "All" && visible.length) {
+      const firstX = Math.min(...visible.map((p) => current.positions[p.id][0]));
+      return Math.max(firstX - 140 + (w / 2 - 48) / scale, 220);
+    }
+    return Math.min(worldW / 2, Math.max(480, (w / 2 - 36) / scale));
+  }, [isTimelineMap, trad, visible, current, w, scale, worldW]);
   const [cx, cy] =
     target === undefined || !(target in current.positions)
-      ? [center(w, chapter), 320]
+      ? [
+          isTimelineMap ? defaultTimelineX : center(w, current.title),
+          isTimelineMap ? worldH / 2 + 12 : 320,
+        ]
       : current.positions[target];
   const left = w / 2 - cx * scale;
   const top = h / 2 - cy * scale;
+  const clampVal = (v: number, min: number, max: number) =>
+    Math.min(max, Math.max(min, v));
+  const panBounds = isTimelineMap
+    ? {
+        minX: Math.min(0, w - 72 - left - worldW * scale),
+        maxX: Math.max(0, 48 - left),
+        minY: h * 0.35 - top - (worldH - 120) * scale,
+        maxY: h * 0.65 - top - 100 * scale,
+      }
+    : {
+        minX: w * 0.35 - left - 1250 * scale,
+        maxX: w * 0.65 - left - 100 * scale,
+        minY: h * 0.35 - top - 520 * scale,
+        maxY: h * 0.65 - top - 100 * scale,
+      };
+  function clampOffset(nx: number, ny: number): [number, number] {
+    return [
+      clampVal(
+        nx,
+        Math.min(panBounds.minX, panBounds.maxX),
+        Math.max(panBounds.minX, panBounds.maxX),
+      ),
+      clampVal(
+        ny,
+        Math.min(panBounds.minY, panBounds.maxY),
+        Math.max(panBounds.minY, panBounds.maxY),
+      ),
+    ];
+  }
+  function triggerGlide() {
+    window.clearTimeout(glideTimer.current);
+    setGliding(true);
+    glideTimer.current = window.setTimeout(() => setGliding(false), 360);
+  }
+  function panToWorldX(worldX: number, animate = true) {
+    if (animate) triggerGlide();
+    const desiredOffsetX = 64 - left - worldX * scale;
+    setOffset(([, oy]) => clampOffset(desiredOffsetX, oy));
+  }
   function changeZoom(next: number) {
-    setOffset(offset.map((v) => (v * next) / zoom));
+    setOffset(([ox, oy]) =>
+      clampOffset((ox * next) / zoom, (oy * next) / zoom),
+    );
     setZoom(next);
   }
   function reset() {
@@ -594,13 +668,28 @@ function App() {
     setPanel("Thinker");
     setHover(undefined);
   }
-  const visible = people.filter(
-    (p) => (index || p.id in current.positions) && matches(p, trad),
-  );
   const options = periods.filter(
     (t) =>
       index || people.some((p) => matches(p, t) && p.id in current.positions),
   );
+  // Timeline scrubber metrics (0 = left/Ancient, 1 = right/Modern)
+  const timelineSpan = Math.max(1, panBounds.maxX - panBounds.minX);
+  const timelineProgress = isTimelineMap
+    ? clampVal((panBounds.maxX - offset[0]) / timelineSpan, 0, 1)
+    : 0;
+  const timelineThumbRatio = isTimelineMap
+    ? clampVal(w / (worldW * scale), 0.08, 1)
+    : 1;
+  const viewCenterWorldX = (w / 2 - (left + offset[0])) / scale;
+  const activeEraName = isTimelineMap
+    ? (current.eras.find(
+        (eraBand) =>
+          viewCenterWorldX >= eraBand.startX && viewCenterWorldX <= eraBand.endX,
+      )?.name ??
+      (viewCenterWorldX < current.eras[0].startX
+        ? current.eras[0].name
+        : current.eras[current.eras.length - 1].name))
+    : undefined;
   const ys = index ? [70] : visible.map((p) => phonePositions[p.id][1]);
   const start = Math.min(...ys) - 70;
   const height = Math.max(...ys) + 125 - start;
@@ -653,7 +742,7 @@ function App() {
           href="/"
           onClick={(e) =>
             navClick(e, () => {
-              switchMap(0, undefined, true);
+              switchMap(DEFAULT_MAP_INDEX, undefined, true);
               setIndex(false);
               setSchools(false);
               setTrad("All");
@@ -758,7 +847,7 @@ function App() {
                 {kind !== "All" || trad !== "All" ? " •" : ""}
               </button>
               {!index &&
-                chapter < 2 &&
+                isGreekHebrewMap &&
                 ["Greek", "Hebrew"].map((t) => (
                   <button
                     key={t}
@@ -773,7 +862,7 @@ function App() {
                     {t}
                   </button>
                 ))}
-              {(index || chapter >= 2) && (
+              {(index || !isGreekHebrewMap) && (
                 <button className="period" onClick={() => setPanel("Filters")}>
                   {trad === "All" ? "All periods" : trad}
                   <ChevronDown />
@@ -801,31 +890,43 @@ function App() {
               </button>
             </section>
             <div
-              className={phone ? "map vertical" : "map"}
+              className={
+                (phone ? "map vertical" : "map") +
+                (isTimelineMap ? " full-timeline" : "")
+              }
               hidden={index}
               ref={map}
+              onWheel={(e) => {
+                if (phone || !isTimelineMap) return;
+                const delta =
+                  Math.abs(e.deltaX) >= Math.abs(e.deltaY)
+                    ? e.deltaX
+                    : e.deltaY;
+                if (!delta) return;
+                setGliding(false);
+                setOffset(([ox, oy]) => clampOffset(ox - delta, oy));
+              }}
               onPointerDown={(e) => {
-                if (phone || (e.target as Element).closest("button, a")) return;
+                if (
+                  phone ||
+                  (e.target as Element).closest(
+                    "button, a, .timeline-bar",
+                  )
+                )
+                  return;
+                setGliding(false);
                 e.currentTarget.setPointerCapture(e.pointerId);
                 drag.current = [e.clientX - offset[0], e.clientY - offset[1]];
               }}
               onPointerMove={(e) => {
                 if (phone || !e.currentTarget.hasPointerCapture(e.pointerId))
                   return;
-                const clamp = (v: number, min: number, max: number) =>
-                  Math.min(max, Math.max(min, v));
-                setOffset([
-                  clamp(
+                setOffset(
+                  clampOffset(
                     e.clientX - drag.current[0],
-                    w * 0.35 - left - 1250 * scale,
-                    w * 0.65 - left - 100 * scale,
-                  ),
-                  clamp(
                     e.clientY - drag.current[1],
-                    h * 0.35 - top - 520 * scale,
-                    h * 0.65 - top - 100 * scale,
                   ),
-                ]);
+                );
               }}
             >
               <div
@@ -833,7 +934,7 @@ function App() {
                 style={phone ? { height: height * phoneScale } : undefined}
               >
                 <div
-                  className="world"
+                  className={gliding ? "world gliding" : "world"}
                   style={{
                     transform: phone
                       ? `translate(${(w - 400 * phoneScale) / 2}px,${-start * phoneScale}px) scale(${phoneScale})`
@@ -847,8 +948,8 @@ function App() {
                   }}
                 >
                   <svg
-                    width={phone ? 400 : 1400}
-                    height={phone ? current.rows.length * 190 : 640}
+                    width={phone ? 400 : worldW}
+                    height={phone ? current.rows.length * 190 : worldH}
                     aria-hidden="true"
                   >
                     <defs>
@@ -870,21 +971,88 @@ function App() {
                         </marker>
                       ))}
                     </defs>
+                    {!phone && isTimelineMap && (
+                      <g className="timeline-ruler">
+                        {current.eras.map((band, idx) => (
+                          <g key={band.name}>
+                            {idx > 0 && (
+                              <line
+                                className="era-divider"
+                                x1={band.startX - 48}
+                                y1={18}
+                                x2={band.startX - 48}
+                                y2={worldH - 22}
+                              />
+                            )}
+                            <text
+                              className="era-title"
+                              x={band.startX + 12}
+                              y={32}
+                            >
+                              {band.name}
+                            </text>
+                            <text
+                              className="era-years"
+                              x={band.startX + 12}
+                              y={50}
+                            >
+                              {band.years}
+                            </text>
+                          </g>
+                        ))}
+                        <line
+                          className="axis-line"
+                          x1={48}
+                          y1={64}
+                          x2={worldW - 58}
+                          y2={64}
+                        />
+                        {current.ticks.map((tick) => (
+                          <g key={tick.x}>
+                            <line
+                              className="tick-line"
+                              x1={tick.x}
+                              y1={59}
+                              x2={tick.x}
+                              y2={69}
+                            />
+                            <text
+                              className="tick-label"
+                              x={tick.x}
+                              y={84}
+                              textAnchor="middle"
+                            >
+                              {tick.label}
+                            </text>
+                          </g>
+                        ))}
+                      </g>
+                    )}
                     {edges.map(([a, b, c, , d]) => {
                       const from = byId(a);
                       const [fx, fy] = positions[a],
                         [tx, ty] = positions[b];
                       const [x, y] = c.split(" ").slice(-2).map(Number);
                       const angle = Math.atan2(ty - y, tx - x);
+                      const isLongSpan =
+                        !phone &&
+                        isTimelineMap &&
+                        Math.hypot(tx - fx, ty - fy) > 1100;
+                      const edgeOpacity =
+                        hover !== undefined
+                          ? [a, b].includes(hover)
+                            ? 1
+                            : 0.1
+                          : isLongSpan
+                            ? 0.24
+                            : isTimelineMap
+                              ? 0.82
+                              : 1;
                       return (
                         <path
                           key={a + "-" + b}
                           className={from.tradition}
-                          opacity={
-                            hover === undefined || [a, b].includes(hover)
-                              ? 1
-                              : 0.16
-                          }
+                          opacity={edgeOpacity}
                           d={
                             phone
                               ? (current.routes[a + "-" + b] ??
@@ -944,6 +1112,89 @@ function App() {
                     ))}
                 </div>
               </div>
+              {!phone && isTimelineMap && !index && (
+                <div
+                  className="timeline-bar"
+                  role="region"
+                  aria-label="Timeline navigation"
+                >
+                  <div className="timeline-eras">
+                    {current.eras.map((band) => (
+                      <button
+                        key={band.name}
+                        className={
+                          activeEraName === band.name ? "active" : undefined
+                        }
+                        aria-current={
+                          activeEraName === band.name ? "true" : undefined
+                        }
+                        onClick={() => panToWorldX(band.startX)}
+                      >
+                        {band.name}
+                      </button>
+                    ))}
+                  </div>
+                  <div
+                    ref={scrubTrack}
+                    className="timeline-scrubber"
+                    role="slider"
+                    aria-label="Pan timeline"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(timelineProgress * 100)}
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      const step = 320;
+                      if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        setOffset(([ox, oy]) => clampOffset(ox - step, oy));
+                      } else if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        setOffset(([ox, oy]) => clampOffset(ox + step, oy));
+                      }
+                    }}
+                    onPointerDown={(e) => {
+                      e.stopPropagation();
+                      const el = scrubTrack.current;
+                      if (!el) return;
+                      setGliding(false);
+                      el.setPointerCapture(e.pointerId);
+                      const applyScrub = (clientX: number) => {
+                        const rect = el.getBoundingClientRect();
+                        const ratio = clampVal(
+                          (clientX - rect.left) / rect.width,
+                          0,
+                          1,
+                        );
+                        const nextX = panBounds.maxX - ratio * timelineSpan;
+                        setOffset(([, oy]) => clampOffset(nextX, oy));
+                      };
+                      applyScrub(e.clientX);
+                    }}
+                    onPointerMove={(e) => {
+                      const el = scrubTrack.current;
+                      if (!el || !el.hasPointerCapture(e.pointerId)) return;
+                      e.stopPropagation();
+                      const rect = el.getBoundingClientRect();
+                      const ratio = clampVal(
+                        (e.clientX - rect.left) / rect.width,
+                        0,
+                        1,
+                      );
+                      const nextX = panBounds.maxX - ratio * timelineSpan;
+                      setOffset(([, oy]) => clampOffset(nextX, oy));
+                    }}
+                  >
+                    <span
+                      className="timeline-thumb"
+                      style={{
+                        width: `${timelineThumbRatio * 100}%`,
+                        left: `${timelineProgress * (1 - timelineThumbRatio) * 100}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
             {index ? (
               <article>
@@ -1053,7 +1304,7 @@ function App() {
                         className="box"
                         href={mapPath(c.title)}
                         onClick={(e) =>
-                          navClick(e, () => switchMap(i, selected))
+                          navClick(e, () => switchMap(i + 1, selected))
                         }
                       >
                         <Network />
@@ -1178,24 +1429,38 @@ function App() {
                   </div>
                 </>
               ) : panel === "Choose map" ? (
-                <>
-                  {chapters.map((c, i) => (
-                    <a
-                      className="option"
-                      key={c.title}
-                      href={mapPath(c.title)}
-                      onClick={(e) =>
-                        navClick(e, () => {
-                          switchMap(i);
-                          map.current?.scrollTo(0, 0);
-                        })
-                      }
-                    >
-                      {c.title}
-                      {chapter === i && <Check />}
-                    </a>
-                  ))}
-                </>
+                <div className="map-options">
+                  {allMaps.map((c, i) => {
+                    const count = Object.keys(c.positions).length;
+                    const active = chapter === i;
+                    return (
+                      <div key={c.title} className={i === 0 ? "map-option-featured" : undefined}>
+                        {i === 1 && <h2 className="map-options-heading">By era &amp; region</h2>}
+                        <a
+                          className={active ? "option active" : "option"}
+                          href={mapPath(c.title)}
+                          aria-current={active ? "page" : undefined}
+                          onClick={(e) =>
+                            navClick(e, () => {
+                              switchMap(i);
+                              map.current?.scrollTo(0, 0);
+                            })
+                          }
+                        >
+                          <span className="option-label">
+                            <strong>{c.title}</strong>
+                            <small>
+                              {i === 0
+                                ? `All eras · ${count} thinkers`
+                                : `${count} thinkers`}
+                            </small>
+                          </span>
+                          {active && <Check />}
+                        </a>
+                      </div>
+                    );
+                  })}
+                </div>
               ) : panel === "Filters" ? (
                 <>
                   <h2>Tradition or period</h2>
