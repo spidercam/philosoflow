@@ -128,6 +128,10 @@ export const reading: Record<number,[string,string]> = {
 124:["The Structure of Scientific Revolutions, chapters IX–X","When two scientific paradigms use the same terms differently, how can scientists compare them?"],
 125:["After Virtue, chapters 14–15","Can you understand a virtue like courage apart from the shared practices and stories of a community?"],
 126:["The Problem of Abortion and the Doctrine of the Double Effect","Why do many people judge diverting a runaway trolley differently from pushing someone onto the tracks?"],
+127:["Aristotle, Physics VI.9, 239b14–29","Does catching the tortoise require Achilles to finish infinitely many separate tasks?"],
+128:["Empedocles, fragment B23","What can a painter explain about how a living animal comes to be? Where does the analogy break down?"],
+129:["Anaxagoras, fragments B11–B12","If Mind were mixed with everything else, could it still direct the mixture?"],
+130:["Aristotle, On Generation and Corruption I.8, 325a23–36","If you can see that things move, what does that tell you about the existence of empty space?"],
 };
 export const excerpts:Record<number,[string,string,string]>={
 6:["they see only their own shadows, or the shadows of one another","Republic VII · translated by Benjamin Jowett","https://www.gutenberg.org/files/1497/1497-h/1497-h.htm"],

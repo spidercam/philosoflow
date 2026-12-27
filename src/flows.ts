@@ -27,6 +27,26 @@ export const flows: Flow[] = [
         "A body changes, and so do feelings and perceptions. The Buddha asks whether any of these changing processes can be identified as a permanent self under our control.",
       ],
       [
+        129,
+        "A share of everything",
+        "Anaxagoras explains growth by asking what food already contains. A change in which ingredients predominate can make something new appear.",
+      ],
+      [
+        127,
+        "Crossing the gap",
+        "Zeno asks how a runner can finish a race if every stretch of track still to cross can be divided again.",
+      ],
+      [
+        128,
+        "Four enduring roots",
+        "For Empedocles a bone can form and dissolve while the earth, water, air and fire that made it survive.",
+      ],
+      [
+        130,
+        "Room to move",
+        "Leucippus gives empty space a job. Without gaps between solid atoms, they could never move into new arrangements.",
+      ],
+      [
         6,
         "The Forms",
         "Plato gives stability a home in the Forms. Beautiful objects alter and decay, yet beauty itself remains an object of thought.",

@@ -40,6 +40,26 @@ function person(
   };
 }
 export const people = [
+  person(
+    127, "Greek", "Zeno of Elea", "5th c. BCE", "Eleatic philosophy",
+    "Give a tortoise a head start. By the time Achilles reaches its starting point, it has moved a little farther. Zeno asks how Achilles can ever catch it when the same argument applies to every gap that remains.",
+    "zeno-elea", "Ancient", "Zenon of Elea Achilles tortoise dichotomy arrow paradox",
+  ),
+  person(
+    128, "Greek", "Empedocles", "5th c. BCE", "Four roots",
+    "How can the same paints make a tree, a fish or a god? Empedocles compares painters mixing pigments to the making of living things. Earth, water, air and fire combine under Love and separate under Strife.",
+    "empedocles", "Ancient", "Empedokles of Acragas Agrigentum four elements Love Strife",
+  ),
+  person(
+    129, "Greek", "Anaxagoras", "c. 500–428 BCE", "Pluralism",
+    "How can eating bread help hair grow? Anaxagoras argues that even a crumb already contains a share of everything. We name a thing after what predominates in it. Mind (nous) set the original mixture spinning.",
+    "anaxagoras", "Ancient", "Anaxagoras of Clazomenae nous mind mixture",
+  ),
+  person(
+    130, "Greek", "Leucippus", "5th c. BCE", "Atomism",
+    "If every place were full, where could anything move? Leucippus made empty space as essential to his account of nature as the solid atoms that move through it. Ancient reports often leave his ideas hard to separate from those of Democritus.",
+    "leucippus", "Ancient", "Leukippos Leucippos atoms void",
+  ),
   ...asia.map(
     ([id, region, era, name, date, school, summary, source, aliases]) =>
       person(id, region, name, date, school, summary, source, era, aliases),
@@ -1166,6 +1186,34 @@ chapters.push(
     ],
   ),
 );
+
+chapters.push({
+  title: "Nature and Change",
+  rows: [[5, 127], [129, 7], [128, 130], [23]],
+  positions: {
+    5: [210, 294], 127: [690, 90], 7: [1150, 90],
+    129: [690, 294], 128: [690, 498], 130: [1150, 498], 23: [1150, 294],
+  },
+  routes: {
+    "5-128": "M100 70 C10 70 10 125 10 190 V390 Q10 450 51 450",
+  },
+  links: [
+    [5, 127, "C360 130 490 90",
+      "In Plato’s Parmenides, Zeno turns the tables on critics of Parmenides by asking what contradictions follow if there are many things. How far this captures Zeno’s own aims remains disputed."],
+    [127, 7, "C840 90 995 90",
+      "In Physics VI.9 Aristotle answers the Achilles paradox. The distance can be divided endlessly, but so can the time available to cross it."],
+    [5, 129, "C370 294 520 294",
+      "Anaxagoras takes seriously Parmenides’ objection to something arising from nothing. Fragment B17 describes what we call birth as the mixing of things already there."],
+    [5, 128, "C410 350 430 498",
+      "Parmenides asks what could give rise to being. In fragment B8 Empedocles argues that what people call birth and death are the mixing and parting of enduring ingredients."],
+    [129, 128, "C875 294 875 449",
+      "What would you find in a drop of blood? Empedocles describes a balance of four roots. For Anaxagoras, even this tiny sample contains a share of everything.", true],
+    [128, 130, "C850 498 985 498",
+      "Both explain how a new object can appear while its ingredients endure. Empedocles mixes four kinds of root. Leucippus rearranges indivisible bodies in empty space.", true],
+    [130, 23, "C1330 450 1330 294",
+      "Aristotle treats Leucippus and Democritus together in Metaphysics I.4. The same letters in a different order can spell a different word, just as a new arrangement of atoms can make a different object."],
+  ],
+});
 
 // Connections between strands use explicit control points and phone routes.
 function branch(

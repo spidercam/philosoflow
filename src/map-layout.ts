@@ -30,7 +30,7 @@ export function phonePath(x:number,y:number,u:number,v:number,lane=0){
  return `M${x} ${y+95} C${x} ${y+130} ${u} ${v-82} ${u} ${v-49}`
 }
 
-const challenges=new Set(["6-7","27-28","34-36","35-37","32-39","39-42","33-35","40-43","43-46","64-65","60-59","58-59","72-73","46-89","60-58","35-36","44-55","56-86","38-90"]);
+const challenges=new Set(["127-7","6-7","27-28","34-36","35-37","32-39","39-42","33-35","40-43","43-46","64-65","60-59","58-59","72-73","46-89","60-58","35-36","44-55","56-86","38-90"]);
 const indirect=new Set(["4-6","12-13","84-8","25-26","75-76","66-76","66-74","58-81"]);
 export function relation(a:number,b:number,shared=false){
  if(shared)return "Shared ideas";
