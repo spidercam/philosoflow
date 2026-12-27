@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowLeft, GitBranch, List, Moon, Network, Sun } from "lucide-react";
+import { ArrowLeft, GitBranch, List, Moon, Network, Sun } from "./icons";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-400.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";

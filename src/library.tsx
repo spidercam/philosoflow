@@ -1,5 +1,5 @@
 import {useState,useEffect} from "react";
-import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "lucide-react";
+import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "./icons";
 import {people,links,byId,type Person} from "./data";
 import {flows} from "./flows";
 import {Portrait} from "./common";

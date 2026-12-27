@@ -1,5 +1,5 @@
 import {useRef,useLayoutEffect} from "react";
-import {Orbit, Eye, HeartHandshake, Scale, Waypoints,ArrowRight} from "lucide-react";
+import {Orbit, Eye, HeartHandshake, Scale, Waypoints,ArrowRight} from "./icons";
 import {links,byId,type Person} from "./data";
 import {flows} from "./flows";
 import {flowPath,thinkerPath} from "./slugs";

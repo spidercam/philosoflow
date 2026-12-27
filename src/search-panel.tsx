@@ -1,7 +1,7 @@
 import {useRef,useMemo,useEffect,useState} from "react";
 import {runSearch,type SearchResult} from "./search";
 import {Portrait,navClick} from "./common";
-import {Network,GitBranch,ArrowRight} from "lucide-react";
+import {Network,GitBranch,ArrowRight} from "./icons";
 export function SearchPanel({openSearchResult}:{openSearchResult:(item:SearchResult)=>void}){
   const searchListRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);

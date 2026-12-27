@@ -5,7 +5,7 @@ import {mapPath,flowPath,thinkerPath} from "./slugs";
 import {Portrait,navClick} from "./common";
 import {ProfileTools,type useReader} from "./library";
 import {relation} from "./map-layout";
-import {Network,GitBranch,ArrowRight,ArrowUpRight,ChevronLeft} from "lucide-react";
+import {Network,GitBranch,ArrowRight,ArrowUpRight,ChevronLeft} from "./icons";
 type ProfileProps={selected:Person;history:Person[];setHistory:(list:Person[])=>void;reader:ReturnType<typeof useReader>;library:(tab:string)=>void;switchMap:(i:number,p:Person)=>void;showFlow:(i:number,id:number)=>void;open:(p:Person)=>void;focus:()=>void};
 export function Profile({selected,history,setHistory,reader,library,switchMap,showFlow,open,focus}:ProfileProps){
  return <>              {history.length > 1 && (

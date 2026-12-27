@@ -3,26 +3,29 @@ import { flows } from "../src/flows.ts";
 import { journeys } from "../src/journeys.ts";
 import { later } from "../src/later.ts";
 import { reading, excerpts, names, glossary } from "../src/reading.ts";
-import { existsSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
 import { mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
+const portraits = new Set(readdirSync("public/portraits"));
 const ids = new Set();
+const peopleById = new Map();
 for (const p of people) {
   assert(
     Number.isInteger(p.id) && p.id >= 0 && !ids.has(p.id),
     "Invalid or duplicate ID " + p.id,
   );
   ids.add(p.id);
+  peopleById.set(p.id, p);
   assert(
     [p.name, p.school, p.date, p.summary].every((v) => v.trim()),
     "Incomplete profile " + p.id,
   );
   assert(new URL(p.url).protocol === "https:", "Check reading for " + p.name);
   assert(
-    existsSync("public/portraits/" + p.id + ".webp"),
+    portraits.has(p.id + ".webp"),
     "Missing portrait for " + p.name,
   );
   assert(
@@ -104,7 +107,7 @@ for (const { title, steps } of flows) {
       ids.has(id) && !used.has(id) && label.trim() && summary.trim(),
       title + " invalid step " + id,
     );
-    const current = periods.indexOf(people.find((p) => p.id === id).era);
+    const current = periods.indexOf(peopleById.get(id).era);
     assert(
       current >= 0 && current >= last,
       title + " out-of-order period for " + id,
@@ -226,8 +229,10 @@ for (const m of [fullTimeline, ...chapters]) {
     for (let j = i + 1; j < pts.length; j++) {
       const [idA, [x1, y1]] = pts[i];
       const [idB, [x2, y2]] = pts[j];
+      const dx = x1 - x2;
+      const dy = y1 - y2;
       assert(
-        Math.hypot(x1 - x2, y1 - y2) >= 150,
+        dx * dx + dy * dy >= 22500,
         `${m.title} portrait collision between ${idA} and ${idB}`,
       );
     }

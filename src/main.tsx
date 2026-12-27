@@ -28,7 +28,7 @@ import {
   Moon,
   Sun,
 
-} from "lucide-react";
+} from "./icons";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-500.css";
 import "@fontsource/eb-garamond/latin-500-italic.css";

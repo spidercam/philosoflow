@@ -1,6 +1,8 @@
 import { connectionsFor } from "../src/graph.ts";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { people, chapters, byId } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
 import { flows } from "../src/flows.ts";
@@ -21,9 +23,13 @@ import {
   truncateDescription,
 } from "../src/slugs.ts";
 
-const DIST = "dist";
+export async function prerender(
+  DIST = "dist",
+  template = readFileSync(join(DIST, "index.html"), "utf8"),
+  getAssets = null,
+  dirsReady = null,
+) {
 const TODAY = new Date().toISOString().slice(0, 10);
-const template = readFileSync(join(DIST, "index.html"), "utf8");
 
 function esc(str) {
   return String(str)
@@ -38,10 +44,33 @@ function jsonLdScript(data) {
   return `<script type="application/ld+json">${safe}</script>`;
 }
 
+const pendingPages = [];
+const immediateWrites = [];
+const dirs = new Set([DIST]);
+const leafDirsReady = [];
+
+if (!dirsReady) {
+  for (const sub of ["maps", "flows", "thinkers"]) {
+    const full = join(DIST, sub);
+    dirs.add(full);
+    mkdirSync(full, { recursive: true });
+  }
+}
+
 function writeHtml(relPath, html) {
   const full = join(DIST, relPath);
-  mkdirSync(dirname(full), { recursive: true });
-  writeFileSync(full, html, "utf8");
+  if (!dirsReady) {
+    const dir = dirname(full);
+    if (!dirs.has(dir)) {
+      dirs.add(dir);
+      leafDirsReady.push(mkdir(dir));
+    }
+  }
+  if (getAssets && relPath !== "sitemap.xml" && relPath !== "404.html") {
+    pendingPages.push([full, html]);
+  } else {
+    immediateWrites.push([full, html]);
+  }
 }
 
 function renderPage({
@@ -515,6 +544,32 @@ const notFoundHtml = `<!doctype html>
 `;
 writeHtml("404.html", notFoundHtml);
 
+const allDirsReady = dirsReady ?? Promise.all(leafDirsReady);
+const writeImmediate = allDirsReady.then(() =>
+  Promise.all(immediateWrites.map(([full, html]) => writeFile(full, html, "utf8"))),
+);
+
+if (getAssets) {
+  const [assets] = await Promise.all([getAssets(), allDirsReady]);
+  await Promise.all([
+    writeImmediate,
+    ...pendingPages.map(([full, html]) =>
+      writeFile(full, html.replace("<!--ASSETS-->", assets), "utf8"),
+    ),
+  ]);
+} else {
+  await writeImmediate;
+}
+
 console.log(
   `Prerendered 1 home, ${allMaps.length} maps, ${flows.length} flows, ${people.length} thinkers, 404.html, and sitemap.xml (${sitemapUrls.length} URLs)`,
 );
+}
+
+if (
+  process.argv[1] &&
+  process.argv[1].endsWith("prerender.mjs") &&
+  pathToFileURL(process.argv[1]).href === import.meta.url
+) {
+  await prerender();
+}
