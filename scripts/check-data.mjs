@@ -1,9 +1,10 @@
+import { neighborhood } from "../src/map-layout.ts";
 import { asia } from "../src/asia.ts";
 import { flows } from "../src/flows.ts";
 import { journeys } from "../src/journeys.ts";
 import { later } from "../src/later.ts";
 import { reading, excerpts, names, glossary } from "../src/reading.ts";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
@@ -246,3 +247,55 @@ console.log(
     glossary.length +
     " glossary terms verified",
 );
+
+// Compare what readers can explore in each view, ignoring only curve geometry.
+function relationship([from, to, , note, shared]) {
+  return [from, to, note, Boolean(shared)];
+}
+assert.deepEqual(
+  fullTimeline.links.map(relationship),
+  links.map(relationship),
+  "Timeline relationships must retain the atlas direction, evidence and kind",
+);
+for (const { id, name } of people) {
+  const focus = neighborhood(id);
+  const adjacent = links.filter(([a, b]) => a === id || b === id);
+  assert.deepEqual(
+    focus.links.map(relationship),
+    adjacent.map(relationship),
+    name + ": incomplete focus map",
+  );
+  assert.deepEqual(
+    focus.rows.flat().sort((a, b) => a - b),
+    Object.keys(focus.positions).map(Number),
+    name + ": focus map mobile and desktop IDs differ",
+  );
+  const bytes = readFileSync(`public/portraits/${id}.webp`);
+  assert(
+    bytes.toString("ascii", 0, 4) === "RIFF" &&
+      bytes.toString("ascii", 8, 12) === "WEBP" &&
+      bytes.readUInt32LE(4) + 8 === bytes.length,
+    name + ": invalid or truncated WebP portrait",
+  );
+}
+
+function uniqueLabels(labels, kind) {
+  const used = new Set();
+  for (const label of labels) {
+    const key = label.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+    assert(key && !used.has(key), `Empty or duplicate ${kind}: ${label}`);
+    used.add(key);
+  }
+}
+uniqueLabels(glossary.map(([term]) => term), "glossary term");
+uniqueLabels(journeys.map(j => j.question), "journey question");
+uniqueLabels(Object.values(reading).map(([, prompt]) => prompt), "reading prompt");
+uniqueLabels(flows.map(f => f.title), "flow title");
+for (const journey of journeys) {
+  const steps = journey.steps.map(([id]) => id);
+  assert.equal(new Set(steps).size, steps.length, journey.question + ": repeated thinker");
+}
+for (const flow of flows)
+  assert(flow.question.trim() && flow.steps.length >= 2, "Incomplete flow: " + flow.title);
+
+console.log(`${people.length} focus maps and portraits agree with the atlas`);

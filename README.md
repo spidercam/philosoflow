@@ -71,3 +71,7 @@ Validate the graph, build the atlas and run browser checks with `mise run verify
 Run `mise run test:site` after building to check the current export at 390 and 1440 pixels. Playwright checks rendering, keyboard focus on interactive pages, horizontal overflow, images and axe WCAG A/AA rules. Automated checks cover the configured routes only.
 
 [Site budgets](.github/site-budget.json) limit the export size and each route's initial local assets. Sizes use KiB, with gzip estimates for text, combined JavaScript and CSS totals, and the largest individual image and font. The load timer measures local navigation through font and content readiness. CI also times the production build and saves measurements in the run summary. Review the failing route and asset changes before adjusting a limit.
+
+### Editorial checks
+
+Run `mise run check:content` after editing the atlas. This checks the graph, slugs, portraits, guides and journeys offline. Every focus map and the full timeline must retain the original relationships, direction and evidence. The check also compares mobile and desktop focus layouts and rejects repeated journey steps or duplicate reading prompts. Run `pnpm check:readings` separately for live source URLs.

@@ -26,3 +26,7 @@ run = [
 [tasks."test:site"]
 description = "Check the existing export against performance and accessibility budgets"
 run = "node .github/scripts/site-check.mjs"
+
+[tasks."check:content"]
+description = "Check atlas relationships, reading guides, portraits and journeys"
+run = "pnpm run check"
