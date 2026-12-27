@@ -1,6 +1,7 @@
+import { connectionsFor } from "../src/graph.ts";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { people, chapters, links, byId } from "../src/data.ts";
+import { people, chapters, byId } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
 import { flows } from "../src/flows.ts";
 
@@ -346,7 +347,7 @@ for (const p of people) {
       step: f.steps.find(([id]) => id === p.id),
     }))
     .filter((x) => x.step);
-  const thinkerLinks = links.filter(([a, b]) => a === p.id || b === p.id);
+  const thinkerLinks = connectionsFor(p.id);
 
   const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
     <img src="/portraits/${p.id}.webp" alt="${esc(p.name)}" width="98" height="98" />

@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "pnpm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview",
-    "check": "node --experimental-strip-types scripts/check-data.mjs",
+    "bench:graph": "node --experimental-strip-types scripts/bench-graph.mjs",
+    "build:graph": "node scripts/build-graph.mjs && node --experimental-strip-types scripts/check-graph.mjs",
+    "check": "node scripts/build-graph.mjs --check && node --experimental-strip-types scripts/check-data.mjs && node --experimental-strip-types scripts/check-graph.mjs",
     "check:readings": "node --experimental-strip-types scripts/check-readings.mjs"
   },
   "keywords": [],

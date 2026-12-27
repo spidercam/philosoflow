@@ -1,3 +1,4 @@
+import { indexConnections } from "./graph";
 import {Edges, type EdgeHover} from "./edges";
 import {Profile} from "./profile";
 import {Library,useReader} from "./library";
@@ -350,10 +351,20 @@ function App() {
     setScrolled(el.scrollTop > 24);
   }, [phone, index, chapter, root, trad, target, w, timeline]);
   const edges=useMemo(()=>current.links.filter(([a,b,,,d])=>shown.has(a)&&shown.has(b)&&(kind==="All"||(kind==="Critique"?relation(a,b,d)==="Critique":kind==="Shared"?d:!d))),[current,kind,shown]);
-  const related = (id: number) =>
-    hover === undefined ||
-    id === hover ||
-    edges.some(([a, b]) => [a, b].includes(hover) && [a, b].includes(id));
+  const visibleConnections = useMemo(
+    () => indexConnections([...shown], edges),
+    [shown, edges],
+  );
+  const highlighted = useMemo(() => {
+    if (hover === undefined) return;
+    const ids = new Set([hover]);
+    for (const [a, b] of visibleConnections(hover)) {
+      ids.add(a);
+      ids.add(b);
+    }
+    return ids;
+  }, [hover, visibleConnections]);
+  const related = (id: number) => highlighted === undefined || highlighted.has(id);
 
   function listing(list: Person[]) {
     return (

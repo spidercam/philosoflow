@@ -1,8 +1,9 @@
-import {byId,links,type Chapter} from "./data.ts";
+import { connectionsFor } from "./graph.ts";
+import {byId,type Chapter} from "./data.ts";
 
 export function neighborhood(id:number):Chapter{
  const positions:Chapter["positions"]={[id]:[700,300]};
- const adjacent=links.filter(([a,b])=>a===id||b===id);
+ const adjacent=connectionsFor(id);
  const ids=adjacent.map(([a,b])=>a===id?b:a);
  ids.forEach((n,i)=>{
  const angle=2*Math.PI*i/ids.length;

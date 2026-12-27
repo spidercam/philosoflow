@@ -1,0 +1,36 @@
+namespace graph
+
+// Each pair of dense vertex indices is one connection. Store its original
+// edge number at both ends so callers retain direction and editorial notes.
+@export("index_edges")
+pub fn index_edges(ends: [u32], mut offsets: [u32], mut edges: [u32]) {
+    for i in 0..offsets.len() {
+        offsets[i] = 0u32
+    }
+    for i in 0..ends.len() {
+        let vertex = ends[i].to_u64()
+        offsets[vertex] += 1u32
+    }
+
+    // Turn degrees into exclusive ends, including a sentinel for the last row.
+    for i in 1..offsets.len() {
+        offsets[i] += offsets[i - 1]
+    }
+    // Filling backwards leaves row starts in offsets and preserves source order.
+    let i = ends.len()
+    while i > 0 {
+        i -= 1
+        let vertex = ends[i].to_u64()
+        offsets[vertex] -= 1u32
+        edges[offsets[vertex].to_u64()] = (i / 2).to_u32()
+    }
+}
+
+test "isolated vertices and incoming and outgoing edges in source order" {
+    let ends = [2u32, 0u32, 0u32, 3u32, 2u32, 3u32]
+    let offsets = [0u32; 5]
+    let edges = [0u32; 6]
+    index_edges(ends, mut offsets, mut edges)
+    assert offsets == [0u32, 2u32, 2u32, 4u32, 6u32]
+    assert edges == [0u32, 1u32, 0u32, 2u32, 1u32, 2u32]
+}

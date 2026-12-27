@@ -1,4 +1,5 @@
-import {chapters,links,byId,type Person} from "./data";
+import { connectionsFor } from "./graph.ts";
+import {chapters,byId,type Person} from "./data";
 import {flows} from "./flows";
 import {mapPath,flowPath,thinkerPath} from "./slugs";
 import {Portrait,navClick} from "./common";
@@ -72,8 +73,7 @@ export function Profile({selected,history,setHistory,reader,library,switchMap,sh
               </div>
               <h2 className="connections-heading">Connections</h2>
               <div className="connections">
-                {links
-                  .filter(([a, b]) => [a, b].includes(selected.id))
+                {connectionsFor(selected.id)
                   .map(([a, b, , note, d]) => {
                     const other = byId(a === selected.id ? b : a);
                     const label = relation(a,b,d); const direction = label==="Critique"?(a===selected.id?"Challenged by":"Critiqued"):label==="Tradition & reception"?(a===selected.id?"Received by":"Draws on"):d

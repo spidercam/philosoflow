@@ -1,4 +1,5 @@
-import { people, chapters, links, type Person } from "./data.ts";
+import { connectionsFor } from "./graph.ts";
+import { people, chapters, type Person } from "./data.ts";
 import { fullTimeline } from "./timeline-map.ts";
 import { flows } from "./flows.ts";
 import {
@@ -107,8 +108,7 @@ const indexedThinkers: IndexedThinker[] = people.map((p) => {
       }
     }
   }
-  const connectionNotes = links
-    .filter(([a, b]) => a === p.id || b === p.id)
+  const connectionNotes = connectionsFor(p.id)
     .map(([, , , note]) => ({ text: note, norm: normalizeText(note) }));
   const summary = normalizeText(p.summary);
 

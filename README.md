@@ -29,3 +29,11 @@ Readings include the [Stanford Encyclopedia of Philosophy](https://plato.stanfor
 ## Design
 
 Raphael’s *School of Athens* inspired the limestone, blue and terracotta palette. The landscape and portraits are AI-generated illustrations. EB Garamond and Source Sans 3 are bundled locally through Fontsource. The layout uses [Piccalilli’s flow utility](https://piccalil.li/blog/my-favourite-3-lines-of-css/) and a named type scale informed by [Figur’s typography guide](https://figur.fit/blog/ui-typography-rules-ai-agents). [MovieDive](https://moviedive.org/moviedive/) inspired navigation by connected subjects.
+
+## Blood graph experiment
+
+[Blood](https://blood-lang.org/) builds the connection index used by profiles, search, neighborhood maps, map highlighting and static thinker pages. React still renders the site. Add thinkers and connections to the existing TypeScript data as usual. No compiler is needed for content changes.
+
+The browser and Node both load the same small WebAssembly module embedded in `src/graph-wasm.ts`. The adapter in `src/graph.ts` maps stable IDs to dense indices. Blood counts endpoints and groups edge numbers by thinker in linear time, keeping the original order, direction and comparison flags. The full collection is indexed once and filtered maps have their own index.
+
+To edit the engine in `graph/lib.blood`, install Blood (tested with 0.0.24) and LLVM's `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, compile and regenerate the embedded module, and test it against the collection and a synthetic graph. Include the generated file with source changes. The regular `pnpm check` checks the source fingerprint and runs the WebAssembly tests without a compiler.
