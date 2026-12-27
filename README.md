@@ -2,7 +2,7 @@
 
 An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 179 thinkers, 273 explained connections, 27 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
 
-The site uses React, TypeScript and Vite for the interface, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
+The site uses React and TypeScript with Vite for development and esbuild for production, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
 
 ## Exploring the atlas
 
@@ -12,7 +12,7 @@ The site uses React, TypeScript and Vite for the interface, static prerendering 
 
 ## Local development
 
-Use Node 22.12+ and pnpm (matching `mise` tasks are defined in [mise.toml](mise.toml)). No accounts, database or API keys are required.
+Use Node 24 as in CI and pnpm (matching `mise` tasks are defined in [mise.toml](mise.toml)). No accounts, database or API keys are required.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -61,3 +61,7 @@ The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutiv
 The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
 
 To change the Blood code, install Blood (tested with 0.0.24) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
+
+## Local verification
+
+Validate the graph, build the atlas and run browser checks with `mise run verify`. Install dependencies first with `pnpm install --frozen-lockfile`. Install Chromium once with `pnpm exec playwright install chromium`.

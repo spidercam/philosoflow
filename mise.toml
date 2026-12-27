@@ -13,3 +13,11 @@ run = "pnpm run check"
 [tasks.preview]
 description = "Preview the production build locally"
 run = "pnpm run preview"
+
+[tasks.verify]
+description = "Validate the graph, build the atlas and run browser checks"
+run = [
+  "pnpm run check",
+  "pnpm run build",
+  "pnpm run test:browser",
+]
