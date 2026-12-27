@@ -37,6 +37,11 @@ export const flows: Flow[] = [
         "Aristotle brings form into the individual. An acorn can become an oak because of the kind of thing it already is.",
       ],
       [
+        103,
+        "Atoms and the swerve",
+        "Lucretius pictures a wholly material cosmos of atoms falling and swerving in void, leaving room for novelty and freedom without divine intervention.",
+      ],
+      [
         62,
         "The use of emptiness",
         "The Daodejing points to the hollow hub of a wheel. An absence can be as important to what something does as the material we can touch.",
@@ -127,6 +132,16 @@ export const flows: Flow[] = [
         "Hegel challenges a fixed boundary between thought and reality. In his account, contradictions within a way of thinking drive its development.",
       ],
       [
+        119,
+        "The world as Will",
+        "Schopenhauer argues that beneath every appearance lies a restless, striving Will, making desire and suffering woven into existence itself.",
+      ],
+      [
+        115,
+        "The question of Being",
+        "In Being and Time, Heidegger asks what it means to be at all, beginning with human existence as already immersed in a meaningful world.",
+      ],
+      [
         50,
         "Logical atomism",
         "Russell takes analysis in another direction. Can complex facts be understood by finding their simplest constituents?",
@@ -169,6 +184,11 @@ export const flows: Flow[] = [
         "Experience gathers cases. Aristotle asks how we advance from knowing that something happens to understanding why.",
       ],
       [
+        102,
+        "Weighing what is probable",
+        "Cicero defends Academic skepticism as a practical discipline: when certainty escapes us, comparing rival arguments still guides reasonable action.",
+      ],
+      [
         63,
         "The butterfly’s perspective",
         "Zhuangzi’s dream reverses the usual question. What gives the waking person authority to decide which experience is the real one?",
@@ -199,6 +219,11 @@ export const flows: Flow[] = [
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
       ],
       [
+        108,
+        "Reason and revelation",
+        "In The Decisive Treatise, Averroes argues that truth cannot contradict truth, defending demonstrative philosophy alongside careful scriptural interpretation.",
+      ],
+      [
         98,
         "Divine illumination",
         "In The Journey of the Mind to God, Bonaventure argues that certain knowledge of unchanging truths depends on the mind’s participation in eternal light.",
@@ -217,6 +242,16 @@ export const flows: Flow[] = [
         33,
         "Methodical doubt",
         "Descartes deliberately suspends beliefs that might be false. The very act of doubting gives him a starting point.",
+      ],
+      [
+        112,
+        "What do I know?",
+        "Montaigne revives ancient skepticism in his Essays, showing how custom and pride distort our certainty and urging intellectual humility.",
+      ],
+      [
+        113,
+        "Idols of the mind",
+        "In the Novum Organum, Bacon diagnoses recurring mental biases and outlines systematic induction to test nature rather than rely on authority.",
       ],
       [
         94,
@@ -257,6 +292,41 @@ export const flows: Flow[] = [
         96,
         "The art of interpretation",
         "Schleiermacher turns epistemology toward understanding texts and speech, showing how grasping a part depends on anticipating the whole in a hermeneutic circle.",
+      ],
+      [
+        120,
+        "Pragmatic inquiry",
+        "Peirce links the meaning of a concept to its conceivable practical consequences and treats truth as the long-run convergence of fallible inquiry.",
+      ],
+      [
+        121,
+        "The will to believe",
+        "James asks when a forced, momentous choice justifies committing to a belief before conclusive evidence arrives.",
+      ],
+      [
+        114,
+        "Back to the things themselves",
+        "Husserl brackets everyday assumptions to examine how perception, memory and meaning actually appear to consciousness.",
+      ],
+      [
+        122,
+        "Learning from experience",
+        "Dewey rejects the spectator view of knowledge, treating inquiry as active experimentation aimed at resolving real problems.",
+      ],
+      [
+        118,
+        "Fusion of horizons",
+        "In Truth and Method, Gadamer argues that understanding a text or tradition happens through dialogue between its horizon and our own.",
+      ],
+      [
+        123,
+        "Falsifiability",
+        "Popper argues that what makes a theory scientific is not finding confirmations, but sticking its neck out to possible refutation.",
+      ],
+      [
+        124,
+        "Paradigm shifts",
+        "Kuhn shows how scientific communities work within shared paradigms until accumulating anomalies spark a conceptual revolution.",
       ],
       [
         52,
@@ -341,6 +411,21 @@ export const flows: Flow[] = [
         "The Stoic answer is more demanding. For Zeno, losing health or wealth cannot by itself take away a good life.",
       ],
       [
+        104,
+        "Practicing steadiness",
+        "Seneca turns Stoicism into everyday counsel on anger, time and mortality, asking how to live attentively before life slips away.",
+      ],
+      [
+        105,
+        "What is up to us",
+        "Epictetus divides everything into what lies in our power and what does not, locating freedom in how we examine our impressions.",
+      ],
+      [
+        106,
+        "Daily self-examination",
+        "In his Meditations, Marcus Aurelius trains himself to meet injustice and hardship with restraint, duty and compassion for fellow citizens.",
+      ],
+      [
         14,
         "Wisdom in everyday conduct",
         "Ben Sira brings moral judgment into ordinary exchanges. How should one speak about an absent friend or respond to a request for help?",
@@ -356,9 +441,19 @@ export const flows: Flow[] = [
         "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
       ],
       [
+        107,
+        "Intention and consent",
+        "Abelard argues that moral goodness and blame rest not in the outward deed alone, but in what a person knowingly consents to do.",
+      ],
+      [
         100,
         "The philosophy of Christ",
         "Erasmus turns ethics away from technical disputes toward humane conduct, peace and moral self-examination, using irony in The Praise of Folly to expose vanity.",
+      ],
+      [
+        110,
+        "Freedom and service",
+        "Luther frames Christian ethics as a paradox: freed from earning standing before God, the believer is freed to serve the neighbor.",
       ],
       [
         81,
@@ -414,6 +509,26 @@ export const flows: Flow[] = [
         53,
         "Situated freedom",
         "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
+      ],
+      [
+        116,
+        "Condemned to be free",
+        "Sartre argues that without a fixed human essence to excuse us, every choice defines who we are and exposes bad faith.",
+      ],
+      [
+        117,
+        "Living with the absurd",
+        "Camus asks how to affirm life and solidarity without illusions when the universe offers no built-in guarantee of meaning.",
+      ],
+      [
+        126,
+        "Natural goodness",
+        "Foot grounds moral evaluation in what human beings need to flourish, while her trolley problem tests how intentions and side effects differ.",
+      ],
+      [
+        125,
+        "Virtue and tradition",
+        "In After Virtue, MacIntyre argues that moral life becomes intelligible through shared practices, roles and the narrative unity of a life.",
       ],
       [
         86,
@@ -486,6 +601,16 @@ export const flows: Flow[] = [
         29,
         "Law and human flourishing",
         "Maimonides asks how law can provide both the social peace needed for life together and conditions for intellectual growth.",
+      ],
+      [
+        109,
+        "Political realism",
+        "Machiavelli examines how republics and rulers actually win and keep power, asking whether civic survival demands harsher measures than private morality allows.",
+      ],
+      [
+        111,
+        "Vocation and lawful rule",
+        "Calvin treats ordinary work as a calling and argues that lesser magistrates have a duty to restrain tyrannical rulers.",
       ],
       [
         32,

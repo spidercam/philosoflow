@@ -8,6 +8,7 @@ function person(
     | (typeof asia)[number][1]
     | "Greek"
     | "Hebrew"
+    | "Roman"
     | "Late Antiquity"
     | "Medieval"
     | "Early Modern"
@@ -17,7 +18,9 @@ function person(
   school: string,
   summary: string,
   reading: string,
-  era: string = ["Greek", "Hebrew"].includes(tradition) ? "Ancient" : tradition,
+  era: string = ["Greek", "Hebrew", "Roman"].includes(tradition)
+    ? "Ancient"
+    : tradition,
   aliases = "",
 ) {
   return {
@@ -44,13 +47,15 @@ export const people = [
   ...later.map(([id, name, date, school, summary, reading, aliases = ""]) =>
     person(
       id,
-      id <= 26 || id === 85
-        ? "Late Antiquity"
-        : id <= 31 || id === 93 || id === 98 || id === 99
-          ? "Medieval"
-          : id <= 40 || id === 94 || id === 95 || id === 100
-            ? "Early Modern"
-            : "Modern",
+      id >= 102 && id <= 106
+        ? "Roman"
+        : id <= 26 || id === 85
+          ? "Late Antiquity"
+          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108
+            ? "Medieval"
+            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113)
+              ? "Early Modern"
+              : "Modern",
       name,
       date,
       school,
@@ -1018,6 +1023,150 @@ chapters.push(
   ),
 );
 
+chapters.push(
+  strands(
+    "Philosophy in Rome",
+    [
+      22,
+      [
+        104,
+        "Seneca brings Stoic ethics into Roman public life through letters and essays on anger, grief and the shortness of life.",
+      ],
+      [
+        105,
+        "Epictetus sharpens Stoic discipline around the boundary between what is within our control and what lies outside it.",
+      ],
+      [
+        106,
+        "In his Meditations, Marcus Aurelius repeatedly quotes Epictetus to steady his judgment amid imperial duties.",
+      ],
+    ],
+    [
+      24,
+      [
+        103,
+        "In On the Nature of Things, Lucretius puts Epicurean atomism and ethics into Latin verse to dispel fear of death and the gods.",
+      ],
+      [
+        102,
+        "Cicero knew Lucretius’s poem and weighed Epicureanism against Stoic and Academic arguments across his Latin dialogues.",
+      ],
+    ],
+  ),
+  strands(
+    "Medieval & Renaissance",
+    [
+      93,
+      [
+        107,
+        "Abelard extends Anselm’s confidence in dialectic, using logical analysis in Sic et Non and centering ethics on intention.",
+      ],
+      [
+        108,
+        "Compare Abelard’s method of reconciling conflicting authorities in Sic et Non with Averroes’s Decisive Treatise on harmonizing scripture and demonstrative philosophy.",
+        true,
+      ],
+    ],
+    [
+      100,
+      [
+        110,
+        "Luther and Erasmus clashed directly in 1524–1525 over whether the human will is free or bound in matters of salvation.",
+      ],
+      [
+        111,
+        "Building on Luther’s break with Rome, Calvin systematized Reformed theology and civic vocation in the Institutes of the Christian Religion.",
+      ],
+    ],
+    [
+      109,
+      [
+        112,
+        "In his Essays, Montaigne engages Machiavelli’s political realism while questioning whether cunning can guarantee stability.",
+      ],
+      [
+        113,
+        "Bacon adopted Montaigne’s essay form while answering skeptical doubt with an organized program of scientific experiment.",
+      ],
+    ],
+  ),
+  strands(
+    "Phenomenology & Existentialism",
+    [
+      114,
+      [
+        115,
+        "Heidegger served as Husserl’s assistant and transformed phenomenology from a study of consciousness into an inquiry into Being and human existence.",
+      ],
+      [
+        118,
+        "Gadamer studied under Heidegger and developed philosophical hermeneutics around historical tradition and dialogue in Truth and Method.",
+      ],
+    ],
+    [
+      46,
+      [
+        116,
+        "Sartre drew on Kierkegaard’s analysis of anxiety and choice to develop secular existentialism and the idea of radical freedom.",
+      ],
+      [
+        117,
+        "Close allies in postwar Paris, Sartre and Camus broke publicly over revolutionary violence and the ethics of revolt.",
+      ],
+    ],
+  ),
+  strands(
+    "Pragmatism & Will",
+    [
+      40,
+      [
+        119,
+        "Schopenhauer radicalized Kant’s distinction between appearance and thing-in-itself, identifying the underlying reality as blind striving Will.",
+      ],
+      [
+        48,
+        "Young Nietzsche hailed Schopenhauer as his educator before rejecting pessimism in favor of affirming life.",
+      ],
+    ],
+    [
+      120,
+      [
+        121,
+        "James popularized Peirce’s pragmatic maxim, applying it to psychology, religious belief and lived human choices.",
+      ],
+      [
+        122,
+        "Dewey extended James’s pragmatism into education, scientific inquiry and democratic public life.",
+      ],
+    ],
+  ),
+  strands(
+    "Science & Virtue",
+    [
+      38,
+      [
+        123,
+        "Accepting Hume’s critique of induction, Popper argued that science advances through bold conjectures and falsification rather than inductive proof.",
+      ],
+      [
+        124,
+        "Kuhn challenged Popper’s picture of continuous falsification by showing how normal science operates inside shared paradigms until crises trigger revolutions.",
+      ],
+    ],
+    [
+      56,
+      [
+        126,
+        "Oxford colleagues, Foot and Anscombe helped revive virtue ethics and sharpen debates over intention and double effect.",
+      ],
+      [
+        125,
+        "MacIntyre builds on Anscombe and Foot’s critique of modern moral theory in After Virtue, grounding ethics in shared practices and narrative traditions.",
+      ],
+    ],
+  ),
+);
+
 // Connections between strands use explicit control points and phone routes.
 function branch(
   chapter: number,
@@ -1368,6 +1517,61 @@ export const bridges: [number, number, string, boolean?][] = [
     46,
     101,
     "Barth’s Epistle to the Romans draws on Kierkegaard’s infinite qualitative distinction between eternity and time to resist equating God with human culture.",
+  ],
+  [
+    102,
+    26,
+    "In the Confessions, Augustine credits Cicero’s Hortensius with kindling his lifelong passion for wisdom.",
+  ],
+  [
+    28,
+    108,
+    "Averroes wrote The Incoherence of the Incoherence directly answering Al-Ghazali’s critique of the philosophers.",
+  ],
+  [
+    108,
+    30,
+    "Aquinas engaged Averroes’s commentaries on Aristotle throughout the Summa Theologiae, adopting his insights while disputing the unity of the intellect.",
+  ],
+  [
+    112,
+    33,
+    "Montaigne’s revival of Pyrrhonian skepticism in the Essays helped provoke Descartes’s search for an unshakable foundation in the Meditations.",
+  ],
+  [
+    112,
+    94,
+    "Pascal wrestled closely with Montaigne’s skepticism throughout the Pensées, admiring his honesty about human weakness while rejecting his detachment.",
+  ],
+  [
+    113,
+    35,
+    "Locke’s empiricism drew on Bacon’s call for careful observation and experiment as the path to reliable knowledge.",
+  ],
+  [
+    115,
+    54,
+    "Arendt studied with Heidegger at Marburg and remained in lifelong philosophical dialogue with his account of worldliness and thought.",
+  ],
+  [
+    116,
+    53,
+    "Lifelong intellectual partners, Sartre and Beauvoir developed French existentialism together while Beauvoir pressed the role of concrete social situation.",
+  ],
+  [
+    96,
+    118,
+    "In Truth and Method, Gadamer engaged and revised Schleiermacher’s hermeneutics, shifting focus from psychological reconstruction to historical dialogue.",
+  ],
+  [
+    121,
+    52,
+    "Du Bois studied with William James at Harvard and credited James’s pragmatism with shaping his approach to experience and social inquiry.",
+  ],
+  [
+    7,
+    125,
+    "MacIntyre’s After Virtue revives Aristotle’s account of virtue, teleology and character against modern emotivism.",
   ],
 ];
 export const links: Chapter["links"] = [

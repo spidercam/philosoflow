@@ -214,6 +214,11 @@ footer {
   --line: #ce8966;
   --tint: #f7d8ba;
 }
+.Roman {
+  --tone: #8b3e3e;
+  --line: #b46c6a;
+  --tint: #f1d9d7;
+}
 b {
   width: 12px;
   height: 12px;

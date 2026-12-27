@@ -48,6 +48,7 @@ const periods = [
   "Korean",
   "Greek",
   "Hebrew",
+  "Roman",
   "Late Antiquity",
   "Medieval",
   "Early Modern",
