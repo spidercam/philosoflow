@@ -334,4 +334,14 @@ export const later: [number, string, string, string, string, string, string?][] 
     "https://en.wikipedia.org/wiki/R._C._Sproul",
     "Robert Charles Sproul R.C. Sproul RC Sproul Ligonier Holiness of God Reformed",
   ],
+  [
+    91, "Frederick Douglass", "c. 1818–1895", "Abolitionism",
+    "Why would an enslaver fear a reading lesson? Douglass describes how the order to stop teaching him exposed the dependence of slavery on enforced ignorance. Learning to read gave him new words for his situation and made its injustice harder to bear.",
+    "https://www.gutenberg.org/files/23/23-h/23-h.htm", "Frederick Bailey abolition literacy Africana philosophy",
+  ],
+  [
+    92, "Anna Julia Cooper", "1858–1964", "Black feminist thought",
+    "Who gets to speak for a whole community? Cooper argues that accounts of racial progress leave out crucial evidence when Black women cannot speak for themselves. Access to higher education shapes whose judgment counts in public life.",
+    "https://www.gutenberg.org/files/61741/61741-h/61741-h.htm", "Anna J Cooper A Voice from the South Africana philosophy",
+  ],
 ];

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "pnpm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview",
-    "check": "node --experimental-strip-types scripts/check-data.mjs"
+    "check": "node --experimental-strip-types scripts/check-data.mjs",
+    "check:readings": "node --experimental-strip-types scripts/check-readings.mjs"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
     "playwright": "1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

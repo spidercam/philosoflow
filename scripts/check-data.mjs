@@ -1,6 +1,8 @@
 import { asia } from "../src/asia.ts";
 import { flows } from "../src/flows.ts";
+import { journeys } from "../src/journeys.ts";
 import { later } from "../src/later.ts";
+import { reading, excerpts, names, glossary } from "../src/reading.ts";
 import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
@@ -178,4 +180,64 @@ console.log(
     " map slugs, " +
     flowSlugs.size +
     " flow slugs verified",
+);
+
+for (const p of people) {
+  const entry = reading[p.id];
+  assert(
+    entry && entry[0].trim() && entry[1].trim(),
+    "Missing or incomplete reading guide for " + p.name,
+  );
+}
+for (const key of Object.keys(reading)) {
+  assert(ids.has(+key), "Orphan reading entry " + key);
+}
+for (const [key, [quote, cite, url]] of Object.entries(excerpts)) {
+  assert(ids.has(+key), "Orphan excerpt entry " + key);
+  assert(
+    quote.trim() && cite.trim() && new URL(url).protocol === "https:",
+    "Invalid excerpt for " + key,
+  );
+}
+for (const [key, alt] of Object.entries(names)) {
+  assert(ids.has(+key) && alt.trim(), "Invalid alternate name for " + key);
+}
+for (const [term, body, id] of glossary) {
+  assert(
+    term.trim() && body.trim() && ids.has(id),
+    "Invalid glossary entry " + term,
+  );
+}
+for (const j of journeys) {
+  assert(
+    j.question.trim() && j.start.trim() && j.end.trim() && j.steps.length >= 2,
+    "Incomplete journey " + j.question,
+  );
+  for (const [id, prompt] of j.steps) {
+    assert(
+      ids.has(id) && prompt.trim(),
+      "Invalid journey step " + id + " in " + j.question,
+    );
+  }
+}
+for (const m of [fullTimeline, ...chapters]) {
+  const pts = Object.entries(m.positions);
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const [idA, [x1, y1]] = pts[i];
+      const [idB, [x2, y2]] = pts[j];
+      assert(
+        Math.hypot(x1 - x2, y1 - y2) >= 150,
+        `${m.title} portrait collision between ${idA} and ${idB}`,
+      );
+    }
+  }
+}
+console.log(
+  journeys.length +
+    " journeys, " +
+    Object.keys(reading).length +
+    " reading guides, " +
+    glossary.length +
+    " glossary terms verified",
 );

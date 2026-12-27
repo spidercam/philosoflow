@@ -483,6 +483,12 @@ export const flows: Flow[] = [
         "Marx asks what formal freedom means when one group owns the means of production and another must sell its labor.",
       ],
       [
+        91, "Literacy and freedom", "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
+      ],
+      [
+        92, "Who can speak?", "Cooper asks what a society can know about justice if Black women are denied the education and authority to speak for themselves.",
+      ],
+      [
         52,
         "The color line",
         "Du Bois examines how racial exclusion shapes political participation, education and the distribution of economic power.",

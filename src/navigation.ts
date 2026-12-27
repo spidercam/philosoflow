@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { people, chapters, byId, type Chapter, type Person } from "./data";
 import { fullTimeline, type FullTimelineMap } from "./timeline-map";
 
+import { neighborhood } from "./map-layout";
 import { flows } from "./flows";
 import {
   SITE_URL,
@@ -82,20 +83,37 @@ function updateHead(title: string, description: string, canonicalPath: string) {
   if (canonical) canonical.href = SITE_URL + canonicalPath;
 }
 
-export function useNavigation() {
-  const [zoom, setZoom] = useState(1);
-  const [offset, setOffset] = useState([0, 0]);
-  const initialRoute = useMemo(
-    () => parseLocation(location.pathname, location.hash),
-    [],
-  );
+function view(route:ParsedRoute){
+ const query=new URLSearchParams(location.search);
+ const index=query.get("view")==="index";
+ const number=(key:string,limit:number)=>Math.min(limit,Math.max(-limit,Number(query.get(key))||0));
+ const id=(key:string)=>query.has(key)&&byId(Number(query.get(key)))?.id;
+ const center=id("focus");
+ const root=route.kind==="home"&&!index&&typeof center==="number"?center:undefined;
+ const chapter="chapterIndex" in route?route.chapterIndex:0;
+ const filter=query.get("period")||"All";
+ const map=allMaps[chapter];
+ const valid=people.some(p=>(index||p.id in map.positions)&&(p.era===filter||p.tradition===filter));
+ const kind=query.get("links")||"All";
+ const target=id("at");
+ return {index,root,schools:query.has("schools"),kind:["Shared","Influence","Critique"].includes(kind)?kind:"All",
+ trad:valid&&root===undefined?filter:"All",zoom:Math.max(.5,number("zoom",2)||1),
+ offset:[number("x",20000),number("y",2000)],target:typeof target==="number"&&target in map.positions?target:undefined};
+}
 
+export function useNavigation() {
+  const initialRoute = useMemo(()=>parseLocation(location.pathname,location.hash),[]);
+  const initial=useMemo(()=>view(initialRoute),[initialRoute]);
+  const [zoom,setZoom]=useState(initial.zoom);
+  const [offset,setOffset]=useState(initial.offset);
+  const [root,setRoot]=useState(initial.root);
+  const [schools,setSchools]=useState(initial.schools);
   const [timeline, setTimeline] = useState(initialRoute.kind === "flow");
   const [category, setCategory] = useState(
     initialRoute.kind === "flow" ? initialRoute.flowIndex : 0,
   );
   const [focus, setFocus] = useState<number>();
-  const [index, setIndex] = useState(false);
+  const [index, setIndex] = useState(initial.index);
   const [panel, setPanel] = useState(
     initialRoute.kind === "thinker" ? "Thinker" : "",
   );
@@ -103,19 +121,19 @@ export function useNavigation() {
     initialRoute.kind === "thinker" ? [initialRoute.person] : [],
   );
   const selected = history.at(-1);
-  const [trad, setTrad] = useState("All");
-  const [kind, setKind] = useState("All");
+  const [trad, setTrad] = useState(initial.trad);
+  const [kind, setKind] = useState(initial.kind);
   const [chapter, setChapter] = useState(
     initialRoute.kind === "map" || initialRoute.kind === "thinker"
       ? initialRoute.chapterIndex
       : DEFAULT_MAP_INDEX,
   );
   const [isHome, setIsHome] = useState(initialRoute.kind === "home");
-  const current = allMaps[chapter];
+  const current = useMemo(()=>root===undefined?allMaps[chapter]:neighborhood(root),[chapter,root]);
   const isGreekHebrewMap =
     current.title === "Foundations" || current.title === "The Good Life";
   const [target, setTarget] = useState<number | undefined>(
-    initialRoute.kind === "thinker" ? initialRoute.person.id : undefined,
+    initialRoute.kind === "thinker" ? initialRoute.person.id : initial.target,
   );
 
   const skipNextPush = useRef(true);
@@ -149,21 +167,18 @@ export function useNavigation() {
       setIndex(false);
       setIsHome(false);
       setChapter(route.chapterIndex);
-      setTarget(route.person.id);
+      setRoot(undefined);setTrad("All");setKind("All");setZoom(1);setOffset([0,0]);setTarget(route.person.id);
       setHistory([route.person]);
       setPanel("Thinker");
     } else {
       setTimeline(false);
       setPanel("");
       setHistory([]);
-      setIndex(false);
+      const v=view(route);
+      setIndex(v.index);setRoot(v.root);setSchools(v.schools);
       setChapter(route.chapterIndex);
       setIsHome(route.kind === "home");
-      setTrad("All");
-      setKind("All");
-      setTarget(undefined);
-      setOffset([0, 0]);
-      setZoom(1);
+      setTrad(v.trad);setKind(v.kind);setTarget(v.target);setOffset(v.offset);setZoom(v.zoom);
     }
   }
 
@@ -189,13 +204,38 @@ export function useNavigation() {
           ? "/"
           : mapPath(current.title);
 
-  useEffect(() => {
-    if (skipNextPush.current) {
-      skipNextPush.current = false;
-    } else if (location.pathname !== currentPath) {
-      window.history.pushState(null, "", currentPath);
+  const showingMap=!timeline&&!(panel==="Thinker"&&selected);
+  const params=new URLSearchParams();
+  if(showingMap){
+    if(index)params.set("view","index");
+    if(trad!=="All")params.set("period",trad);
+    if(!index){
+      if(root!==undefined)params.set("focus",String(root));
+      if(kind!=="All")params.set("links",kind);
+      if(schools)params.set("schools","1");
+      if(target!==undefined)params.set("at",String(target));
+      if(zoom!==1)params.set("zoom",String(zoom));
+      if(Math.round(offset[0]))params.set("x",String(Math.round(offset[0])));
+      if(Math.round(offset[1]))params.set("y",String(Math.round(offset[1])));
     }
+  }
+  const url=currentPath+(params.size?"?"+params:"");
+  const pageKey=currentPath+(showingMap?(index?"index":root??""):"");
+  const previous=useRef(pageKey);
+  useEffect(()=>{
+    const push=previous.current!==pageKey;
+    previous.current=pageKey;
+    if(skipNextPush.current){skipNextPush.current=false;return}
+    if(push){window.history.pushState(null,"",url);return}
+    // Coalesce wheel/drag events to stay below browser history rate limits.
+    const update=()=>{if(location.pathname===currentPath&&location.pathname+location.search!==url)
+      window.history.replaceState(window.history.state,"",url)};
+    if(!offset.some(Boolean)){update();return}
+    const timer=setTimeout(update,150);
+    return ()=>clearTimeout(timer);
+  },[url,pageKey]);
 
+  useEffect(()=>{
     if (panel === "Thinker" && selected) {
       updateHead(
         `${selected.name} (${selected.date}) — ${selected.school} | ${SITE_NAME}`,
@@ -226,6 +266,7 @@ export function useNavigation() {
   }, [currentPath, panel, selected, timeline, category, isHome, index, current]);
 
   return {
+    root,setRoot,schools,setSchools,
     timeline,
     setTimeline,
     category,

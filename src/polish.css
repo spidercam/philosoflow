@@ -1,0 +1,90 @@
+:root {--surface:#fffbf3;--muted:#695f50;--wash:#f2eada}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+h1[tabindex="-1"]:focus{outline:none}
+nav{gap:clamp(12px,1.5vw,28px);position:static;transform:none}
+header{gap:10px}
+@media(min-width:901px) and (max-width:1120px){nav{gap:10px}nav svg.lucide{display:none}.search{width:175px}}
+@media(max-width:900px){header{gap:0}nav{justify-content:space-evenly;gap:0}}
+@media(max-width:580px){nav svg.lucide{display:none}nav{font-size:.94rem;justify-content:space-between}nav a,nav button{padding-inline:2px}}
+@media(max-width:375px){nav{font-size:.85rem}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1020px){nav svg.lucide,.brand img{display:none}nav{font-size:.87rem;gap:2px}.brand{font-size:1.25rem}.search{width:36px}.search span,.search kbd{display:none}}
+.map:not(.vertical){overflow:clip}
+.world .node{width:196px;text-align:center;line-height:1.1;white-space:normal;pointer-events:none}
+.node>*{pointer-events:auto}
+.node strong,.node small{text-wrap:balance;background:color-mix(in srgb,var(--paper) 87%,transparent);border-radius:5px;padding:0 3px}
+.node small{margin-top:3px}
+.node:focus-visible{z-index:3}
+.node:focus-visible .portrait,.node:hover .portrait{box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--tone)}
+.overview .node small{display:none}
+.detail .node strong{font-size:1.15rem}
+.edge{cursor:pointer}
+.edge:hover path:first-of-type{stroke:var(--rust);stroke-width:3;opacity:1}
+.edge[data-relation="Critique"] path:first-of-type{stroke:var(--rust)}
+.timeline-scrubber{height:24px;border-radius:5px}
+.mini{height:100%;width:100%;pointer-events:none;fill:var(--muted);opacity:.7}
+.timeline-thumb{border-radius:5px;background:color-mix(in srgb,var(--rust) 17%,transparent);border:2px solid var(--rust);opacity:1}
+.map.full-timeline:not(.vertical){margin-bottom:90px;overflow:visible;clip-path:inset(0 0 -90px)}
+.timeline-bar{bottom:-82px}
+.timeline-eras button{min-height:26px}
+@media(max-height:650px){.map.full-timeline:not(.vertical){margin-bottom:56px;clip-path:inset(0 0 -56px)}.timeline-bar{bottom:-53px;padding-block:2px;gap:0}.timeline-scrubber{height:16px}}
+dialog{padding:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+dialog .close{background:var(--paper);border-radius:50%;z-index:2}
+dialog h1{padding-right:28px}
+dialog.library{width:min(760px,96%);max-height:91dvh}
+dialog.library:not(:has(.duo)){width:min(580px,96%)}
+.actions,.shelf,.author,.guide summary,.theme,.path{display:flex;align-items:center;gap:10px}
+.actions,.shelf,.path{justify-content:space-between}
+.actions{flex-wrap:wrap;border-block:1px solid var(--border);gap:5px}
+.actions button,.theme,.guide button,.duo button,.definition button,.shelf button{min-height:44px;font-size:.94rem;color:var(--rust)}
+.actions button[aria-pressed=true] svg{fill:var(--wash)}
+.guide summary{cursor:pointer;font-weight:600;min-height:40px}
+.guide summary:after{content:"+";margin-left:auto;font-size:1.35rem}
+.guide[open] summary:after{content:"−"}
+.guide{padding:5px 16px;border-radius:8px;background:var(--wash)}
+.guide h2,.duo,.definition,.lesson small,.path small,.guide p,.duo p{margin-block:8px}
+.guide h2{margin-top:16px}
+blockquote{font:1.35rem/1.32 var(--serif);border-left:2px solid var(--rust);margin-block:18px;padding-left:14px}
+blockquote a{display:block;margin-top:8px;font: .85rem/1.4 "Source Sans 3 Variable",sans-serif}
+.shelf{border-bottom:1px solid var(--border);gap:4px}
+.shelf button{color:var(--muted);border-bottom:2px solid transparent}
+.shelf [aria-pressed=true]{border-color:currentColor;color:var(--rust);font-weight:650}
+.path small,.lesson small{display:block}
+.path strong{font-size:1.27rem}
+.path small{margin:4px 0 0}
+.path:hover svg{transform:translateX(3px)}
+.theme{border-top:1px solid var(--border);width:100%;padding-top:12px}
+.definition{padding-block:8px;border-bottom:1px solid var(--border)}
+.lesson{padding:0}.lesson h2{font-size:1.7rem}
+.lesson progress{display:block;accent-color:var(--rust);width:100%;height:7px}
+.lesson .actions{border:0}
+.lesson p{font-size:1.1rem}
+.author .portrait{width:70px;height:70px}
+.inset{padding:16px;background:var(--wash);border-radius:8px}
+.inset p{margin-top:6px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,32px);overflow-wrap:anywhere}
+.duo>div{min-width:0}
+.duo select{font:inherit;background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:6px;width:100%;min-height:44px;margin-block:10px}
+.duo .portrait{margin:10px auto}
+.duo strong{display:block;margin-top:6px}
+.duo p{line-height:1.5}
+.library h2{color:var(--rust);font-size:1.4rem}
+.journey-entry{margin-top:14px}
+@media(max-width:520px){dialog .flow{padding:20px 16px}.library .lesson{padding:0}.actions button,.shelf button{font-size:.86rem;gap:4px}.actions svg.lucide{width:16px}.duo{font-size:.94rem}.duo strong{font-size:1.08rem}.library h2{font-size:1.25rem}.duo .portrait{width:76px;height:76px}.actions{justify-content:space-around}}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open],.lesson{animation:arrive .18s ease-out}
+ .path svg,.node .portrait{transition:transform .2s,box-shadow .2s}
+ @keyframes arrive{from{opacity:.35;transform:translateY(5px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+:root[data-theme=evening]{color-scheme:dark;--paper:#222422;--ink:#f3e8d4;--border:#58574e;--rust:#f1af83;--surface:#2b2d2a;--wash:#353630;--muted:#c5bdad}
+[data-theme=evening] :is(header,footer,main,aside,.timeline,.stream,.timeline-bar,.box,.legend,.locate a,.result-icon,.map-option-featured,.map-options,.tools,.tools:has(.chapters),input,.subjects a,.eras button,.stream .responses button){background:var(--surface);color:var(--ink)}
+[data-theme=evening] main{background:var(--paper)}
+[data-theme=evening] main:before{mix-blend-mode:screen;opacity:.06}
+[data-theme=evening] :is(small,.meta,.connection-note,.timeline-eras button,.option-label small,.search,.stream .passage,.stream .who,.stream .who small,.intro p,.subjects small,.connection-meta){color:var(--muted)}
+[data-theme=evening] :is(.listing a.active,.timeline-scrubber,.subjects [aria-current=page],.map-options .option:hover,.connection:hover,.stream li a.step-link:hover){background:var(--wash)}
+[data-theme=evening] :is(.apply,.switch[aria-pressed=true]){color:var(--paper)!important}
+[data-theme=evening] :is(.timeline-ruler text){fill:var(--muted)}
+[data-theme=evening] .brand img{filter:brightness(2)}
+[data-theme=evening] :is(.timeline-eras .active,.stream .intro span,.connection-rel,.subjects [aria-current=page],button:hover){color:var(--rust)}
+[data-theme=evening] .portrait{border-color:var(--line)}
+[data-theme=evening] :is(article,dialog){--scroll-track:var(--paper);--scroll-thumb:var(--border)}

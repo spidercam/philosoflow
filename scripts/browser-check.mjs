@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { resolve, sep } from "node:path";
 
-const browser = await chromium.launch();
+for(const engine of (process.env.ALL_BROWSERS?[chromium,firefox,webkit]:[chromium])){
+console.log("Testing",engine.name());
+const browser = await engine.launch();
 try {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -34,7 +36,95 @@ try {
   await page.locator("dialog[open]").waitFor();
   await page.goto("https://site.test/#justice");
   await page.waitForURL("**/flows/justice/");
+  const button=(name)=>page.getByRole("button",{name,exact:true});
+  const heading=(name)=>page.locator("dialog").getByRole("heading",{name,exact:true}).first().waitFor();
+  const panel=page.locator("dialog[open]");
+  const audit=async()=>{
+    if(engine!==chromium)return;
+    await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))));
+    if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:"node_modules/axe-core/axe.min.js"});
+    const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
+    assert.deepEqual(violations,[]);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("https://site.test/");
+  await button("Filters").click();
+  await button("Korean").click();
+  await button("Show 4 thinkers").click();
+  await page.waitForURL("**/?period=Korean");
+  const nodes=page.locator(".node");
+  const ys=await nodes.evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().y));
+  assert.equal(ys.length,4);
+  assert(Math.max(...ys)-Math.min(...ys)<400);
+  await nodes.first().locator("strong").click();
+  await page.waitForURL("**/thinkers/**");
+  await page.goBack();
+  await panel.waitFor({state:"hidden"});
+  assert.equal(await nodes.count(),4);
+  await page.reload();
+  await nodes.nth(3).waitFor();
+  assert.equal(await nodes.count(),4);
+  await button("Index").click();
+  await page.waitForURL("**/?view=index");
+  await page.reload();
+  await page.getByText("Thinker index",{exact:true}).waitFor();
+  await page.goto("https://site.test/thinkers/plato/");
+  await heading("Plato");
+  await button("Save").click();
+  await panel.locator("summary").click();
+  await panel.locator("blockquote").waitFor();
+  await audit();
+  await button("Compare").click();
+  await page.getByLabel("Second thinker").selectOption("7");
+  await heading("What stays the same when everything changes?");
+  await audit();
+  await button("Journeys").click();
+  await panel.locator(".path").first().click();
+  await button("Save journey").click();
+  await button("Next perspective").click();
+  await panel.getByText("Perspective 2 of 3").waitFor();
+  await button("Switch to evening theme").click();
+  await page.reload();
+  await button("Library").click();
+  await button("Notebook").click();
+  await panel.getByText("Plato",{exact:true}).first().waitFor();
+  await panel.getByText(/Resume at 2/).first().click();
+  await panel.getByText("Perspective 2 of 3").waitFor();
+  await audit();
+  await button("Close").click();
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto("https://site.test/thinkers/plato/");
+  await button("Focus map").click();
+  await page.waitForURL("**/?focus=6");
+  assert.equal(await nodes.count(),9);
+  await button("Browse connections").click();
+  await panel.locator(".path").first().click();
+  await heading("Connection");
+  await button("Compare thinkers").click();
+  await heading("Historical connection");
+  await button("Close").click();
+  await page.goto("https://site.test/");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await button("Modern").click();
+  await page.waitForURL(/x=-/);
+  assert.equal(await page.locator(".world").evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
+  await button("Zoom in").click();
+  await page.waitForURL(/zoom=1.25/);
+  await page.reload();
+  await page.locator(".world.detail").waitFor();
+  await audit();
+  await page.goto("https://site.test/flows/justice/");
+  await button("Guided journeys").waitFor();
+  await audit();
+  await page.goto("https://site.test/");
+  await nodes.first().focus();
+  for(let i=0;i<20;i++){
+    await page.keyboard.press("Tab");
+    const x=await page.evaluate(()=>{const box=document.activeElement.getBoundingClientRect();return box.x+box.width/2});
+    assert(x>=0&&x<=1280,"Focus left viewport at "+i);
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
+}
 }

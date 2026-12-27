@@ -307,7 +307,8 @@ export const people = [
     "Philo Judaeus",
   ),
 ];
-export const byId = (id: number) => people.find((p) => p.id === id)!;
+const personIndex = new Map(people.map(p => [p.id, p]));
+export const byId = (id: number) => personIndex.get(id)!;
 export type Person = ReturnType<typeof person>;
 // Controls give each curve a clear path around intervening labels.
 export type Chapter = {
@@ -915,6 +916,17 @@ chapters.push(
     ],
   ),
 );
+
+chapters.push({
+  title: "Freedom & Education",
+  positions: {42:[160,310], 92:[520,310], 91:[880,310], 52:[1240,310]},
+  rows: [[42,92],[52,91]], routes: {},
+  links: [
+    [42,92,"C280 310 400 310","Wollstonecraft’s Vindication and Cooper’s essay on higher education ask how women can exercise judgment when education is denied them. Cooper puts racial exclusion at the center of the question.",true],
+    [92,91,"C640 310 760 310","Compare Cooper’s case for higher education in A Voice from the South with the forbidden reading lesson in chapter VI of Douglass’s Narrative. Who benefits when learning is restricted?",true],
+    [91,52,"C1000 310 1120 310","In chapter III of The Souls of Black Folk, Du Bois places Douglass in a tradition of political protest and examines the costs of giving up demands for civil rights."],
+  ],
+});
 
 // Connections between strands use explicit control points and phone routes.
 function branch(
