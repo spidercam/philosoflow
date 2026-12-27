@@ -830,4 +830,154 @@ export const later: [number, string, string, string, string, string, string?][] 
     "Can a single generation tear down inherited institutions and design a stable society from abstract principles alone? Burke argues that custom, precedent and gradual reform preserve hard-won liberties that radical blueprints destroy.",
     "burke", "Reflections on the Revolution in France sublime",
   ],
+  [
+    179, "G. E. Moore", "1873–1958", "Common sense",
+    "Can you prove that there is a world outside your mind? Moore held up one hand and then the other. He took his knowledge of these ordinary objects to be firmer than the premises of a skeptical argument.",
+    "moore", "George Edward Moore external world",
+  ],
+  [
+    180, "J. L. Austin", "1911–1960", "Speech acts",
+    "What happens when you say “I promise”? Austin points out that uttering the words can put you under an obligation. Whether the act succeeds depends on who speaks and under what circumstances.",
+    "austin-jl", "John Langshaw Austin performative felicity",
+  ],
+  [
+    181, "Paul Grice", "1913–1988", "Pragmatics",
+    "Asked how a student writes philosophy, a referee praises the student’s handwriting. Grice explains how a reader can infer criticism by assuming the referee has a reason to offer such faint praise.",
+    "grice", "Herbert Paul Grice H P Grice implicature",
+  ],
+  [
+    182, "P. F. Strawson", "1919–2006", "Ordinary language",
+    "Is a claim about the present king of France false? Strawson argues that in ordinary conversation the speaker takes for granted that there is such a king. When that assumption fails, the question of truth may never arise.",
+    "strawson", "Peter Frederick Strawson presupposition",
+  ],
+  [
+    183, "Donald Davidson", "1917–2003", "Radical interpretation",
+    "How could you translate a language without a dictionary? Davidson starts with the sentences people accept in circumstances you can both observe. You have to work out what they believe and what their words mean together.",
+    "davidson", "Donald Herbert Davidson charity truth conditions",
+  ],
+  [
+    184, "Saul Kripke", "1940–2022", "Modal logic",
+    "Could Aristotle have given up philosophy as a boy? Kripke argues that we can use the name to discuss that very person even in circumstances where the descriptions we associate with him no longer fit.",
+    "rigid-designators", "Saul Aaron Kripke rigid designation necessity",
+  ],
+  [
+    185, "Henri Bergson", "1859–1941", "Duration",
+    "How much of a melody would you hear if each note vanished completely before the next began? Bergson calls the way moments blend into one another in experience duration. Dividing it into equal units changes what we describe.",
+    "bergson", "Henri Louis Bergson durée intuition",
+  ],
+  [
+    186, "Alfred North Whitehead", "1861–1947", "Process philosophy",
+    "What if events are more basic than objects? Whitehead describes a world of momentary occasions, each drawing on its predecessors. A lasting thing is a pattern maintained across many such occasions.",
+    "whitehead", "A N Whitehead actual occasions prehension",
+  ],
+  [
+    187, "J. M. E. McTaggart", "1866–1925", "Idealism",
+    "A coronation was once future, then present, then past. McTaggart argues that change needs all three descriptions yet they exclude one another. Trying to specify when each applies seems to start the puzzle over again.",
+    "mctaggart", "John McTaggart Ellis McTaggart A series B series",
+  ],
+  [
+    188, "C. D. Broad", "1887–1971", "Philosophy of time",
+    "Does yesterday still exist? In one account Broad explored, the past and present are real and the future has yet to come into being. Each new event adds to the history of the universe.",
+    "broad", "Charlie Dunbar Broad growing block",
+  ],
+  [
+    189, "Gilbert Ryle", "1900–1976", "Philosophy of mind",
+    "A visitor sees the colleges and libraries and asks where the university is. Ryle uses this mistake to explain why looking for a second, hidden thing alongside the body can lead us astray about the mind.",
+    "ryle", "Gilbert Ryle category mistake ghost in the machine",
+  ],
+  [
+    190, "David Lewis", "1941–2001", "Modal realism",
+    "Could a donkey talk? Lewis takes such possibilities literally. Other worlds are as concrete as ours, and some contain talking donkeys. Calling this world actual tells you which world the speaker inhabits.",
+    "david-lewis", "David Kellogg Lewis possible worlds counterparts",
+  ],
+  [
+    191, "Henry Sidgwick", "1838–1900", "Utilitarianism",
+    "What if the act that produces the most happiness costs you a great deal? Sidgwick found rational support for both impartial benevolence and prudent self-interest. He struggled to show why reason must always reconcile them.",
+    "sidgwick", "Henry Sidgwick dualism of practical reason",
+  ],
+  [
+    192, "R. M. Hare", "1919–2002", "Universal prescriptivism",
+    "Can you demand that someone repay you while excusing yourself in exactly the same situation? Hare argues that a moral judgment commits you to a prescription you can accept whichever part you play.",
+    "hare", "Richard Mervyn Hare universalizability",
+  ],
+  [
+    193, "Iris Murdoch", "1919–1999", "Moral attention",
+    "A woman finds her daughter-in-law vulgar. Over time she comes to see spontaneity where she once saw bad manners. Murdoch asks how much moral work can happen in a change of vision that nobody else observes.",
+    "murdoch", "Jean Iris Murdoch unselfing M and D",
+  ],
+  [
+    194, "Bernard Williams", "1929–2003", "Integrity",
+    "Should a chemist opposed to chemical warfare take a weapons job to keep it from a more enthusiastic candidate? Williams asks what happens to integrity when a person’s deepest commitments count only as factors in a calculation.",
+    "williams-bernard", "Bernard Arthur Owen Williams George Jim",
+  ],
+  [
+    195, "Derek Parfit", "1942–2017", "Personal identity",
+    "Imagine that two people wake up with your memories, plans and character. They cannot both be identical to you. Parfit asks whether the psychological connections you care about could survive even when identity fails.",
+    "identity-ethics", "Derek Antony Parfit fission teletransportation",
+  ],
+  [
+    196, "Peter Singer", "b. 1946", "Applied ethics",
+    "You can rescue a child from a shallow pond at the cost of muddy clothes. Singer asks why the duty to help should weaken when the person in danger is far away and the cost is equally small.",
+    "moral-animal", "Peter Albert David Singer animal liberation effective altruism",
+  ],
+  [
+    197, "Robert Nozick", "1938–2002", "Entitlement theory",
+    "Fans each pay a little extra to watch a basketball star. The star ends up much richer than everyone else. Nozick asks how a just starting point and freely chosen payments could produce an injustice.",
+    "nozick-political", "Robert Nozick libertarianism Wilt Chamberlain",
+  ],
+  [
+    198, "Amartya Sen", "b. 1933", "Capability approach",
+    "One person fasts and another goes hungry for lack of food. Their nutrition might look alike, yet only one can choose to eat. Sen asks us to measure the real opportunities open to each person.",
+    "capability-approach", "Amartya Kumar Sen capabilities development freedom",
+  ],
+  [
+    199, "Martha Nussbaum", "b. 1947", "Human development",
+    "What should every child have a genuine chance to do? Nussbaum includes play, imagination and friendship among the capabilities a decent society should secure for each person up to a minimum threshold.",
+    "capability-approach", "Martha Craven Nussbaum central capabilities dignity",
+  ],
+  [
+    200, "Iris Marion Young", "1949–2006", "Structural injustice",
+    "How can a city keep pushing poor tenants out when no single landlord controls the market? Young traces injustice through the combined effects of ordinary decisions. People connected to those processes share responsibility for changing them.",
+    "feminist-power", "Iris Marion Young oppression social connection",
+  ],
+  [
+    201, "Nancy Fraser", "b. 1947", "Critical theory",
+    "Would better pay alone give care workers an equal voice? Fraser asks how economic arrangements and judgments of social worth work together to keep people from participating as peers.",
+    "recognition", "Nancy Fraser redistribution recognition parity of participation",
+  ],
+  [
+    202, "Charles W. Mills", "1951–2021", "Critical philosophy of race",
+    "Who counted as a full person when governments proclaimed universal rights? Mills uses the idea of a racial contract to examine how conquest and exclusion shaped the terms of political membership.",
+    "critical-phil-race", "Charles Wade Mills white ignorance racial contract",
+  ],
+  [
+    203, "Walter Benjamin", "1892–1940", "Aesthetics",
+    "What changes when a photograph brings a cathedral into your home? Benjamin calls the singular presence of a work in its own time and place its aura. Reproduction changes who can encounter the work and how.",
+    "benjamin", "Walter Benjamin mechanical reproduction aura",
+  ],
+  [
+    204, "Max Horkheimer", "1895–1973", "Critical theory",
+    "Can social scientists explain a factory without asking whose purposes their research serves? Horkheimer argues that inquiry itself belongs to the society it studies. Critical theory asks how that society might be changed.",
+    "horkheimer", "Max Horkheimer Frankfurt School instrumental reason",
+  ],
+  [
+    205, "Herbert Marcuse", "1898–1979", "Critical theory",
+    "What if the things we most want help keep us working longer than we need to? Marcuse asks how advertising and industrial life cultivate needs that make the existing order feel indispensable.",
+    "marcuse", "Herbert Marcuse Frankfurt School false needs",
+  ],
+  [
+    206, "Jacques Derrida", "1930–2004", "Deconstruction",
+    "How can a signature work when the signer is absent? It needs a recognizable form that can be repeated. Derrida points out that the very feature that makes a signature useful also makes forgery possible.",
+    "derrida", "Jacques Derrida différance iterability",
+  ],
+  [
+    207, "Gilles Deleuze", "1925–1995", "Philosophy of difference",
+    "What does a swimmer learn by entering the water? For Deleuze, learning happens as the swimmer adjusts to the distinctive forces of each wave. Repetition can generate a new capacity through variation.",
+    "deleuze", "Gilles Deleuze becoming multiplicity",
+  ],
+  [
+    208, "Jean-François Lyotard", "1924–1998", "Postmodernism",
+    "What makes a discovery worth pursuing? Lyotard describes a loss of confidence in sweeping stories that justify knowledge by promising universal progress. In their place, institutions increasingly ask how efficiently research performs.",
+    "lyotard", "Jean Francois Lyotard metanarratives performativity",
+  ],
 ];

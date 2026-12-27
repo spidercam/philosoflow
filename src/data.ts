@@ -1390,6 +1390,96 @@ chapters.push(
       [178, "Both appealed to inherited judgment against radical theory. Reid defended common-sense beliefs in perception and agency, while Burke defended gradual institutional wisdom against revolutionary redesign.", true],
     ],
   ),
+  strands(
+    "Meaning and Reference",
+    [
+      50,
+      [182, "In On Referring, Strawson challenges Russell’s analysis of the present king of France. He distinguishes what a sentence means from what a speaker manages to refer to on a particular occasion."],
+      [184, "Strawson asks whether a speaker has successfully picked someone out. Kripke asks how a name can keep picking out the same person when we imagine a different history.", true],
+    ],
+    [
+      51,
+      [180, "Wittgenstein’s language games and Austin’s speech acts both invite us to watch words at work. Austin singles out the conditions under which acts such as naming a ship succeed.", true],
+      [181, "Austin distinguishes what speakers do in speaking from the effects they produce. Grice asks how listeners work out what a speaker leaves unsaid.", true],
+    ],
+    [
+      164,
+      [183, "In Truth and Meaning, Davidson adapts Tarski’s work on formal languages to a new task. Could a finite theory give the truth conditions of every sentence in a natural language?"],
+      [179, "Davidson asks what beliefs an interpreter must credit to a stranger. Moore starts with ordinary certainties he thinks his audience already shares, including the existence of their bodies.", true],
+    ],
+  ),
+  strands(
+    "Time, Mind and Possibility",
+    [
+      121,
+      [185, "James describes a stream of thought and Bergson asks how notes persist in a melody. Both find that slicing experience into separate states loses something about its flow.", true],
+      [186, "Bergson starts from the experience of duration. Whitehead makes becoming fundamental even to events that no human being experiences.", true],
+    ],
+    [
+      43,
+      [187, "In his Studies in the Hegelian Dialectic, McTaggart examines whether the movement between stages of Hegel’s logic can be understood as a process in time."],
+      [188, "Broad studied under McTaggart and devoted two volumes to examining his philosophy. Where McTaggart argues against the reality of time, Broad explores what it would mean for new moments to come into existence."],
+    ],
+    [
+      33,
+      [189, "Ryle opens The Concept of Mind by attacking the picture he associates with Descartes. He argues that treating mind as a hidden companion to the body confuses logical categories."],
+      [190, "Ryle describes intelligence through what someone is disposed to do. Lewis’s work on counterfactuals asks how to evaluate claims about what would happen in circumstances that never arise.", true],
+    ],
+  ),
+  strands(
+    "Moral Choice and Identity",
+    [
+      44,
+      [191, "Sidgwick examines Mill’s attempt to move from each person’s desire for happiness to the general happiness. The Methods of Ethics asks what independent principle could justify that step."],
+      [196, "In The Point of View of the Universe, Singer and Katarzyna de Lazari-Radek revisit Sidgwick’s case for giving equal weight to good wherever it occurs."],
+    ],
+    [
+      40,
+      [192, "Hare takes up Kant’s test of universal law. He asks what a speaker commits to in prescribing an action for anyone in relevantly similar circumstances."],
+      [193, "Hare tests the consistency of a verdict across cases. Murdoch asks how love or prejudice shapes the description of a case before we reach a verdict.", true],
+    ],
+    [
+      35,
+      [195, "Parfit’s Reasons and Persons develops a psychological account of survival from Locke’s discussion of consciousness. A branching case tests what remains when two successors have equal claims."],
+      [194, "Parfit asks which ties to a future self make survival matter. Williams asks which projects make a person want to have a future at all.", true],
+    ],
+  ),
+  strands(
+    "Justice and Opportunity",
+    [
+      55,
+      [197, "Nozick’s Wilt Chamberlain example challenges patterned accounts of distribution, including Rawls’s difference principle. A series of voluntary payments can undo a pattern without anyone seizing another’s share."],
+      [202, "Nozick asks whether a holding can be traced to a just acquisition. Mills asks how racial exclusion shaped who could acquire property and whose claims were enforced.", true],
+    ],
+    [
+      95,
+      [198, "Sen draws on Smith’s example of the linen shirt. What someone needs to appear in public without shame depends on the customs of the society in which they live."],
+      [199, "Nussbaum develops Sen’s capability approach into a proposal for constitutional guarantees. She specifies central capabilities where Sen leaves more of the selection to public reasoning."],
+    ],
+    [
+      53,
+      [200, "Young’s Throwing Like a Girl takes up Beauvoir’s account of woman as Other. She examines how social expectations can restrict the space someone feels able to occupy."],
+      [201, "Young asks how institutions reproduce oppression even without an individual oppressor. Fraser asks when institutional rules deny people the standing to participate as equals.", true],
+    ],
+  ),
+  strands(
+    "Culture and Critique",
+    [
+      171,
+      [204, "Adorno and Horkheimer wrote Dialectic of Enlightenment together. Its chapter on the culture industry asks how commercially produced entertainment trains audiences to expect familiar formulas."],
+      [205, "Marcuse joined the Institute for Social Research under Horkheimer. In One-Dimensional Man he brings its critique of industrial society into the home through the goods consumers learn to desire."],
+    ],
+    [
+      45,
+      [203, "Benjamin opens his essay on reproducible art by recalling Marx’s analysis of production. He turns to photography and film to ask how new methods of making art change its political possibilities."],
+      [206, "Benjamin asks what a copy does to the authority of an original artwork. Derrida asks why an apparently unique signature must already be repeatable.", true],
+    ],
+    [
+      48,
+      [207, "In Nietzsche and Philosophy, Deleuze reads Nietzsche’s eternal return as a test of affirmation. He asks what it would mean to will the return of becoming itself."],
+      [208, "Deleuze asks what a concept leaves out when it treats different things as instances of the same kind. Lyotard asks what happens when a dispute must be judged in the language of just one party.", true],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -1481,6 +1571,11 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [49, 184, "In Naming and Necessity, Kripke challenges the idea he associates with Frege and Russell that a description gives the meaning of an ordinary name."],
+  [180, 206, "Derrida returns to Austin’s treatment of words spoken on stage. He argues that the possibility of quotation belongs to everyday speech as well as theatrical performance."],
+  [55, 198, "In Equality of What?, Sen argues that Rawls’s index of primary goods can miss differences in what people are actually able to do with the same resources."],
+  [55, 202, "In Rawls on Race/Race in Rawls, Mills questions whether starting with a well-ordered society gives us the tools to confront the history of white supremacy."],
+  [41, 196, "Singer takes up Bentham’s question about an animal’s capacity for suffering and uses it to challenge the exclusion of animals from moral consideration."],
   [52, 169, "Du Bois’s double consciousness and Fanon’s analysis of colonial alienation both examine what happens when a marginalized person is forced to see themselves through a dominant gaze.", true],
   [115, 168, "Levinas studied with Heidegger at Freiburg, then argued that Western ontology’s focus on Being subordinated our responsibility to the concrete other person."],
   [48, 170, "Foucault adapts Nietzsche’s genealogical method to show that institutions like the asylum and prison have contingent histories rather than inevitable rational progress."],

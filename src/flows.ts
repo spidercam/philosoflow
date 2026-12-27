@@ -212,6 +212,21 @@ export const flows: Flow[] = [
         "Schopenhauer argues that beneath every appearance lies a restless, striving Will, making desire and suffering woven into existence itself.",
       ],
       [
+        185,
+        "Lived time",
+        "A clock places instants side by side. In experience the past colors the present, so even a repeated note can sound different.",
+      ],
+      [
+        186,
+        "A world of occasions",
+        "Each event takes up a settled past and adds something to what later events can inherit. Continuity emerges from this succession.",
+      ],
+      [
+        187,
+        "The moving present",
+        "Earlier and later stay fixed. McTaggart asks whether a world described entirely by those relations could contain genuine change.",
+      ],
+      [
         151,
         "Human predicates",
         "Feuerbach asks what remains of the idea of God once we remove every attribute drawn from human experience.",
@@ -225,6 +240,11 @@ export const flows: Flow[] = [
         50,
         "Logical atomism",
         "Russell takes analysis in another direction. Can complex facts be understood by finding their simplest constituents?",
+      ],
+      [
+        188,
+        "A growing past",
+        "On the growing block view, the arrival of a new event increases the sum of what exists without removing any earlier event.",
       ],
       [
         78,
@@ -245,6 +265,21 @@ export const flows: Flow[] = [
         167,
         "Embodied perception",
         "Merleau-Ponty argues that our body is not an object among others, but the living standpoint through which a world appears at all.",
+      ],
+      [
+        207,
+        "Productive difference",
+        "We often begin with fixed objects and list their differences. Deleuze asks how differences in intensity give rise to distinct forms in the first place.",
+      ],
+      [
+        190,
+        "Ways things could be",
+        "Lewis explains possibility by asking what happens somewhere in the plurality of worlds. Necessity requires holding across them all.",
+      ],
+      [
+        195,
+        "What matters in survival",
+        "Psychological continuity can branch. If both successors remember your life, concern for the future may reach beyond strict identity.",
       ],
     ],
   },
@@ -434,6 +469,11 @@ export const flows: Flow[] = [
         "Husserl brackets everyday assumptions to examine how perception, memory and meaning actually appear to consciousness.",
       ],
       [
+        179,
+        "Two hands",
+        "When a skeptical argument conflicts with something you know well, which side owes the other an explanation?",
+      ],
+      [
         122,
         "Learning from experience",
         "Dewey rejects the spectator view of knowledge, treating inquiry as active experimentation aimed at resolving real problems.",
@@ -459,6 +499,11 @@ export const flows: Flow[] = [
         "Kuhn shows how scientific communities work within shared paradigms until accumulating anomalies spark a conceptual revolution.",
       ],
       [
+        183,
+        "Interpreting strangers",
+        "A translator needs a starting point. Taking speakers to be broadly right about their surroundings makes particular mistakes intelligible.",
+      ],
+      [
         52,
         "Double consciousness",
         "Du Bois brings the social position of the knower into focus. How does racial domination shape the ways people understand themselves?",
@@ -467,6 +512,21 @@ export const flows: Flow[] = [
         51,
         "Background certainties",
         "In On Certainty, Wittgenstein asks what must stand fast for doubt and investigation to make sense in the first place.",
+      ],
+      [
+        203,
+        "Learning to look",
+        "A camera can slow a gesture or magnify a detail. New techniques of seeing can make familiar actions available for investigation.",
+      ],
+      [
+        204,
+        "Situated inquiry",
+        "The division of labor shapes which facts reach a researcher’s desk. Examining those conditions becomes part of understanding the evidence.",
+      ],
+      [
+        189,
+        "Knowing how",
+        "A cyclist can balance without stating any rules of balance. Ryle asks whether exercising a skill always requires first consulting a proposition.",
       ],
       [
         86,
@@ -492,6 +552,11 @@ export const flows: Flow[] = [
         170,
         "Power and knowledge",
         "Foucault examines how historical regimes of classification and expertise determine which claims count as true or normal.",
+      ],
+      [
+        208,
+        "Justifying knowledge",
+        "A measurement of efficiency can guide a choice of means. Can it also tell a community which questions deserve an answer?",
       ],
     ],
   },
@@ -646,6 +711,11 @@ export const flows: Flow[] = [
         "Mill revises the utilitarian calculation. Someone acquainted with two pleasures might prefer one for its quality even at a cost in comfort.",
       ],
       [
+        191,
+        "Two rational standpoints",
+        "My future welfare gives me reasons to act. So does everyone else’s welfare. What decides between them when they conflict?",
+      ],
+      [
         152,
         "Ownness",
         "Stirner asks who gains authority over us when we treat an ideal as binding in its own right.",
@@ -706,6 +776,16 @@ export const flows: Flow[] = [
         "Anscombe urges a return to questions about action and character. What must we know about someone’s intention before judging the deed?",
       ],
       [
+        193,
+        "Learning to see",
+        "Resentment can decide which details we notice long before a choice arises. Patient attention can loosen its grip.",
+      ],
+      [
+        192,
+        "Changing places",
+        "To test a prescription, imagine occupying each affected person’s position, including their preferences. Can you still endorse it?",
+      ],
+      [
         97,
         "Rational egoism",
         "Rand rejects ethics grounded in self-sacrifice, arguing that each individual’s own life and rational flourishing is their highest moral purpose.",
@@ -714,6 +794,16 @@ export const flows: Flow[] = [
         168,
         "Responsibility to the Other",
         "Levinas argues that ethics begins before rules or reciprocity, in the unchosen responsibility awakened by encountering another person.",
+      ],
+      [
+        194,
+        "Personal projects",
+        "The projects that give a person reasons to go on living can also make some apparently beneficial actions unthinkable.",
+      ],
+      [
+        196,
+        "Equal consideration",
+        "If suffering counts morally, Singer asks what could justify giving comparable pain less weight simply because another species feels it.",
       ],
     ],
   },
@@ -899,6 +989,11 @@ export const flows: Flow[] = [
         "Rawls asks which basic institutions we would choose if we did not know our own talents, wealth or social standing.",
       ],
       [
+        197,
+        "A history of transfers",
+        "Two identical distributions can have very different histories. Entitlement depends on acquisition, transfer and the repair of past wrongs.",
+      ],
+      [
         88,
         "Distributism",
         "Rejecting both concentrated corporate capitalism and state socialism, Chesterton argues that widespread ownership of property and small institutions best guards ordinary liberty.",
@@ -914,9 +1009,39 @@ export const flows: Flow[] = [
         "Adorno argues that standardized mass media trains citizens to accept the existing order by turning even leisure and dissent into commodities.",
       ],
       [
+        205,
+        "The limits of choice",
+        "A wide choice of products can leave people with little say over what gets produced or how they spend their working lives.",
+      ],
+      [
         172,
         "Deliberative democracy",
         "Habermas argues that laws earn legitimacy when all affected can test them through free and equal public debate.",
+      ],
+      [
+        198,
+        "Freedom to achieve",
+        "A bicycle expands mobility only for someone who can ride it on accessible roads. Resources alone tell us too little about freedom.",
+      ],
+      [
+        199,
+        "A threshold for each person",
+        "High average prosperity can coexist with a group’s exclusion from public life. Nussbaum tests each central capability separately for each person.",
+      ],
+      [
+        201,
+        "Participation as peers",
+        "Both a lack of resources and an institution’s rules about whose voice counts can block equal participation. Justice calls for attention to both.",
+      ],
+      [
+        200,
+        "Shared responsibility",
+        "Tracing blame to a culprit can leave a harmful system intact. Young asks who is positioned to organize with others to change it.",
+      ],
+      [
+        202,
+        "Exclusion by agreement",
+        "A contract can organize domination among groups. Mills asks how political theory changes if racial hierarchy is part of the starting point.",
       ],
     ],
   },
@@ -1041,9 +1166,34 @@ export const flows: Flow[] = [
         "Anscombe returns to Aristotle’s question about reasoning toward action. What happens when a conclusion takes the form of doing something?",
       ],
       [
+        180,
+        "Doing things with words",
+        "A wedding vow can misfire if the ceremony is invalid. Truth and falsity alone cannot capture all the ways an utterance can go wrong.",
+      ],
+      [
+        181,
+        "Reading between the lines",
+        "An assumption of cooperation lets a listener reason from what a speaker said to what they meant to convey.",
+      ],
+      [
+        182,
+        "Failed reference",
+        "A sentence can make perfect sense even when a particular use of it fails to pick out a subject.",
+      ],
+      [
         90,
         "First principles",
         "In Classical Apologetics, Sproul argues that coherent thought and theology alike depend on the law of non-contradiction and the principle of causality.",
+      ],
+      [
+        206,
+        "Repeatable signs",
+        "A sign has to remain legible in situations its author never anticipated. That openness limits how completely intention can settle meaning.",
+      ],
+      [
+        184,
+        "Rigid designation",
+        "Hold the person fixed while varying what happens to them. A name lets us ask which of their properties they could have lacked.",
       ],
     ],
   },
