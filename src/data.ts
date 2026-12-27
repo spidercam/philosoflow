@@ -60,6 +60,36 @@ export const people = [
     "If every place were full, where could anything move? Leucippus made empty space as essential to his account of nature as the solid atoms that move through it. Ancient reports often leave his ideas hard to separate from those of Democritus.",
     "leucippus", "Ancient", "Leukippos Leucippos atoms void",
   ),
+  person(
+    131, "Greek", "Protagoras", "c. 490–420 BCE", "Sophistry",
+    "A wind chills one walker and refreshes another. Which walker feels its real temperature? In Plato’s account of Protagoras, each person measures how things appear to them.",
+    "protagoras", "Ancient", "Protagoras of Abdera relativism",
+  ),
+  person(
+    132, "Greek", "Gorgias", "c. 485–380 BCE", "Rhetoric",
+    "Could a speech overpower someone as surely as a drug? In his defense of Helen, Gorgias asks how much blame she deserves if persuasive words carried her away.",
+    "sophists", "Ancient", "Gorgias of Leontini Helen persuasion",
+  ),
+  person(
+    133, "Greek", "Xenophon", "c. 430–354 BCE", "Socratic ethics",
+    "What use is a friend who never challenges you? Xenophon portrays Socrates helping companions examine their habits, from choosing friends to resisting the temptation to take an easy way out.",
+    "https://iep.utm.edu/xenophon/", "Ancient", "Xenophon of Athens Memorabilia",
+  ),
+  person(
+    134, "Greek", "Aristippus", "c. 435–356 BCE", "Cyrenaicism",
+    "Can you enjoy luxury and still be free to walk away? Stories about Aristippus praise his knack for enjoying whatever was available. Later Cyrenaics developed a theory that gives present pleasure pride of place.",
+    "cyrenaics", "Ancient", "Aristippus of Cyrene hedonism",
+  ),
+  person(
+    135, "Greek", "Pyrrho", "c. 360–270 BCE", "Skepticism",
+    "What would happen if you stopped insisting that things are good or bad by nature? Pyrrho wrote nothing. A report traced to his pupil Timon links a refusal to settle such questions with peace of mind.",
+    "pyrrho", "Ancient", "Pyrrhon of Elis Timon",
+  ),
+  person(
+    136, "Greek", "Sextus Empiricus", "2nd–3rd c. CE", "Pyrrhonism",
+    "Honey tastes sweet. Must a skeptic deny even that? Sextus accepts how honey tastes to him while holding back from deciding whether sweetness belongs to honey itself.",
+    "sextus-empiricus", "Ancient", "Pyrrhonian skepticism epochē",
+  ),
   ...asia.map(
     ([id, region, era, name, date, school, summary, source, aliases]) =>
       person(id, region, name, date, school, summary, source, era, aliases),
@@ -71,9 +101,9 @@ export const people = [
         ? "Roman"
         : id <= 26 || id === 85
           ? "Late Antiquity"
-          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108
+          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142)
             ? "Medieval"
-            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113)
+            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148)
               ? "Early Modern"
               : "Modern",
       name,
@@ -1215,6 +1245,117 @@ chapters.push({
   ],
 });
 
+chapters.push(
+  strands(
+    "Persuasion and Doubt",
+    [
+      132,
+      [131, "Gorgias asks how speech can change a listener’s convictions. Protagoras asks what would make one person’s judgment a measure for another.", true],
+      [6, "In the Theaetetus, Plato’s Socrates tests Protagoras’ measure doctrine by asking why anyone should defer to an expert if every judgment is true for its maker."],
+    ],
+    [
+      3,
+      [133, "Xenophon’s Memorabilia defends Socrates against the charge of corrupting the young by showing how he tried to improve his companions’ judgment."],
+      [134, "In Memorabilia II.1 Xenophon stages a debate with Aristippus over whether self-control prepares a person for freedom or for the burdens of ruling.", true],
+    ],
+    [
+      135,
+      [136, "Sextus names his skeptical tradition for Pyrrho in Outlines I.7. Centuries separate the surviving accounts, so Sextus’ methods cannot simply be read back into Pyrrho’s life."],
+      [112, "Montaigne draws on Sextus in the Apology for Raymond Sebond. Differences between animals and people give him reasons to question human confidence in the senses."],
+    ],
+  ),
+  strands(
+    "Reason and Revelation",
+    [
+      137,
+      [27, "Al-Kindi begins from the unity of composite things. Avicenna asks whether their existence is necessary. Both arguments seek a first cause by examining what ordinary things lack.", true],
+      [140, "Avicenna asks why a contingent thing exists at all. Ibn Arabi asks how the one divine reality appears in the particular forms of the world.", true],
+    ],
+    [
+      6,
+      [138, "Al-Farabi takes up Plato’s question about the philosopher as ruler. For him, a good ruler must also communicate truths to people who do not follow a demonstration."],
+      [141, "Al-Farabi asks what end should unite a city. Ibn Khaldun asks which bonds actually keep a ruling group together as its circumstances change.", true],
+    ],
+    [
+      142,
+      [139, "Ibn Tufayl discusses Ibn Bajja in the prologue to Hayy ibn Yaqzan. His island story gives a new setting to the question of what a solitary thinker can attain."],
+      [28, "Ibn Tufayl’s island philosopher reaches a kind of insight he struggles to put into words. Al-Ghazali describes a similar gap between knowing a definition of an experience and undergoing it.", true],
+    ],
+  ),
+  strands(
+    "Mind, Matter and Education",
+    [
+      33,
+      [143, "In their 1643 correspondence Elisabeth asks Descartes how his distinction between thinking and extended substance leaves room for voluntary movement."],
+      [145, "Elisabeth presses the problem of interaction. Conway changes the starting point by treating body and spirit as degrees of a single created nature.", true],
+    ],
+    [
+      113,
+      [144, "Bacon calls for instruments to help the senses. Cavendish’s discussion of magnification asks how we can tell when an instrument creates an appearance of its own.", true],
+      [147, "Cavendish asks how much confidence to put in an instrument. Du Châtelet asks how an experiment might disqualify a proposed explanation.", true],
+    ],
+    [
+      148,
+      [146, "Masham emphasizes the education of women who teach children at home. Astell imagines a separate community in which women could study with one another.", true],
+      [42, "Astell and Wollstonecraft both question judgments about women’s intellectual capacities made under unequal conditions of education. Their proposals for schooling differ.", true],
+    ],
+  ),
+  strands(
+    "Freedom and Social Change",
+    [
+      40,
+      [149, "Fichte takes Kant’s question about the conditions of experience and seeks a single starting point for both knowing and acting in the activity of the self."],
+      [150, "Schelling’s early work adopts Fichte’s language of the self. His philosophy of nature then asks how nature itself could develop into a conscious subject."],
+    ],
+    [
+      43,
+      [151, "Feuerbach turns Hegel’s treatment of religion around. He asks what apparently divine predicates reveal about the human beings who attribute them to God."],
+      [152, "Stirner argues that Feuerbach’s appeal to humanity still places a sacred ideal above the particular person who is supposed to embody it."],
+    ],
+    [
+      153,
+      [45, "Engels brought his observations of English industry to a collaboration with Marx. Together they described how factories and markets reshape class relations in the Communist Manifesto."],
+      [154, "Luxemburg draws on Marx’s analysis of accumulation to challenge the hope that trade unions and parliamentary reforms alone can overcome capitalist ownership."],
+    ],
+  ),
+  strands(
+    "Names and Nature",
+    [
+      157,
+      [63, "The Zhuangzi casts Hui Shi as a debating partner. On the bridge over the Hao, he asks how Zhuangzi could know that the fish are happy."],
+      [158, "The Zhuangzi plays with the boundaries of a standpoint. The White Horse Dialogue tests a different boundary by changing which horses can satisfy a request.", true],
+    ],
+    [
+      62,
+      [155, "Wang Bi reads the empty spaces in the Laozi’s wheel, vessel and room as clues to the role of nonbeing in making ordinary things useful."],
+      [156, "Wang Bi gives nonbeing a fundamental role. Guo Xiang asks how what does not exist could possibly bring anything into existence.", true],
+    ],
+    [
+      159,
+      [160, "Zhou Dunyi traces the emergence of the world through activity and stillness. Zhang Zai describes how qi gathers and disperses to form and dissolve things.", true],
+      [64, "Zhu Xi’s commentary on Zhang Zai’s Western Inscription asks how one shared principle can support different obligations to relatives and strangers."],
+    ],
+  ),
+  strands(
+    "Proof and Computation",
+    [
+      50,
+      [163, "Gödel’s 1931 paper explicitly addresses the system of Russell and Whitehead’s Principia Mathematica. It shows how arithmetic can encode claims about proofs in such a system."],
+      [164, "Gödel studies what a formal theory can prove. Tarski asks what resources a language needs to define truth for another language. Truth and provability pose different limits.", true],
+    ],
+    [
+      49,
+      [162, "Church takes up Frege’s distinction between sense and reference in A Formulation of the Logic of Sense and Denotation. He asks how to represent what a name conveys as well as what it names."],
+      [161, "Church and Turing independently approached effective calculation. In an appendix to On Computable Numbers, Turing relates his machines to Church’s lambda-definability."],
+    ],
+    [
+      51,
+      [165, "Carnap recalls the Vienna Circle’s close reading of Wittgenstein’s Tractatus. The group took up its questions about which sentences have a meaningful logical form."],
+      [166, "Quine’s Two Dogmas challenges the distinction between truths grounded in meaning and those grounded in fact, a distinction central to Carnap’s account of linguistic frameworks."],
+    ],
+  ),
+);
+
 // Connections between strands use explicit control points and phone routes.
 function branch(
   chapter: number,
@@ -1304,6 +1445,26 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [131, 3, "In Plato’s Protagoras the two speakers argue over whether virtue can be taught. Protagoras points to the way an entire city trains children in justice, while Socrates asks why accomplished statesmen cannot pass their excellence to their sons.", true],
+  [135, 63, "Pyrrho’s followers and the Zhuangzi both question how securely we can rank things as good or bad. Compare their responses to uncertainty without assuming any contact between the traditions.", true],
+  [7, 137, "Al-Kindi’s On First Philosophy takes up Aristotle’s search for first causes. It also challenges the Aristotelian view that the world has always existed."],
+  [138, 142, "Al-Farabi describes cooperation in a virtuous city. Ibn Bajja asks what the pursuit of intellectual excellence looks like when the city falls short of that ideal.", true],
+  [33, 145, "Conway explicitly challenges Descartes in chapter IX of her Principles. She questions how a body defined by extension could acquire the capacity for life."],
+  [144, 145, "Cavendish and Conway both give matter a life of its own. Cavendish distinguishes kinds of matter within nature, while Conway describes creatures changing along a continuum of body and spirit.", true],
+  [149, 43, "Hegel’s 1801 Difference essay compares Fichte’s and Schelling’s systems, asking whether a philosophy that starts from the self can overcome the opposition between subject and object."],
+  [152, 45, "Marx and Engels devote the Saint Max section of The German Ideology to answering Stirner. They ask what a declaration of personal independence can change about material dependence."],
+  [158, 59, "The White Horse Dialogue exploits a difference between two requests. Xunzi’s chapter on rectifying names asks when clever distinctions make it harder for a community to communicate.", true],
+  [164, 165, "Carnap credits Tarski’s work on truth in the development of his own approach to semantics. It gave him a way to discuss how the expressions of a formal language relate to what they designate."],
+  [132, 6, "In the Gorgias, Plato has Socrates press Gorgias to distinguish teaching someone from persuading them."],
+  [3, 134, "Ancient accounts count Aristippus among Socrates’ companions. Xenophon portrays him testing Socrates’ view that discipline is essential to freedom."],
+  [24, 134, "Would the best pleasure be an intense sensation or lasting freedom from disturbance? Later Cyrenaics and Epicureans disagree about the answer.", true],
+  [138, 27, "In his autobiography Avicenna credits a work by Al-Farabi with helping him understand the aim of Aristotle’s Metaphysics."],
+  [35, 148, "Masham and Locke exchanged letters about the conduct of life. Their writings on education both emphasize early habits, with Masham drawing attention to the education of mothers."],
+  [36, 147, "Du Châtelet takes up Leibniz’s principle of sufficient reason in the Foundations of Physics and asks what counts as an adequate explanation of a physical event."],
+  [151, 45, "In the Theses on Feuerbach, Marx argues that an account of human beings must include the practical activity through which they change their circumstances."],
+  [159, 64, "Zhu Xi wrote a commentary on Zhou Dunyi’s diagram and made its account of activity and stillness central to his teaching about principle."],
+  [63, 156, "The commentary transmitted under Guo Xiang’s name shaped the received text of the Zhuangzi and its account of freedom for creatures with different capacities."],
+  [161, 51, "Turing and Wittgenstein debated the consequences of contradictions during Wittgenstein’s 1939 lectures on the foundations of mathematics.", true],
   [
     60,
     58,

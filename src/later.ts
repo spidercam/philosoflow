@@ -650,4 +650,124 @@ export const later: [number, string, string, string, string, string, string?][] 
     "philippa-foot",
     "Natural Goodness Virtues and Vices trolley problem",
   ],
+  [
+    137, "Al-Kindi", "c. 800–870", "First philosophy",
+    "Should a foreign origin count against an idea? Al-Kindi welcomes Greek learning into Arabic philosophy and asks what can explain the unity of things made of many parts.",
+    "al-kindi", "Al Kindi الكندي Kindī",
+  ],
+  [
+    138, "Al-Farabi", "c. 870–950", "Political philosophy",
+    "A city needs farmers, builders and physicians. Does their cooperation make the city good? Al-Farabi judges it by the end they pursue together and distinguishes happiness from wealth or conquest.",
+    "al-farabi", "Al Farabi الفارابي second teacher",
+  ],
+  [
+    139, "Ibn Tufayl", "c. 1110–1185", "Philosophical fiction",
+    "What could a child learn without a teacher? In Ibn Tufayl’s island tale, Hayy investigates the death of the doe who raised him. A search for what left her body grows into an inquiry about life itself.",
+    "https://www.gutenberg.org/ebooks/16831", "Ibn Tufail ابن طفيل Hayy ibn Yaqzan",
+  ],
+  [
+    140, "Ibn Arabi", "1165–1240", "Sufi metaphysics",
+    "Why does a mirror show a different image from every angle? Ibn Arabi uses mirrors to explore how one divine reality can disclose itself in countless forms, each shaped by what receives it.",
+    "ibn-arabi", "Ibn al-Arabi Ibn ʿArabī ابن عربي imagination",
+  ],
+  [
+    141, "Ibn Khaldun", "1332–1406", "Philosophy of history",
+    "Why might a dynasty lose the very strength that brought it to power? Ibn Khaldun traces the solidarity that helps a group seize power and the habits of court life that can weaken it over generations.",
+    "https://muslimphilosophy.com/ik/Muqaddimah/Chapter3/Toc_Ch_3.htm", "Ibn Khaldūn ابن خلدون asabiyyah Muqaddimah",
+  ],
+  [
+    142, "Ibn Bajja", "d. 1138", "Intellectual perfection",
+    "Can a philosopher flourish in a city with misguided priorities? Ibn Bajja explores how a person might govern their own pursuits and choose companions while living among neighbors with different aims.",
+    "ibn-bajja", "Avempace Ibn Bajjah ابن باجة",
+  ],
+  [
+    143, "Elisabeth of Bohemia", "1618–1680", "Mind and body",
+    "You decide to lift your arm, and it moves. Elisabeth asked Descartes how a mind without size or shape could determine the motion of a physical body. His answer prompted her to press for a clearer account of contact.",
+    "elisabeth-bohemia", "Princess Palatine Elizabeth of Bohemia",
+  ],
+  [
+    144, "Margaret Cavendish", "1623–1673", "Materialism",
+    "Does a microscope show a flea as it really is? Cavendish worried that the instrument could distort its subject. Her account of nature gives matter itself powers of perception and motion.",
+    "margaret-cavendish", "Duchess of Newcastle Blazing World",
+  ],
+  [
+    145, "Anne Conway", "1631–1679", "Vitalism",
+    "How could a body feel pain if matter were utterly lifeless? Conway treats body and spirit as different degrees of one created nature. A creature can change profoundly while remaining the same individual.",
+    "conway", "Anne Finch Lady Conway",
+  ],
+  [
+    146, "Mary Astell", "1666–1731", "Rationalist feminism",
+    "What if girls spent as much time training their judgment as cultivating their appearance? Astell proposed a community where women could study together and learn to examine the opinions they had inherited.",
+    "astell", "Serious Proposal ladies education",
+  ],
+  [
+    147, "Émilie du Châtelet", "1706–1749", "Natural philosophy",
+    "What place does a guess have in science? Du Châtelet argues that a carefully chosen hypothesis can guide experiments. A single contrary observation can oblige us to abandon it.",
+    "emilie-du-chatelet", "Emilie du Chatelet Gabrielle Newton hypotheses",
+  ],
+  [
+    148, "Damaris Masham", "1659–1708", "Moral education",
+    "Who teaches a child to judge right from wrong? Masham points to the mothers entrusted with early education and asks how they can teach independent judgment if denied the opportunity to develop it themselves.",
+    "lady-masham", "Damaris Cudworth Lady Masham",
+  ],
+  [
+    149, "J. G. Fichte", "1762–1814", "German idealism",
+    "When you notice yourself thinking, who does the noticing? Fichte begins with the activity through which a self is aware of itself. Looking for a second observer inside the first would only repeat the puzzle.",
+    "johann-fichte", "Johann Gottlieb Fichte Wissenschaftslehre",
+  ],
+  [
+    150, "F. W. J. Schelling", "1775–1854", "Philosophy of nature",
+    "How could a world of inert objects ever produce a thinker? Schelling looks to the way organisms form and sustain themselves for evidence of creative activity within nature.",
+    "schelling", "Friedrich Wilhelm Joseph von Schelling Naturphilosophie",
+  ],
+  [
+    151, "Ludwig Feuerbach", "1804–1872", "Humanism",
+    "When people praise divine love, what do they reveal about themselves? Feuerbach reads theology as a portrait of human powers and aspirations that people encounter as qualities of a being outside themselves.",
+    "ludwig-feuerbach", "Ludwig Andreas Feuerbach projection",
+  ],
+  [
+    152, "Max Stirner", "1806–1856", "Egoism",
+    "Can an ideal of humanity become as demanding as a god? Stirner asks what happens when a person treats an abstract cause as sacred and lets it dictate the shape of a life.",
+    "max-stirner", "Johann Kaspar Schmidt The Unique and Its Property",
+  ],
+  [
+    153, "Friedrich Engels", "1820–1895", "Historical materialism",
+    "How could a prosperous resident cross Manchester every day without seeing its worst housing? Engels followed the alleys behind busy shopping streets and described how the city kept different classes out of one another’s sight.",
+    "https://www.marxists.org/archive/marx/works/1845/condition-working-class/ch04.htm", "The Condition of the Working Class Manchester",
+  ],
+  [
+    154, "Rosa Luxemburg", "1871–1919", "Democratic socialism",
+    "Can enough small reforms add up to a different social order? Luxemburg defends the daily struggle for better conditions while asking whether it can change who controls production.",
+    "https://www.marxists.org/archive/luxemburg/1900/reform-revolution/intro.htm", "Róża Luksemburg Reform or Revolution mass strike",
+  ],
+  [
+    161, "Alan Turing", "1912–1954", "Computation",
+    "Suppose you exchange typed messages with two hidden respondents. Could you tell which one was a machine? Turing uses a variation of a parlor game to ask what evidence could warrant attributing intelligence.",
+    "turing", "Alan Mathison Turing imitation game machine intelligence",
+  ],
+  [
+    162, "Alonzo Church", "1903–1995", "Mathematical logic",
+    "What makes a calculation mechanical? Church proposed that an informal idea, a procedure that can always be carried out by following rules, could be captured by a precise class of mathematical functions.",
+    "church", "lambda calculus Church thesis Entscheidungsproblem",
+  ],
+  [
+    163, "Kurt Gödel", "1906–1978", "Mathematical logic",
+    "Can one consistent, mechanically specified system settle every question of arithmetic? Gödel’s incompleteness theorems reveal limits once the system can express enough arithmetic to describe its own proofs.",
+    "goedel", "Kurt Godel Goedel incompleteness",
+  ],
+  [
+    164, "Alfred Tarski", "1901–1983", "Formal semantics",
+    "Why do quotation marks matter when we say that “snow is white” is true if and only if snow is white? Tarski distinguishes the sentence we discuss from the words we use to say how things are.",
+    "tarski", "Alfred Teitelbaum truth metalanguage",
+  ],
+  [
+    165, "Rudolf Carnap", "1891–1970", "Logical empiricism",
+    "Do numbers exist? Carnap asks whether we are answering a question within arithmetic or deciding whether to adopt a language that lets us talk about numbers. Those tasks call for different kinds of reasons.",
+    "carnap", "Vienna Circle linguistic frameworks tolerance",
+  ],
+  [
+    166, "W. V. O. Quine", "1908–2000", "Naturalism",
+    "When an experiment goes wrong, did the theory fail, or was a measuring instrument faulty? Quine argues that experience tests interconnected claims together, leaving us choices about which belief to revise.",
+    "quine", "Willard Van Orman Quine Two Dogmas holism",
+  ],
 ];

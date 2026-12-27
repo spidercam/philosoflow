@@ -1,3 +1,5 @@
+import { byId, links } from "../src/data.ts";
+import { thinkerPath } from "../src/slugs.ts";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 import { resolve, sep } from "node:path";
@@ -96,7 +98,15 @@ try {
   await page.goto("https://site.test/thinkers/plato/");
   await button("Focus map").click();
   await page.waitForURL("**/?focus=6");
-  assert.equal(await nodes.count(),9);
+  const platoIds = new Set([6]);
+  for (const [a, b] of links) {
+    if (a === 6) platoIds.add(b);
+    if (b === 6) platoIds.add(a);
+  }
+  assert.deepEqual(
+    await nodes.evaluateAll(items => items.map(item => item.pathname).sort()),
+    [...platoIds].map(id => thinkerPath(byId(id).name)).sort(),
+  );
   await button("Browse connections").click();
   await panel.locator(".path").first().click();
   await heading("Connection");

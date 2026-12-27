@@ -310,4 +310,34 @@ export const asia: [
     "korean-confucianism",
     "Chong Yagyong Jeong Yak-yong Dasan Tasan Silhak 정약용",
   ],
+  [
+    155, "Chinese", "Late Antiquity", "Wang Bi", "226–249", "Xuanxue",
+    "Why does a wheel need an empty hub? Reading the Laozi, Wang Bi asks how the absence of a fixed form can make many different uses possible. He takes this puzzle from everyday objects to the source of things.",
+    "neo-daoism", "Wang Pi 王弼 nonbeing Laozi",
+  ],
+  [
+    156, "Chinese", "Late Antiquity", "Guo Xiang", "d. 312", "Xuanxue",
+    "Does a tiny bird need to fly as far as a giant one to be free? In the commentary transmitted under Guo Xiang’s name, each can flourish by exercising its own capacities.",
+    "neo-daoism", "Kuo Hsiang 郭象 spontaneous transformation",
+  ],
+  [
+    157, "Chinese", "Ancient", "Hui Shi", "4th c. BCE", "School of Names",
+    "Could you leave for the southern state of Yue today and arrive yesterday? The Zhuangzi attributes this and other puzzles to Hui Shi. The list survives without the arguments that once gave the claims their force.",
+    "school-names", "Hui Shih Huizi 惠施 惠子",
+  ],
+  [
+    158, "Chinese", "Ancient", "Gongsun Long", "3rd c. BCE", "School of Names",
+    "Ask for a horse and a black one will do. Ask for a white horse and it will not. A dialogue attributed to Gongsun Long uses the difference to defend the startling claim that a white horse is not a horse.",
+    "school-names", "Kung-sun Lung Gongsun Longzi 公孫龍 公孙龙 white horse",
+  ],
+  [
+    159, "Chinese", "Medieval", "Zhou Dunyi", "1017–1073", "Neo-Confucianism",
+    "What could the alternation of movement and stillness tell us about moral life? Zhou Dunyi reads a cosmological diagram as an account of how the forces that shape the world also shape human conduct.",
+    "song-ming-confucianism", "Chou Tun-i 周敦頤 周敦颐 Taijitu",
+  ],
+  [
+    160, "Chinese", "Medieval", "Zhang Zai", "1020–1077", "Neo-Confucianism",
+    "If heaven and earth are our parents, who counts as family? Zhang Zai draws an ethical consequence from our shared constitution in qi. Even strangers in distress have a claim on our care.",
+    "song-ming-confucianism", "Chang Tsai 張載 张载 qi Western Inscription",
+  ],
 ];

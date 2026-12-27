@@ -77,6 +77,16 @@ export const flows: Flow[] = [
         "Plotinus asks why there are many forms at all. He traces their unity to a source beyond even intellect.",
       ],
       [
+        155,
+        "The work of absence",
+        "Wang Bi asks how what has no determinate shape can ground the many shapes we encounter.",
+      ],
+      [
+        156,
+        "Spontaneous emergence",
+        "Guo Xiang questions the need for an independent maker behind the changing world.",
+      ],
+      [
         85,
         "Eternity and time",
         "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
@@ -87,9 +97,19 @@ export const flows: Flow[] = [
         "Śaṅkara argues that the distinction we ordinarily draw between our deepest self and Brahman rests on a misunderstanding. Knowledge can undo it.",
       ],
       [
+        137,
+        "The source of unity",
+        "Al-Kindi reasons from the mixture of unity and multiplicity in ordinary things to a cause that is wholly one.",
+      ],
+      [
         27,
         "Essence and existence",
         "Avicenna separates two questions. What is this thing? What accounts for its existing at all?",
+      ],
+      [
+        159,
+        "Movement and stillness",
+        "Zhou Dunyi traces the emergence of diverse things to the interplay of activity and stillness.",
       ],
       [
         93,
@@ -105,6 +125,11 @@ export const flows: Flow[] = [
         64,
         "Pattern and material force",
         "Zhu Xi asks how different things can share an intelligible order. He distinguishes the pattern of a thing from the material force through which that pattern takes shape.",
+      ],
+      [
+        140,
+        "Divine self-disclosure",
+        "Ibn Arabi asks how the variety of the world can express the unity of its divine source.",
       ],
       [
         30,
@@ -127,9 +152,24 @@ export const flows: Flow[] = [
         "Descartes distinguishes thinking from occupying space. A new puzzle follows. How can a thought move a body?",
       ],
       [
+        143,
+        "Mental causation",
+        "Elisabeth asks what power an immaterial mind could have to change the direction of moving matter.",
+      ],
+      [
+        144,
+        "Matter in motion",
+        "Cavendish explains coordinated natural activity through matter that moves and perceives on its own.",
+      ],
+      [
         34,
         "One substance",
         "Spinoza rejects the split between substances. Thought and extension are two ways of understanding one reality.",
+      ],
+      [
+        145,
+        "Degrees of spirit",
+        "Conway imagines a living continuum in which creatures can grow more bodily or more spiritual.",
       ],
       [
         36,
@@ -147,14 +187,29 @@ export const flows: Flow[] = [
         "Kant asks how much of the world as we experience it reflects the structure of human cognition.",
       ],
       [
+        149,
+        "The active self",
+        "Fichte starts from an act of self-awareness and asks how an independent world can appear to a subject.",
+      ],
+      [
         43,
         "Reality as a process",
         "Hegel challenges a fixed boundary between thought and reality. In his account, contradictions within a way of thinking drive its development.",
       ],
       [
+        150,
+        "Productive nature",
+        "Schelling sees a common history behind the forces that shape nature and the activity of a conscious mind.",
+      ],
+      [
         119,
         "The world as Will",
         "Schopenhauer argues that beneath every appearance lies a restless, striving Will, making desire and suffering woven into existence itself.",
+      ],
+      [
+        151,
+        "Human predicates",
+        "Feuerbach asks what remains of the idea of God once we remove every attribute drawn from human experience.",
       ],
       [
         115,
@@ -189,6 +244,16 @@ export const flows: Flow[] = [
     question: "What makes a belief worth trusting?",
     steps: [
       [
+        131,
+        "The human measure",
+        "Protagoras tests whether a judgment about how something feels can be corrected by another observer.",
+      ],
+      [
+        132,
+        "Persuasive speech",
+        "Gorgias shows how words can produce conviction even when a listener lacks firsthand knowledge.",
+      ],
+      [
         3,
         "Knowing our limits",
         "Socrates tests a confident definition against difficult examples. Recognizing ignorance can be the first gain of an inquiry.",
@@ -204,6 +269,11 @@ export const flows: Flow[] = [
         "Experience gathers cases. Aristotle asks how we advance from knowing that something happens to understanding why.",
       ],
       [
+        135,
+        "Living with uncertainty",
+        "Reports about Pyrrho raise the possibility that tranquility follows when we loosen our grip on fixed judgments.",
+      ],
+      [
         102,
         "Weighing what is probable",
         "Cicero defends Academic skepticism as a practical discipline: when certainty escapes us, comparing rival arguments still guides reasonable action.",
@@ -212,6 +282,11 @@ export const flows: Flow[] = [
         63,
         "The butterfly’s perspective",
         "Zhuangzi’s dream reverses the usual question. What gives the waking person authority to decide which experience is the real one?",
+      ],
+      [
+        136,
+        "Suspending judgment",
+        "Sextus sets rival arguments side by side. When neither outweighs the other, the skeptic leaves the question open.",
       ],
       [
         26,
@@ -237,6 +312,11 @@ export const flows: Flow[] = [
         28,
         "The limits of certainty",
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
+      ],
+      [
+        139,
+        "Learning in solitude",
+        "Ibn Tufayl imagines how far observation and reflection could take someone raised without human language.",
       ],
       [
         108,
@@ -299,6 +379,11 @@ export const flows: Flow[] = [
         "Berkeley asks how an idea could resemble something wholly outside experience. He identifies sensible objects with collections of ideas.",
       ],
       [
+        147,
+        "Testing hypotheses",
+        "Du Châtelet gives conjecture a disciplined role in discovering which experiments to try next.",
+      ],
+      [
         38,
         "The problem of induction",
         "Hume asks what warrants projecting past regularities into the future. Appealing to past successes already assumes the principle at stake.",
@@ -342,6 +427,11 @@ export const flows: Flow[] = [
         123,
         "Falsifiability",
         "Popper argues that what makes a theory scientific is not finding confirmations, but sticking its neck out to possible refutation.",
+      ],
+      [
+        166,
+        "A web of belief",
+        "Quine argues that even a stubborn observation rarely determines by itself which part of a theory must change.",
       ],
       [
         124,
@@ -406,6 +496,16 @@ export const flows: Flow[] = [
         "Socrates asks whether doing wrong harms the wrongdoer more deeply than suffering it harms the victim.",
       ],
       [
+        134,
+        "Pleasure and independence",
+        "Aristippus tests self-command by asking whether someone who enjoys a comfort can also do without it.",
+      ],
+      [
+        133,
+        "The work of friendship",
+        "Xenophon’s Socrates asks what qualities we must develop to earn the friendship we seek.",
+      ],
+      [
         7,
         "Character through practice",
         "For Aristotle we become just by doing just things. Practical wisdom helps us see what a particular situation calls for.",
@@ -454,6 +554,16 @@ export const flows: Flow[] = [
         26,
         "Ordered love",
         "Augustine asks whether we love things in the right order. Even a genuine good can become destructive when treated as the highest good.",
+      ],
+      [
+        142,
+        "Choosing company",
+        "Ibn Bajja asks when limiting social ties might protect a person’s capacity to think well.",
+      ],
+      [
+        160,
+        "Kinship with all things",
+        "Zhang Zai extends the obligations of family life to a world whose inhabitants share a common material source.",
       ],
       [
         30,
@@ -509,6 +619,11 @@ export const flows: Flow[] = [
         44,
         "Kinds of pleasure",
         "Mill revises the utilitarian calculation. Someone acquainted with two pleasures might prefer one for its quality even at a cost in comfort.",
+      ],
+      [
+        152,
+        "Ownness",
+        "Stirner asks who gains authority over us when we treat an ideal as binding in its own right.",
       ],
       [
         46,
@@ -618,9 +733,19 @@ export const flows: Flow[] = [
         "Han Fei wants the ruler to compare promises with results. This may curb self-serving ministers, but who then holds the ruler accountable?",
       ],
       [
+        138,
+        "A city’s purpose",
+        "Al-Farabi asks whether political institutions teach citizens to recognize and pursue genuine happiness.",
+      ],
+      [
         29,
         "Law and human flourishing",
         "Maimonides asks how law can provide both the social peace needed for life together and conditions for intellectual growth.",
+      ],
+      [
+        141,
+        "Group solidarity",
+        "Ibn Khaldun treats the ability to act together as a source of political power that changes over a dynasty’s life.",
       ],
       [
         109,
@@ -641,6 +766,16 @@ export const flows: Flow[] = [
         35,
         "Government on trust",
         "Locke gives political power limits. A government that attacks the rights it was entrusted to protect can lose its claim to obedience.",
+      ],
+      [
+        148,
+        "Reason at home",
+        "Masham connects public virtue with the education available to the people who shape a child’s first habits.",
+      ],
+      [
+        146,
+        "Education and independence",
+        "Astell examines how a society that discourages women from reasoning can then mistake the effects of that training for nature.",
       ],
       [
         39,
@@ -678,6 +813,11 @@ export const flows: Flow[] = [
         "Marx asks what formal freedom means when one group owns the means of production and another must sell its labor.",
       ],
       [
+        153,
+        "The geography of class",
+        "Engels reads the layout of an industrial city as evidence of who bears the costs of production.",
+      ],
+      [
         91, "Literacy and freedom", "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
       ],
       [
@@ -687,6 +827,11 @@ export const flows: Flow[] = [
         52,
         "The color line",
         "Du Bois examines how racial exclusion shapes political participation, education and the distribution of economic power.",
+      ],
+      [
+        154,
+        "Reform and revolution",
+        "Luxemburg distinguishes the immediate gains of organizing from the transformation of the institutions workers confront.",
       ],
       [
         74,
@@ -731,9 +876,19 @@ export const flows: Flow[] = [
         "If every poet is a writer and every writer is a reader, every poet is a reader. Aristotle isolates the pattern that guarantees the inference.",
       ],
       [
+        157,
+        "Testing distinctions",
+        "Hui Shi’s puzzles ask how a shift of standpoint might upset familiar contrasts such as large and small.",
+      ],
+      [
         59,
         "Correcting names",
         "Xunzi asks how words can guide collective action. If a speaker changes which things a term picks out halfway through an argument, apparent agreement can hide confusion.",
+      ],
+      [
+        158,
+        "The white horse",
+        "The White Horse Dialogue tests the difference between two expressions having the same meaning and one class including another.",
       ],
       [
         22,
@@ -794,6 +949,31 @@ export const flows: Flow[] = [
         51,
         "Truth and language",
         "Early Wittgenstein represents complex statements through the truth possibilities of simpler ones. Later he questions whether one logical model captures every use of language.",
+      ],
+      [
+        165,
+        "Choosing a framework",
+        "Carnap treats the choice of linguistic rules as a practical question about what we want a language to do.",
+      ],
+      [
+        164,
+        "Languages about languages",
+        "Tarski uses a richer metalanguage to define truth for the sentences of a specified formal language.",
+      ],
+      [
+        162,
+        "Effective calculation",
+        "Church uses lambda-definability to draw a boundary around what a fixed computational procedure can accomplish.",
+      ],
+      [
+        163,
+        "Limits of proof",
+        "Gödel assigns numbers to formulas and proofs so that arithmetic can express claims about formal reasoning itself.",
+      ],
+      [
+        161,
+        "Mechanical procedures",
+        "Turing describes a machine that reads and writes symbols one step at a time, giving precise form to the idea of following a rule.",
       ],
       [
         56,
