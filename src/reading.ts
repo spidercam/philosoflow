@@ -250,6 +250,16 @@ export const reading: Record<number,[string,string]> = {
 246:["An Encouragement of Learning, section 1, on equality and study", "How can practical education change the relationship between citizens and their government?"],
 247:["The Structure of Iki, introduction, on cultural sensibility", "Can a subtle aesthetic mood be analyzed systematically without losing what makes it vivid?"],
 248:["The Logic of the Imagination, introduction", "Where do new social forms come from when neither habit nor pure logic can supply them?"],
+249:["Isagoge, introduction, on genera and species", "If you classify individuals into species and genera, must those categories exist independently of the minds that use them?"],
+250:["On the Mysteries II.11, on theurgy and philosophy", "What might a shared symbolic practice achieve that solitary reasoning cannot?"],
+251:["Commentary on Aristotle’s Physics, corollary on void and projectile motion", "If air slows a moving arrow down, how plausible is it that air is also what keeps it flying?"],
+252:["Commentary on Aristotle’s On the Heavens, prologue, on reading Plato and Aristotle", "When two major thinkers appear to contradict each other, how can a reader tell whether they disagree in substance or only in vocabulary?"],
+253:["Periphyseon, book I, opening fourfold division of nature", "What changes when you include both what exists and what exceeds our grasp inside a single account of nature?"],
+254:["Questions on Aristotle’s On the Heavens II.12, on impetus", "Why does a heavy stone travel farther than a feather when thrown with the same effort?"],
+255:["Book of the Heavens and the World II.25, on the daily rotation of the Earth", "When two competing models save the same appearances, what reasons could favor one over the other?"],
+256:["On Learned Ignorance I.3, on the polygon and the circle", "How can knowing that your measurement is always approximate make your inquiry more accurate rather than less?"],
+257:["Platonic Theology III.2, on the soul as the third essence", "What makes a being situated between two realms able to connect them both?"],
+258:["Oration on the Dignity of Man, opening address to Adam", "Is it a greater gift to be born with a finished nature or to be left free to shape your own?"],
 };
 export const excerpts:Record<number,[string,string,string]>={
 6:["they see only their own shadows, or the shadows of one another","Republic VII · translated by Benjamin Jowett","https://www.gutenberg.org/files/1497/1497-h/1497-h.htm"],

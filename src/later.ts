@@ -1055,4 +1055,54 @@ export const later: [number, string, string, string, string, string, string?][] 
     "Can struggling with a geometry problem help you care for a stranger? Weil thinks that waiting patiently for a solution trains a kind of attention. It can help us hear an afflicted person before rushing to supply an answer.",
     "simone-weil", "Simone Adolphine Weil affliction gravity grace attention",
   ],
+  [
+    249, "Porphyry", "c. 234–c. 305", "Neoplatonism",
+    "When we call both a human and a horse an animal, does “animal” exist outside the mind? In the Isagoge, Porphyry laid out the basic terms of classification and left that question open for centuries of debate. He also edited Plotinus’s Enneads and integrated Aristotelian logic into Neoplatonism.",
+    "porphyry", "Porphyry of Tyre Malchus Isagoge universals Enneads Tree of Porphyry",
+  ],
+  [
+    250, "Iamblichus", "c. 245–c. 325", "Neoplatonism",
+    "Can pure philosophical thought lift a human soul all the way to the divine? Iamblichus answered no, arguing that the soul descends completely into the material world. In On the Mysteries, he defended sacred ritual, or theurgy, as an essential bridge alongside contemplation.",
+    "iamblichus", "Iamblichus of Chalcis theurgy On the Mysteries De Mysteriis",
+  ],
+  [
+    251, "John Philoponus", "c. 490–570", "Christian Aristotelianism",
+    "Why does a thrown stone keep moving after it leaves your hand? Challenging Aristotle’s claim that the surrounding air pushes it along, Philoponus proposed an impressed force—impetus—passed into the projectile itself. He also argued that an eternal past would require traversing an actual infinity of days.",
+    "philoponus", "John the Grammarian Ioannes Philoponos impetus theory eternity of the world",
+  ],
+  [
+    252, "Simplicius", "c. 490–c. 560", "Neoplatonism",
+    "Are Plato and Aristotle really rivals, or two voices describing different levels of the same reality? Simplicius wrote vast commentaries seeking to harmonize them while fiercely defending the eternity of the cosmos against Philoponus. His careful quotations preserved many surviving fragments of the Presocratics.",
+    "simplicius", "Simplicius of Cilicia Aristotle commentaries harmony eternity of the world",
+  ],
+  [
+    253, "John Scottus Eriugena", "c. 815–c. 877", "Carolingian Neoplatonism",
+    "How can a single framework embrace both what creates and what is created? In the Periphyseon, Eriugena divides all of nature into four stages tracing everything’s procession from God and return to God. His Latin translations of Pseudo-Dionysius and Gregory of Nyssa brought Greek patristic philosophy into the Latin Middle Ages.",
+    "scottus-eriugena", "Johannes Scotus Eriugena Erigena Periphyseon Division of Nature",
+  ],
+  [
+    254, "John Buridan", "c. 1300–c. 1361", "Nominalism",
+    "What happens when a rational agent faces two equally appealing choices? Buridan argued that the will can pause to deliberate rather than act without a reason. At the University of Paris, he also advanced nominalist logic and refined impetus theory to explain why falling bodies accelerate.",
+    "buridan", "Jean Buridan Buridan's ass impetus theory Parisian nominalism",
+  ],
+  [
+    255, "Nicole Oresme", "c. 1320–1382", "Natural philosophy",
+    "If the Earth rotated daily beneath a still sky, would our eyes be able to tell the difference? Oresme compared observers on Earth to sailors on a smoothly moving ship, showing that everyday perception cannot prove the heavens turn instead. He also pioneered geometric graphs of changing motion and argued that coinage belongs to the community rather than a ruler’s whim.",
+    "nicole-oresme", "Nicholas Oresme De Moneta Earth rotation latitude of forms",
+  ],
+  [
+    256, "Nicholas of Cusa", "1401–1464", "Christian Neoplatonism",
+    "Can a finite mind ever take the exact measure of the infinite? In On Learned Ignorance, Cusanus compares our knowledge to a polygon whose sides multiply without ever becoming a true circle. He argues that opposites coincide in the infinite and questions whether the universe has a fixed physical center.",
+    "cusanus", "Nicolaus Cusanus Nikolaus von Kues learned ignorance Docta Ignorantia coincidence of opposites",
+  ],
+  [
+    257, "Marsilio Ficino", "1433–1499", "Renaissance Platonism",
+    "What holds the realms of pure mind and physical matter together? Ficino places the human soul at the center of the cosmos, capable of knowing timeless truths while animating a living body. By translating all of Plato and Plotinus into Latin in Florence, he reshaped Renaissance thought.",
+    "ficino", "Marsilio Ficino Platonic Theology Florentine Academy Platonic love",
+  ],
+  [
+    258, "Giovanni Pico della Mirandola", "1463–1494", "Renaissance humanism",
+    "Why did Pico locate human dignity not in a fixed rank, but in having no fixed nature at all? In the Oration on the Dignity of Man, he imagines humanity as a sculptor of itself, free to sink toward brute appetite or ascend toward contemplative wisdom. He also sought common truths across Greek, Hebrew, Arabic and Christian traditions.",
+    "pico-della-mirandola", "Pico della Mirandola Oration on the Dignity of Man syncretism 900 Theses",
+  ],
 ];

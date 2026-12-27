@@ -99,11 +99,11 @@ export const people = [
       id,
       id >= 102 && id <= 106
         ? "Roman"
-        : id <= 26 || id === 85 || (id >= 209 && id <= 212)
+        : id <= 26 || id === 85 || (id >= 209 && id <= 212) || (id >= 249 && id <= 252)
           ? "Late Antiquity"
-          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142) || (id >= 213 && id <= 218)
+          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142) || (id >= 213 && id <= 218) || (id >= 253 && id <= 256)
             ? "Medieval"
-            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178) || id === 220
+            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178) || id === 220 || (id >= 257 && id <= 258)
               ? "Early Modern"
               : "Modern",
       name,
@@ -1620,6 +1620,42 @@ chapters.push(
       [236, "Both Nishida’s students wrestled with history and political crisis in wartime Japan: Miki turned to the creative imagination and humanism, while Tanabe later called for philosophical repentance.", true],
     ],
   ),
+  strands(
+    "Cosmos, Ritual and Creation",
+    [
+      25,
+      [249, "Porphyry studied with Plotinus in Rome, organized and edited the Enneads, and wrote a biography that shaped how later readers understood Neoplatonism."],
+      [250, "In On the Mysteries, Iamblichus directly answered Porphyry’s Letter to Anebo, rejecting the view that intellect alone suffices for union with the divine and defending sacred ritual."],
+      [211, "Proclus built his systematic Neoplatonism on Iamblichus’s expanded hierarchy of intelligible principles and his defense of theurgy."],
+    ],
+    [
+      7,
+      [251, "In his commentaries on Aristotle’s Physics, Philoponus challenged both Aristotle’s account of projectile motion and his claim that the cosmos has existed from eternity."],
+      [252, "Simplicius wrote sustained rebuttals against Philoponus in his commentaries on Aristotle, defending the eternity of the world and the harmony of Plato and Aristotle."],
+    ],
+    [
+      212,
+      [253, "Eriugena translated the corpus of Pseudo-Dionysius into Latin for the Carolingian court and wove its negative theology into the Periphyseon."],
+    ],
+  ),
+  strands(
+    "Motion, Infinity and Dignity",
+    [
+      31,
+      [254, "Buridan took up the nominalist logic associated with Ockham at the University of Paris while developing his own accounts of supposition, impetus and rational choice."],
+      [255, "Working in Buridan’s Parisian circle, Oresme extended medieval natural philosophy by graphing changing qualities and questioning whether sense perception can prove the Earth stands still."],
+    ],
+    [
+      213,
+      [256, "Nicholas of Cusa read and defended Meister Eckhart’s writings in his Apologia Doctae Ignorantiae, drawing on negative theology to develop the coincidence of opposites."],
+    ],
+    [
+      25,
+      [257, "Ficino translated Plotinus’s Enneads into Latin alongside Plato’s complete dialogues, bringing Neoplatonic metaphysics and contemplation into Renaissance Florence."],
+      [258, "Pico joined Ficino’s Florentine circle and drew on his Platonism, while pushing further toward a synthesis of Greek, Hebrew and Arabic wisdom and emphasizing human self-fashioning."],
+      [100, "Both Renaissance humanists defended human dignity and free moral choice while seeking to reconcile classical learning with Christian renewal.", true],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -2075,6 +2111,31 @@ export const bridges: [number, number, string, boolean?][] = [
     7,
     125,
     "MacIntyre’s After Virtue revives Aristotle’s account of virtue, teleology and character against modern emotivism.",
+  ],
+  [
+    249,
+    85,
+    "Boethius translated and wrote two commentaries on Porphyry’s Isagoge, transmitting its three questions about genera and species into the medieval debate over universals.",
+  ],
+  [
+    211,
+    251,
+    "In Against Proclus on the Eternity of the World, Philoponus systematically dismantled Proclus’s eighteen arguments for an everlasting cosmos.",
+  ],
+  [
+    210,
+    253,
+    "Eriugena translated Gregory of Nyssa’s On the Making of Man into Latin and adopted Gregory’s vision of humanity as a microcosm uniting spiritual and bodily creation.",
+  ],
+  [
+    251,
+    254,
+    "Philoponus’s concept of an impressed force moving projectiles traveled through Islamic and Latin medieval physics to inform Buridan’s impetus theory.",
+  ],
+  [
+    253,
+    256,
+    "Nicholas of Cusa owned and annotated Eriugena’s Periphyseon, echoing its dialectic of divine transcendence and immanence in On Learned Ignorance.",
   ],
 ];
 export const links: Chapter["links"] = [

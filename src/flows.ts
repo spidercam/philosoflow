@@ -97,6 +97,21 @@ export const flows: Flow[] = [
         "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
       ],
       [
+        250,
+        "Ritual and ascent",
+        "If the human soul descends completely into the material world, thought alone cannot lift it back. Iamblichus gives sacred ritual a role in reuniting the soul with the divine.",
+      ],
+      [
+        251,
+        "A cosmos with a beginning",
+        "If the world had existed forever, an infinite number of days would already have elapsed. Philoponus argues against an eternal universe and proposes that a thrown object keeps moving through an impressed force.",
+      ],
+      [
+        252,
+        "Harmony in the cosmos",
+        "Simplicius defends the eternity of the world against Philoponus and reads Plato and Aristotle as expressing a deeper agreement beneath their verbal disputes.",
+      ],
+      [
         229,
         "A world in a moment",
         "Zhiyi’s three thousand realms express how each state of mind includes possibilities usually associated with quite different states.",
@@ -115,6 +130,11 @@ export const flows: Flow[] = [
         137,
         "The source of unity",
         "Al-Kindi reasons from the mixture of unity and multiplicity in ordinary things to a cause that is wholly one.",
+      ],
+      [
+        253,
+        "Four divisions of nature",
+        "Eriugena maps all reality as a single cycle of nature—from God as uncreated creator, through the primordial causes and created world, back to God as final rest.",
       ],
       [
         27,
@@ -175,6 +195,16 @@ export const flows: Flow[] = [
         76,
         "Being and time",
         "Dōgen asks us to consider a mountain, a bamboo stalk or a person as an expression of time. Time is woven into what each thing is.",
+      ],
+      [
+        256,
+        "Coincidence of opposites",
+        "Stretch a circle until its radius is infinite, and its curved rim becomes a straight line. Cusanus uses mathematical limits to suggest how distinctions that hold in finite things coincide in the infinite.",
+      ],
+      [
+        257,
+        "The soul as cosmic bond",
+        "Ficino places the rational soul at the midpoint of creation, linking timeless intelligible forms with changing material bodies.",
       ],
       [
         33,
@@ -462,6 +492,16 @@ export const flows: Flow[] = [
         242,
         "Seeing from the audience’s eyes",
         "Zeami teaches the actor to cultivate detached sight, observing one’s own posture and timing from the spectators’ vantage point rather than from private feeling alone.",
+      ],
+      [
+        255,
+        "Appearances in motion",
+        "A sailor on a smoothly moving ship sees the shore drift past. Oresme argues that everyday observation alone cannot settle whether the sky turns around the Earth or the Earth rotates on its axis.",
+      ],
+      [
+        256,
+        "Learned ignorance",
+        "A polygon with more and more sides approaches a circle without ever becoming one. Cusanus argues that recognizing the exact limits of finite measurement is itself a form of wisdom.",
       ],
       [
         65,
@@ -799,6 +839,11 @@ export const flows: Flow[] = [
         213,
         "Acting without a bargain",
         "A generous deed can conceal a claim on the recipient. Eckhart asks what becomes possible when we release even the hope of being thanked.",
+      ],
+      [
+        258,
+        "Fashioning a nature",
+        "Other creatures arrive with a fixed role in the hierarchy of nature. Pico imagines human beings as sculptors of themselves, free to sink toward brute appetite or rise toward contemplative wisdom.",
       ],
       [
         100,
@@ -1261,6 +1306,11 @@ export const flows: Flow[] = [
         "Chrysippus works with whole propositions. If it is day, it is light. It is day. So it is light.",
       ],
       [
+        249,
+        "Five ways of classifying",
+        "When you call Socrates a human or an animal, what kind of label are you applying? Porphyry’s Isagoge maps five basic predicables and asks whether genera and species exist outside the mind.",
+      ],
+      [
         228,
         "A sentence as a whole",
         "The meaning of an utterance can settle which sense of a word is relevant. Can we build the whole entirely from parts whose meanings depend on it?",
@@ -1304,6 +1354,11 @@ export const flows: Flow[] = [
         31,
         "What terms stand for",
         "For Ockham, the term “human” can stand for individual people or, in a discussion of language, for the word itself. Confusing the two can spoil an argument.",
+      ],
+      [
+        254,
+        "Reasons in balance",
+        "How does a rational agent act when two options look equally good? Buridan treats logic as a tool for checking how statements work and argues that reason can pause to deliberate rather than act blindly.",
       ],
       [
         225,
