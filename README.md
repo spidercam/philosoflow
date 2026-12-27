@@ -14,11 +14,11 @@ Explore [Metaphysics](https://www.philosoflow.org/#reality), [Epistemology](http
 
 ## Local development
 
-Use Node 22.12+ and npm. Run `npm ci` and `npm run dev`. Run `npm run build` for a type check and static production build. Serve `dist/` at the domain root. No accounts, database or API keys are required.
+Use Node 22.12+ and pnpm. Run `pnpm install --frozen-lockfile` and `pnpm dev`. Run `pnpm build` for a type check and static production build. Serve `dist/` at the domain root. No accounts, database or API keys are required.
 
 ## Growing the collection
 
-See the [expansion plan and worked example](EXPANSION.md) for suggested batches and a publishing checklist. Run `npm run check` to validate the map data and portrait files.
+See the [expansion plan and worked example](EXPANSION.md) for suggested batches and a publishing checklist. Run `pnpm check` to validate the map data and portrait files.
 
 ## Editorial model
 

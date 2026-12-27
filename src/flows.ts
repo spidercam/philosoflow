@@ -358,6 +358,11 @@ export const flows: Flow[] = [
     question: "Who should have power, and on what terms?",
     steps: [
       [
+        84,
+        "Law above the ruler",
+        "In Exodus and Deuteronomy, covenant law binds community and king alike, setting limits on power and demanding care for the stranger and the poor.",
+      ],
+      [
         8,
         "Justice at the city gate",
         "Amos measures public life by what happens to the poor where disputes are heard. Religious observance cannot excuse a corrupt court.",

@@ -21,7 +21,7 @@ export type FullTimelineMap = Chapter & {
 };
 
 const ERA_ORDER = [
-  { name: "Ancient", years: "c. 1000 BCE – 50 CE" },
+  { name: "Ancient", years: "c. 1300 BCE – 50 CE" },
   { name: "Late Antiquity", years: "200 – 550 CE" },
   { name: "Medieval", years: "600 – 1350" },
   { name: "Early Modern", years: "1470 – 1800" },

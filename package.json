@@ -4,13 +4,14 @@
   "description": "",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
+    "build": "pnpm run check && tsc --noEmit && vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview",
     "check": "node --experimental-strip-types scripts/check-data.mjs"
   },
   "keywords": [],
   "author": "",
   "type": "module",
+  "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^6.0.0",
     "@fontsource/eb-garamond": "^6.0.0",
