@@ -24,9 +24,15 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
+      - run: |
+          SECONDS=0
+          pnpm run build
+          echo "SITE_BUILD_SECONDS=$SECONDS" >> "$GITHUB_ENV"
       - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm run test:browser
+
+      - name: Check page budgets and accessibility
+        run: node .github/scripts/site-check.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

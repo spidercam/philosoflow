@@ -107,7 +107,7 @@ try {
     await nodes.evaluateAll(items => items.map(item => item.pathname).sort()),
     [...platoIds].map(id => thinkerPath(byId(id).name)).sort(),
   );
-  await button("Browse connections").click();
+  await page.getByRole("button", { name: /Influence|Shared ideas|Critique/ }).and(page.locator(".legend")).click();
   await panel.locator(".path").first().click();
   await heading("Connection");
   await button("Compare thinkers").click();

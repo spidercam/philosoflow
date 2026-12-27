@@ -1,0 +1,28 @@
+{
+  "exportKiB": 7840,
+  "loadMs": 5000,
+  "routes": {
+    "/": {
+      "jsKiB": 202,
+      "cssKiB": 18,
+      "imageKiB": 271,
+      "fontKiB": 76,
+      "totalKiB": 1900
+    },
+    "/maps/foundations/": {
+      "jsKiB": 202,
+      "cssKiB": 18,
+      "imageKiB": 271,
+      "fontKiB": 41,
+      "totalKiB": 1900
+    }
+  },
+  "search": {
+    "open": "button[aria-label=\"Search thinkers\"]",
+    "input": "input[type=search]",
+    "query": "Aristotle",
+    "result": "[role=option]:has-text(\"Aristotle\")",
+    "limitMs": 2000
+  },
+  "buildSeconds": 60
+}

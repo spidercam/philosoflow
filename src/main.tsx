@@ -940,7 +940,7 @@ function App() {
                     </button>
                   </div>
                 )}
-                <button aria-label="Browse connections" className="legend" onClick={() => setPanel("Connections")}>
+                <button className="legend" title="Browse connections" onClick={() => setPanel("Connections")}>
                   <span hidden={kind === "Shared"}>{kind==="Critique"?"Critique":"Influence"}</span>
                   <span hidden={kind === "Influence"||kind==="Critique"}>Shared ideas</span>
                 </button>
