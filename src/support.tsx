@@ -1,12 +1,23 @@
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowLeft, GitBranch, List, Network } from "lucide-react";
+import { ArrowLeft, GitBranch, List, Moon, Network, Sun } from "lucide-react";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-400.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";
 import "@fontsource/eb-garamond/latin-500.css";
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./style.css";
+import "./polish.css";
 import "./support.css";
+
+const READER_KEY = "philosophy-flow.reader.v1";
+function readNight(): boolean {
+  try {
+    return JSON.parse(localStorage.getItem(READER_KEY) ?? "null")?.night === true;
+  } catch {
+    return false;
+  }
+}
 
 function BuyMeACoffeeIcon() {
   return (
@@ -77,12 +88,21 @@ function BuyMeACoffeeIcon() {
 }
 
 function SupportPage() {
+  const [night, setNight] = useState(readNight);
+  useEffect(() => {
+    document.documentElement.dataset.theme = night ? "evening" : "day";
+    try {
+      const current = JSON.parse(localStorage.getItem(READER_KEY) ?? "{}") || {};
+      localStorage.setItem(READER_KEY, JSON.stringify({ ...current, night }));
+    } catch {}
+  }, [night]);
+
   return (
     <div className="support-shell">
       <header>
         <a className="brand" href="/">
           <img src="/temple.svg" alt="" />
-          Philosophy <i>Flow</i>
+          <span>Philoso<i>flow</i></span>
         </a>
         <nav aria-label="Primary">
           <a href="/">
@@ -101,6 +121,16 @@ function SupportPage() {
             Support
           </a>
         </nav>
+        <div className="header-actions">
+          <button
+            className="box theme-toggle"
+            aria-label={night ? "Use day theme" : "Use evening theme"}
+            title={night ? "Switch to day theme" : "Switch to evening theme"}
+            onClick={() => setNight((v) => !v)}
+          >
+            {night ? <Sun /> : <Moon />}
+          </button>
+        </div>
       </header>
       <main className="support-main" id="main-content">
         <div className="support">
@@ -111,10 +141,10 @@ function SupportPage() {
             </a>
           </p>
           <h1>
-            Support <em>Philosophy Flow</em>
+            Support <em>Philosoflow</em>
           </h1>
           <p className="intro">
-            I built Philosophy Flow to make it easier to trace philosophical
+            I built Philosoflow to make it easier to trace philosophical
             ideas and influences across traditions and centuries. If it’s helped
             you in your studies, I’d be grateful for your support.
           </p>
@@ -155,13 +185,13 @@ function SupportPage() {
           <section className="support-section">
             <h2>Keeping the site online</h2>
             <p>
-              Philosophy Flow has no ads, subscriptions, or paywalls.
+              Philosoflow has no ads, subscriptions, or paywalls.
               Contributions go toward domain and hosting expenses as well as the
               ongoing maintenance needed to keep the site running&nbsp;smoothly.
             </p>
           </section>
           <p className="thanks">
-            Philosophy Flow is free to explore. Thank you for being&nbsp;here.
+            Philosoflow is free to explore. Thank you for being&nbsp;here.
           </p>
         </div>
       </main>

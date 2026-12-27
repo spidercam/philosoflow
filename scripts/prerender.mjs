@@ -112,7 +112,7 @@ function renderPage({
 }
 
 function siteHeaderHtml() {
-  return `<header><a class="brand" href="/"><img src="/temple.svg" alt="" />Philosophy <i>Flow</i></a><nav><a href="/">Map</a><a href="${flowPath(flows[0].theme)}">Flows</a><a href="/support/">Support</a></nav></header>`;
+  return `<header><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav><a href="/">Map</a><a href="${flowPath(flows[0].theme)}">Flows</a><a href="/support/">Support</a></nav></header>`;
 }
 
 const sitemapUrls = [
@@ -124,7 +124,7 @@ const sitemapUrls = [
 {
   const sortedPeople = [...people].sort((a, b) => a.name.localeCompare(b.name));
   const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
-    <h1>Philosophy Flow — From antiquity to modern thought</h1>
+    <h1>Philosoflow — From antiquity to modern thought</h1>
     <p>${esc(DEFAULT_DESCRIPTION)}</p>
     <h2>Historical Maps</h2>
     <ul>${allMaps
@@ -204,7 +204,7 @@ for (const c of allMaps) {
     .join(", ");
   const title = `${c.title} — ${SITE_NAME}`;
   const description = truncateDescription(
-    `Explore ${mapPeople.length} thinkers in ${c.title} (${sample}, and more) on Philosophy Flow’s interactive philosophy map.`,
+    `Explore ${mapPeople.length} thinkers in ${c.title} (${sample}, and more) on Philosoflow’s interactive philosophy map.`,
   );
 
   const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">

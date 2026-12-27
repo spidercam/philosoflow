@@ -1,4 +1,4 @@
-import {Edges} from "./edges";
+import {Edges, type EdgeHover} from "./edges";
 import {Profile} from "./profile";
 import {Library,useReader} from "./library";
 import {relation} from "./map-layout";
@@ -24,6 +24,8 @@ import {
   CircleHelp,
   SlidersHorizontal,
   Check,
+  Moon,
+  Sun,
 
 } from "lucide-react";
 import "@fontsource-variable/source-sans-3/index.css";
@@ -109,6 +111,7 @@ function App() {
     setRoot(undefined);setChapter(i);
     setIsHome(asHome);
     setHover(undefined);
+    setHoveredEdge(undefined);
     setPanel("");
     setIndex(false);
     setTrad("All");
@@ -124,6 +127,8 @@ function App() {
   }
 
   const [hover, setHover] = useState<number>();
+  const [hoveredEdge, setHoveredEdge] = useState<EdgeHover>();
+  const [scrolled, setScrolled] = useState(false);
   const [gliding, setGliding] = useState(false);
   const glideTimer = useRef<number | undefined>(undefined);
   const map = useRef<HTMLDivElement>(null);
@@ -179,7 +184,10 @@ function App() {
 
   const visible=useMemo(()=>people.filter(p=>(index||p.id in current.positions)&&matches(p,trad)).sort((a,b)=>index?0:current.positions[a.id][0]-current.positions[b.id][0]||current.positions[a.id][1]-current.positions[b.id][1]),[current,index,trad]);
   const shown=useMemo(()=>new Set(visible.map(p=>p.id)),[visible]);
-  const rows=useMemo(()=>current.rows.map(row=>row.filter(id=>shown.has(id))).filter(row=>row.length),[current,shown]);
+  const rows=useMemo(()=>isTimelineMap&&trad!=="All"
+    ? Array.from({length:Math.ceil(visible.length/2)},(_,i)=>visible.slice(i*2,i*2+2).map(p=>p.id))
+    : current.rows.map(row=>row.filter(id=>shown.has(id))).filter(row=>row.length),
+    [current,shown,isTimelineMap,trad,visible]);
   const [w, h] = size;
   const phone = w <= 740 || (w <= 1020 && h < 355);
   const phoneScale = Math.min(w / 400, h < 355 ? 0.96 : 1.2);
@@ -197,7 +205,7 @@ function App() {
   const worldW = isTimelineMap ? current.width : 1400;
   const worldH = isTimelineMap ? current.height : 640;
   const fit = Math.min(w / 1400, h / worldH);
-  const scale = Math.max(root!==undefined?.55:isTimelineMap?.69:.82, fit) * zoom;
+  const scale = Math.max(root!==undefined?.55:isTimelineMap?.5:.65, fit) * zoom;
   const defaultTimelineX = useMemo(() => {
     if (!isTimelineMap) return 700;
     if (trad !== "All" && visible.length) {
@@ -210,25 +218,27 @@ function App() {
     target === undefined || !(target in current.positions)
       ? [
           isTimelineMap ? defaultTimelineX : center(w, current.title),
-          isTimelineMap ? worldH / 2 + 12 : 320,
+          isTimelineMap ? worldH / 2 : 320,
         ]
       : current.positions[target];
   const left = w / 2 - cx * scale;
   const top = h / 2 - cy * scale;
   const clampVal = (v: number, min: number, max: number) =>
     Math.min(max, Math.max(min, v));
+  const fitsVertically = worldH * scale <= h + 2;
+  const effectiveOffsetY = fitsVertically ? 0 : offset[1];
   const panBounds = isTimelineMap
     ? {
         minX: Math.min(0, w - 72 - left - worldW * scale),
         maxX: Math.max(0, 48 - left),
-        minY: h * 0.35 - top - (worldH - 120) * scale,
-        maxY: h * 0.65 - top - 100 * scale,
+        minY: fitsVertically ? 0 : h - 16 - top - worldH * scale,
+        maxY: fitsVertically ? 0 : 16 - top,
       }
     : {
         minX: w * 0.35 - left - 1250 * scale,
         maxX: w * 0.65 - left - 100 * scale,
-        minY: h * 0.35 - top - 520 * scale,
-        maxY: h * 0.65 - top - 100 * scale,
+        minY: fitsVertically ? 0 : h - 16 - top - worldH * scale,
+        maxY: fitsVertically ? 0 : 16 - top,
       };
   function clampOffset(nx: number, ny: number): [number, number] {
     return [
@@ -255,11 +265,30 @@ function App() {
     setOffset(([, oy]) => clampOffset(desiredOffsetX, oy));
   }
   function changeZoom(next: number) {
+    const clamped = clampVal(Math.round(next * 100) / 100, 0.5, 2);
+    if (clamped === zoom) return;
     setOffset(([ox, oy]) =>
-      clampOffset((ox * next) / zoom, (oy * next) / zoom),
+      clampOffset((ox * clamped) / zoom, (oy * clamped) / zoom),
     );
-    setZoom(next);
+    setZoom(clamped);
   }
+  const wheelZoomRef = useRef({ zoom, phone, changeZoom });
+  wheelZoomRef.current = { zoom, phone, changeZoom };
+  useEffect(() => {
+    const el = map.current;
+    if (!el) return;
+    function onWheelZoom(e: WheelEvent) {
+      const { zoom: z, phone: isPhone, changeZoom: applyZoom } = wheelZoomRef.current;
+      if (isPhone || !(e.ctrlKey || e.metaKey) || !e.deltaY) return;
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.0025);
+      const next = Math.round(z * factor * 20) / 20;
+      const fallback = e.deltaY < 0 ? z + 0.05 : z - 0.05;
+      applyZoom(next === z ? fallback : next);
+    }
+    el.addEventListener("wheel", onWheelZoom, { passive: false });
+    return () => el.removeEventListener("wheel", onWheelZoom);
+  }, [timeline]);
   function reset() {
     setTarget(undefined);
     setOffset([0, 0]);
@@ -283,15 +312,29 @@ function App() {
   const timelineThumbRatio = isTimelineMap
     ? clampVal(w / (worldW * scale), 0.08, 1)
     : 1;
-  const viewCenterWorldX = (w / 2 - (left + offset[0])) / scale;
+  const scrubberTicks = useMemo(() => {
+    if (!isTimelineMap) return [];
+    const cols = new Map<number, number>();
+    for (const p of visible) {
+      const x = Math.round(positions[p.id][0]);
+      cols.set(x, (cols.get(x) ?? 0) + 1);
+    }
+    return [...cols.entries()].map(([x, count]) => ({
+      pct: clampVal((x / worldW) * 100, 1, 99),
+      count: Math.min(count, 3),
+    }));
+  }, [isTimelineMap, visible, positions, worldW]);
+  const viewRefWorldX = (Math.min(w * 0.2, 160) - (left + offset[0])) / scale;
   const activeEraName = isTimelineMap
-    ? (current.eras.find(
-        (eraBand) =>
-          viewCenterWorldX >= eraBand.startX && viewCenterWorldX <= eraBand.endX,
-      )?.name ??
-      (viewCenterWorldX < current.eras[0].startX
-        ? current.eras[0].name
-        : current.eras[current.eras.length - 1].name))
+    ? timelineProgress >= 0.99
+      ? current.eras[current.eras.length - 1].name
+      : current.eras.reduce(
+          (active, eraBand, idx) =>
+            viewRefWorldX >= (idx === 0 ? -Infinity : eraBand.startX - 48)
+              ? eraBand.name
+              : active,
+          current.eras[0].name,
+        )
     : undefined;
   const start=0;
   const height=rows.length*190+12;
@@ -303,6 +346,7 @@ function App() {
         ? 0
         : phonePositions[target][1] - start;
     el.scrollTop = y * phoneScale - el.clientHeight / 2;
+    setScrolled(el.scrollTop > 24);
   }, [phone, index, chapter, root, trad, target, w, timeline]);
   const edges=useMemo(()=>current.links.filter(([a,b,,,d])=>shown.has(a)&&shown.has(b)&&(kind==="All"||(kind==="Critique"?relation(a,b,d)==="Critique":kind==="Shared"?d:!d))),[current,kind,shown]);
   const related = (id: number) =>
@@ -349,7 +393,7 @@ function App() {
           }
         >
           <img src="/temple.svg" alt="" />
-          Philosophy <i>Flow</i>
+          <span>Philoso<i>flow</i></span>
         </a>
         <nav>
           <a
@@ -397,15 +441,25 @@ function App() {
           <button className="about-link" onClick={() => setPanel("About")}>About</button>
           <a href="/support/">Support</a>
         </nav>
-        <button
-          className="search box"
-          aria-label="Search thinkers"
-          onClick={() => setPanel("Search")}
-        >
-          <Search />
-          <span>Search thinkers…</span>
-          <kbd>/</kbd>
-        </button>
+        <div className="header-actions">
+          <button
+            className="search box"
+            aria-label="Search thinkers"
+            onClick={() => setPanel("Search")}
+          >
+            <Search />
+            <span>Search thinkers…</span>
+            <kbd>/</kbd>
+          </button>
+          <button
+            className="box theme-toggle"
+            aria-label={reader.book.night ? "Use day theme" : "Use evening theme"}
+            title={reader.book.night ? "Switch to day theme" : "Switch to evening theme"}
+            onClick={() => reader.set({ ...reader.book, night: !reader.book.night })}
+          >
+            {reader.book.night ? <Sun /> : <Moon />}
+          </button>
+        </div>
       </header>
       <main>
         {timeline ? (
@@ -419,7 +473,7 @@ function App() {
           <>
             {!index && (
               <h1 className="sr-only">
-                Philosophy Flow — {current.title}
+                Philosoflow — {current.title}
               </h1>
             )}
             <section className="tools">
@@ -445,6 +499,33 @@ function App() {
                 <span>Filters</span>
                 {kind !== "All" || trad !== "All" ? " •" : ""}
               </button>
+              {(trad !== "All" || (!index && kind !== "All")) && (
+                <div className="active-filters" role="group" aria-label="Active filters">
+                  {trad !== "All" && (
+                    <button
+                      className="filter-chip"
+                      aria-label={`Remove ${trad} filter`}
+                      onClick={() => {
+                        setTrad("All");
+                        reset();
+                      }}
+                    >
+                      {trad}
+                      <X />
+                    </button>
+                  )}
+                  {!index && kind !== "All" && (
+                    <button
+                      className="filter-chip"
+                      aria-label={`Remove ${kind === "Shared" ? "Shared ideas" : kind} filter`}
+                      onClick={() => setKind("All")}
+                    >
+                      {kind === "Shared" ? "Shared ideas" : kind}
+                      <X />
+                    </button>
+                  )}
+                </div>
+              )}
               {!index &&
                 isGreekHebrewMap &&
                 ["Greek", "Hebrew"].map((t) => (
@@ -496,14 +577,18 @@ function App() {
               }
               hidden={index}
               ref={map}
+              onScroll={(e) => {
+                if (phone) setScrolled(e.currentTarget.scrollTop > 24);
+              }}
               onWheel={(e) => {
-                if (phone || !isTimelineMap) return;
+                if (phone || !isTimelineMap || e.ctrlKey || e.metaKey) return;
                 const delta =
                   Math.abs(e.deltaX) >= Math.abs(e.deltaY)
                     ? e.deltaX
                     : e.deltaY;
                 if (!delta) return;
                 setGliding(false);
+                setHoveredEdge(undefined);
                 setOffset(([ox, oy]) => clampOffset(ox - delta, oy));
               }}
               onPointerDown={(e) => {
@@ -515,8 +600,9 @@ function App() {
                 )
                   return;
                 setGliding(false);
+                setHoveredEdge(undefined);
                 e.currentTarget.setPointerCapture(e.pointerId);
-                drag.current = [e.clientX - offset[0], e.clientY - offset[1]];
+                drag.current = [e.clientX - offset[0], e.clientY - effectiveOffsetY];
               }}
               onPointerMove={(e) => {
                 if (phone || !e.currentTarget.hasPointerCapture(e.pointerId))
@@ -524,7 +610,7 @@ function App() {
                 setOffset(
                   clampOffset(
                     e.clientX - drag.current[0],
-                    e.clientY - drag.current[1],
+                    fitsVertically ? 0 : e.clientY - drag.current[1],
                   ),
                 );
               }}
@@ -541,7 +627,7 @@ function App() {
                       : "translate(" +
                         (left + offset[0]) +
                         "px," +
-                        (top + offset[1]) +
+                        (top + effectiveOffsetY) +
                         "px) scale(" +
                         scale +
                         ")",
@@ -628,7 +714,7 @@ function App() {
                         ))}
                       </g>
                     )}
-                    <Edges edges={edges} positions={positions} routes={trad==="All"?current.routes:undefined} phone={phone} isTimelineMap={isTimelineMap} hover={hover} inspect={inspect}/>
+                    <Edges edges={edges} positions={positions} routes={trad==="All"?current.routes:undefined} phone={phone} isTimelineMap={isTimelineMap} hover={hover} inspect={inspect} onHoverEdge={setHoveredEdge}/>
                   </svg>
                   {!index &&
                     (phone
@@ -672,6 +758,25 @@ function App() {
                     ))}
                 </div>
               </div>
+              {!phone && hoveredEdge && (() => {
+                const rect = map.current?.getBoundingClientRect();
+                if (!rect) return null;
+                const [a, b, , , d] = hoveredEdge.link;
+                const tipX = clampVal(hoveredEdge.x - rect.left, 120, Math.max(120, rect.width - 120));
+                const tipY = clampVal(hoveredEdge.y - rect.top - 16, 48, Math.max(48, rect.height - 24));
+                return (
+                  <div
+                    className="edge-tooltip"
+                    role="tooltip"
+                    style={{ left: tipX, top: tipY }}
+                  >
+                    <strong>
+                      {byId(a).name} {d ? "&" : "→"} {byId(b).name}
+                    </strong>
+                    <small>{relation(a, b, d)} · Click to read</small>
+                  </div>
+                );
+              })()}
               {!phone && isTimelineMap && !index && (
                 <div
                   className="timeline-bar"
@@ -745,7 +850,25 @@ function App() {
                       setOffset(([, oy]) => clampOffset(nextX, oy));
                     }}
                   >
-                    <svg viewBox={`0 0 ${worldW} 690`} preserveAspectRatio="none" aria-hidden="true" className="mini">{visible.map(p=><circle key={p.id} cx={positions[p.id][0]} cy={positions[p.id][1]} r="35"/>)}</svg>
+                    <span className="timeline-ticks" aria-hidden="true">
+                      {current.eras.slice(1).map((band) => (
+                        <span
+                          key={band.name}
+                          className="timeline-era-mark"
+                          style={{
+                            left: `${((band.startX - 48) / worldW) * 100}%`,
+                          }}
+                        />
+                      ))}
+                      {scrubberTicks.map((tick) => (
+                        <span
+                          key={tick.pct}
+                          className="timeline-tick"
+                          data-density={tick.count}
+                          style={{ left: `${tick.pct}%` }}
+                        />
+                      ))}
+                    </span>
                     <span
                       className="timeline-thumb"
                       style={{
@@ -770,7 +893,11 @@ function App() {
                   <button
                     className="box help"
                     aria-label="Back to top"
-                    onClick={() => map.current?.scrollTo(0, 0)}
+                    title={scrolled ? "Back to top" : "Already at top"}
+                    disabled={!scrolled}
+                    onClick={() =>
+                      map.current?.scrollTo({ top: 0, behavior: "smooth" })
+                    }
                   >
                     <ArrowUp />
                   </button>
@@ -783,6 +910,9 @@ function App() {
                     >
                       <Minus />
                     </button>
+                    <span className="zoom-level" aria-live="polite">
+                      {Math.round(zoom * 100)}%
+                    </span>
                     <button
                       aria-label="Zoom in"
                       disabled={zoom >= 2}
@@ -964,7 +1094,7 @@ function App() {
                     .
                   </p>
                   <p>
-                    Philosophy Flow is free and ad-free.{" "}
+                    Philosoflow is free and ad-free.{" "}
                     <a href="/support/">Support the site</a>.
                   </p>
                 </>

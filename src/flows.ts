@@ -67,6 +67,11 @@ export const flows: Flow[] = [
         "Avicenna separates two questions. What is this thing? What accounts for its existing at all?",
       ],
       [
+        93,
+        "The ontological argument",
+        "In the Proslogion, Anselm argues that conceiving of a greatest possible being already implies its existence in reality, not merely in thought.",
+      ],
+      [
         73,
         "Unity with difference",
         "For Rāmānuja, a body depends on a self without being identical to it. He uses this relationship to explain how a diverse world can belong to one ultimate reality.",
@@ -80,6 +85,11 @@ export const flows: Flow[] = [
         30,
         "The act of existing",
         "Aquinas takes up Avicenna’s distinction. In created things, existence is something received. In God, essence and existence coincide.",
+      ],
+      [
+        99,
+        "Haecceity and being",
+        "Duns Scotus asks what makes an individual this unique thing rather than another of the same kind, answering with haecceity while arguing that being applies univocally across God and creatures.",
       ],
       [
         76,
@@ -189,6 +199,11 @@ export const flows: Flow[] = [
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
       ],
       [
+        98,
+        "Divine illumination",
+        "In The Journey of the Mind to God, Bonaventure argues that certain knowledge of unchanging truths depends on the mind’s participation in eternal light.",
+      ],
+      [
         64,
         "Investigating things",
         "Zhu Xi recommends sustained inquiry into concrete cases. Understanding a principle in a familiar relationship prepares us to recognize it elsewhere.",
@@ -202,6 +217,11 @@ export const flows: Flow[] = [
         33,
         "Methodical doubt",
         "Descartes deliberately suspends beliefs that might be false. The very act of doubting gives him a starting point.",
+      ],
+      [
+        94,
+        "Reasons of the heart",
+        "In the Pensées, Pascal argues that first principles are grasped by intuition rather than demonstration, and uses his wager to show how practical stakes enter belief under uncertainty.",
       ],
       [
         35,
@@ -234,6 +254,11 @@ export const flows: Flow[] = [
         "Kant replies that the mind contributes rules, including causality, that let us experience an objective succession of events.",
       ],
       [
+        96,
+        "The art of interpretation",
+        "Schleiermacher turns epistemology toward understanding texts and speech, showing how grasping a part depends on anticipating the whole in a hermeneutic circle.",
+      ],
+      [
         52,
         "Double consciousness",
         "Du Bois brings the social position of the knower into focus. How does racial domination shape the ways people understand themselves?",
@@ -252,6 +277,11 @@ export const flows: Flow[] = [
         89,
         "Presuppositions and truth",
         "In The God Who Is There, Schaeffer argues that every worldview rests on basic assumptions and asks whether a philosophy can be lived out consistently in daily life.",
+      ],
+      [
+        101,
+        "Revelation over natural theology",
+        "Barth challenges the claim that unaided human reason can climb from nature to God, insisting that theology starts from God’s own self-disclosure.",
       ],
       [
         90,
@@ -326,6 +356,11 @@ export const flows: Flow[] = [
         "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
       ],
       [
+        100,
+        "The philosophy of Christ",
+        "Erasmus turns ethics away from technical disputes toward humane conduct, peace and moral self-examination, using irony in The Praise of Folly to expose vanity.",
+      ],
+      [
         81,
         "The beginnings of morality",
         "Yi Hwang asks what distinguishes compassion from a feeling like anger. He gives moral principle a distinctive role in the emergence of the four moral beginnings.",
@@ -339,6 +374,11 @@ export const flows: Flow[] = [
         38,
         "Moral sentiment",
         "Hume asks what moves us to approve of generosity. Knowing the facts leaves a role for feeling and sympathy.",
+      ],
+      [
+        95,
+        "The impartial spectator",
+        "In The Theory of Moral Sentiments, Adam Smith argues that we test our own motives by imagining how a well-informed, impartial observer would judge them.",
       ],
       [
         40,
@@ -389,6 +429,11 @@ export const flows: Flow[] = [
         56,
         "Intention and virtue",
         "Anscombe urges a return to questions about action and character. What must we know about someone’s intention before judging the deed?",
+      ],
+      [
+        97,
+        "Rational egoism",
+        "Rand rejects ethics grounded in self-sacrifice, arguing that each individual’s own life and rational flourishing is their highest moral purpose.",
       ],
     ],
   },
@@ -456,6 +501,11 @@ export const flows: Flow[] = [
         39,
         "Collective self-rule",
         "Rousseau asks whether people could obey laws they make as equal participants. Private interests can pull them away from the common good.",
+      ],
+      [
+        95,
+        "Commercial society",
+        "In The Wealth of Nations, Adam Smith examines how division of labor and voluntary trade generate prosperity, while warning against monopolies and asking what public duties remain for the state.",
       ],
       [
         42,

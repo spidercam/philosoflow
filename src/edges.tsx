@@ -1,8 +1,9 @@
 import {memo} from "react";
 import {byId,type Chapter} from "./data";
 import {relation,phonePath} from "./map-layout";
-type EdgeProps={edges:Chapter["links"]; positions:Chapter["positions"];routes?:Chapter["routes"];phone:boolean;isTimelineMap:boolean;hover?:number;inspect:(e:Chapter["links"][number])=>void};
-export const Edges=memo(function Edges({edges,positions,routes,phone,isTimelineMap,hover,inspect}:EdgeProps){
+export type EdgeHover={link:Chapter["links"][number];x:number;y:number};
+type EdgeProps={edges:Chapter["links"]; positions:Chapter["positions"];routes?:Chapter["routes"];phone:boolean;isTimelineMap:boolean;hover?:number;inspect:(e:Chapter["links"][number])=>void;onHoverEdge?:(info:EdgeHover|undefined)=>void};
+export const Edges=memo(function Edges({edges,positions,routes,phone,isTimelineMap,hover,inspect,onHoverEdge}:EdgeProps){
  return <>                    {edges.map((link,lane) => { const [a,b,c,,d]=link;
                       const from = byId(a);
                       const [fx, fy] = positions[a],
@@ -37,7 +38,7 @@ export const Edges=memo(function Edges({edges,positions,routes,phone,isTimelineM
                                 (ty - 53 * Math.sin(angle))
                           ;
                       const label=relation(a,b,d);
-                      return <g key={a+"-"+b} className={"edge "+from.tradition} data-relation={label} onClick={()=>inspect(link)}>
+                      return <g key={a+"-"+b} className={"edge "+from.tradition} data-relation={label} onClick={()=>{onHoverEdge?.(undefined);inspect(link)}} onPointerEnter={e=>{if(!phone&&e.pointerType==="mouse")onHoverEdge?.({link,x:e.clientX,y:e.clientY})}} onPointerMove={e=>{if(!phone&&e.pointerType==="mouse")onHoverEdge?.({link,x:e.clientX,y:e.clientY})}} onPointerLeave={()=>{if(!phone)onHoverEdge?.(undefined)}}>
                         <title>{from.name} · {label} · {byId(b).name}</title>
                         <path d={path} opacity={edgeOpacity} fill="none" stroke="var(--line)" strokeWidth="1.65" strokeDasharray={d?"6 6":label==="Critique"?"9 3 2 3":undefined} markerEnd={d?undefined:"url(#"+from.tradition.replaceAll(" ","-")+")"}/>
                         <path d={path} fill="none" stroke="transparent" strokeWidth={phone?18:12} pointerEvents="stroke"/>

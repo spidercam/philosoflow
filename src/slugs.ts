@@ -1,8 +1,8 @@
 export const SITE_URL = "https://www.philosoflow.org";
-export const SITE_NAME = "Philosophy Flow";
+export const SITE_NAME = "Philosoflow";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const DEFAULT_TITLE =
-  "Philosophy Flow — From antiquity to modern thought";
+  "Philosoflow — From antiquity to modern thought";
 export const DEFAULT_DESCRIPTION =
   "Trace reality, knowledge, morality, justice and reasoning from antiquity through modern philosophy with interactive maps and illustrated timelines.";
 

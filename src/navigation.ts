@@ -259,7 +259,7 @@ export function useNavigation() {
         .join(", ");
       updateHead(
         `${current.title} — ${SITE_NAME}`,
-        `Explore ${ids.length} thinkers in ${current.title} (${sample}, and more) on Philosophy Flow’s interactive philosophy map.`,
+        `Explore ${ids.length} thinkers in ${current.title} (${sample}, and more) on Philosoflow’s interactive philosophy map.`,
         mapPath(current.title),
       );
     }

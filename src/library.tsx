@@ -1,10 +1,11 @@
 import {useState,useEffect} from "react";
-import {ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen} from "lucide-react";
+import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "lucide-react";
 import {people,links,byId,type Person} from "./data";
 import {flows} from "./flows";
 import {Portrait} from "./common";
 import {journeys} from "./journeys";
 import {reading,glossary,excerpts,names} from "./reading";
+import {normalizeText} from "./slugs";
 
 const sorted=[...people].sort((a,b)=>a.name.localeCompare(b.name));
 const key="philosophy-flow.reader.v1";
@@ -39,15 +40,25 @@ export function useReader(person?:Person){
 type Reader=ReturnType<typeof useReader>;
 type Open=(p:Person)=>void;
 function Comparison({reader:r,open}:{reader:Reader;open:Open}){
+ const [query,setQuery]=useState("");
  const pair=r.pair.map(byId);
+ const qNorm=normalizeText(query.trim());
  const link=links.find(([a,b])=>r.pair.includes(a)&&r.pair.includes(b));
  const shared=flows.filter(f=>pair.every(p=>f.steps.some(([id])=>id===p.id)));
+ const matchesQuery=(p:Person)=>!qNorm||normalizeText(`${p.name} ${p.school} ${p.tradition}`).includes(qNorm);
  return <>
- <div className="duo">{pair.map((p,i)=><div key={i}>
+ <div className="compare-bar">
+ <label className="compare-search">
+ <Search aria-hidden="true"/>
+ <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter thinkers by name or school…" aria-label="Filter thinkers to compare"/>
+ </label>
+ <button className="box swap-btn" aria-label="Swap thinkers" onClick={()=>r.pairWith([r.pair[1],r.pair[0]])}><ArrowLeftRight/>Swap</button>
+ </div>
+ <div className="duo">{pair.map((p,i)=>{const options=sorted.filter(q=>q.id===p.id||matchesQuery(q));return <div key={i}>
  <Portrait p={p} eager/>
  <select aria-label={i?"Second thinker":"First thinker"} value={p.id} onChange={e=>r.pairWith(r.pair.map((v,k)=>i===k?+e.target.value:v))}>
- {sorted.map(q=><option key={q.id} disabled={q.id===r.pair[1-i]} value={q.id}>{q.name}</option>)}</select>
- <small>{p.date} · {p.school}</small></div>)}</div>
+ {options.map(q=><option key={q.id} disabled={q.id===r.pair[1-i]} value={q.id}>{q.name}</option>)}</select>
+ <small>{p.date} · {p.school}</small></div>})}</div>
  {link&&<div className="inset"><h2>{link[4]?"Shared ideas":"Historical connection"}</h2><p>{link[3]}</p></div>}
  {shared.map(f=><div key={f.theme}><h2>{f.question}</h2><div className="duo">{pair.map(p=>{const [,label,body]=f.steps.find(([id])=>id===p.id)!;return <div key={p.id}><strong>{label}</strong><p>{body}</p></div>})}</div></div>)}
  <h2>What problem does each address?</h2>
@@ -100,7 +111,7 @@ export function ProfileTools({p,reader:r,focus,library}:{p:Person;reader:Reader;
  <button onClick={()=>{const partner=links.find(([a,b])=>a===p.id||b===p.id)?.slice(0,2).find(id=>id!==p.id) as number|undefined;r.pairWith([p.id,partner??(p.id===6?7:6)]);library("Compare")}}><Columns2/>Compare</button>
  <button onClick={focus}><Network/>Focus map</button>
  </div>
- <details className="guide"><summary><BookOpen/> Reading guide</summary>
+ <details className="guide flow"><summary><BookOpen/> Reading guide</summary>
  {names[p.id]&&<p>{names[p.id]}</p>}
  {"speechSynthesis" in window&&<button onClick={()=>{
  if(speaking){speak(false);return}

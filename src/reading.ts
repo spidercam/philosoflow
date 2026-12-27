@@ -94,6 +94,15 @@ export const reading: Record<number,[string,string]> = {
 90:["The Holiness of God, chapter 2","Why might an encounter with perfection provoke fear?"],
 91:["Narrative of the Life of Frederick Douglass VI–VII","What can a ban on reading teach the person it tries to silence?"],
 92:["A Voice from the South, The Higher Education of Women","Whose judgment is lost when education is reserved for a few?"],
+93:["Proslogion II–IV","Can a definition alone establish that something exists outside the mind?"],
+94:["Pensées, fragment on the wager","When evidence leaves a vital question unsettled, is it rational to weigh the stakes of belief?"],
+95:["The Theory of Moral Sentiments I.1 and III.1","How does imagining an impartial spectator change the way you judge your own actions?"],
+96:["Hermeneutics and Criticism, introduction","Can you understand a sentence without already having some sense of the whole text?"],
+97:["The Virtue of Selfishness, The Objectivist Ethics","Does pursuing your own rational self-interest conflict with respecting the rights of others?"],
+98:["The Journey of the Mind to God, chapter I","If every creature bears a trace of its maker, what does attention to ordinary things teach the mind?"],
+99:["Ordinatio II, distinction 3, on individuation","What makes two individuals of the exact same kind genuinely distinct from one another?"],
+100:["The Praise of Folly, opening and sections on scholars","When does cleverness in argument distract us from living well?"],
+101:["The Epistle to the Romans, preface to the second edition","What happens to religious speech when human culture is mistaken for the voice of God?"],
 };
 export const excerpts:Record<number,[string,string,string]>={
 6:["they see only their own shadows, or the shadows of one another","Republic VII · translated by Benjamin Jowett","https://www.gutenberg.org/files/1497/1497-h/1497-h.htm"],

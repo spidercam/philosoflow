@@ -368,10 +368,21 @@ dialog::backdrop {
 }
 .flow {
   padding: 32px;
-  --flow-space: 1rem;
+  --flow-space: 1.15rem;
 }
 .flow > * + * {
   margin-block-start: var(--flow-space, 1em);
+}
+.flow > .close + * {
+  margin-block-start: 0;
+}
+.flow > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.flow > h1 + .meta {
+  --flow-space: 0.35rem;
 }
 .close {
   position: absolute;
@@ -477,11 +488,11 @@ input,
   margin-left: 0;
 }
 .connections-heading {
-  margin-top: 1.75rem;
+  --flow-space: 1.75rem;
   color: var(--ink);
 }
 .connections {
-  margin-top: 0.75rem;
+  --flow-space: 0.75rem;
   display: flex;
   flex-direction: column;
 }

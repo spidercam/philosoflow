@@ -46,9 +46,9 @@ export const people = [
       id,
       id <= 26 || id === 85
         ? "Late Antiquity"
-        : id <= 31
+        : id <= 31 || id === 93 || id === 98 || id === 99
           ? "Medieval"
-          : id <= 40
+          : id <= 40 || id === 94 || id === 95 || id === 100
             ? "Early Modern"
             : "Modern",
       name,
@@ -928,6 +928,96 @@ chapters.push({
   ],
 });
 
+chapters.push(
+  strands(
+    "Reason, Faith & Self-Interest",
+    [
+      26,
+      [
+        93,
+        "In the Monologion and Proslogion, Anselm follows Augustine’s De Trinitate and his motto of faith seeking understanding.",
+      ],
+      [
+        94,
+        "Compare Anselm’s confidence in rational proof of God’s existence with Pascal’s Pensées, which distrusts metaphysical proofs and turns to the wager and the reasons of the heart.",
+        true,
+      ],
+      [
+        46,
+        "Kierkegaard read Pascal’s Pensées closely in his journals, finding a kindred witness to paradox, anxiety and the limits of objective proof in faith.",
+      ],
+    ],
+    [
+      40,
+      [
+        96,
+        "Schleiermacher responded to Kant’s restriction of religion to morality by locating religious life in a distinct intuition and feeling of absolute dependence.",
+      ],
+      [
+        43,
+        "Colleagues and rivals at the University of Berlin, Hegel sharply criticized Schleiermacher’s appeal to religious feeling, insisting that spirit must be comprehended through conceptual reason.",
+      ],
+    ],
+    [
+      38,
+      [
+        95,
+        "Lifelong friends in the Scottish Enlightenment, Smith built on Hume’s account of sympathy while developing the impartial spectator in The Theory of Moral Sentiments.",
+      ],
+      [
+        97,
+        "Both defend voluntary exchange and commercial liberty, yet they diverge sharply on ethics: Smith grounds moral judgment in sympathy and the impartial spectator, while Rand champions rational egoism.",
+        true,
+      ],
+    ],
+  ),
+);
+
+chapters.push(
+  strands(
+    "Scholasticism, Humanism & Revelation",
+    [
+      26,
+      [
+        98,
+        "Bonaventure builds on Augustine’s doctrine of divine illumination in The Journey of the Mind to God, reading created things as footprints of their maker.",
+      ],
+      [
+        99,
+        "Working within the Franciscan tradition after Bonaventure, Duns Scotus gives the will primacy over the intellect and develops haecceity to explain individuality.",
+      ],
+      [
+        31,
+        "Ockham directly challenges Duns Scotus’s formal distinction and common natures, arguing that universals exist only as concepts and signs.",
+      ],
+    ],
+    [
+      3,
+      [
+        100,
+        "In The Praise of Folly and the Colloquies, Erasmus draws on Socratic irony to puncture scholarly pride and call philosophy back to practical wisdom.",
+      ],
+      [
+        94,
+        "Both turn wit and sharp prose against institutional complacency, though Erasmus champions humane moderation while Pascal presses the stark stakes of grace and conversion.",
+        true,
+      ],
+    ],
+    [
+      96,
+      [
+        101,
+        "In his Epistle to the Romans and Church Dogmatics, Barth breaks sharply with Schleiermacher’s grounding of theology in religious feeling, insisting that knowledge of God begins with revelation.",
+      ],
+      [
+        90,
+        "Compare Barth’s rejection of natural theology with Sproul’s classical apologetics, which defends rational arguments for God’s existence from creation.",
+        true,
+      ],
+    ],
+  ),
+);
+
 // Connections between strands use explicit control points and phone routes.
 function branch(
   chapter: number,
@@ -1226,6 +1316,58 @@ export const bridges: [number, number, string, boolean?][] = [
     26,
     90,
     "Sproul grounded his Reformed account of grace and divine sovereignty in Augustine’s debates with Pelagius.",
+  ],
+  [
+    93,
+    30,
+    "In the Summa Theologiae (I, q. 2, a. 1), Aquinas critiques Anselm’s ontological argument, arguing that God’s existence is not self-evident to human minds.",
+  ],
+  [
+    93,
+    33,
+    "Descartes’s Fifth Meditation revives an ontological argument from the concept of a supremely perfect being, echoing Anselm’s Proslogion.",
+    true,
+  ],
+  [
+    33,
+    94,
+    "Pascal met Descartes in 1647 and criticized Cartesian rationalism in the Pensées, contrasting the geometric spirit with the intuitive spirit of finesse.",
+  ],
+  [
+    95,
+    45,
+    "Marx engaged The Wealth of Nations closely in his economic manuscripts and Capital, reworking Smith’s analysis of labor, value and the division of labor.",
+  ],
+  [
+    7,
+    97,
+    "Rand credited Aristotle’s law of identity and philosophical realism as the chief foundation of Objectivism.",
+  ],
+  [
+    48,
+    97,
+    "Early Rand drew inspiration from Nietzsche’s celebration of heroic individuality before rejecting his irrationalism in favor of objective reason.",
+  ],
+  [
+    98,
+    30,
+    "Colleagues at the University of Paris, Bonaventure and Aquinas debated how far Aristotelian philosophy should shape Christian theology and whether reason can prove the world had a beginning.",
+    true,
+  ],
+  [
+    30,
+    99,
+    "Duns Scotus challenges Aquinas’s doctrine of the analogy of being, arguing that concepts like being must apply univocally if theological reasoning is to stay valid.",
+  ],
+  [
+    93,
+    101,
+    "In Fides Quaerens Intellectum, Barth reads Anselm’s Proslogion not as neutral natural theology but as faith seeking understanding from within prayer.",
+  ],
+  [
+    46,
+    101,
+    "Barth’s Epistle to the Romans draws on Kierkegaard’s infinite qualitative distinction between eternity and time to resist equating God with human culture.",
   ],
 ];
 export const links: Chapter["links"] = [
