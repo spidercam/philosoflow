@@ -1531,6 +1531,58 @@ chapters.push(
       [193, "Murdoch draws on Weil’s account of attention in The Idea of Perfection. She asks how looking patiently at another person can loosen the hold of a flattering story about oneself."],
     ],
   ),
+  strands(
+    "Words, Evidence and the Self",
+    [
+      228,
+      [70, "Bhartṛhari asks how a sequence of sounds yields a single understanding. Dignāga asks how hearing a word such as cow can rule out what the speaker does not mean.", true],
+      [224, "In the Ślokavārttika, Kumārila attacks Dignāga’s account of word meaning through exclusion. How could we rule out non-cows unless we already understood what counts as a cow?"],
+      [225, "Kumārila asks what warrants trust in a cognition when no error has surfaced. Gaṅgeśa asks how we come to know that a particular cognition is accurate.", true],
+    ],
+    [
+      73,
+      [227, "Rāmānuja describes souls and the world as the body of Brahman. Madhva also defends the reality of individual souls but insists on a permanent distinction between God and every soul.", true],
+    ],
+    [
+      66,
+      [226, "Śāntideva brings the Buddhist teaching that no permanent self can be found into an argument about compassion. If pain has no fixed owner, why restrict relief to the pain we call ours?"],
+    ],
+  ),
+  strands(
+    "Mind and Cultivation in China",
+    [
+      68,
+      [229, "Zhiyi reads the verse on dependent arising in Nāgārjuna’s Fundamental Verses 24.18 as a guide to three truths. A thing is empty, provisionally named and understood through the middle way."],
+      [230, "Zhiyi finds a whole world of possibilities in one moment of mind. Fazang starts with a building and asks how a single rafter can implicate the whole structure.", true],
+    ],
+    [
+      160,
+      [231, "Zhang Zai’s Western Inscription pictures strangers as siblings. Cheng Hao compares indifference to the numbness of a limb. Both ask how far a person’s concern can reach.", true],
+      [232, "The Cheng brothers taught many of the same students. Cheng Hao’s image of a single body emphasizes humaneness, while Cheng Yi’s advice on study emphasizes discerning principle in particular affairs.", true],
+    ],
+    [
+      64,
+      [233, "At their meeting at Goose Lake in 1175, Lu and Zhu Xi disputed how students should begin. Lu worried that extensive study could distract a learner from recovering the moral heart-mind."],
+      [65, "Later scholars paired Lu and Wang as teachers of the School of Mind. Both locate moral understanding in the heart-mind, though Wang gives special prominence to the unity of knowing and acting."],
+    ],
+  ),
+  strands(
+    "Awakening and Other Power",
+    [
+      234,
+      [76, "Kūkai coordinates gesture, sound and visualization. Dōgen asks practitioners to sit. Both give bodily practice a role in expressing awakening here and now.", true],
+      [238, "Dōgen speaks of practice and realization as one. Jinul distinguishes a sudden awakening from the gradual work of loosening old habits. Both leave a reason to keep practicing.", true],
+    ],
+    [
+      235,
+      [236, "In Philosophy as Metanoetics, Tanabe borrows Shinran’s language of Other Power to ask what can transform a thinker who has exhausted the resources of self-criticism."],
+      [78, "Tanabe turns to repentance when reason reaches its limits. In his final essay on religion, Nishida explores how a self can open to what exceeds it through self-negation.", true],
+    ],
+    [
+      48,
+      [237, "In The Self-Overcoming of Nihilism, Nishitani studies Nietzsche’s attempt to affirm life after the collapse of inherited values. He asks how far this affirmation overcomes nihilism."],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -1622,6 +1674,10 @@ branch(
 );
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [224, 71, "Dharmakīrti develops Dignāga’s account of exclusion in response to objections from Kumārila. He asks why distinct objects can prompt the same judgment when they serve the same purpose."],
+  [71, 225, "Dharmakīrti and Gaṅgeśa both test what makes smoke evidence for fire. Dharmakīrti looks to causal dependence, while Gaṅgeśa examines how a reasoner knows that the sign never strays from what it indicates.", true],
+  [232, 64, "Zhu Xi draws on Cheng Yi in his reconstruction of the missing discussion of investigating things in the Great Learning. Patient inquiry into particular cases prepares the way for wider understanding."],
+  [75, 238, "Jinul reports an awakening while reading the Platform Sutra attributed to Huineng. He later asks why someone who recognizes their own nature still needs to cultivate it."],
   [212, 30, "Aquinas wrote a commentary on The Divine Names. He asks how names such as good can apply to both God and creatures without meaning exactly the same thing in each case."],
   [212, 213, "Dionysius asks the reader to let go of familiar ways of naming God. Eckhart asks the listener to let go of the wish to possess God as a reward.", true],
   [221, 168, "In his essay Martin Buber and the Theory of Knowledge, Levinas asks whether the reciprocity of I–Thou captures the responsibility I owe another person even if they never respond."],

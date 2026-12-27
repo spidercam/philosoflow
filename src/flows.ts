@@ -97,6 +97,16 @@ export const flows: Flow[] = [
         "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
       ],
       [
+        229,
+        "A world in a moment",
+        "Zhiyi’s three thousand realms express how each state of mind includes possibilities usually associated with quite different states.",
+      ],
+      [
+        230,
+        "Parts that depend on wholes",
+        "A building needs its rafters, but the building also makes a piece of timber a rafter. Fazang explores dependence in both directions.",
+      ],
+      [
         72,
         "Nonduality",
         "Śaṅkara argues that the distinction we ordinarily draw between our deepest self and Brahman rests on a misunderstanding. Knowledge can undo it.",
@@ -145,6 +155,11 @@ export const flows: Flow[] = [
         30,
         "The act of existing",
         "Aquinas takes up Avicenna’s distinction. In created things, existence is something received. In God, essence and existence coincide.",
+      ],
+      [
+        227,
+        "Difference that endures",
+        "For Madhva, the difference between two souls belongs to reality itself. Greater knowledge can reveal the relation between them without dissolving it.",
       ],
       [
         99,
@@ -262,6 +277,11 @@ export const flows: Flow[] = [
         "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
       ],
       [
+        237,
+        "From nihilism to emptiness",
+        "Nishitani asks whether the sense that nothing matters still assumes a self standing apart from the world to judge it.",
+      ],
+      [
         87,
         "Myth and sub-creation",
         "In On Fairy-Stories, Tolkien argues that inventing coherent secondary worlds does not escape reality; it mirrors creation and helps us see familiar things afresh.",
@@ -369,9 +389,19 @@ export const flows: Flow[] = [
         "Dignāga separates a particular flash of color from the judgment that it is a blue flower. What does perception supply before we classify what we see?",
       ],
       [
+        224,
+        "Trust before verification",
+        "A demand for independent proof of every belief threatens an endless regress. Kumārila gives a special role to evidence that exposes an error.",
+      ],
+      [
         75,
         "Sudden awakening",
         "The Platform Sutra associates Huineng with seeing one’s nature directly. What kind of understanding can emerge in a moment rather than accumulate one lesson at a time?",
+      ],
+      [
+        234,
+        "Embodied understanding",
+        "For Kūkai, a practitioner can discover the meaning of a teaching through the coordinated activity of voice, hands and imagination.",
       ],
       [
         214,
@@ -387,6 +417,11 @@ export const flows: Flow[] = [
         215,
         "A community as witness",
         "Halevi contrasts the reach of an abstract argument with the authority a community gives to an event it remembers together.",
+      ],
+      [
+        232,
+        "Learning case by case",
+        "Cheng Yi asks students to look for order in conduct, texts and everyday encounters. Sustained investigation can bring scattered insights together.",
       ],
       [
         139,
@@ -407,6 +442,11 @@ export const flows: Flow[] = [
         64,
         "Investigating things",
         "Zhu Xi recommends sustained inquiry into concrete cases. Understanding a principle in a familiar relationship prepares us to recognize it elsewhere.",
+      ],
+      [
+        233,
+        "The learner’s motives",
+        "A reader seeking prestige and one seeking to act rightly can study the same words. Lu asks how the aim of study shapes what the reader comes to know.",
       ],
       [
         65,
@@ -686,6 +726,11 @@ export const flows: Flow[] = [
         "Augustine asks whether we love things in the right order. Even a genuine good can become destructive when treated as the highest good.",
       ],
       [
+        226,
+        "Exchanging perspectives",
+        "Śāntideva invites us to rehearse another person’s point of view. The exercise puts pressure on the special importance we give to our own discomfort.",
+      ],
+      [
         142,
         "Choosing company",
         "Ibn Bajja asks when limiting social ties might protect a person’s capacity to think well.",
@@ -696,6 +741,11 @@ export const flows: Flow[] = [
         "Zhang Zai extends the obligations of family life to a world whose inhabitants share a common material source.",
       ],
       [
+        231,
+        "One body",
+        "Cheng Hao draws on a medical use of the term for a lack of humaneness. Insensitivity can make a real connection hard to feel.",
+      ],
+      [
         30,
         "Practical reason",
         "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
@@ -704,6 +754,16 @@ export const flows: Flow[] = [
         107,
         "Intention and consent",
         "Abelard argues that moral goodness and blame rest not in the outward deed alone, but in what a person knowingly consents to do.",
+      ],
+      [
+        238,
+        "Insight and habit",
+        "Recognizing a harmful impulse does not make it disappear. Jinul gives continued practice a role even after a decisive moment of awakening.",
+      ],
+      [
+        235,
+        "The limits of merit",
+        "Keeping a tally of good acts can strengthen the very self-concern a religious practice seeks to loosen. Shinran asks what action looks like when the tally falls away.",
       ],
       [
         213,
@@ -789,6 +849,11 @@ export const flows: Flow[] = [
         222,
         "A command in the present",
         "A personal appeal calls for an answer now. Rosenzweig explores how a response to divine love can extend into love of a neighbor.",
+      ],
+      [
+        236,
+        "Reason confronting failure",
+        "Tanabe asks what can interrupt a person’s ability to justify their own conduct. Acknowledging the limits of self-correction opens a role for help from beyond the self.",
       ],
       [
         79,
@@ -1146,6 +1211,11 @@ export const flows: Flow[] = [
         "Chrysippus works with whole propositions. If it is day, it is light. It is day. So it is light.",
       ],
       [
+        228,
+        "A sentence as a whole",
+        "The meaning of an utterance can settle which sense of a word is relevant. Can we build the whole entirely from parts whose meanings depend on it?",
+      ],
+      [
         70,
         "A sign that supports inference",
         "For Dignāga a good reason must apply to the case, occur in relevant similar cases and be absent from counterexamples. Smoke on a hill becomes a test of how we reason to fire.",
@@ -1184,6 +1254,11 @@ export const flows: Flow[] = [
         31,
         "What terms stand for",
         "For Ockham, the term “human” can stand for individual people or, in a discussion of language, for the word itself. Confusing the two can spoil an argument.",
+      ],
+      [
+        225,
+        "A dependable sign",
+        "A single counterexample can break the link between a sign and a conclusion. Gaṅgeśa asks how to state the link precisely enough to test it.",
       ],
       [
         36,

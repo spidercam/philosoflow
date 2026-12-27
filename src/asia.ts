@@ -340,4 +340,79 @@ export const asia: [
     "If heaven and earth are our parents, who counts as family? Zhang Zai draws an ethical consequence from our shared constitution in qi. Even strangers in distress have a claim on our care.",
     "song-ming-confucianism", "Chang Tsai 張載 张载 qi Western Inscription",
   ],
+  [
+    224, "South Asian", "Medieval", "Kumārila Bhaṭṭa", "fl. 660", "Mīmāṃsā",
+    "You see water beside a road. Must you first prove your eyesight reliable before you trust what you see? Kumārila argues that a cognition carries its own initial authority. A later discovery, such as finding only hot sand, can overturn it.",
+    "kumaarila", "Kumarila Bhatta कुमारिल भट्ट Mimamsa intrinsic validity",
+  ],
+  [
+    225, "South Asian", "Medieval", "Gaṅgeśa", "14th c.", "Navya-Nyāya",
+    "Smoke rises from a distant hill. When does that give you knowledge of a fire you cannot see? Gaṅgeśa examines what it takes to know that wherever the relevant sign occurs, the thing inferred must be there too.",
+    "gangesa", "Gangesha Gangesa Upadhyaya गङ्गेश नव्यन्याय New Logic vyapti",
+  ],
+  [
+    226, "South Asian", "Medieval", "Śāntideva", "8th c.", "Mahayana ethics",
+    "A hand pulls a thorn from a foot even though the hand feels no pain. Śāntideva asks why we readily help across the parts of a body yet hesitate when the pain belongs to another person.",
+    "shantideva", "Shantideva Santideva शान्तिदेव bodhisattva Bodhicaryavatara",
+  ],
+  [
+    227, "South Asian", "Medieval", "Madhva", "1238–1317", "Dvaita Vedānta",
+    "If a devotee and God were ultimately identical, who would be worshipping whom? Madhva argues that individual souls depend wholly on Vishnu while remaining distinct from him and from one another, even in liberation.",
+    "https://iep.utm.edu/madhva/", "Madhvacharya Madhvacarya Anandatirtha मध्वाचार्य Dvaita dualism",
+  ],
+  [
+    228, "South Asian", "Late Antiquity", "Bhartṛhari", "c. 450–510", "Philosophy of language",
+    "You hear one sound after another, yet a sentence can come clear all at once. Bhartṛhari treats that flash of understanding as basic. Separating the sentence into words is a useful step in analyzing what you grasped.",
+    "https://iep.utm.edu/bhartrihari/", "Bhartrihari Bhartrhari भर्तृहरि sphota pratibha Vakyapadiya",
+  ],
+  [
+    229, "Chinese", "Medieval", "Zhiyi", "538–597", "Tiantai Buddhism",
+    "How much of the world can you find in a single angry thought? Zhiyi teaches that each moment of mind includes the full range of possible realms of experience. Even anger offers a place to begin contemplation.",
+    "buddhism-tiantai", "Chih-i Chih I Tientai 智顗 天台 一念三千 three thousand realms",
+  ],
+  [
+    230, "Chinese", "Medieval", "Fazang", "643–712", "Huayan Buddhism",
+    "Take a beam out of a building. In what sense is it still a rafter? Fazang asks how the building depends on its parts while each part gets its identity from the role it plays in the whole.",
+    "buddhism-huayan", "Fa-tsang Fazang 法藏 華嚴 华严 Huayen Flower Garland",
+  ],
+  [
+    231, "Chinese", "Medieval", "Cheng Hao", "1032–1085", "Neo-Confucianism",
+    "A numb hand is still yours, but you cannot feel what happens to it. Cheng Hao uses this image to ask whether indifference to another person’s distress signals a similar loss of sensitivity.",
+    "song-ming-confucianism", "Cheng Mingdao Ch’eng Hao 程顥 程颢 明道 ren humaneness",
+  ],
+  [
+    232, "Chinese", "Medieval", "Cheng Yi", "1033–1107", "Neo-Confucianism",
+    "How can studying one family dispute help you judge the next? Cheng Yi urges students to investigate the principles at work in particular affairs. Understanding grows as the patterns in many cases begin to fit together.",
+    "song-ming-confucianism", "Cheng Yichuan Ch’eng I 程頤 程颐 伊川 ge wu investigation of things",
+  ],
+  [
+    233, "Chinese", "Medieval", "Lu Jiuyuan", "1139–1193", "School of Mind",
+    "How can a scholar know every line of a classic yet miss its point? Lu Jiuyuan asks students to recover their own capacity for moral judgment. Reading bears fruit when it brings that capacity into use.",
+    "song-ming-confucianism", "Lu Xiangshan Lu Chiu-yüan 陸九淵 陆九渊 象山 heart-mind",
+  ],
+  [
+    234, "Japanese", "Medieval", "Kūkai", "774–835", "Shingon Buddhism",
+    "Could a gesture express a truth you have yet to put into words? Kūkai coordinates hand gestures, recited sounds and meditation. In this practice body, speech and mind participate in the activity of the cosmic Buddha.",
+    "kukai", "Kukai Kobo Daishi Kōbō Daishi 空海 弘法大師 真言 three mysteries",
+  ],
+  [
+    235, "Japanese", "Medieval", "Shinran", "1173–1263", "Pure Land Buddhism",
+    "If you recite a sacred name to earn salvation, whose power are you relying on? Shinran understands the recitation of Amida Buddha’s name as gratitude for a gift already received. Even the trust that welcomes it comes from Amida’s vow.",
+    "japanese-pure-land", "Shinran Shonin 親鸞 浄土真宗 Jodo Shinshu nembutsu shinjin Other Power",
+  ],
+  [
+    236, "Japanese", "Modern", "Tanabe Hajime", "1885–1962", "Kyoto School",
+    "What can philosophy do when its own reasoning has helped it evade responsibility? Tanabe calls for a practice of repentance in which the thinker acknowledges failure and allows that admission to change how they act.",
+    "kyoto-school", "Hajime Tanabe 田辺元 田邊元 metanoetics zange",
+  ],
+  [
+    237, "Japanese", "Modern", "Nishitani Keiji", "1900–1990", "Kyoto School",
+    "A familiar routine suddenly seems pointless. Nishitani asks what happens if we stay with that experience of nihilism. He distinguishes the void that drains things of meaning from an emptiness in which things appear free of our demands on them.",
+    "kyoto-school", "Keiji Nishitani 西谷啓治 nihilism sunyata emptiness",
+  ],
+  [
+    238, "Korean", "Medieval", "Jinul", "1158–1210", "Seon Buddhism",
+    "A newborn has all its limbs but still needs time to learn to walk. Jinul uses the image to explain how a sudden insight into one’s nature can coexist with years of practice to change ingrained habits.",
+    "korean-buddhism", "Chinul Chinul Pojo Bojo Guksa 지눌 知訥 Sŏn sudden awakening gradual cultivation",
+  ],
 ];
