@@ -68,4 +68,11 @@ export const questions: Record<string, string> = {
   counterfactuals: "What would have happened otherwise?",
   "formal-proof": "Can every mathematical truth be proved?",
   "school-of-names": "Is a white horse a horse?",
+  causation: "Can we see one event cause another?",
+  "common-sense": "Must we prove that our senses work?",
+  "the-will-to-believe": "When is it reasonable to take a chance on a belief?",
+  "moral-attention": "Can a fairer judgment be a good deed?",
+  "double-effect": "Does it matter whether harm is intended?",
+  "zeno-s-paradoxes": "How can Achilles catch the tortoise?",
+  "sense-and-reference": "How can two names for one thing teach us something new?",
 };

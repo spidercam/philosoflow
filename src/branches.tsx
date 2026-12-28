@@ -37,6 +37,7 @@ const passages: Record<string, [string, string]> = {
   "#aristotelianism": ["Physics, Book II, chapter 1", "What makes a tree different from a bed made of its wood?"],
   "#syllogistic": ["Prior Analytics, Book I, chapter 1", "What must be true of the conclusion if the premises are granted?"],
   "#rationalism": ["Meditations on First Philosophy, Meditation II", "What survives the attempt to doubt everything?"],
+  "#causation": ["An Enquiry Concerning Human Understanding, section VII, part II", "What changes in the observer after seeing the same sequence many times?"],
   "#induction": ["Novum Organum, Book I, aphorism 19", "What changes if we move from observations to general principles in small steps?"],
 };
 const namedThinkers = new Map([["Socrates",3],["Socratic inquiry",3],["Avicenna",27],

@@ -303,6 +303,9 @@ for (const flow of flows)
 
 console.log(`${people.length} focus maps and portraits agree with the atlas`);
 
+for (const { theme } of flows) {
+  assert.equal(branches.filter(b => b.category === theme).length, 15, theme + " branch count");
+}
 const branchIds = new Set(branches.map(b => b.id));
 assert.equal(branchIds.size, branches.length);
 assert.deepEqual(new Set(Object.keys(questions)), branchIds);
