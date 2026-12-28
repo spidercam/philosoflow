@@ -96,7 +96,9 @@ function view(route:ParsedRoute){
  const valid=people.some(p=>(index||p.id in map.positions)&&(p.era===filter||p.tradition===filter));
  const kind=query.get("links")||"All";
  const target=id("at");
- return {index,root,schools:query.has("schools"),kind:["Shared","Influence","Critique"].includes(kind)?kind:"All",
+ const rawPanel=query.get("panel");
+ const panel=rawPanel==="library"?"Library":rawPanel==="about"?"About":rawPanel==="search"?"Search":"";
+ return {index,panel,root,schools:query.has("schools"),kind:["Shared","Influence","Critique"].includes(kind)?kind:"All",
  trad:valid&&root===undefined?filter:"All",zoom:Math.max(.5,number("zoom",2)||1),
  offset:[number("x",20000),number("y",2000)],target:typeof target==="number"&&target in map.positions?target:undefined};
 }
@@ -115,7 +117,7 @@ export function useNavigation() {
   const [focus, setFocus] = useState<number>();
   const [index, setIndex] = useState(initial.index);
   const [panel, setPanel] = useState(
-    initialRoute.kind === "thinker" ? "Thinker" : "",
+    initialRoute.kind === "thinker" ? "Thinker" : initial.panel,
   );
   const [history, setHistory] = useState<Person[]>(
     initialRoute.kind === "thinker" ? [initialRoute.person] : [],

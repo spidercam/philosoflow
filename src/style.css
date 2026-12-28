@@ -156,6 +156,7 @@ nav [aria-current="page"] {
   color: #71695f;
   width: clamp(220px, 20vw, 310px);
   font-weight: 400;
+  white-space: nowrap;
 }
 kbd {
   margin-left: auto;

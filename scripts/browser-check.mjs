@@ -23,6 +23,24 @@ try {
   });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  // Page-specific actions must not move the primary navigation.
+  const positions = new Map();
+  for (const route of ["/", "/branches/", "/daily/", "/support/"]) {
+    await page.goto("https://site.test" + route);
+    await page.locator(".site-actions button").first().waitFor();
+    for (const width of [390, 835, 1024, 1280]) {
+      await page.setViewportSize({width, height: 800});
+      const boxes = await page.locator(".site-header, .site-header .brand, .site-nav > *, .site-actions > *").evaluateAll(async items => {
+        await document.fonts.ready;
+        return items.map(item => {
+          const {x, y, width, height} = item.getBoundingClientRect();
+          return [x, y, width, height].map(Math.round);
+        });
+      });
+      if (route === "/") positions.set(width, boxes);
+      else assert.deepEqual(boxes, positions.get(width), route + " header at " + width);
+    }
+  }
   await page.goto("https://site.test/maps/foundations/");
   await page.getByRole("button", { name: "Search thinkers" }).click();
   const search = page.getByRole("searchbox");
@@ -135,6 +153,46 @@ try {
     const x=await page.evaluate(()=>{const box=document.activeElement.getBoundingClientRect();return box.x+box.width/2});
     assert(x>=0&&x<=1280,"Focus left viewport at "+i);
   }
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole("link", { name: "Branches", exact: true }).click();
+  await page.waitForURL("**/branches/");
+  await page.getByRole("heading", { name: "Marxism" }).waitFor();
+  await audit();
+  for (const width of [390, 835]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert(await page.locator(".offshoots").evaluate(bank => {
+      const box = bank.getBoundingClientRect();
+      const pin = bank.querySelector("button");
+      const style = getComputedStyle(pin, "::after");
+      const rect = pin.getBoundingClientRect();
+      const x = rect.left + parseFloat(style.left) * (style.left.endsWith("%") ? rect.width / 100 : 1);
+      const end = box.left + box.width * (innerWidth <= 760 ? 0.25 : 0.5);
+      return Math.abs(x - end) < 1;
+    }), "Branch pin must meet the end of the river");
+  }
+  await page.getByRole("button", { name: /British Political Economy/ }).click();
+  await page.getByRole("link", { name: "Adam Smith" }).waitFor();
+  await page.getByRole("button", { name: /Critical Theory/ }).click();
+  await page.getByRole("link", { name: "Explore this branch" }).click();
+  await page.waitForURL("**/branches/#critical-theory");
+  await page.getByRole("link", { name: "The Frankfurt School" }).waitFor();
+  await page.getByRole("heading", { name: "Critical Theory" }).waitFor();
+  await page.goBack();
+  await page.getByRole("heading", { name: "Marxism" }).waitFor();
+  await page.setViewportSize({width:1280,height:800});
+  assert.equal(await page.locator(".centre").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(32, 63, 84)");
+  for (const [category, count] of Object.entries({Knowledge:10,Morality:10,Justice:12,Reasoning:10,Reality:11})) {
+    await page.getByRole("link", { name: new RegExp("^" + category) }).click();
+    const picker = page.getByRole("combobox", { name: category + " branch" });
+    await picker.waitFor();
+    assert.equal(await picker.locator("option").count(), count);
+    await picker.selectOption({ index: count - 1 });
+    await page.getByRole("heading", { name: await picker.locator("option:checked").innerText(), exact:true }).waitFor();
+  }
+  await page.getByRole("combobox").selectOption("idealism");
+  await page.getByRole("heading", { name: "German Idealism" }).waitFor();
+  await audit();
+  await page.getByRole("link", { name: "Map", exact: true }).click();
   await page.setViewportSize({width:390,height:844});
   await page.clock.install({time:new Date("2026-12-27T12:00:00")});
   await page.getByRole("link", {name:"Daily", exact:true}).click();

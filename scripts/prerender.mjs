@@ -142,11 +142,13 @@ function renderPage({
 }
 
 function siteHeaderHtml() {
-  return `<header><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav><a href="/">Map</a><a href="${flowPath(flows[0].theme)}">Flows</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav></header>`;
+  const iconSpace = '<svg class="lucide" aria-hidden="true"></svg>';
+  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/branches/">Branches</a><a href="/?view=index">${iconSpace}Index</a><a href="/?panel=library">Library</a><a href="/?panel=about">About</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
 }
 
 const sitemapUrls = [
   `${SITE_URL}/`,
+  `${SITE_URL}/branches/`,
   `${SITE_URL}/daily/`,
   `${SITE_URL}/support/`,
 ];

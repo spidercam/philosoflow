@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import Chart from "lucide-react/icons/chart-no-axes-column";
 import Bulb from "lucide-react/icons/lightbulb";
 import { ArrowRight, Check, CircleHelp, X } from "./icons";
+import { SiteHeader } from "./site-header";
 import { byId } from "./data";
 import { thinkerPath } from "./slugs";
 import { localDay, puzzle } from "./symposium";
@@ -89,14 +90,14 @@ function Game({ day }: { day: number }) {
   }
 
   return <>
-    <header>
-      <a className="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a>
-      <button onClick={() => show(false)} aria-label="Statistics"><Chart/> <span>Statistics</span></button>
-      <button onClick={() => show(true)} aria-label="How to play"><CircleHelp/> <span>How to play</span></button>
-    </header>
+    <SiteHeader current="daily" />
     <main>
       <div className="date">{date}</div>
       <h1>The <i>Symposium</i></h1>
+      <div className="daily-tools">
+        <button onClick={() => show(false)}><Chart/> Statistics</button>
+        <button onClick={() => show(true)}><CircleHelp/> How to play</button>
+      </div>
       {temporary && <p role="alert">Storage is unavailable. Progress lasts until you leave this page.</p>}
       {finished ? <section className="results">
         <h2 tabIndex={-1} ref={heading}>{score === 10 ? "A perfect symposium!" : "Today’s symposium"}</h2>

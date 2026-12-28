@@ -3,10 +3,20 @@
   --rust:#984426;
   --line:#d5c5a9;
   --paper:#faf6eb;
+  --surface:#fffaf0;
+  --muted:#595143;
   --serif:"EB Garamond", Georgia, serif;
   color:var(--ink);
   font: 17px/1.45 "Source Sans 3 Variable", sans-serif;
   background:var(--paper);
+}
+[data-theme="evening"] {
+  --paper:#222422;
+  --ink:#f3e8d4;
+  --rust:#f1af83;
+  --line:#58574e;
+  --surface:#2b2d2a;
+  --muted:#c5bdad;
 }
 * {box-sizing:border-box}
 body {margin:0}
@@ -20,15 +30,12 @@ body::before {
   z-index:-1;
 }
 a {color:var(--rust);text-underline-offset:3px}
-button,.brand,.review {display:flex;align-items:center;justify-content:center;gap:8px}
-button {cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:10px}
-button:disabled {cursor:default}
-button:enabled:hover, .review:hover {color:var(--rust)}
+main button,dialog button,.review {display:flex;align-items:center;justify-content:center;gap:8px}
+main button,dialog button {cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:10px}
+main button:disabled {cursor:default}
+main button:enabled:hover, dialog button:hover, .review:hover {color:var(--rust)}
 :focus-visible {outline:3px solid #336687;outline-offset:4px}
-svg {width:20px;height:20px}
-header {display:flex;align-items:center;padding:12px 4vw;border-bottom:1px solid var(--line);gap:14px;background:#fffbf3}
-.brand {margin-right:auto;text-decoration:none;color:inherit;font:500 30px var(--serif);letter-spacing:-1px}
-.brand img {width:35px}
+main svg, dialog svg {width:20px;height:20px}
 main {max-width:760px;padding:clamp(18px,3vh,52px) 22px 48px;margin:auto;text-align:center}
 h1,h2,p {margin:0}
 h1 {font:500 clamp(40px,7vw,72px)/1.1 var(--serif);letter-spacing:-.045em;margin:7px 0}
@@ -36,8 +43,11 @@ h1 i {color:var(--rust);font-weight:400}
 .date,.table h2 {text-transform:uppercase;letter-spacing:.16em;color:var(--rust);font:650 13px/1.4 "Source Sans 3 Variable",sans-serif}
 .date,.status,.track {display:flex;align-items:center;justify-content:center;gap:14px}
 .date::before,.date::after {content:"";width:55px;height:1px;background:#b59a70}
-.intro {font-size:19px;color:#595143}
-.status {justify-content:space-between;margin:clamp(16px,3vh,38px) 0 24px;padding-bottom:13px;border-bottom:1px solid var(--line);color:#584a3e;font-size:16px}
+.intro {font-size:19px;color:var(--muted)}
+.daily-tools {display:flex;align-items:center;justify-content:center;gap:6px;margin:2px auto 6px}
+.daily-tools button {padding:6px 12px;font-size:15px;color:var(--muted)}
+.daily-tools button:hover {color:var(--rust)}
+.status {justify-content:space-between;margin:clamp(16px,3vh,38px) 0 24px;padding-bottom:13px;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px}
 .status b {width:90px;text-align:left;font-weight:600}
 .status b:last-child {text-align:right}
 .track span {width:11px;height:11px;transform:rotate(45deg);border:1px solid #937e5d}
@@ -89,10 +99,6 @@ dialog::backdrop {background:#30271cb3}
 dialog p {margin-top:14px}
 dialog b,.close {float:right}
 @media(max-width:620px){
-  header {gap:0;padding:7px 3vw}
-  header button span {display:none}
-  .brand {font-size:25px}
-  .brand img {width:29px}
   main {padding-inline:12px}
   .intro {font-size:17px}
   .choices {gap:7px}
@@ -105,4 +111,12 @@ dialog b,.close {float:right}
   body::before {background-size:100% 27vh,auto 27vh;opacity:.32}
   .reveal {padding:15px}
 }
+[data-theme="evening"] .choices button,
+[data-theme="evening"] .badge,
+[data-theme="evening"] .hint,
+[data-theme="evening"] .results,
+[data-theme="evening"] .reveal,
+[data-theme="evening"] dialog {background:var(--surface);border-color:var(--line);box-shadow:none}
+[data-theme="evening"] .choices img,
+[data-theme="evening"] .review img {mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){.choices button {transition:none}}

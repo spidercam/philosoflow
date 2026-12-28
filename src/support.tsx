@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowLeft, GitBranch, List, Moon, Network, Sun } from "./icons";
+import { ArrowLeft } from "./icons";
+import { SiteHeader } from "./site-header";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-400.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";
@@ -9,15 +9,6 @@ import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./style.css";
 import "./polish.css";
 import "./support.css";
-
-const READER_KEY = "philosophy-flow.reader.v1";
-function readNight(): boolean {
-  try {
-    return JSON.parse(localStorage.getItem(READER_KEY) ?? "null")?.night === true;
-  } catch {
-    return false;
-  }
-}
 
 function BuyMeACoffeeIcon() {
   return (
@@ -88,51 +79,9 @@ function BuyMeACoffeeIcon() {
 }
 
 function SupportPage() {
-  const [night, setNight] = useState(readNight);
-  useEffect(() => {
-    document.documentElement.dataset.theme = night ? "evening" : "day";
-    try {
-      const current = JSON.parse(localStorage.getItem(READER_KEY) ?? "{}") || {};
-      localStorage.setItem(READER_KEY, JSON.stringify({ ...current, night }));
-    } catch {}
-  }, [night]);
-
   return (
     <div className="support-shell">
-      <header>
-        <a className="brand" href="/">
-          <img src="/temple.svg" alt="" />
-          <span>Philoso<i>flow</i></span>
-        </a>
-        <nav aria-label="Primary">
-          <a href="/">
-            <Network />
-            Map
-          </a>
-          <a href="/#reality">
-            <GitBranch />
-            Flows
-          </a>
-          <a href="/">
-            <List />
-            Index
-          </a>
-          <a href="/daily/" className="daily-link">Daily</a>
-          <a href="/support/" aria-current="page">
-            Support
-          </a>
-        </nav>
-        <div className="header-actions">
-          <button
-            className="box theme-toggle"
-            aria-label={night ? "Use day theme" : "Use evening theme"}
-            title={night ? "Switch to day theme" : "Switch to evening theme"}
-            onClick={() => setNight((v) => !v)}
-          >
-            {night ? <Sun /> : <Moon />}
-          </button>
-        </div>
-      </header>
+      <SiteHeader current="support" />
       <main className="support-main" id="main-content">
         <div className="support">
           <p className="support-back">

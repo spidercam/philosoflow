@@ -14,7 +14,7 @@ if (!stage || !metaPath || !donePath) {
 
 // Kick off all 215 directory creations on libuv threads immediately so they overlap
 // with data/graph verification and esbuild.
-for (const sub of ["maps", "flows", "thinkers", "support", "daily"]) {
+for (const sub of ["maps", "flows", "thinkers", "support", "daily", "branches"]) {
   mkdirSync(join(stage, sub), { recursive: true });
 }
 const dirsReady = Promise.all([
@@ -68,7 +68,7 @@ const metaPromise = waitForMeta();
 
 await Promise.all([
   prerender(stage, mainTemplate, async () => assetTags(await metaPromise, "src/main.tsx"), dirsReady),
-  ...["support", "daily"].map(page => metaPromise.then((meta) =>
+  ...["support", "daily", "branches"].map(page => metaPromise.then((meta) =>
     writeFile(
       join(stage, page, "index.html"),
       prepareTemplate(`${page}/index.html`, `/src/${page}.tsx`).replace("<!--ASSETS-->", assetTags(meta, `src/${page}.tsx`)),

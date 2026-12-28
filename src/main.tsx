@@ -37,6 +37,7 @@ import { people, links, byId, type Person } from "./data";
 import { allMaps, DEFAULT_MAP_INDEX, isFullTimelineMap, useNavigation } from "./navigation";
 import "./style.css";
 import "./polish.css";
+import "./site-header.css";
 import { flows } from "./flows";
 import { mapPath, flowPath, thinkerPath } from "./slugs";
 import {SearchPanel} from "./search-panel";
@@ -269,7 +270,7 @@ function App() {
 
   return (
     <>
-      <header>
+      <header className="site-header">
         <a
           className="brand"
           href="/"
@@ -286,7 +287,7 @@ function App() {
           <img src="/temple.svg" alt="" />
           <span>Philoso<i>flow</i></span>
         </a>
-        <nav>
+        <nav className="site-nav" aria-label="Primary">
           <a
             href={isHome||root!==undefined ? "/" : mapPath(current.title)}
             aria-current={!timeline && !index ? "page" : undefined}
@@ -313,6 +314,7 @@ function App() {
             <GitBranch />
             Flows
           </a>
+          <a href="/branches/">Branches</a>
           <button
             aria-pressed={index && !timeline}
             onClick={() => {
@@ -333,7 +335,7 @@ function App() {
           <a href="/daily/" className="daily-link">Daily</a>
           <a href="/support/">Support</a>
         </nav>
-        <div className="header-actions">
+        <div className="header-actions site-actions">
           <button
             className="search box"
             aria-label="Search thinkers"
