@@ -2,6 +2,47 @@ html {
   scrollbar-gutter: stable;
 }
 
+@media (forced-colors: none) {
+  html {
+    --site-scroll-thumb: color-mix(in srgb, var(--border, var(--line, #d6cbb8)) 80%, var(--muted, #64594b));
+    --site-scroll-thumb-hover: color-mix(in srgb, var(--muted, #64594b) 70%, var(--paper, #faf6eb));
+    scrollbar-color: var(--site-scroll-thumb) transparent;
+    scrollbar-width: thin;
+  }
+  html[data-theme="evening"] {
+    --site-scroll-thumb: color-mix(in srgb, var(--border, var(--line, #595853)) 82%, var(--muted, #d2c8b9));
+    --site-scroll-thumb-hover: color-mix(in srgb, var(--muted, #d2c8b9) 60%, var(--paper, #21262c));
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+    html::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    html::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    html::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--site-scroll-thumb) padding-box;
+      min-height: 40px;
+    }
+    html::-webkit-scrollbar-thumb:hover {
+      background: var(--site-scroll-thumb-hover) padding-box;
+    }
+    html::-webkit-scrollbar-thumb:active {
+      background: var(--muted, #64594b) padding-box;
+    }
+    html::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
 .site-header {
   display: flex;
   align-items: center;

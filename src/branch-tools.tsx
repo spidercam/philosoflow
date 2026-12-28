@@ -61,7 +61,7 @@ function Comparison({ branch, close }: { branch: Branch; close: () => void }) {
   </>;
 }
 
-export function StudyTools({ branch }: { branch: Branch }) {
+export function StudyTools({ branch }: { branch?: Branch }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState("");
   function open(title: string) {
@@ -71,7 +71,7 @@ export function StudyTools({ branch }: { branch: Branch }) {
   }
   function close() { dialog.current?.close(); }
   return <>
-    <button onClick={() => open("Compare branches")} aria-haspopup="dialog"><Columns2/>Compare</button>
+    {branch && <button onClick={() => open("Compare branches")} aria-haspopup="dialog"><Columns2/>Compare</button>}
     <button onClick={() => open("Guided journeys")} aria-haspopup="dialog"><Waypoints/>Journeys</button>
     <dialog className="study" ref={dialog} aria-labelledby="study-title" onClose={() => setMode("")}
       onClick={event => { if (event.target === event.currentTarget) close(); }}>
@@ -79,7 +79,7 @@ export function StudyTools({ branch }: { branch: Branch }) {
         <div className="index-heading"><h2 id="study-title">{mode}</h2>
           <button aria-label="Close" onClick={close}><X/></button>
         </div>
-        {mode === "Compare branches" && <Comparison branch={branch} close={close}/>}
+        {branch && mode === "Compare branches" && <Comparison branch={branch} close={close}/>}
         {mode === "Guided journeys" && <div className="index-results">{trails.map(t =>
           <a key={t.id} href={"#"+t.steps[0]+"?journey="+t.id} onClick={close}>
             <span>{t.question}<small>{t.steps.map(id => lookup(id).name).join(" → ")}</small></span><ArrowRight/>

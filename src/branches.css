@@ -14,6 +14,7 @@
   background:var(--paper);
 }
 [data-theme=evening] {
+  color-scheme:dark;
   --paper:#21262c; --ink:#faf6eb; --muted:#d2c8b9; --line:#595853;
   --rust:#ffab87; --blue:#8cbde0; --green:#84c7a5; --gold:#e2ba76; --violet:#d3a6e2;
 }
@@ -135,7 +136,7 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
 .index-body input {font:inherit;color:inherit;background:transparent;border:1px solid var(--muted);border-radius:6px;padding:10px 12px;margin:16px 0}
 .index-body input::placeholder {color:var(--muted)}
 .index-body .kicker {padding-bottom:8px;border-bottom:1px solid var(--line)}
-.index-results {overflow:auto;overscroll-behavior:contain}
+.index-results {overflow:auto;overscroll-behavior:contain;padding-right:6px}
 .index-results a {color:inherit;text-decoration:none;padding:12px 6px;font:500 23px/1.1 var(--serif);border-bottom:1px solid var(--line);outline-offset:-3px}
 .index-results small {font-size:15px;margin-top:4px}
 .index-results a:is(:hover,:focus-visible) {color:var(--rust);background:color-mix(in srgb,var(--rust) 6%,transparent)}
@@ -198,7 +199,7 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
 .explorer {display:grid;grid-template-columns:clamp(265px,24vw,340px) minmax(0,1fr);gap:3vw;margin-top:24px}
 .explorer aside {text-align:left;align-self:start;position:sticky;top:18px}
 .explorer aside .kicker {padding:4px 12px 14px}
-.explorer aside nav {position:relative;overflow:auto;max-height:min(72dvh,820px);scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:8px}
+.explorer aside nav {position:relative;overflow:auto;max-height:min(72dvh,820px);padding-right:8px}
 .explorer aside a {gap:13px;padding:13px 10px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);border-left:3px solid transparent;font:500 22px/1.06 var(--serif);outline-offset:-3px}
 .explorer aside img {border-radius:50%;border:1px solid var(--line);flex:none}
 .explorer aside small {font-size:15px;margin-top:4px;text-wrap:pretty}
@@ -259,4 +260,88 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
   .study-actions {display:grid;grid-template-columns:1fr 1fr;gap:0}
   .study-actions>button:not(.open-index) svg,.notebook svg {display:block}
   .notebook {justify-self:stretch}
+}
+
+.categories {border-block:1px solid var(--line);padding-block:clamp(28px,6vh,68px)}
+.categories h2 {margin:0 0 clamp(24px,5vh,52px);font-family:inherit}
+.category-list {display:grid;grid-template-columns:repeat(5,1fr)}
+.category-list button {
+  --accent:var(--blue);
+  display:flex;flex-direction:column;align-items:center;cursor:pointer;
+  background:none;color:inherit;border:0;padding:24px 1.4vw;font:inherit;
+}
+.category-list button+button {border-left:1px solid var(--line)}
+.category-list button:nth-child(2) {--accent:var(--green)}
+.category-list button:nth-child(3) {--accent:var(--rust)}
+.category-list button:nth-child(4) {--accent:var(--gold)}
+.category-list button:nth-child(5) {--accent:var(--violet)}
+.category-list button:is(:hover,:focus-visible) {background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.emblem {
+  display:grid;place-items:center;width:80px;aspect-ratio:1;border-radius:50%;color:var(--accent);
+  background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid currentColor;
+  outline:1px solid color-mix(in srgb,currentColor 40%,transparent);outline-offset:4px;
+}
+.emblem .lucide {width:42%;height:auto;stroke-width:1.3}
+.category-name {font:500 clamp(30px,2.8vw,42px)/1.1 var(--serif);letter-spacing:-.03em;margin:26px 0 4px}
+.discipline {font-size:15px;color:var(--muted);min-height:3em;text-wrap:balance}
+.category-question {font:italic 400 clamp(21px,1.7vw,26px)/1.15 var(--serif);text-wrap:balance;margin:16px 0 32px}
+.category-count {display:flex;align-items:center;gap:8px;margin-top:auto;color:var(--accent);font-weight:600}
+@media(max-width:999px) {
+  .categories {padding-block:20px 0}
+  .categories h2 {margin-bottom:12px}
+  .category-list {display:block;max-width:640px;margin:auto}
+  .category-list button {width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:3px 18px;text-align:left;padding:16px 6px}
+  .category-list button+button {border-left:0;border-top:1px solid var(--line)}
+  .emblem {grid-row:1/4;width:48px;outline-offset:2px}
+  .category-name {margin:0;font-size:27px}
+  .discipline {grid-column:2/-1;min-height:0;font-size:14px}
+  .category-question {grid-column:2/-1;margin:0;font-size:19px;text-wrap:pretty}
+  .category-count {grid-area:1/3;margin:0;font-size:14px;gap:4px}
+}
+@media(max-width:380px) {
+  .category-list button {column-gap:10px;padding-inline:3px}
+  .emblem {width:36px}
+  .category-name {font-size:23px}
+}
+
+@media (forced-colors: none) {
+  :is(dialog, .index-results, .explorer aside nav) {
+    --scroll-thumb: color-mix(in srgb, var(--line) 80%, var(--muted));
+    --scroll-thumb-hover: color-mix(in srgb, var(--muted) 70%, var(--paper));
+    scrollbar-color: var(--scroll-thumb) transparent;
+    scrollbar-width: thin;
+  }
+  [data-theme=evening] :is(dialog, .index-results, .explorer aside nav) {
+    --scroll-thumb: color-mix(in srgb, var(--line) 82%, var(--muted));
+    --scroll-thumb-hover: color-mix(in srgb, var(--muted) 60%, var(--paper));
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :is(dialog, .index-results, .explorer aside nav) {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar-track {
+      background: transparent;
+      margin-block: 6px;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--scroll-thumb) padding-box;
+      min-height: 40px;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover) padding-box;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar-thumb:active {
+      background: var(--muted) padding-box;
+    }
+    :is(dialog, .index-results, .explorer aside nav)::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
 }
