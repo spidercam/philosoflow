@@ -1,3 +1,4 @@
+import { contrasts } from "./branch-journeys.ts";
 import { byId } from "./data.ts";
 import { slugify } from "./slugs.ts";
 
@@ -499,4 +500,152 @@ export const branches: Branch[] = [
     ["Pragmatism", "What observable difference would it make if the sprinkler were responsible?"],
     ["Induction", "Repeated checks help assess how well a proposed explanation survives experience."],
   ),
+  branch("Reality", "Materialism", "17th century", [144, 32],
+    "A flea moves, senses danger and jumps. Must something outside matter direct it? Cavendish gives matter powers of perception and movement. Her materialism leaves room for a lively disagreement about what matter can do.",
+    ["Atomism", "An older account explains a visible body by the arrangement of minute parts."],
+    ["Motion", "A clock needs winding. Must a living body also get its motion from elsewhere?"],
+    ["Dualism", "If thought belongs to a distinct substance, how does it direct a material body?"],
+    ["Perception", "A microscope changes what the observer sees. Which details belong to the flea?"],
+    ["Embodiment", "Try explaining the timing of a jump without referring to the shape of the legs."],
+  ),
+  branch("Reality", "Daoism", "Early China", [62, 63],
+    "A potter shapes clay, yet the empty space makes the vessel useful. The Daodejing asks what we miss when we attend only to what we can grasp. The Zhuangzi tests our confidence in the distinctions we draw.",
+    ["Emptiness", "A wall shelters a room. A gap in the wall lets someone enter."],
+    ["Perspective", "A branch that blocks a walker’s path can shelter a bird."],
+    ["Change", "A dreamer wakes as a man. Could a butterfly now be dreaming the man?"],
+    ["Unforced action", "Think of a practiced movement that becomes clumsy under conscious control."],
+    ["Skepticism", "Compare the butterfly dream with the skeptic’s reasons for suspending judgment."],
+  ),
+  branch("Reality", "Negative Theology", "Late antiquity", [212, 210],
+    "Calling God good draws on familiar acts of kindness. Pseudo-Dionysius asks how a word learned from finite examples could capture their ultimate source. Even denying the name can suggest we know too much.",
+    ["Neoplatonism", "How could a source of all distinctions fit inside one of them?"],
+    ["Names", "The same word can praise a generous neighbour and name a divine perfection."],
+    ["Negation", "Denying a limit tells us little about what lies beyond it."],
+    ["Silence", "What might a pause convey once both a claim and its denial fall short?"],
+    ["Thomism", "Aquinas explores how a term can apply to God and creatures in related senses."],
+  ),
+  branch("Knowledge", "Perception", "18th century", [177, 37],
+    "Look at a table from the doorway. Its top appears narrower at the far end. Reid asks why a changing appearance should lead us to put a mental picture between the observer and the table.",
+    ["Empiricism", "If knowledge begins with experience, what exactly does sight supply?"],
+    ["Perspective", "Walk around the table and notice which features seem to change."],
+    ["Skepticism", "Could every appearance stay the same if there were no table?"],
+    ["Embodiment", "Reach for the edge and compare your grip with your visual estimate."],
+    ["Buddhist Logic", "A flash of colour and the judgment that a cloth is red play different roles in knowing."],
+  ),
+  branch("Knowledge", "Embodiment", "20th century", [167],
+    "You reach for a familiar handle in a dark hallway. Merleau-Ponty asks how the body finds its way without first plotting coordinates. A room presents itself through what you can reach, cross or avoid.",
+    ["Phenomenology", "Describe the reach as you experience it before offering a theory of nerves."],
+    ["Habit", "A hand returns to the old switch long after the switch has moved."],
+    ["Perception", "The handle looks close enough to grasp because your arm has a familiar reach."],
+    ["Capabilities", "A step at the entrance gives different people different access to the same room."],
+    ["Pragmatism", "Compare understanding a tool with knowing how to put it to work."],
+  ),
+  branch("Knowledge", "No Self", "Early Buddhism", [66, 69],
+    "A feeling comes and goes even when you want it to stay. Early Buddhist inquiry asks you to examine body, feeling and awareness in turn. Which could you securely identify as a permanent self?",
+    ["Impermanence", "Even a pleasant sensation changes while you attend to it."],
+    ["Control", "Can you order an unwelcome thought to disappear for good?"],
+    ["Memory", "Remembering a childhood fear links two moments. What kind of continuity does that require?"],
+    ["Madhyamaka", "Nāgārjuna extends the question of independence to the things we use to explain a person."],
+    ["Compassion", "What gives my future pain priority over another person’s present pain?"],
+  ),
+  branch("Morality", "Compassion", "8th century", [226],
+    "One hand pulls a thorn from a foot. Śāntideva asks why the hand helps when the pain is elsewhere. The example invites us to examine the boundary we draw around the suffering that calls for our attention.",
+    ["Buddhist Ethics", "Attention to suffering can change the intention behind an act."],
+    ["No Self", "If a person changes from moment to moment, why care about a future version of yourself?"],
+    ["Perspective", "Retell a quarrel from the seat of the person you hurt."],
+    ["Mohism", "Compare the demand to widen care with the Mohist case against partiality."],
+    ["Animal Ethics", "Does the ability to feel pain give a creature a claim on us?"],
+  ),
+  branch("Morality", "Mohism", "Early China", [60],
+    "A ruler punishes a thief and celebrates an army that seizes a neighbouring state. Mozi asks why praise replaces blame as the harm grows. Inclusive care challenges us to count the losses on both sides.",
+    ["Consistency", "Would the ruler accept the same argument from an invading army?"],
+    ["Family", "A duty to protect one household can clash with the needs of another."],
+    ["Consequences", "Count the missed harvests as well as the spoils of victory."],
+    ["Confucianism", "Compare inclusive care with an approach that begins in family relationships."],
+    ["Cosmopolitanism", "Does a border change the weight of a stranger’s loss?"],
+  ),
+  branch("Morality", "Neo-Confucianism", "Song to Ming China", [64, 65],
+    "A student can recite every duty to a parent and still ignore a call for help. Zhu Xi connects careful study with the cultivation of character. Wang Yangming asks whether the student truly knows the duty at all.",
+    ["Confucianism", "Ordinary relationships give students occasions to practise what they learn."],
+    ["Investigation", "For Zhu Xi, study can uncover a pattern in a text or a human relationship."],
+    ["Self-interest", "A convenient excuse can obscure a judgment that seemed clear a moment ago."],
+    ["Knowledge and action", "Wang challenges the separation of moral understanding from acting on it."],
+    ["Virtue Ethics", "Compare the work of attentive study with Aristotle’s account of learning through habit."],
+  ),
+  branch("Justice", "Deliberation", "20th century", [172, 200],
+    "A council invites everyone to speak about a bus closure, then holds the meeting after the last bus home. Habermas asks what gives a public decision legitimacy. The meeting tests who can actually challenge the reasons offered.",
+    ["Democracy", "A vote counts preferences. A conversation can change them."],
+    ["Critical Theory", "Power can shape which alternatives reach the agenda."],
+    ["Reasons", "What could persuade a neighbour who has no need for the bus?"],
+    ["Recognition Theory", "A speaker may get a turn and still have their testimony dismissed."],
+    ["Capabilities", "The freedom to attend depends on more than an invitation."],
+  ),
+  branch("Justice", "Recognition Theory", "Contemporary", [201, 43],
+    "Care workers win a pay rise but still have no say in how care is organized. Nancy Fraser asks how income and social standing interact. Can the workers now participate as peers?",
+    ["Status", "A job title can affect whose account of a problem carries weight."],
+    ["Critical Theory", "Ordinary workplace rules can reproduce a hierarchy that nobody openly defends."],
+    ["Feminism", "Who gets credit for care when people assume it comes naturally?"],
+    ["Redistribution", "Better wages may buy the time a worker needs to attend a meeting."],
+    ["Deliberation", "Whose experience counts as expertise when the group sets new rules?"],
+  ),
+  branch("Justice", "Anti-Caste Thought", "20th century", [74],
+    "Imagine a village where everyone has a vote but birth determines whose work they may do. Ambedkar argues that caste divides workers into ranks. Political equality faces a test in the ordinary relations of social life.",
+    ["Inherited work", "Who can change occupations without losing their place in the community?"],
+    ["Equality", "A right written into law may leave a social barrier intact."],
+    ["Democracy", "What happens to public debate when some people cannot address others as equals?"],
+    ["Buddhist Ethics", "Ambedkar’s turn to Buddhism links emancipation with a shared ethical life."],
+    ["Capabilities", "Ask which choices a young person can realistically make about training and work."],
+  ),
+  branch("Reasoning", "Counterfactuals", "20th century", [190],
+    "If you had left five minutes earlier, would you have caught the train? David Lewis compares possibilities where you leave earlier. The answer depends on how closely those possibilities resemble what actually happened.",
+    ["Modal Logic", "Several possible outcomes can satisfy the condition that you leave earlier."],
+    ["Similarity", "Should we keep the timetable fixed, the weather, or both?"],
+    ["Alternatives", "Perhaps the train departed early too. What reason is there to suppose that?"],
+    ["Causation", "Would the missed train still have occurred without the delay at home?"],
+    ["Abduction", "Compare imagining a different outcome with explaining the outcome you saw."],
+  ),
+  branch("Reasoning", "Formal Proof", "20th century", [163, 161],
+    "A proof checker can inspect a derivation one step at a time. Does that guarantee a proof or a refutation for every statement? Gödel showed why consistent, effectively axiomatized systems strong enough for arithmetic have undecidable sentences.",
+    ["Axioms", "A derivation begins with claims the system allows you to use."],
+    ["Deduction", "Each new line must follow by an allowed rule."],
+    ["Logicism", "An attempt to ground arithmetic in logic raises the question of what a proof can establish."],
+    ["Computability", "Checking a proposed proof and finding a decision procedure are different tasks."],
+    ["Model Theory", "Compare what the rules let you derive with what holds in an interpretation."],
+  ),
+  branch("Reasoning", "School of Names", "Early China", [158, 157],
+    "Ask for a horse and a black horse will do. Ask for a white horse and the offer fails. A dialogue attributed to Gongsun Long uses this shift to ask what it means for two names to pick out the same thing.",
+    ["Classification", "Sort the horses by colour. What does every group still have in common?"],
+    ["Reference", "Two different descriptions can pick out the same animal in the stable."],
+    ["Disagreement", "One speaker compares the requests. Another asks whether a particular animal qualifies."],
+    ["Predicate Logic", "Compare saying every white horse is a horse with saying the two classes coincide."],
+    ["Daoism", "The Zhuangzi asks how much confidence we should place in familiar distinctions."],
+  ),
 ];
+
+// Older hashes such as #idealism differ from the slug of the display name.
+const byName = new Map(branches.map(b => [slugify(b.name), b]));
+export function branchNamed(name: string) {
+  return byName.get(slugify(name));
+}
+
+// Keep comparisons first, followed by outgoing and then incoming diagram links.
+const neighbours = new Map(branches.map(b => [b, new Set<Branch>()]));
+const byBranchId = new Map(branches.map(b => [b.id, b]));
+for (const [a, b] of contrasts) {
+  const left = byBranchId.get(a)!;
+  const right = byBranchId.get(b)!;
+  neighbours.get(left)!.add(right);
+  neighbours.get(right)!.add(left);
+}
+for (const branch of branches) {
+  for (const item of [...branch.offshoots, ...branch.sources]) {
+    const target = branchNamed(item.name);
+    if (target && target !== branch) neighbours.get(branch)!.add(target);
+  }
+}
+for (const [branch, links] of neighbours) {
+  for (const target of links) neighbours.get(target)!.add(branch);
+}
+export function relatedBranches(branch: Branch) {
+  return [...neighbours.get(branch)!].slice(0, 3);
+}

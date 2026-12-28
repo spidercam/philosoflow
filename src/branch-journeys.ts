@@ -1,6 +1,33 @@
 // A step's bridge also supplies the comparison for the adjacent pair.
 export const trails = [
   {
+    id: "care", question: "Where does my responsibility end?",
+    steps: ["no-self", "compassion", "mohism"],
+    bridges: [
+      "If I care about a future self who will change, Śāntideva asks why difference alone should keep another person’s pain from moving me.",
+      "Śāntideva uses the parts of a body to widen our concern. Mozi tests the limits of concern by asking us to judge an invasion as we would a theft.",
+    ],
+    reflect: "You can help a neighbour or a distant stranger in greater need. Which details should matter?",
+  },
+  {
+    id: "access", question: "Who can take part in a public meeting?",
+    steps: ["embodiment", "capabilities", "deliberation"],
+    bridges: [
+      "A staircase offers a route to one visitor and an obstacle to another. Compare the experience of a place with the opportunities it gives each person.",
+      "Being able to enter the room is one condition for participation. What would it take for everyone there to challenge a proposal?",
+    ],
+    reflect: "Redesign one part of a meeting so that a person usually left out could change the outcome.",
+  },
+  {
+    id: "names", question: "What can a name tell us?",
+    steps: ["school-of-names", "predicate-logic", "formal-proof"],
+    bridges: [
+      "A white horse meets two descriptions. Predicate logic lets us ask separately whether one description implies the other and whether the converse holds.",
+      "Once we express an argument in symbols we can check each step against a rule. What are the limits of this method when we turn to arithmetic?",
+    ],
+    reflect: "Write two descriptions that apply to you. Would either have to apply to everyone who meets the other?",
+  },
+  {
     id: "power", question: "What keeps a society from changing?",
     steps: ["idealism", "marxism", "critical-theory"],
     bridges: [
@@ -58,6 +85,9 @@ export const trails = [
 
 // These are thematic comparisons, independent of the routes through the diagram.
 export const contrasts: [string, string, string][] = [
+  ["process-thought","no-self","A melody changes from note to note. Process thinkers use that continuity to ask what an event is. Buddhist inquiry turns a similar question on the listener. What makes the person who hears the last note the same as the one who heard the first?"],
+  ["abolitionism","republicanism","Douglass tests the promise of liberty against the experience of enslavement. Republican accounts of domination help explain why even a slaveholder who rarely interferes still holds power over another person’s life."],
+  ["confucianism","mohism","A parent can rescue one child. Should it matter which child belongs to the family? Confucian thinkers give special relationships a role in learning to care. Mohists ask what happens when partiality gives us permission to neglect outsiders."],
   ["rationalism","empiricism","Both ask what warrants belief. Descartes looks for truths that survive doubt about the senses. Locke asks how ideas arise through sensation and reflection."],
   ["dualism","monism","Both must explain what happens when you decide to lift your arm. Descartes distinguishes thinking mind from extended body. Spinoza treats thought and extension as attributes of one substance."],
   ["kantian-ethics","utilitarianism","Both demand impartial judgment. Imagine a lie that would spare a friend pain. Kant asks whether the principle behind it could be a universal law. A utilitarian weighs the effects on everyone involved."],

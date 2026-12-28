@@ -1,3 +1,4 @@
+import { branches } from "../src/traditions.ts";
 import { localDay, puzzle } from "../src/symposium.ts";
 import { byId, links, people } from "../src/data.ts";
 import { thinkerPath } from "../src/slugs.ts";
@@ -229,7 +230,10 @@ try {
   await findBranch.click();
   const index = page.getByRole("dialog", {name:"Branch index"});
   const branchSearch = index.getByRole("searchbox");
-  assert.equal(await index.getByRole("link").count(), 53);
+  assert.equal(await index.getByRole("link").count(), branches.length);
+  await index.getByRole("button", { name:"Reasoning" }).click();
+  assert.equal(await index.getByRole("link").count(), branches.filter(b=>b.category==="Reasoning").length);
+  await index.getByRole("button", { name:"All", exact:true }).click();
   await audit();
   await branchSearch.fill("no such current");
   await index.getByText(/No matches/).waitFor();
@@ -245,17 +249,33 @@ try {
   await findBranch.click();
   await page.keyboard.press("Escape");
   assert(await findBranch.evaluate(button => button === document.activeElement));
-  await page.setViewportSize({width:1280,height:800});
   assert.equal(await page.locator(".centre").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(32, 63, 84)");
-  for (const [category, count] of Object.entries({Knowledge:10,Morality:10,Justice:12,Reasoning:10,Reality:11})) {
-    await page.getByRole("link", { name: new RegExp("^" + category) }).click();
-    const picker = page.getByRole("combobox", { name: category + " branch" });
+  await button("Platonism").click();
+  await index.getByRole("button", {name:"Reality", pressed:true}).waitFor();
+  await branchSearch.fill("matter itself think");
+  await branchSearch.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/branches/#materialism");
+  await page.getByRole("button",{name:"Perception", exact:true}).click();
+  await page.getByRole("link",{name:"Explore this branch"}).click();
+  await page.waitForURL("**/branches/#perception");
+  await page.setViewportSize({width:1280,height:800});
+  await page.getByRole("navigation",{name:"Related branches"}).getByRole("link",{name:/Embodiment/}).click();
+  await page.waitForURL("**/branches/#embodiment");
+  await page.keyboard.press("b");
+  await index.waitFor();
+  await page.keyboard.press("Escape");
+  for (const category of ["Knowledge","Morality","Justice","Reasoning","Reality"]) {
+    await page.locator(".traditions").getByRole("link", { name: new RegExp("^" + category) }).click();
+    const picker = page.getByRole("navigation", { name: category + " branches" });
     await picker.waitFor();
-    assert.equal(await picker.locator("option").count(), count);
-    await picker.selectOption({ index: count - 1 });
-    await page.getByRole("heading", { name: await picker.locator("option:checked").innerText(), exact:true }).waitFor();
+    const options = picker.getByRole("link");
+    assert.equal(await options.count(), branches.filter(b=>b.category===category).length);
+    await options.last().click();
+    await page.getByRole("heading", { name: (await options.last().innerText()).split("\n")[0], exact:true }).waitFor();
+    assert.equal(await options.last().getAttribute("aria-current"),"page");
   }
-  await page.getByRole("combobox").selectOption("idealism");
+  await page.locator('aside a[href="#idealism"]').click();
   await page.getByRole("heading", { name: "German Idealism" }).waitFor();
   await audit();
   await page.getByRole("link", { name: "Map", exact: true }).click();

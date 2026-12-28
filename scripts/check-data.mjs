@@ -8,7 +8,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
-import { branches } from "../src/traditions.ts";
+import { questions } from "../src/branch-questions.ts";
+import { branches, relatedBranches } from "../src/traditions.ts";
 import { trails, contrasts } from "../src/branch-journeys.ts";
 import { slugify, mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
@@ -304,7 +305,11 @@ console.log(`${people.length} focus maps and portraits agree with the atlas`);
 
 const branchIds = new Set(branches.map(b => b.id));
 assert.equal(branchIds.size, branches.length);
+assert.deepEqual(new Set(Object.keys(questions)), branchIds);
+assert.equal(new Set(Object.values(questions)).size, branches.length);
 for (const branch of branches) {
+  assert(relatedBranches(branch).length, "No related branch for " + branch.name);
+  assert(questions[branch.id].endsWith("?"), branch.id);
   const currents = [...branch.sources, ...branch.offshoots];
   const slugs = new Set(currents.map(item => slugify(item.name)));
   assert(slugs.size === currents.length && !slugs.has(""), branch.id);

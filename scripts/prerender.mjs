@@ -138,7 +138,8 @@ function renderPage({
     '<div id="root"></div>',
     `<div id="root">${bodyHtml}</div>`,
   );
-  return html;
+  // Drop repeated template indentation in the head across hundreds of pages.
+  return html.replace(/<head>[\s\S]*?<\/head>/, head => head.replace(/\n +</g, "\n<"));
 }
 
 function siteHeaderHtml() {
