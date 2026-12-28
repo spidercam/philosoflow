@@ -131,10 +131,12 @@ export function Library({reader:r,open}:{reader:Reader;open:Open}){
  <p>Saved on this device. Your last 40 profile visits form a reading trail, newest first.</p>
  {b.last!==null&&<><h2>Continue reading</h2>{path(b.last)}</>}
  <h2>Saved branches and currents</h2>
- {discoveries.items.length?discoveries.items.map(item=><div className="actions" key={item.hash}>
-   <a href={"/branches/"+item.hash}>{item.title}</a>
+ {discoveries.items.length?discoveries.items.map(item=>{
+   const [id, current] = item.hash.slice(1).split("/");
+   return <div className="actions" key={item.hash}>
+   <a href={`/branches/${id}/${current ? "#" + current : ""}`}>{item.title}</a>
    <button aria-label={"Remove "+item.title} onClick={()=>discoveries.toggle(item)}>Remove</button>
- </div>):<p>Save a discovery on the <a href="/branches/">Branches page</a> to find it here.</p>}
+ </div>;}):<p>Save a discovery on the <a href="/branches/">Branches page</a> to find it here.</p>}
  <h2>Saved journeys</h2>{b.paths.length?b.paths.map(path):<p>Choose Save journey while reading to keep it here.</p>}
  {(["saved","recent"] as const).map(field=><div key={field}><h2>{field==="saved"?"Bookmarks":"Reading trail"}</h2>
  {b[field].length?(field==="recent"?b.recent:b.saved).map((id,k)=><button className="option" key={k} onClick={()=>open(byId(id))}>{byId(id).name} <ArrowRight/></button>):<p>{field==="saved"?"Save a profile to bookmark it.":"Open a thinker to begin."}</p>}</div>)}

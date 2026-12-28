@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { StudyTools, Trail } from "./branch-tools";
 import { questions } from "./branch-questions";
@@ -7,7 +7,7 @@ import { useBranchSaves } from "./branch-saves";
 import { reading } from "./reading";
 import { flows } from "./flows";
 import { byId } from "./data";
-import { normalizeText, slugify, thinkerPath } from "./slugs";
+import { SITE_URL, branchPath, branchUrl, normalizeText, slugify, thinkerPath, truncateDescription } from "./slugs";
 import { branches, branchNamed, relatedBranches, type Current } from "./traditions";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, Check, ChevronDown, GitBranch, Eye, HeartHandshake, Network, Orbit, Scale, Search, X } from "./icons";
 import { SiteHeader } from "./site-header";
@@ -17,14 +17,49 @@ import "@fontsource/eb-garamond/latin-400-italic.css";
 import "./branches.css";
 
 function subscribe(update: () => void) {
+  window.addEventListener("popstate", update);
   window.addEventListener("hashchange", update);
-  return () => window.removeEventListener("hashchange", update);
+  window.addEventListener("branch:nav", update);
+  return () => {
+    window.removeEventListener("popstate", update);
+    window.removeEventListener("hashchange", update);
+    window.removeEventListener("branch:nav", update);
+  };
+}
+
+function getLocationKey() {
+  return location.pathname + location.search + location.hash;
+}
+
+function pushBranch(url: string) {
+  if (url === getLocationKey()) return;
+  history.pushState(null, "", url);
+  window.dispatchEvent(new Event("branch:nav"));
+}
+
+function navigateBranch(event: MouseEvent<HTMLAnchorElement>, url: string, after?: () => void) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  pushBranch(url);
+  after?.();
+}
+
+function updateBranchHead(title: string, description: string, canonicalPath: string) {
+  document.title = title;
+  const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (desc) desc.content = description;
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (canonical) canonical.href = SITE_URL + canonicalPath;
 }
 
 type Branch = typeof branches[number];
 
-function address(branch: Branch, item: Current) {
+function saveHash(branch: Branch, item: Current) {
   return "#" + branch.id + (item === branch ? "" : "/" + slugify(item.name));
+}
+
+function itemHref(branch: Branch, item: Current, journey?: string) {
+  return branchUrl(branch.id, item === branch ? undefined : slugify(item.name), journey);
 }
 
 // Use a passage on this topic when the general profile guide covers a different question.
@@ -53,17 +88,18 @@ const entries = branches.flatMap(branch =>
     const context = item === branch ? branch.category :
       (branch.sources.includes(item) ? "Source of " : "Path from ") + branch.name;
     return {
-      branch, href: address(branch, item), name: item.name, context, people,
+      branch, href: itemHref(branch, item), hash: saveHash(branch, item), name: item.name, context, people,
       isBranch: item === branch,
       search: normalizeText([item.name, item.theme, people, item === branch ? branch.category + " " + questions[branch.id] : ""].join(" ")),
     };
   })
 ).sort((a, b) => Number(b.isBranch) - Number(a.isBranch) || a.name.localeCompare(b.name, "en"));
 
-function BranchIndex({ dialog, category, filter }: {
+function BranchIndex({ dialog, category, filter, currentHash }: {
   dialog: React.RefObject<HTMLDialogElement | null>;
   category: string;
   filter: (name: string) => void;
+  currentHash: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -114,12 +150,11 @@ function BranchIndex({ dialog, category, filter }: {
       <div className="kicker" role="status">{matches.length} {phrase ? matches.length === 1 ? "result" : "results" : "branches"}</div>
       <div className="index-results" ref={results}>
         {matches.map(entry => <a key={entry.href} href={entry.href}
-          aria-current={entry.href === location.hash.split("?")[0] ? "page" : undefined}
-          onClick={event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          aria-current={entry.hash === currentHash ? "page" : undefined}
+          onClick={event => navigateBranch(event, entry.href, () => {
             dialog.current?.close();
             requestAnimationFrame(() => document.querySelector<HTMLElement>(entry.isBranch ? ".branch-tools" : "#branch-details")?.focus());
-          }}>
+          })}>
           <span>{entry.name}
             {entry.isBranch && <small className="prompt">{questions[entry.branch.id]}</small>}
             <small>{entry.context}{entry.people && " · " + entry.people}</small>
@@ -147,10 +182,9 @@ function BranchList({ group, branch }: { group: Branch[]; branch: Branch }) {
   return <aside>
     <div className="kicker">{branch.category} · {group.length} branches</div>
     <nav ref={list} aria-label={branch.category + " branches"}>
-      {group.map(b => <a href={"#" + b.id} key={b.id} onClick={event => {
-          if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
-            document.querySelector(".branch-tools")?.scrollIntoView({block:"nearest"});
-        }} aria-current={b === branch ? "page" : undefined}>
+      {group.map(b => <a href={branchPath(b.id)} key={b.id} onClick={event => navigateBranch(event, branchPath(b.id), () => {
+          document.querySelector(".branch-tools")?.scrollIntoView({block:"nearest"});
+        })} aria-current={b === branch ? "page" : undefined}>
         <img src={`/portraits/${b.thinkers![0]}.webp`} alt="" loading="lazy" width="40" height="40"/>
         <span>{b.name}<small>{questions[b.id]}</small></span>
       </a>)}
@@ -177,9 +211,9 @@ function River({ items, active }: { items: Current[]; active: Current }) {
   </svg>;
 }
 
-function Diagram({ branch, selected, suffix }: { branch: Branch; selected: Current; suffix: string }) {
+function Diagram({ branch, selected, journey }: { branch: Branch; selected: Current; journey?: string }) {
   const saves = useBranchSaves();
-  const hash = address(branch, selected);
+  const hash = saveHash(branch, selected);
   const saved = saves.items.some(item => item.hash === hash);
   const title = selected === branch ? branch.name : selected.name + " · " + branch.name;
   const direct = thinkersFor(selected);
@@ -188,7 +222,7 @@ function Diagram({ branch, selected, suffix }: { branch: Branch; selected: Curre
   const [work, question] = passages[hash] ?? reading[person.id];
   const details = useRef<HTMLElement>(null);
   function inspect(item: Current) {
-    location.hash = address(branch, item) + suffix;
+    pushBranch(itemHref(branch, item, journey));
     requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest" }));
   }
   const next = selected === branch ? undefined : branchNamed(selected.name);
@@ -220,7 +254,7 @@ function Diagram({ branch, selected, suffix }: { branch: Branch; selected: Curre
           {saved ? <><Check/>Saved</> : <><Bookmark/>Save to Library</>}
         </button>
         {saves.temporary && <small role="status">Storage unavailable. Saved for this visit only.</small>}
-        {next && <a className="follow" href={"#" + next.id} onClick={() => document.querySelector(".traditions")?.scrollIntoView()}>Explore this branch <ArrowRight/></a>}
+        {next && <a className="follow" href={branchPath(next.id)} onClick={e => navigateBranch(e, branchPath(next.id), () => document.querySelector(".traditions")?.scrollIntoView())}>Explore this branch <ArrowRight/></a>}
       </div>
       <div>
         <p>{selected.note}</p>
@@ -236,8 +270,8 @@ function Diagram({ branch, selected, suffix }: { branch: Branch; selected: Curre
       </div>
     </article>
     <nav className="related-questions" aria-label="Related branches">
-      {relatedBranches(branch).map(b => <a key={b.id} href={"#"+b.id}
-        onClick={() => document.querySelector(".traditions")?.scrollIntoView()}>
+      {relatedBranches(branch).map(b => <a key={b.id} href={branchPath(b.id)}
+        onClick={e => navigateBranch(e, branchPath(b.id), () => document.querySelector(".traditions")?.scrollIntoView())}>
         <span>{b.name} <ArrowRight/></span>{questions[b.id]}
       </a>)}
     </nav>
@@ -250,7 +284,13 @@ const categoryIcons: Record<string, typeof Orbit> = {
 };
 
 function Categories({ browse }: { browse: (category: string, trigger: HTMLButtonElement) => void }) {
-  useEffect(() => { document.title = "Branches of thought · Philosoflow"; }, []);
+  useEffect(() => {
+    updateBranchHead(
+      "Branches of thought · Philosoflow",
+      "Explore 75 branches of thought across metaphysics, epistemology, ethics, political and social philosophy, and logic.",
+      "/branches/",
+    );
+  }, []);
   return <section className="categories" aria-labelledby="category-title">
     <h2 id="category-title" className="kicker">Choose a category</h2>
     <div className="category-list">
@@ -269,18 +309,21 @@ function Categories({ browse }: { browse: (category: string, trigger: HTMLButton
   </section>;
 }
 
-function Explorer({ branch, current, query, browse }: {
+function Explorer({ branch, current, journey, browse }: {
   branch: Branch;
   current?: string;
-  query?: string;
+  journey?: string;
   browse: (category: string, trigger: HTMLButtonElement) => void;
 }) {
-  const journey = new URLSearchParams(query).get("journey");
   const trail = trails.find(t => t.id === journey && t.steps.includes(branch.id));
   const selected = [...branch.sources, ...branch.offshoots].find(item => slugify(item.name) === current) ?? branch;
   useEffect(() => {
     const title = selected === branch ? branch.name : selected.name + " · " + branch.name;
-    document.title = title + " · Branches of thought · Philosoflow";
+    updateBranchHead(
+      title + " · Branches of thought · Philosoflow",
+      truncateDescription(`${questions[branch.id]} ${selected.note}`),
+      branchPath(branch.id),
+    );
   }, [branch, selected]);
   const group = branches.filter(b => b.category === branch.category).sort((a,b) => a.name.localeCompare(b.name, "en"));
   const index = group.indexOf(branch);
@@ -291,7 +334,8 @@ function Explorer({ branch, current, query, browse }: {
       <nav className="traditions" aria-label="Philosophical categories">{flows.map(({ theme, title }) => {
         const active = branch.category === theme;
         const first = branches.find(b => b.category === theme)!;
-        return <a key={theme} href={"#" + (active ? branch : first).id} aria-current={active ? "page" : undefined}>
+        const href = branchPath((active ? branch : first).id);
+        return <a key={theme} href={href} onClick={e => navigateBranch(e, href)} aria-current={active ? "page" : undefined}>
           {theme}<small>{title}</small>
         </a>;
       })}</nav>
@@ -299,26 +343,57 @@ function Explorer({ branch, current, query, browse }: {
         <BranchList group={group} branch={branch}/>
         <div className="exploration">
           <div className="branch-tools" tabIndex={-1}>
-            <a href={"#" + previous.id} aria-label={"Previous branch, " + previous.name} title={previous.name}><ArrowLeft/></a>
+            <a href={branchPath(previous.id)} onClick={e => navigateBranch(e, branchPath(previous.id))} aria-label={"Previous branch, " + previous.name} title={previous.name}><ArrowLeft/></a>
             <div>
               <button aria-haspopup="dialog" onClick={event => browse(branch.category, event.currentTarget)}>
                 {branch.name} <ChevronDown/>
               </button>
               <p>{questions[branch.id]}</p>
             </div>
-            <a href={"#" + next.id} aria-label={"Next branch, " + next.name} title={next.name}><ArrowRight/></a>
+            <a href={branchPath(next.id)} onClick={e => navigateBranch(e, branchPath(next.id))} aria-label={"Next branch, " + next.name} title={next.name}><ArrowRight/></a>
           </div>
-          {trail && <Trail trail={trail} branch={branch}/>}
-          <Diagram branch={branch} selected={selected} suffix={trail ? "?journey="+trail.id : ""}/>
+          {trail && <Trail trail={trail} branch={branch} navigate={navigateBranch}/>}
+          <Diagram branch={branch} selected={selected} journey={trail?.id}/>
         </div>
       </div>
   </>;
 }
 
+function parseBranchLocation() {
+  const pathMatch = location.pathname.replace(/\/+$/, "").match(/^\/branches\/([^/]+)$/);
+  if (pathMatch) {
+    const branch = branches.find(b => b.id === pathMatch[1]);
+    if (branch) {
+      const current = location.hash.slice(1).split("?")[0] || undefined;
+      const journey = new URLSearchParams(location.search).get("journey") || undefined;
+      return { branch, current, journey, legacy: false };
+    }
+  }
+  if (location.hash.length > 1) {
+    const [path, query] = location.hash.slice(1).split("?");
+    const [id, current] = path.split("/");
+    const branch = branches.find(b => b.id === id);
+    if (branch) {
+      const journey = new URLSearchParams(query).get("journey") || undefined;
+      return { branch, current, journey, legacy: true };
+    }
+  }
+  return { branch: undefined, current: undefined, journey: undefined, legacy: false };
+}
+
 function App() {
-  const [path, query] = useSyncExternalStore(subscribe, () => location.hash.slice(1)).split("?");
-  const [hash, current] = path.split("/");
-  const branch = branches.find(b => b.id === hash);
+  useSyncExternalStore(subscribe, getLocationKey);
+  const { branch, current, journey, legacy } = parseBranchLocation();
+  useEffect(() => {
+    if (legacy && branch) {
+      history.replaceState(null, "", branchUrl(branch.id, current, journey));
+      window.dispatchEvent(new Event("branch:nav"));
+    }
+  }, [legacy, branch, current, journey]);
+  const selected = branch
+    ? [...branch.sources, ...branch.offshoots].find(item => slugify(item.name) === current) ?? branch
+    : undefined;
+  const currentHash = branch && selected ? saveHash(branch, selected) : "";
   const dialog = useRef<HTMLDialogElement>(null);
   const [filter, setFilter] = useState("");
   function browse(category = "", trigger?: HTMLButtonElement) {
@@ -346,13 +421,13 @@ function App() {
           <button className="open-index" aria-haspopup="dialog" aria-keyshortcuts="b" onClick={event => browse("", event.currentTarget)}>
             <Search/>Find a branch<kbd aria-hidden="true">B</kbd>
           </button>
-          {branch && <a className="notebook" href="#">All categories</a>}
-          <StudyTools branch={branch}/>
+          {branch && <a className="notebook" href="/branches/" onClick={e => navigateBranch(e, "/branches/")}>All categories</a>}
+          <StudyTools branch={branch} navigate={navigateBranch}/>
           <a className="notebook" href="/?panel=library&tab=notebook"><Bookmark/>Notebook</a>
         </div>
       </div>
-      <BranchIndex dialog={dialog} category={filter} filter={setFilter}/>
-      {branch ? <Explorer branch={branch} current={current} query={query} browse={browse}/> :
+      <BranchIndex dialog={dialog} category={filter} filter={setFilter} currentHash={currentHash}/>
+      {branch ? <Explorer branch={branch} current={current} journey={journey} browse={browse}/> :
         <Categories browse={browse}/>}
     </main>
   </>;

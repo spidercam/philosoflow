@@ -181,11 +181,14 @@ try {
   await categories.getByRole("button", {name:/Reality/}).click();
   const directory = page.getByRole("dialog", {name:"Branch index"});
   assert.equal(await directory.getByRole("link").count(), branches.filter(b => b.category === "Reality").length);
-  await directory.locator('a[href="#platonism"]').click();
+  await directory.locator('a[href="/branches/platonism/"]').click();
+  await page.waitForURL("**/branches/platonism/");
   await page.getByRole("heading", {name:"Platonism", exact:true}).waitFor();
   await page.getByRole("link", {name:"All categories"}).click();
+  await page.waitForURL("**/branches/");
   await categories.getByRole("button", {name:/Justice/}).click();
-  await directory.locator('a[href="#marxism"]').click();
+  await directory.locator('a[href="/branches/marxism/"]').click();
+  await page.waitForURL("**/branches/marxism/");
   await page.getByRole("heading", { name: "Marxism" }).waitFor();
   await audit();
   await button("Compare").click();
@@ -230,13 +233,17 @@ try {
   await page.locator(".people").getByRole("link", { name: "Adam Smith" }).waitFor();
   await page.getByRole("button", { name: /Critical Theory/ }).click();
   await page.getByRole("link", { name: "Explore this branch" }).click();
-  await page.waitForURL("**/branches/#critical-theory");
+  await page.waitForURL("**/branches/critical-theory/");
   await page.getByRole("link", { name: "The Frankfurt School" }).waitFor();
   await page.getByRole("heading", { name: "Critical Theory" }).waitFor();
   await page.goBack();
-  await page.waitForURL("**/branches/#marxism/critical-theory");
+  await page.waitForURL("**/branches/marxism/#critical-theory");
   await page.getByRole("link", { name: "Explore this branch" }).waitFor();
   await page.reload();
+  await page.getByRole("button", { name: /Critical Theory/, pressed: true }).waitFor();
+  // Legacy hash URLs should upgrade cleanly to canonical branch paths.
+  await page.goto("https://site.test/branches/#marxism/critical-theory");
+  await page.waitForURL("**/branches/marxism/#critical-theory");
   await page.getByRole("button", { name: /Critical Theory/, pressed: true }).waitFor();
   await page.setViewportSize({width:390,height:844});
   const findBranch = page.getByRole("button", {name:"Find a branch"});
@@ -253,12 +260,12 @@ try {
   await index.getByRole("button", {name:"show all branches"}).click();
   await branchSearch.fill("adam smith");
   await index.getByRole("link", {name:/British Political Economy/}).click();
-  await page.waitForURL("**/branches/#marxism/british-political-economy");
+  await page.waitForURL("**/branches/marxism/#british-political-economy");
   await page.locator(".people").getByRole("link", {name:"Adam Smith"}).waitFor();
   await findBranch.click();
   await branchSearch.fill("Platonism");
   await branchSearch.press("Enter");
-  await page.waitForURL("**/branches/#platonism");
+  await page.waitForURL("**/branches/platonism/");
   await findBranch.click();
   await page.keyboard.press("Escape");
   assert(await findBranch.evaluate(button => button === document.activeElement));
@@ -268,13 +275,13 @@ try {
   await branchSearch.fill("matter itself think");
   await branchSearch.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await page.waitForURL("**/branches/#materialism");
+  await page.waitForURL("**/branches/materialism/");
   await page.getByRole("button",{name:"Perception", exact:true}).click();
   await page.getByRole("link",{name:"Explore this branch"}).click();
-  await page.waitForURL("**/branches/#perception");
+  await page.waitForURL("**/branches/perception/");
   await page.setViewportSize({width:1280,height:800});
   await page.getByRole("navigation",{name:"Related branches"}).getByRole("link",{name:/Embodiment/}).click();
-  await page.waitForURL("**/branches/#embodiment");
+  await page.waitForURL("**/branches/embodiment/");
   await page.keyboard.press("b");
   await index.waitFor();
   await page.keyboard.press("Escape");
@@ -288,7 +295,7 @@ try {
     await page.getByRole("heading", { name: (await options.last().innerText()).split("\n")[0], exact:true }).waitFor();
     assert.equal(await options.last().getAttribute("aria-current"),"page");
   }
-  await page.locator('aside a[href="#idealism"]').click();
+  await page.locator('aside a[href="/branches/idealism/"]').click();
   await page.getByRole("heading", { name: "German Idealism" }).waitFor();
   await audit();
   await page.getByRole("link", { name: "Map", exact: true }).click();

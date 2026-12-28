@@ -29,6 +29,10 @@ export const thinkerSlug = (name: string) => slugify(name);
 export const mapPath = (title: string) => `/maps/${mapSlug(title)}/`;
 export const flowPath = (theme: string) => `/flows/${flowSlug(theme)}/`;
 export const thinkerPath = (name: string) => `/thinkers/${thinkerSlug(name)}/`;
+export const branchPath = (id: string) => `/branches/${id}/`;
+export function branchUrl(id: string, current?: string, journey?: string): string {
+  return branchPath(id) + (journey ? `?journey=${journey}` : "") + (current ? `#${current}` : "");
+}
 
 export function truncateDescription(text: string, maxLen = 158): string {
   const clean = text.replace(/\s+/g, " ").trim();
