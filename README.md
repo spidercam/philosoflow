@@ -58,6 +58,10 @@ When you open a thinker’s profile, the site looks up incoming and outgoing con
 
 The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutive numbers. The [Blood function `index_edges`](graph/lib.blood) groups links by both endpoints in linear time, preserving their original order. The adapter then retrieves the original links, including their direction, comparison flags and editorial notes.
 
+In **Library → Compare**, choose two thinkers without a direct link and expand **Trace the connection** to explore a shortest path between them. Each step shows the original editorial note and links to the next intermediate profile. Historical arrows keep their recorded direction even when the path goes backwards. Shared ideas mark comparisons, so a path does not imply a chain of influence.
+
+Blood’s `shortest_path` runs a breadth-first search over the same index, visiting links in source order to settle ties. It returns the original edge numbers in reverse order. The adapter restores traversal order and retrieves the annotated links. The graph checks compare path lengths for every ordered pair against an independent JavaScript traversal.
+
 ### Working on the graph engine
 
 The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.

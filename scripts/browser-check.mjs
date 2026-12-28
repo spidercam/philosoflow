@@ -99,6 +99,11 @@ try {
   await button("Compare").click();
   await page.getByLabel("Second thinker").selectOption("7");
   await heading("What stays the same when everything changes?");
+  await page.getByLabel("Second thinker").selectOption("57");
+  await panel.getByText("Trace the connection · 2 links").click();
+  await panel.getByText("Plato → Aristotle").waitFor();
+  await panel.getByText("Aristotle · Confucius").waitFor();
+  await panel.getByRole("button",{name:"Read about Aristotle"}).waitFor();
   await audit();
   await button("Journeys").click();
   await panel.locator(".path").first().click();

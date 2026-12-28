@@ -1,7 +1,8 @@
 import {useBranchSaves} from "./branch-saves";
-import {useState,useEffect} from "react";
+import {useState,useEffect,useMemo} from "react";
 import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "./icons";
-import {people,links,byId,type Person} from "./data";
+import {connectionsFor} from "./graph";
+import {people,byId,type Person} from "./data";
 import {flows} from "./flows";
 import {Portrait} from "./common";
 import {journeys} from "./journeys";
@@ -40,11 +41,34 @@ export function useReader(person?:Person){
 }
 type Reader=ReturnType<typeof useReader>;
 type Open=(p:Person)=>void;
+function ConnectionPath({from,to,open}:{from:number;to:number;open:Open}){
+ const path=useMemo(()=>connectionsFor.shortestPath(from,to),[from,to]);
+ if(!path.length)return <p>No connection between these thinkers is recorded in the atlas yet.</p>;
+ if(path.length===1){
+  const [,,,note,comparison]=path[0];
+  return <div className="inset"><h2>{comparison?"Shared ideas":"Historical connection"}</h2><p>{note}</p></div>
+ }
+ let current=from;
+ return <details className="guide connection-path" key={from+"-"+to}>
+  <summary>Trace the connection · {path.length} links</summary>
+  <ol>{path.map(([a,b,,note,comparison])=>{
+   const previous=current;
+   current=a===previous?b:a;
+   const next=byId(current);
+   return <li key={current}>
+    <small>{comparison?"Shared ideas":"Historical connection"}</small>
+    <strong>{byId(previous).name} {comparison?"·":a===previous?"→":"←"} {next.name}</strong>
+    <p>{note}</p>
+    {current!==to&&<button onClick={()=>open(next)}>Read about {next.name} <ArrowRight/></button>}
+   </li>
+  })}</ol>
+ </details>
+}
 function Comparison({reader:r,open}:{reader:Reader;open:Open}){
  const [query,setQuery]=useState("");
  const pair=r.pair.map(byId);
  const qNorm=normalizeText(query.trim());
- const link=links.find(([a,b])=>r.pair.includes(a)&&r.pair.includes(b));
+
  const shared=flows.filter(f=>pair.every(p=>f.steps.some(([id])=>id===p.id)));
  const matchesQuery=(p:Person)=>!qNorm||normalizeText(`${p.name} ${p.school} ${p.tradition}`).includes(qNorm);
  return <>
@@ -60,7 +84,7 @@ function Comparison({reader:r,open}:{reader:Reader;open:Open}){
  <select aria-label={i?"Second thinker":"First thinker"} value={p.id} onChange={e=>r.pairWith(r.pair.map((v,k)=>i===k?+e.target.value:v))}>
  {options.map(q=><option key={q.id} disabled={q.id===r.pair[1-i]} value={q.id}>{q.name}</option>)}</select>
  <small>{p.date} · {p.school}</small></div>})}</div>
- {link&&<div className="inset"><h2>{link[4]?"Shared ideas":"Historical connection"}</h2><p>{link[3]}</p></div>}
+ <ConnectionPath from={r.pair[0]} to={r.pair[1]} open={open}/>
  {shared.map(f=><div key={f.theme}><h2>{f.question}</h2><div className="duo">{pair.map(p=>{const [,label,body]=f.steps.find(([id])=>id===p.id)!;return <div key={p.id}><strong>{label}</strong><p>{body}</p></div>})}</div></div>)}
  <h2>What problem does each address?</h2>
  <div className="duo">{pair.map(p=><div key={p.id}><strong>{p.name}</strong><p>{p.summary}</p></div>)}</div>
@@ -115,7 +139,7 @@ export function ProfileTools({p,reader:r,focus,library}:{p:Person;reader:Reader;
  return <>
  <div className="actions">
  <button aria-pressed={saved} onClick={()=>r.toggle("saved",p.id)}>{saved?<Check/>:<Bookmark/>}{saved?"Saved":"Save"}</button>
- <button onClick={()=>{const partner=links.find(([a,b])=>a===p.id||b===p.id)?.slice(0,2).find(id=>id!==p.id) as number|undefined;r.pairWith([p.id,partner??(p.id===6?7:6)]);library("Compare")}}><Columns2/>Compare</button>
+ <button onClick={()=>{const partner=connectionsFor(p.id)[0]?.slice(0,2).find(id=>id!==p.id) as number|undefined;r.pairWith([p.id,partner??(p.id===6?7:6)]);library("Compare")}}><Columns2/>Compare</button>
  <button onClick={focus}><Network/>Focus map</button>
  </div>
  <details className="guide flow"><summary><BookOpen/> Reading guide</summary>

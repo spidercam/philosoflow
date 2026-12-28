@@ -2,6 +2,6 @@ Package {
     name: "graph"
     version: "0.1.0"
     ffi: Ffi {
-        symbols: ["index_edges"]
+        symbols: ["index_edges", "shortest_path"]
     }
 }

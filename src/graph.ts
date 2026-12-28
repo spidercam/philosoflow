@@ -6,6 +6,10 @@ type GraphModule = {
   __wasm_call_ctors(): void;
   blood_alloc(bytes: number, alignment: number): number;
   blood_free(ptr: number, bytes: number): void;
+  shortest_path(
+    ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
+    start: number, goal: number, prev: number, vertices: number, queue: number, size: number,
+  ): number;
   index_edges(ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number): void;
 };
 
@@ -24,6 +28,7 @@ export function indexConnections(ids: number[], connections: Chapter["links"]) {
   const bytes = (count * 2 + rows) * 4;
   const ptr = graph.blood_alloc(bytes, 16) >>> 0;
   if (!ptr) throw new Error("Cannot allocate connection index");
+  let packed: Uint32Array;
   const index = new Map<number, Chapter["links"]>();
   try {
     const ends = new Uint32Array(graph.memory.buffer, ptr, count);
@@ -36,6 +41,8 @@ export function indexConnections(ids: number[], connections: Chapter["links"]) {
     const offsetsPtr = ptr + count * 4;
     const edgesPtr = offsetsPtr + rows * 4;
     graph.index_edges(ptr, count, offsetsPtr, rows, edgesPtr, count);
+    // Keep a JS-owned snapshot so later queries survive WASM memory growth.
+    packed = new Uint32Array(graph.memory.buffer, ptr, bytes / 4).slice();
     const offsets = new Uint32Array(graph.memory.buffer, offsetsPtr, rows);
     const edges = new Uint32Array(graph.memory.buffer, edgesPtr, count);
     ids.forEach((id, i) => {
@@ -49,7 +56,30 @@ export function indexConnections(ids: number[], connections: Chapter["links"]) {
   } finally {
     graph.blood_free(ptr, bytes);
   }
-  return (id: number) => index.get(id) ?? [];
+
+  function shortestPath(from: number, to: number): Chapter["links"] {
+    const start = vertices.get(from), goal = vertices.get(to);
+    if (start === undefined || goal === undefined || start === goal) return [];
+    const size = vertices.size;
+    const total = bytes + size * 8;
+    const base = graph.blood_alloc(total, 16) >>> 0;
+    if (!base) throw new Error("Cannot allocate path search");
+    try {
+      new Uint32Array(graph.memory.buffer, base, packed.length).set(packed);
+      const offsets = base + count * 4;
+      const prev = base + bytes;
+      const queue = prev + size * 4;
+      const length = graph.shortest_path(
+        base, count, offsets, rows, offsets + rows * 4, count,
+        start, goal, prev, size, queue, size,
+      );
+      const result = new Uint32Array(graph.memory.buffer, queue, length);
+      return Array.from(result.reverse(), edge => connections[edge]);
+    } finally {
+      graph.blood_free(base, total);
+    }
+  }
+  return Object.assign((id: number) => index.get(id) ?? [], { shortestPath });
 }
 
 export const connectionsFor = indexConnections(people.map(p => p.id), links);
