@@ -118,3 +118,6 @@ select:hover{border-color:var(--rust)}
 [data-theme=evening] :is(.timeline-eras .active,.stream .intro span,.connection-rel,.subjects [aria-current=page],button:hover){color:var(--rust)}
 [data-theme=evening] .portrait{border-color:var(--line)}
 [data-theme=evening] :is(article,dialog){--scroll-track:var(--paper);--scroll-thumb:var(--border)}
+nav .daily-link{color:var(--rust);font-weight:700}
+@media(max-width:400px){nav:has(.daily-link){font-size:clamp(.76rem,3.65vw,.9rem)}}
+@media(min-width:901px) and (max-width:1020px){header:has(.daily-link) .search{width:40px}header:has(.daily-link) .search :is(span,kbd){display:none}}

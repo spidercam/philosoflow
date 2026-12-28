@@ -330,6 +330,7 @@ function App() {
           </button>
           <button onClick={()=>library("Journeys")}>Library</button>
           <button className="about-link" onClick={() => setPanel("About")}>About</button>
+          <a href="/daily/" className="daily-link">Daily</a>
           <a href="/support/">Support</a>
         </nav>
         <div className="header-actions">

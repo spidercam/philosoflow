@@ -117,6 +117,7 @@ function SupportPage() {
             <List />
             Index
           </a>
+          <a href="/daily/" className="daily-link">Daily</a>
           <a href="/support/" aria-current="page">
             Support
           </a>

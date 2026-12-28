@@ -1,3 +1,4 @@
+import { localDay, puzzle } from "../src/symposium.ts";
 import { byId, links, people } from "../src/data.ts";
 import { thinkerPath } from "../src/slugs.ts";
 import assert from "node:assert/strict";
@@ -134,6 +135,34 @@ try {
     const x=await page.evaluate(()=>{const box=document.activeElement.getBoundingClientRect();return box.x+box.width/2});
     assert(x>=0&&x<=1280,"Focus left viewport at "+i);
   }
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.install({time:new Date("2026-12-27T12:00:00")});
+  await page.getByRole("link", {name:"Daily", exact:true}).click();
+  await page.waitForURL("**/daily/");
+  const daily = puzzle(localDay(new Date("2026-12-27T12:00:00")));
+  await page.locator(".choices").waitFor();
+  await audit();
+  await button("How to play").click();
+  await button("Close").click();
+  await page.locator(".hint").click();
+  await page.reload();
+  await page.locator(".choices button:disabled").waitFor();
+  for (const [i, round] of daily.entries()) {
+    const id = i === 1 ? round.hidden : round.answer;
+    if (i === 0) await page.keyboard.press("abc"[round.choices.indexOf(id)]);
+    else await button(byId(id).name).click();
+    await page.locator(".reveal").waitFor();
+    assert.equal(await page.locator(".choices button:disabled").count(), 3);
+    if (i === 0) await page.reload();
+    await page.locator(".primary").click();
+  }
+  await page.reload();
+  assert.equal(await page.locator(".score").innerText(), "7 / 10");
+  await audit();
+  await page.clock.fastForward(12 * 3600 * 1000 + 2000);
+  await page.getByText("Round 1 / 5").waitFor();
+  await button("Statistics").click();
+  assert.match(await panel.innerText(), /Current streak\s*1/);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
