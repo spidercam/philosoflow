@@ -1,10 +1,14 @@
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
+import { StudyTools, Trail } from "./branch-tools";
+import { trails } from "./branch-journeys";
+import { useBranchSaves } from "./branch-saves";
+import { reading } from "./reading";
 import { flows } from "./flows";
 import { byId } from "./data";
-import { thinkerPath } from "./slugs";
+import { normalizeText, slugify, thinkerPath } from "./slugs";
 import { branches, type Current } from "./traditions";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, GitBranch } from "./icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, Check, ChevronDown, GitBranch, Search, X } from "./icons";
 import { SiteHeader } from "./site-header";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-500.css";
@@ -14,6 +18,107 @@ import "./branches.css";
 function subscribe(update: () => void) {
   window.addEventListener("hashchange", update);
   return () => window.removeEventListener("hashchange", update);
+}
+
+type Branch = typeof branches[number];
+
+function address(branch: Branch, item: Current) {
+  return "#" + branch.id + (item === branch ? "" : "/" + slugify(item.name));
+}
+
+// Use a passage on this topic when the general profile guide covers a different question.
+const passages: Record<string, [string, string]> = {
+  "#idealism": ["Critique of Pure Reason, preface to the second edition", "What if the objects we experience must conform to the way we know them?"],
+  "#marxism/british-political-economy": ["The Wealth of Nations, Book I, chapter 5", "Why might Smith measure the value of a good in the labour it can command?"],
+  "#marxism/french-socialism": ["Marx and Engels, Manifesto of the Communist Party, section III.3", "What do Marx and Engels admire in the utopian socialists, and where do they part company?"],
+  "#marxism/leninism": ["Lenin, What Is to Be Done?, chapter II", "What does Lenin think workers can learn through a strike, and what else does he think they need?"],
+  "#critical-theory/psychoanalysis": ["Marcuse, Eros and Civilization, chapter 2", "How much restraint does living together require, and how much comes from a particular social order?"],
+  "#aristotelianism": ["Physics, Book II, chapter 1", "What makes a tree different from a bed made of its wood?"],
+  "#syllogistic": ["Prior Analytics, Book I, chapter 1", "What must be true of the conclusion if the premises are granted?"],
+  "#rationalism": ["Meditations on First Philosophy, Meditation II", "What survives the attempt to doubt everything?"],
+  "#induction": ["Novum Organum, Book I, aphorism 19", "What changes if we move from observations to general principles in small steps?"],
+};
+const namedThinkers = new Map([["Socrates",3],["Socratic inquiry",3],["Avicenna",27],
+  ["Augustine",26],["Mencius",58],["Xunzi",59],["Interaction",143]]);
+function related(item: Current) {
+  return branches.find(b => slugify(b.name) === slugify(item.name));
+}
+function thinkersFor(item: Current) {
+  const id = namedThinkers.get(item.name);
+  return item.thinkers ?? (id === undefined ? related(item)?.thinkers : [id]);
+}
+
+const entries = branches.flatMap(branch =>
+  [branch, ...branch.sources, ...branch.offshoots].map(item => {
+    const people = thinkersFor(item)?.map(id => byId(id).name).join(", ");
+    const context = item === branch ? branch.category :
+      (branch.sources.includes(item) ? "Source of " : "Path from ") + branch.name;
+    return {
+      href: address(branch, item), name: item.name, context, people,
+      isBranch: item === branch,
+      search: normalizeText([item.name, item.theme, people, item === branch ? branch.category : ""].join(" ")),
+    };
+  })
+).sort((a, b) => Number(b.isBranch) - Number(a.isBranch) || a.name.localeCompare(b.name, "en"));
+
+function BranchIndex() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const [query, setQuery] = useState("");
+  const phrase = normalizeText(query.trim());
+  const terms = phrase.split(/\s+/);
+  function rank(entry: typeof entries[number]) {
+    const name = normalizeText(entry.name);
+    return name === phrase ? 0 : name.startsWith(phrase) ? 1 : 2;
+  }
+  const matches = query.trim()
+    ? entries.filter(entry => terms.every(term => entry.search.includes(term)))
+      .sort((a, b) => rank(a) - rank(b))
+    : entries.filter(entry => entry.isBranch);
+
+  function search(value: string) {
+    setQuery(value);
+    results.current?.scrollTo(0, 0);
+    input.current?.focus();
+  }
+
+  return <>
+    <button className="open-index" aria-haspopup="dialog" onClick={() => {
+      dialog.current?.showModal();
+      search("");
+    }}><Search/>Find a branch</button>
+    <dialog ref={dialog} aria-labelledby="index-title" onClick={event => {
+      if (event.target === event.currentTarget) dialog.current?.close();
+    }}>
+      <div className="index-body">
+        <div className="index-heading">
+          <h2 id="index-title">Branch index</h2>
+          <button aria-label="Close index" onClick={() => dialog.current?.close()}><X/></button>
+        </div>
+        <input ref={input} type="search" value={query} aria-label="Search branches, currents and thinkers"
+          placeholder="Branch, current or thinker"
+          onChange={event => search(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) results.current?.querySelector("a")?.click();
+          }}/>
+        <div className="kicker" role="status">{query.trim()
+          ? matches.length + (matches.length === 1 ? " result" : " results")
+          : "All " + branches.length + " branches"}</div>
+        <div className="index-results" ref={results}>
+          {matches.map(entry => <a key={entry.href} href={entry.href} onClick={event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            dialog.current?.close();
+            document.querySelector<HTMLElement>("#branch-details")?.focus();
+          }}>
+            <span>{entry.name}<small>{entry.context}{entry.people && " · " + entry.people}</small></span>
+            <ArrowRight/>
+          </a>)}
+          {!matches.length && <p>No matches. Try a shorter name or <button onClick={() => search("")}>show all branches</button>.</p>}
+        </div>
+      </div>
+    </dialog>
+  </>;
 }
 
 // Each thread fans out from a pin, then runs parallel to its neighbours at the centre.
@@ -35,16 +140,25 @@ function River({ items, active }: { items: Current[]; active: Current }) {
   </svg>;
 }
 
-function Diagram({ branch }: { branch: typeof branches[number] }) {
-  const [selected, select] = useState<Current>(branch);
+function Diagram({ branch, selected, suffix }: { branch: Branch; selected: Current; suffix: string }) {
+  const saves = useBranchSaves();
+  const hash = address(branch, selected);
+  const saved = saves.items.some(item => item.hash === hash);
+  const title = selected === branch ? branch.name : selected.name + " · " + branch.name;
+  const direct = thinkersFor(selected);
+  const ids = direct ?? branch.thinkers!;
+  const person = byId(ids[0]);
+  const [work, question] = passages[hash] ?? reading[person.id];
   const details = useRef<HTMLElement>(null);
   function inspect(item: Current) {
-    select(item);
+    location.hash = address(branch, item) + suffix;
     requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest" }));
   }
-  const next = branches.find(b => b !== branch && b.name === selected.name);
+  const next = selected === branch ? undefined : related(selected);
+  const source = next?.reading ?? (selected !== branch && direct ? [person.name, person.url] : branch.reading);
   function bank(items: Current[], label: string) {
     return <div className={items.length === 3 ? "sources" : "offshoots"} role="group" aria-label={label}>
+      <span className="bank-label kicker" aria-hidden="true">{label}</span>
       <River items={items} active={selected}/>
       {items.map(item => <button key={item.name} aria-pressed={selected === item}
         onClick={() => inspect(item)}>
@@ -60,28 +174,45 @@ function Diagram({ branch }: { branch: typeof branches[number] }) {
       </button>
       {bank(branch.offshoots, "Further paths")}
     </div>
-    <article ref={details} aria-live="polite">
+    <article id="branch-details" tabIndex={-1} ref={details} aria-live="polite">
       <div>
         <div className="kicker">{selected === branch ? "Synthesis" :
           branch.sources.includes(selected) ? "Starting point for " + branch.name : "Path from " + branch.name}</div>
         <h2>{selected.name}</h2>
+        <button className="save-current" aria-pressed={saved} onClick={() => saves.toggle({hash,title})}>
+          {saved ? <><Check/>Saved</> : <><Bookmark/>Save to Library</>}
+        </button>
+        {saves.temporary && <small role="status">Storage unavailable. Saved for this visit only.</small>}
         {next && <a className="follow" href={"#" + next.id} onClick={() => document.querySelector(".traditions")?.scrollIntoView()}>Explore this branch <ArrowRight/></a>}
       </div>
       <div>
         <p>{selected.note}</p>
-        {selected.thinkers && <div className="people">{selected.thinkers.map(id => {
-          const { name } = byId(id);
-          return <a key={id} href={thinkerPath(name)}><img src={`/portraits/${id}.webp`} alt=""/>{name}</a>;
-        })}</div>}
+        {!direct && <small>For context · {branch.name}, {branch.theme}</small>}
+        <div className="people">{ids.map(id => {
+          const { name, date } = byId(id);
+          return <a key={id} href={thinkerPath(name)}><img src={`/portraits/${id}.webp`} alt=""/><span>{name}<small aria-hidden="true">{date}</small></span></a>;
+        })}</div>
+        <details className="read-guide" key={hash}>
+          <summary><BookOpen/>Reading guide{!passages[hash] && " · " + person.name}</summary>
+          <p>{work}</p><p>{question}</p>
+        </details>
       </div>
     </article>
-    <footer><BookOpen/> Further reading <a href={branch.reading[1]}>{branch.reading[0]} <ArrowUpRight/></a></footer>
+    <footer><BookOpen/> Further reading <a href={source[1]}>{source[0] === person.name ? "Read about " + source[0] : source[0]} <ArrowUpRight/></a></footer>
   </>;
 }
 
 function App() {
-  const hash = useSyncExternalStore(subscribe, () => location.hash.slice(1));
+  const [path, query] = useSyncExternalStore(subscribe, () => location.hash.slice(1)).split("?");
+  const [hash, current] = path.split("/");
   const branch = branches.find(b => b.id === hash) ?? branches.find(b => b.id === "marxism")!;
+  const journey = new URLSearchParams(query).get("journey");
+  const trail = trails.find(t => t.id === journey && t.steps.includes(branch.id));
+  const selected = [...branch.sources, ...branch.offshoots].find(item => slugify(item.name) === current) ?? branch;
+  useEffect(() => {
+    const title = selected === branch ? branch.name : selected.name + " · " + branch.name;
+    document.title = title + " · Branches of thought · Philosoflow";
+  }, [branch, selected]);
   const group = branches.filter(b => b.category === branch.category);
   const index = group.indexOf(branch);
   const previous = group.at(index - 1)!;
@@ -91,7 +222,10 @@ function App() {
     <SiteHeader current="branches" />
     <main>
       <h1>Branches <i>of thought</i></h1>
-      <p className="intro">Choose a branch, then select a current to explore its sources and the questions it opens.</p>
+      <div className="study-actions">
+        <BranchIndex/>
+        <StudyTools branch={branch}/>
+      </div>
       <nav className="traditions" aria-label="Philosophical categories">{flows.map(({ theme, title }) => {
         const active = branch.category === theme;
         const first = branches.find(b => b.category === theme)!;
@@ -99,18 +233,23 @@ function App() {
           {theme}<small>{title}</small>
         </a>;
       })}</nav>
-      <div className="picker">
-        <a href={"#" + previous.id} aria-label={"Previous branch, " + previous.name}><ArrowLeft/></a>
-        <div className="branch-select">
-          <select aria-label={branch.category + " branch"} value={branch.id}
-            onChange={event => location.hash = event.target.value}>
-            {group.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
-          </select>
-          <ChevronDown aria-hidden="true"/>
+      <div className="branch-tools">
+        <span className="position">{index + 1} of {group.length} in {branch.category}</span>
+        <div className="picker">
+          <a href={"#" + previous.id} aria-label={"Previous branch, " + previous.name}><ArrowLeft/></a>
+          <div className="branch-select">
+            <select aria-label={branch.category + " branch"} value={branch.id}
+              onChange={event => location.hash = event.target.value}>
+              {group.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+            <ChevronDown aria-hidden="true"/>
+          </div>
+          <a href={"#" + next.id} aria-label={"Next branch, " + next.name}><ArrowRight/></a>
         </div>
-        <a href={"#" + next.id} aria-label={"Next branch, " + next.name}><ArrowRight/></a>
+        <a className="notebook" href="/?panel=library&tab=notebook"><Bookmark/>Notebook</a>
       </div>
-      <Diagram key={branch.id} branch={branch}/>
+      {trail && <Trail trail={trail} branch={branch}/>}
+      <Diagram branch={branch} selected={selected} suffix={trail ? "?journey="+trail.id : ""}/>
     </main>
   </>;
 }

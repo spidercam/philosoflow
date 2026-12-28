@@ -1,3 +1,4 @@
+import {useBranchSaves} from "./branch-saves";
 import {useState,useEffect} from "react";
 import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "./icons";
 import {people,links,byId,type Person} from "./data";
@@ -25,7 +26,7 @@ export function useReader(person?:Person){
  const [temporary,warn]=useState(false);
  const [pair,pairWith]=useState([6,7]);
  const [journey,visit]=useState<number>();
- const [tab,switchTab]=useState("Journeys");
+ const [tab,switchTab]=useState(()=>new URLSearchParams(location.search).get("tab")==="notebook"?"Notebook":"Journeys");
  useEffect(()=>{document.documentElement.dataset.theme=book.night?"evening":"day";
  try{localStorage.setItem(key,JSON.stringify(book))}catch{warn(true)}},[book]);
  useEffect(()=>{if(person)set(b=>b.recent[0]===person.id?b:{...b,recent:[person.id,...b.recent].slice(0,40)})},[person]);
@@ -68,6 +69,7 @@ function Comparison({reader:r,open}:{reader:Reader;open:Open}){
 }
 export function Library({reader:r,open}:{reader:Reader;open:Open}){
  const {book:b,journey:i,tab}=r;
+ const discoveries=useBranchSaves();
  const [confirm,ask]=useState(false);
  const j=i===undefined?undefined:journeys[i];
  const n=i===undefined?0:b.progress[i]??0;
@@ -76,7 +78,7 @@ export function Library({reader:r,open}:{reader:Reader;open:Open}){
  const path=(k:number)=><button className="option path" key={k} onClick={()=>r.go(k)}><span><strong>{journeys[k].question}</strong><small>{journeys[k].steps.length} perspectives · {b.progress[k]===journeys[k].steps.length?"Reflection":b.progress[k]?"Resume at "+(b.progress[k]+1):"Start"}</small></span><ArrowRight/></button>
  return <>
  <div className="shelf">{["Journeys","Compare","Notebook","Glossary"].map(t=><button aria-pressed={tab===t} key={t} onClick={()=>{r.switchTab(t);r.visit(undefined)}}>{t}</button>)}</div>
- {r.temporary&&<p role="status">Storage unavailable. Changes will last for this visit only.</p>}
+ {(r.temporary||discoveries.temporary)&&<p role="status">Storage unavailable. Changes will last for this visit only.</p>}
  {tab==="Journeys"&&(i!==undefined&&j?<div className="lesson flow" key={i+"-"+n}>
  <div className="actions"><button onClick={()=>r.visit(undefined)}>‹ All journeys</button><button aria-pressed={b.paths.includes(i)} onClick={()=>r.toggle("paths",i)}><Bookmark/>{b.paths.includes(i)?"Saved":"Save journey"}</button></div>
  <h2>{j.question}</h2><progress aria-label="Journey progress" max={j.steps.length+1} value={n+1}/>
@@ -90,10 +92,15 @@ export function Library({reader:r,open}:{reader:Reader;open:Open}){
  {tab==="Notebook"&&<>
  <p>Saved on this device. Your last 40 profile visits form a reading trail, newest first.</p>
  {b.last!==null&&<><h2>Continue reading</h2>{path(b.last)}</>}
+ <h2>Saved branches and currents</h2>
+ {discoveries.items.length?discoveries.items.map(item=><div className="actions" key={item.hash}>
+   <a href={"/branches/"+item.hash}>{item.title}</a>
+   <button aria-label={"Remove "+item.title} onClick={()=>discoveries.toggle(item)}>Remove</button>
+ </div>):<p>Save a discovery on the <a href="/branches/">Branches page</a> to find it here.</p>}
  <h2>Saved journeys</h2>{b.paths.length?b.paths.map(path):<p>Choose Save journey while reading to keep it here.</p>}
  {(["saved","recent"] as const).map(field=><div key={field}><h2>{field==="saved"?"Bookmarks":"Reading trail"}</h2>
  {b[field].length?(field==="recent"?b.recent:b.saved).map((id,k)=><button className="option" key={k} onClick={()=>open(byId(id))}>{byId(id).name} <ArrowRight/></button>):<p>{field==="saved"?"Save a profile to bookmark it.":"Open a thinker to begin."}</p>}</div>)}
- <button onClick={()=>{if(confirm){r.set({...empty,night:b.night});ask(false)}else ask(true)}}>{confirm?"Confirm clearing bookmarks, progress and history":"Clear reading data"}</button>{confirm&&<button onClick={()=>ask(false)}>Cancel</button>}
+ <button onClick={()=>{if(confirm){discoveries.clear();r.set({...empty,night:b.night});ask(false)}else ask(true)}}>{confirm?"Confirm clearing bookmarks, progress and history":"Clear reading data"}</button>{confirm&&<button onClick={()=>ask(false)}>Cancel</button>}
  </>}
  {tab==="Glossary"&&glossary.map(([term,body,id])=><div className="definition" key={term}><strong>{term}</strong><p>{body}</p><button onClick={()=>open(byId(id))}>{byId(id).name} <ArrowRight/></button></div>)}
  <button className="theme" onClick={()=>r.set({...b,night:!b.night})}>{b.night?<Sun/>:<Moon/>} Switch to {b.night?"day":"evening"} theme</button>

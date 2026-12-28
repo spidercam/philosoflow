@@ -8,7 +8,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
-import { mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
+import { branches } from "../src/traditions.ts";
+import { trails, contrasts } from "../src/branch-journeys.ts";
+import { slugify, mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
 const portraits = new Set(readdirSync("public/portraits"));
 const ids = new Set();
@@ -299,3 +301,25 @@ for (const flow of flows)
   assert(flow.question.trim() && flow.steps.length >= 2, "Incomplete flow: " + flow.title);
 
 console.log(`${people.length} focus maps and portraits agree with the atlas`);
+
+const branchIds = new Set(branches.map(b => b.id));
+assert.equal(branchIds.size, branches.length);
+for (const branch of branches) {
+  const currents = [...branch.sources, ...branch.offshoots];
+  const slugs = new Set(currents.map(item => slugify(item.name)));
+  assert(slugs.size === currents.length && !slugs.has(""), branch.id);
+  assert(branch.thinkers?.length, branch.id);
+  for (const item of [branch, ...currents]) {
+    for (const id of item.thinkers ?? []) assert(peopleById.has(id) && reading[id], item.name);
+  }
+}
+assert.equal(new Set(trails.map(t => t.id)).size, trails.length);
+for (const trail of trails) {
+  assert.equal(trail.bridges.length, trail.steps.length - 1);
+  assert.equal(new Set(trail.steps).size, trail.steps.length);
+  for (const id of trail.steps) assert(branchIds.has(id), id);
+}
+for (const [a,b,note] of contrasts) {
+  assert(branchIds.has(a) && branchIds.has(b) && a !== b && note, a + " / " + b);
+}
+console.log(branches.length, "branches and", trails.length, "branch journeys verified");

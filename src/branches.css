@@ -101,7 +101,7 @@ footer {margin-top:18px;font-size:15px;justify-content:center;color:var(--muted)
 .traditions a {min-width:0}
 .traditions small {margin:2px 0 0;font-size:14px}
 .traditions [aria-current] small {color:inherit}
-.picker {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.picker {display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
 .picker a {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line)}
 .picker a:hover {background:var(--rust);color:var(--paper)}
 .branch-select {position:relative;display:flex;min-width:0}
@@ -120,4 +120,87 @@ footer {margin-top:18px;font-size:15px;justify-content:center;color:var(--muted)
   .picker select {font-size:16px}
   .chart .centre {width:180px}
   .sources button {font-size:clamp(15px,4.4vw,21px)}
+}
+
+.branch-tools {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:16px 0 24px}
+.position {justify-self:start;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.open-index,dialog button {display:flex;align-items:center;justify-content:center;gap:7px;background:none;border:none;color:var(--rust);font-family:inherit;font-size:16px;font-weight:550;cursor:pointer;min-height:40px;padding:0}
+.open-index {justify-self:end}
+.open-index:hover,dialog button:hover {text-decoration:underline;text-underline-offset:4px}
+.bank-label {position:absolute;top:-14px;width:50%;text-align:right;padding-right:24px;color:var(--muted)}
+.offshoots .bank-label {right:0;text-align:left;padding:0 0 0 24px}
+.chart button:not(.centre)[aria-pressed=true]::after {box-shadow:0 0 0 5px color-mix(in srgb,var(--tint) 22%,transparent)}
+@media(prefers-reduced-motion:no-preference) {
+  .threads>g {transition:opacity .18s ease}
+}
+@media(max-width:760px) {
+  .branch-tools {grid-template-columns:1fr auto;margin:0 2% 26px;row-gap:3px}
+  .picker {grid-column:1/-1;grid-row:2}
+  .position,.open-index {font-size:14px}
+  .bank-label,.offshoots .bank-label {width:100%;text-align:center;padding:0;font-size:12px}
+  .offshoots .bank-label {top:auto;bottom:-14px}
+  .chart {margin-bottom:30px;height:450px}
+  .sources button,.offshoots button {height:38%}
+  .river {height:62%}
+}
+
+html:has(dialog[open]) {overflow:hidden}
+dialog {width:min(540px,94vw);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0;text-align:left}
+dialog::backdrop {background:rgb(15 22 26 / .52)}
+.index-body {display:flex;flex-direction:column;height:min(650px,85dvh);padding:16px clamp(14px,4vw,28px) 0}
+.index-heading,.index-results a {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.index-heading h2 {margin:0;font-size:32px}
+.index-heading button {width:40px}
+.index-body input {font:inherit;color:inherit;background:transparent;border:1px solid var(--muted);border-radius:6px;padding:10px 12px;margin:16px 0}
+.index-body input::placeholder {color:var(--muted)}
+.index-body .kicker {padding-bottom:8px;border-bottom:1px solid var(--line)}
+.index-results {overflow:auto;overscroll-behavior:contain}
+.index-results a {color:inherit;text-decoration:none;padding:12px 6px;font:500 23px/1.1 var(--serif);border-bottom:1px solid var(--line);outline-offset:-3px}
+.index-results small {font-size:15px;margin-top:4px}
+.index-results a:is(:hover,:focus-visible) {color:var(--rust);background:color-mix(in srgb,var(--rust) 6%,transparent)}
+.index-results svg {flex:none;color:var(--rust)}
+.index-results p {padding:24px 4px}
+.index-results button {display:inline;min-height:0;text-decoration:underline}
+
+.study-actions,.study-actions>button,.save-current,.notebook,.trail nav,.trail a,.pair a {
+  display:flex;align-items:center;justify-content:center;gap:7px
+}
+.study-actions {gap:clamp(12px,3vw,38px);margin:8px auto 12px}
+.study-actions>button,.save-current,.notebook {
+  border:none;background:none;color:var(--rust);cursor:pointer;text-decoration:none;
+  font:550 16px/1.25 "Source Sans 3 Variable",sans-serif;padding:0;min-height:42px
+}
+.study-actions>button:hover,.save-current:hover,.notebook:hover {text-decoration:underline;text-underline-offset:4px}
+.notebook {justify-self:end}
+.save-current {margin-top:8px}
+.people small {margin:0;font-size:14px}
+.people img {width:42px}
+.read-guide {margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.read-guide summary {color:var(--rust);cursor:pointer;font-weight:550}
+.read-guide svg {vertical-align:middle;margin-right:7px}
+.read-guide p {font-size:17px;margin-top:8px}
+.study {width:min(820px,94vw);max-height:88dvh}
+.study-body {padding:18px clamp(14px,3vw,32px) 26px}
+.study .index-heading {margin-bottom:12px}
+.study .index-results a {padding-block:16px}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.pair select {width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--muted);border-radius:5px;padding:8px}
+.pair p,.contrast p,.trail p {margin-top:6px}
+.pair small {margin-top:14px}
+.pair a {justify-content:start;margin-top:14px}
+.contrast,.trail {background:color-mix(in srgb,var(--gold) 7%,var(--paper));border-block:1px solid var(--line);padding:18px;margin:20px 0}
+.trail {margin-bottom:34px}
+.trail h2 {font-size:28px}
+.trail p {max-width:68ch;margin-inline:auto;text-wrap:pretty}
+.trail nav {flex-wrap:wrap;column-gap:22px;margin-top:10px}
+.trail a {min-height:36px;font-weight:550}
+@media(max-width:600px) {
+  .study-actions>button,.notebook {font-size:14px;gap:4px}
+  .study-actions {gap:12px;margin-bottom:0}
+  .study-actions>button svg {width:15px}
+  .study .index-heading h2 {font-size:26px}
+  .pair {font-size:15px;gap:12px;overflow-wrap:anywhere}
+  .pair select {padding:6px 2px;font-size:16px}
+  .pair .kicker {letter-spacing:.04em}
+  .trail {font-size:16px;padding:12px}
 }
