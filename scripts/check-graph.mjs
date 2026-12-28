@@ -21,6 +21,70 @@ assert.deepEqual(lookup.shortestPath(7, 51), []);
 assert.deepEqual(lookup.shortestPath(7, 7), []);
 assert.deepEqual(lookup.shortestPath(7, -1), []);
 
+// Synthetic checks for sharedLineage, connectedComponents, and historicalCycleCount.
+assert.deepEqual(indexConnections([], []).connectedComponents(), []);
+assert.equal(indexConnections([], []).historicalCycleCount(), 0);
+assert.deepEqual(lookup.connectedComponents(), [[7, 9000000], [51]]);
+assert.equal(lookup.historicalCycleCount(), 2); // self-link 7 -> 7 blocks 7 and dependent 9000000
+
+const lineageEdges = [
+  [10, 20, "", "a"],
+  [20, 30, "", "b"],
+  [20, 40, "", "c"],
+  [30, 50, "", "d"],
+  [40, 50, "", "e"],
+  [60, 30, "", "cmp", true],
+  [60, 40, "", "cmp", true],
+];
+const lineageGraph = indexConnections([10, 20, 30, 40, 50, 60, 70], lineageEdges);
+assert.deepEqual(lineageGraph.sharedLineage(30, 40, "ancestors"), [20, 10]);
+assert.deepEqual(lineageGraph.sharedLineage(30, 40, "descendants"), [50]);
+assert.deepEqual(lineageGraph.sharedLineage(30, 30, "ancestors"), []);
+assert.deepEqual(lineageGraph.sharedLineage(30, 999, "ancestors"), []);
+assert.deepEqual(lineageGraph.connectedComponents(), [[10, 20, 30, 40, 50, 60], [70]]);
+assert.equal(lineageGraph.historicalCycleCount(), 0);
+
+const cyclicGraph = indexConnections([1, 2, 3, 4], [
+  [1, 2, "", "a"],
+  [2, 3, "", "b"],
+  [3, 1, "", "c"],
+  [3, 4, "", "d"],
+]);
+assert.equal(cyclicGraph.historicalCycleCount(), 4);
+
+// Check sharedLineage against an independent JS traversal on representative pairs.
+function jsSharedLineage(startA, startB, direction) {
+  const bfs = (start) => {
+    const dist = new Map([[start, 0]]);
+    for (const [id, d] of dist) {
+      for (const [a, b, , , shared] of connectionsFor(id)) {
+        if (shared) continue;
+        const next = direction === "ancestors" ? (b === id ? a : undefined) : (a === id ? b : undefined);
+        if (next !== undefined && !dist.has(next)) dist.set(next, d + 1);
+      }
+    }
+    return dist;
+  };
+  const da = bfs(startA), db = bfs(startB);
+  const index = new Map(people.map((p, i) => [p.id, i]));
+  return people
+    .map(p => p.id)
+    .filter(id => id !== startA && id !== startB && da.has(id) && db.has(id))
+    .sort((x, y) =>
+      (da.get(x) + db.get(x)) - (da.get(y) + db.get(y)) ||
+      Math.max(da.get(x), db.get(x)) - Math.max(da.get(y), db.get(y)) ||
+      index.get(x) - index.get(y),
+    );
+}
+for (const [a, b] of [[34, 36], [58, 59], [7, 26], [35, 38], [6, 57]]) {
+  for (const dir of ["ancestors", "descendants"]) {
+    assert.deepEqual(connectionsFor.sharedLineage(a, b, dir), jsSharedLineage(a, b, dir));
+  }
+}
+assert.equal(connectionsFor.historicalCycleCount(), 0);
+const atlasComponents = connectionsFor.connectedComponents();
+assert.equal(atlasComponents.reduce((sum, group) => sum + group.length, 0), people.length);
+
 // Check every ordered pair against independent distances and original edges.
 for (const mode of ["all", "historical"]) {
   for (const { id: start } of people) {

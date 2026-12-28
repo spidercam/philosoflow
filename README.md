@@ -64,6 +64,12 @@ Select **Follow historical arrows only** to trace reception from the first think
 
 Blood’s `shortest_path` runs a breadth-first search over the same index, visiting links in source order to settle ties. It returns the original edge numbers in reverse order. The adapter restores traversal order and retrieves the annotated links. The graph checks compare path lengths in both modes for every ordered pair against an independent JavaScript traversal.
 
+Blood also powers three additional analyses over the same CSR index:
+
+- `shared_lineage` runs paired directed searches in **Library → Compare** to surface common historical influences and thinkers influenced by both, ordered by combined hop distance.
+- `connected_components` verifies graph connectivity across the thinker atlas and the 75 [Branches of thought](/branches/) diagrams.
+- `historical_cycle_count` runs Kahn’s topological sort during `pnpm check` to guarantee that directed historical arrows remain acyclic.
+
 ### Working on the graph engine
 
 The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.

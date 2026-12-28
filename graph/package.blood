@@ -2,6 +2,6 @@ Package {
     name: "graph"
     version: "0.1.0"
     ffi: Ffi {
-        symbols: ["index_edges", "shortest_path"]
+        symbols: ["index_edges", "shortest_path", "shared_lineage", "connected_components", "historical_cycle_count"]
     }
 }

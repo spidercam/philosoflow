@@ -86,6 +86,197 @@ fn other_end(ends: [u32], edge: u32, vertex: u32) -> u32 {
     if ends[i] == vertex { ends[i + 1] } else { ends[i] }
 }
 
+fn bfs_historical(
+    ends: [u32],
+    offsets: [u32],
+    edges: [u32],
+    comparisons: [u32],
+    start: u32,
+    direction: u32,
+    mut dist: [u32],
+    mut queue: [u32],
+) {
+    for i in 0..dist.len() {
+        dist[i] = 0u32
+    }
+    dist[start.to_u64()] = 1u32
+    queue[0] = start
+    let head = 0u64
+    let tail = 1u64
+    while head < tail {
+        let v = queue[head]
+        head += 1
+        let next_dist = dist[v.to_u64()] + 1u32
+        let row = v.to_u64()
+        for j in offsets[row].to_u64()..offsets[row + 1].to_u64() {
+            let edge = edges[j]
+            let i = edge.to_u64()
+            if comparisons[i] != 0u32 {
+                continue
+            }
+            let next = if direction == 0u32 {
+                if ends[i * 2 + 1] != v {
+                    continue
+                }
+                ends[i * 2]
+            } else {
+                if ends[i * 2] != v {
+                    continue
+                }
+                ends[i * 2 + 1]
+            }
+            if dist[next.to_u64()] == 0u32 {
+                dist[next.to_u64()] = next_dist
+                queue[tail] = next
+                tail += 1
+            }
+        }
+    }
+}
+
+fn lineage_before(dist_a: [u32], dist_b: [u32], left: u32, right: u32) -> bool {
+    let la = dist_a[left.to_u64()]
+    let lb = dist_b[left.to_u64()]
+    let ra = dist_a[right.to_u64()]
+    let rb = dist_b[right.to_u64()]
+    let lsum = la + lb
+    let rsum = ra + rb
+    if lsum != rsum {
+        return lsum < rsum
+    }
+    let lmax = if la > lb { la } else { lb }
+    let rmax = if ra > rb { ra } else { rb }
+    if lmax != rmax {
+        return lmax < rmax
+    }
+    left < right
+}
+
+// Collect vertices reachable from both a and b along directed historical arrows
+// (skipping comparisons and excluding a and b). direction == 0 traces upstream
+// (shared influences); direction != 0 traces downstream (shared legacy).
+// Results in `out` are sorted by combined hop distance, then max hop distance.
+@export("shared_lineage")
+pub fn shared_lineage(
+    ends: [u32],
+    offsets: [u32],
+    edges: [u32],
+    comparisons: [u32],
+    a: u32,
+    b: u32,
+    direction: u32,
+    mut dist_a: [u32],
+    mut dist_b: [u32],
+    mut queue: [u32],
+    mut out: [u32],
+) -> u32 {
+    bfs_historical(ends, offsets, edges, comparisons, a, direction, mut dist_a, mut queue)
+    bfs_historical(ends, offsets, edges, comparisons, b, direction, mut dist_b, mut queue)
+    let count = 0u64
+    for v in 0..dist_a.len() {
+        let id = v.to_u32()
+        if id != a && id != b && dist_a[v] > 0u32 && dist_b[v] > 0u32 {
+            let pos = count
+            while pos > 0 && lineage_before(dist_a, dist_b, id, out[pos - 1]) {
+                out[pos] = out[pos - 1]
+                pos -= 1
+            }
+            out[pos] = id
+            count += 1
+        }
+    }
+    count.to_u32()
+}
+
+// Label every vertex with its 1-based undirected connected component ID
+// and return the total number of components.
+@export("connected_components")
+pub fn connected_components(
+    ends: [u32],
+    offsets: [u32],
+    edges: [u32],
+    mut component: [u32],
+    mut queue: [u32],
+) -> u32 {
+    for i in 0..component.len() {
+        component[i] = 0u32
+    }
+    let count = 0u32
+    for start in 0..component.len() {
+        if component[start] != 0u32 {
+            continue
+        }
+        count += 1u32
+        component[start] = count
+        queue[0] = start.to_u32()
+        let head = 0u64
+        let tail = 1u64
+        while head < tail {
+            let v = queue[head]
+            head += 1
+            let row = v.to_u64()
+            for j in offsets[row].to_u64()..offsets[row + 1].to_u64() {
+                let next = other_end(ends, edges[j], v)
+                if component[next.to_u64()] == 0u32 {
+                    component[next.to_u64()] = count
+                    queue[tail] = next
+                    tail += 1
+                }
+            }
+        }
+    }
+    count
+}
+
+// Run Kahn's topological sort over directed historical arrows (non-comparisons).
+// Returns the number of vertices that cannot be ordered (0 means acyclic).
+@export("historical_cycle_count")
+pub fn historical_cycle_count(
+    ends: [u32],
+    offsets: [u32],
+    edges: [u32],
+    comparisons: [u32],
+    mut indegree: [u32],
+    mut queue: [u32],
+) -> u32 {
+    for i in 0..indegree.len() {
+        indegree[i] = 0u32
+    }
+    for i in 0..comparisons.len() {
+        if comparisons[i] == 0u32 {
+            let to = ends[i * 2 + 1].to_u64()
+            indegree[to] += 1u32
+        }
+    }
+    let head = 0u64
+    let tail = 0u64
+    for v in 0..indegree.len() {
+        if indegree[v] == 0u32 {
+            queue[tail] = v.to_u32()
+            tail += 1
+        }
+    }
+    while head < tail {
+        let v = queue[head]
+        head += 1
+        let row = v.to_u64()
+        for j in offsets[row].to_u64()..offsets[row + 1].to_u64() {
+            let edge = edges[j]
+            let i = edge.to_u64()
+            if comparisons[i] != 0u32 || ends[i * 2] != v {
+                continue
+            }
+            let next = ends[i * 2 + 1].to_u64()
+            indegree[next] -= 1u32
+            if indegree[next] == 0u32 {
+                queue[tail] = next.to_u32()
+                tail += 1
+            }
+        }
+    }
+    (indegree.len() - tail).to_u32()
+}
+
 test "paths follow either direction and break ties in source order" {
     let ends = [1u32, 0u32, 0u32, 2u32, 2u32, 3u32, 1u32, 3u32]
     let offsets = [0u32; 6]
@@ -111,4 +302,45 @@ test "historical paths skip reversed arrows and comparisons" {
     assert queue[0] == 3u32 && queue[1] == 2u32
     assert shortest_path(ends, offsets, edges, comparisons, 2u32, 0u32, mut prev, mut queue) == 1u32
     assert queue[0] == 0u32
+}
+
+test "shared lineage finds closest common ancestors and descendants" {
+    // 0 -> 1 -> 2, 1 -> 3, 2 -> 4, 3 -> 4, plus comparison 5 -> 2 and 5 -> 3
+    let ends = [0u32, 1u32, 1u32, 2u32, 1u32, 3u32, 2u32, 4u32, 3u32, 4u32, 5u32, 2u32, 5u32, 3u32]
+    let comparisons = [0u32, 0u32, 0u32, 0u32, 0u32, 1u32, 1u32]
+    let offsets = [0u32; 7]
+    let edges = [0u32; 14]
+    let dist_a = [0u32; 6]
+    let dist_b = [0u32; 6]
+    let queue = [0u32; 6]
+    let out = [0u32; 6]
+    index_edges(ends, mut offsets, mut edges)
+    // Common ancestors of 2 and 3: 1 (1+1), then 0 (2+2); 5 is a comparison so skipped.
+    let anc = shared_lineage(ends, offsets, edges, comparisons, 2u32, 3u32, 0u32, mut dist_a, mut dist_b, mut queue, mut out)
+    assert anc == 2u32
+    assert out[0] == 1u32 && out[1] == 0u32
+    // Common descendants of 2 and 3: 4 (1+1).
+    let desc = shared_lineage(ends, offsets, edges, comparisons, 2u32, 3u32, 1u32, mut dist_a, mut dist_b, mut queue, mut out)
+    assert desc == 1u32
+    assert out[0] == 4u32
+}
+
+test "connected components and historical cycle detection" {
+    // Component 1: 0 -> 1 -> 2 -> 0 (cycle via historical arrows)
+    // Component 2: 3 -> 4 (acyclic), plus comparison 4 -> 3 (ignored by cycle check)
+    // Component 3: isolated vertex 5
+    let ends = [0u32, 1u32, 1u32, 2u32, 2u32, 0u32, 3u32, 4u32, 4u32, 3u32]
+    let comparisons = [0u32, 0u32, 0u32, 0u32, 1u32]
+    let offsets = [0u32; 7]
+    let edges = [0u32; 10]
+    let scratch = [0u32; 6]
+    let queue = [0u32; 6]
+    index_edges(ends, mut offsets, mut edges)
+    assert connected_components(ends, offsets, edges, mut scratch, mut queue) == 3u32
+    assert scratch[0] == 1u32 && scratch[1] == 1u32 && scratch[2] == 1u32
+    assert scratch[3] == 2u32 && scratch[4] == 2u32 && scratch[5] == 3u32
+    assert historical_cycle_count(ends, offsets, edges, comparisons, mut scratch, mut queue) == 3u32
+    // Marking edge 2->0 as a comparison breaks the historical cycle.
+    let acyclic = [0u32, 0u32, 1u32, 0u32, 1u32]
+    assert historical_cycle_count(ends, offsets, edges, acyclic, mut scratch, mut queue) == 0u32
 }

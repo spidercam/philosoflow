@@ -117,6 +117,12 @@ try {
   await panel.getByText(/Swap thinkers to follow the arrows/).waitFor();
   await arrows.uncheck();
   await panel.getByText("Trace the connection · 2 links").waitFor();
+  // Spinoza (34) and Leibniz (36) share Descartes (33) as a historical ancestor.
+  await page.getByLabel("First thinker").selectOption("34");
+  await page.getByLabel("Second thinker").selectOption("36");
+  await panel.getByText(/Shared (lineage|influences) ·/).click();
+  await panel.getByRole("button", { name: "René Descartes" }).waitFor();
+  await audit();
   await button("Journeys").click();
   await panel.locator(".path").first().click();
   await button("Save journey").click();

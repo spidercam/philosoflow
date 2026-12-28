@@ -1,5 +1,6 @@
 import { contrasts } from "./branch-journeys.ts";
 import { byId } from "./data.ts";
+import { indexConnections } from "./graph.ts";
 import { slugify } from "./slugs.ts";
 
 type Category = "Reality" | "Knowledge" | "Morality" | "Justice" | "Reasoning";
@@ -685,23 +686,33 @@ export function branchNamed(name: string) {
 }
 
 // Keep comparisons first, followed by outgoing and then incoming diagram links.
-const neighbours = new Map(branches.map(b => [b, new Set<Branch>()]));
-const byBranchId = new Map(branches.map(b => [b.id, b]));
+const branchIndex = new Map(branches.map((b, i) => [b.id, i]));
+const branchEdges: [number, number, boolean][] = [];
 for (const [a, b] of contrasts) {
-  const left = byBranchId.get(a)!;
-  const right = byBranchId.get(b)!;
-  neighbours.get(left)!.add(right);
-  neighbours.get(right)!.add(left);
+  branchEdges.push([branchIndex.get(a)!, branchIndex.get(b)!, true]);
 }
-for (const branch of branches) {
+for (let i = 0; i < branches.length; i++) {
+  const branch = branches[i];
   for (const item of [...branch.offshoots, ...branch.sources]) {
     const target = branchNamed(item.name);
-    if (target && target !== branch) neighbours.get(branch)!.add(target);
+    if (target && target !== branch) branchEdges.push([i, branchIndex.get(target.id)!, false]);
   }
 }
-for (const [branch, links] of neighbours) {
-  for (const target of links) neighbours.get(target)!.add(branch);
-}
+export const branchGraph = indexConnections(branches.map((_, i) => i), branchEdges);
+
 export function relatedBranches(branch: Branch) {
-  return [...neighbours.get(branch)!].slice(0, 3);
+  const id = branchIndex.get(branch.id)!;
+  const seen = new Set<number>([id]);
+  const result: Branch[] = [];
+  const add = (other: number) => {
+    if (!seen.has(other)) {
+      seen.add(other);
+      result.push(branches[other]);
+    }
+  };
+  const adjacent = branchGraph(id);
+  for (const [a, b, isContrast] of adjacent) if (isContrast) add(a === id ? b : a);
+  for (const [a, b, isContrast] of adjacent) if (!isContrast && a === id) add(b);
+  for (const [a, b, isContrast] of adjacent) if (!isContrast && b === id) add(a);
+  return result.slice(0, 3);
 }

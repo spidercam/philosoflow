@@ -1,4 +1,5 @@
 import { neighborhood } from "../src/map-layout.ts";
+import { connectionsFor } from "../src/graph.ts";
 import { asia } from "../src/asia.ts";
 import { flows } from "../src/flows.ts";
 import { journeys } from "../src/journeys.ts";
@@ -9,7 +10,7 @@ import assert from "node:assert/strict";
 import { people, chapters, links, bridges } from "../src/data.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
 import { questions } from "../src/branch-questions.ts";
-import { branches, relatedBranches } from "../src/traditions.ts";
+import { branches, branchGraph, relatedBranches } from "../src/traditions.ts";
 import { trails, contrasts } from "../src/branch-journeys.ts";
 import { slugify, mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 
@@ -330,4 +331,13 @@ for (const trail of trails) {
 for (const [a,b,note] of contrasts) {
   assert(branchIds.has(a) && branchIds.has(b) && a !== b && note, a + " / " + b);
 }
-console.log(branches.length, "branches and", trails.length, "branch journeys verified");
+assert.equal(connectionsFor.historicalCycleCount(), 0, "Historical connections must be acyclic");
+assert.equal(branchGraph.connectedComponents().length, 1, "Branches of thought must form a single connected graph");
+console.log(
+  branches.length,
+  "branches,",
+  trails.length,
+  "branch journeys, and",
+  connectionsFor.connectedComponents().length,
+  "atlas components verified (0 historical cycles)",
+);

@@ -73,6 +73,27 @@ function ConnectionPath({from,to,open,historical}:{from:number;to:number;open:Op
   })}</ol>
  </details>
 }
+function SharedLineage({from,to,open}:{from:number;to:number;open:Open}){
+ const {ancestors,descendants}=useMemo(()=>({
+  ancestors:connectionsFor.sharedLineage(from,to,"ancestors"),
+  descendants:connectionsFor.sharedLineage(from,to,"descendants"),
+ }),[from,to]);
+ if(!ancestors.length&&!descendants.length)return null;
+ const summary=ancestors.length&&descendants.length
+  ?`Shared lineage · ${ancestors.length} ${ancestors.length===1?"influence":"influences"}, ${descendants.length} ${descendants.length===1?"heir":"heirs"}`
+  :ancestors.length
+   ?`Shared influences · ${ancestors.length}`
+   :`Shared legacy · ${descendants.length}`;
+ const list=(title:string,ids:number[])=>ids.length?<>
+  <p className="lineage-heading"><strong>{title}</strong></p>
+  <div className="lineage-list">{ids.slice(0,8).map(id=>{const p=byId(id);return <button key={id} className="box" onClick={()=>open(p)}>{p.name} <ArrowRight/></button>})}</div>
+ </>:null;
+ return <details className="guide shared-lineage" key={`lineage-${from}-${to}`}>
+  <summary>{summary}</summary>
+  {list("Common historical influences",ancestors)}
+  {list("Thinkers influenced by both",descendants)}
+ </details>;
+}
 function Comparison({reader:r,open}:{reader:Reader;open:Open}){
  const [query,setQuery]=useState("");
  const [historical,setHistorical]=useState(false);
@@ -99,6 +120,7 @@ function Comparison({reader:r,open}:{reader:Reader;open:Open}){
   Follow historical arrows only
  </label>
  <ConnectionPath from={r.pair[0]} to={r.pair[1]} open={open} historical={historical}/>
+ <SharedLineage from={r.pair[0]} to={r.pair[1]} open={open}/>
  {shared.map(f=><div key={f.theme}><h2>{f.question}</h2><div className="duo">{pair.map(p=>{const [,label,body]=f.steps.find(([id])=>id===p.id)!;return <div key={p.id}><strong>{label}</strong><p>{body}</p></div>})}</div></div>)}
  <h2>What problem does each address?</h2>
  <div className="duo">{pair.map(p=><div key={p.id}><strong>{p.name}</strong><p>{p.summary}</p></div>)}</div>

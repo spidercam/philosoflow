@@ -87,6 +87,9 @@ blockquote a{display:block;margin-top:8px;font: .85rem/1.4 "Source Sans 3 Variab
 .connection-path ol{padding-left:1.5em}
 .connection-path li+li{border-top:1px solid var(--border);margin-top:10px;padding-top:12px}
 .connection-path strong{display:block;margin-block:4px}
+.shared-lineage .lineage-heading{margin-top:10px}
+.lineage-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lineage-list button{min-height:44px;padding:6px 12px}
 .compare-bar{display:flex;align-items:center;gap:10px;margin-top:12px}
 .compare-search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:0 12px;min-height:44px}
 .compare-search:focus-within{border-color:var(--rust)}
