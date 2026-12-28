@@ -15,28 +15,37 @@ assert.throws(() => indexConnections([7], sparse), /Unknown thinker/);
 assert.throws(() => indexConnections([7, 7], []), /Duplicate/);
 
 assert.deepEqual(lookup.shortestPath(9000000, 7), [sparse[0]]);
+assert.deepEqual(lookup.shortestPath(9000000, 7, "historical"), []);
+assert.deepEqual(lookup.shortestPath(7, 9000000, "historical"), [sparse[0]]);
 assert.deepEqual(lookup.shortestPath(7, 51), []);
 assert.deepEqual(lookup.shortestPath(7, 7), []);
 assert.deepEqual(lookup.shortestPath(7, -1), []);
 
 // Check every ordered pair against independent distances and original edges.
-for (const { id: start } of people) {
-  const distance = new Map([[start, 0]]);
-  for (const [id, depth] of distance) {
-    for (const [a, b] of connectionsFor(id)) {
-      const next = a === id ? b : a;
-      if (!distance.has(next)) distance.set(next, depth + 1);
+for (const mode of ["all", "historical"]) {
+  for (const { id: start } of people) {
+    const distance = new Map([[start, 0]]);
+    for (const [id, depth] of distance) {
+      for (const [a, b, , , shared] of connectionsFor(id)) {
+        if (mode === "historical" && (shared || a !== id)) continue;
+        const next = a === id ? b : a;
+        if (!distance.has(next)) distance.set(next, depth + 1);
+      }
     }
-  }
-  for (const { id: goal } of people) {
-    const path = connectionsFor.shortestPath(start, goal);
-    assert.equal(path.length, distance.get(goal) ?? 0);
-    let current = start;
-    for (const edge of path) {
-      assert.ok(connectionsFor(current).includes(edge));
-      current = edge[0] === current ? edge[1] : edge[0];
+    for (const { id: goal } of people) {
+      const path = connectionsFor.shortestPath(start, goal, mode);
+      assert.equal(path.length, distance.get(goal) ?? 0);
+      let current = start;
+      for (const edge of path) {
+        assert.ok(connectionsFor(current).includes(edge));
+        if (mode === "historical") {
+          assert.equal(edge[0], current);
+          assert.ok(!edge[4]);
+        }
+        current = edge[0] === current ? edge[1] : edge[0];
+      }
+      if (distance.has(goal)) assert.equal(current, goal);
     }
-    if (distance.has(goal)) assert.equal(current, goal);
   }
 }
 

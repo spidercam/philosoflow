@@ -37,9 +37,10 @@ test "isolated vertices and incoming and outgoing edges in source order" {
 
 // Breadth-first search visits each vertex once. A predecessor stores the
 // original edge number plus one, reserving zero for undiscovered vertices.
+// With comparison flags supplied, follow only forward historical arrows.
 // The queue doubles as the output buffer, in destination-to-source order.
 @export("shortest_path")
-pub fn shortest_path(ends: [u32], offsets: [u32], edges: [u32], start: u32, goal: u32, mut prev: [u32], mut queue: [u32]) -> u32 {
+pub fn shortest_path(ends: [u32], offsets: [u32], edges: [u32], comparisons: [u32], start: u32, goal: u32, mut prev: [u32], mut queue: [u32]) -> u32 {
     for i in 0..prev.len() {
         prev[i] = 0u32
     }
@@ -63,6 +64,12 @@ pub fn shortest_path(ends: [u32], offsets: [u32], edges: [u32], start: u32, goal
         let row = v.to_u64()
         for j in offsets[row].to_u64()..offsets[row + 1].to_u64() {
             let edge = edges[j]
+            if comparisons.len() > 0 {
+                let i = edge.to_u64()
+                if comparisons[i] != 0u32 || ends[i * 2] != v {
+                    continue
+                }
+            }
             let next = other_end(ends, edge, v)
             if next != start && prev[next.to_u64()] == 0u32 {
                 prev[next.to_u64()] = edge + 1u32
@@ -86,7 +93,22 @@ test "paths follow either direction and break ties in source order" {
     let prev = [0u32; 5]
     let queue = [0u32; 5]
     index_edges(ends, mut offsets, mut edges)
-    assert shortest_path(ends, offsets, edges, 0u32, 3u32, mut prev, mut queue) == 2u32
+    let all = ends[0..0]
+    assert shortest_path(ends, offsets, edges, all, 0u32, 3u32, mut prev, mut queue) == 2u32
     assert queue[0] == 3u32 && queue[1] == 0u32
-    assert shortest_path(ends, offsets, edges, 0u32, 4u32, mut prev, mut queue) == 0u32
+    assert shortest_path(ends, offsets, edges, all, 0u32, 4u32, mut prev, mut queue) == 0u32
+}
+
+test "historical paths skip reversed arrows and comparisons" {
+    let ends = [2u32, 0u32, 0u32, 2u32, 0u32, 1u32, 1u32, 2u32]
+    let comparisons = [0u32, 1u32, 0u32, 0u32]
+    let offsets = [0u32; 4]
+    let edges = [0u32; 8]
+    let prev = [0u32; 3]
+    let queue = [0u32; 3]
+    index_edges(ends, mut offsets, mut edges)
+    assert shortest_path(ends, offsets, edges, comparisons, 0u32, 2u32, mut prev, mut queue) == 2u32
+    assert queue[0] == 3u32 && queue[1] == 2u32
+    assert shortest_path(ends, offsets, edges, comparisons, 2u32, 0u32, mut prev, mut queue) == 1u32
+    assert queue[0] == 0u32
 }

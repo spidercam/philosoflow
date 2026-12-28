@@ -105,6 +105,17 @@ try {
   await panel.getByText("Aristotle · Confucius").waitFor();
   await panel.getByRole("button",{name:"Read about Aristotle"}).waitFor();
   await audit();
+  const arrows = panel.getByRole("checkbox", {name:"Follow historical arrows only"});
+  await arrows.check();
+  await panel.getByText(/no historical path from Plato to Confucius/).waitFor();
+  await page.getByLabel("Second thinker").selectOption("88");
+  await panel.getByText("Trace the connection · 3 links").click();
+  await panel.getByText("Aristotle → Thomas Aquinas").waitFor();
+  await panel.getByText("Critique", {exact:true}).first().waitFor();
+  await button("Swap thinkers").click();
+  await panel.getByText(/Swap thinkers to follow the arrows/).waitFor();
+  await arrows.uncheck();
+  await panel.getByText("Trace the connection · 2 links").waitFor();
   await button("Journeys").click();
   await panel.locator(".path").first().click();
   await button("Save journey").click();

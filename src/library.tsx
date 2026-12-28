@@ -1,6 +1,7 @@
 import {useBranchSaves} from "./branch-saves";
 import {useState,useEffect,useMemo} from "react";
 import {ArrowLeftRight,ArrowRight,Bookmark,Check,Moon,Sun,Network,Columns2,BookOpen,Search} from "./icons";
+import {relation} from "./map-layout";
 import {connectionsFor} from "./graph";
 import {people,byId,type Person} from "./data";
 import {flows} from "./flows";
@@ -41,8 +42,16 @@ export function useReader(person?:Person){
 }
 type Reader=ReturnType<typeof useReader>;
 type Open=(p:Person)=>void;
-function ConnectionPath({from,to,open}:{from:number;to:number;open:Open}){
- const path=useMemo(()=>connectionsFor.shortestPath(from,to),[from,to]);
+function ConnectionPath({from,to,open,historical}:{from:number;to:number;open:Open;historical:boolean}){
+ const {path,reverse}=useMemo(()=>{
+  const path=connectionsFor.shortestPath(from,to,historical?"historical":"all");
+  const reverse=historical&&!path.length&&connectionsFor.shortestPath(to,from,"historical").length>0;
+  return {path,reverse};
+ },[from,to,historical]);
+ if(historical&&!path.length)return <p role="status">
+  The atlas has no historical path from {byId(from).name} to {byId(to).name}.{" "}
+  {reverse?"Swap thinkers to follow the arrows in the other direction.":"Turn off the filter to include shared ideas and follow arrows in either direction."}
+ </p>;
  if(!path.length)return <p>No connection between these thinkers is recorded in the atlas yet.</p>;
  if(path.length===1){
   const [,,,note,comparison]=path[0];
@@ -56,7 +65,7 @@ function ConnectionPath({from,to,open}:{from:number;to:number;open:Open}){
    current=a===previous?b:a;
    const next=byId(current);
    return <li key={current}>
-    <small>{comparison?"Shared ideas":"Historical connection"}</small>
+    <small>{relation(a,b,comparison)}</small>
     <strong>{byId(previous).name} {comparison?"·":a===previous?"→":"←"} {next.name}</strong>
     <p>{note}</p>
     {current!==to&&<button onClick={()=>open(next)}>Read about {next.name} <ArrowRight/></button>}
@@ -66,6 +75,7 @@ function ConnectionPath({from,to,open}:{from:number;to:number;open:Open}){
 }
 function Comparison({reader:r,open}:{reader:Reader;open:Open}){
  const [query,setQuery]=useState("");
+ const [historical,setHistorical]=useState(false);
  const pair=r.pair.map(byId);
  const qNorm=normalizeText(query.trim());
 
@@ -84,7 +94,11 @@ function Comparison({reader:r,open}:{reader:Reader;open:Open}){
  <select aria-label={i?"Second thinker":"First thinker"} value={p.id} onChange={e=>r.pairWith(r.pair.map((v,k)=>i===k?+e.target.value:v))}>
  {options.map(q=><option key={q.id} disabled={q.id===r.pair[1-i]} value={q.id}>{q.name}</option>)}</select>
  <small>{p.date} · {p.school}</small></div>})}</div>
- <ConnectionPath from={r.pair[0]} to={r.pair[1]} open={open}/>
+ <label className="path-filter">
+  <input type="checkbox" checked={historical} onChange={e=>setHistorical(e.target.checked)}/>
+  Follow historical arrows only
+ </label>
+ <ConnectionPath from={r.pair[0]} to={r.pair[1]} open={open} historical={historical}/>
  {shared.map(f=><div key={f.theme}><h2>{f.question}</h2><div className="duo">{pair.map(p=>{const [,label,body]=f.steps.find(([id])=>id===p.id)!;return <div key={p.id}><strong>{label}</strong><p>{body}</p></div>})}</div></div>)}
  <h2>What problem does each address?</h2>
  <div className="duo">{pair.map(p=><div key={p.id}><strong>{p.name}</strong><p>{p.summary}</p></div>)}</div>

@@ -8,7 +8,7 @@ type GraphModule = {
   blood_free(ptr: number, bytes: number): void;
   shortest_path(
     ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
-    start: number, goal: number, prev: number, vertices: number, queue: number, size: number,
+    comparisons: number, flags: number, start: number, goal: number, prev: number, vertices: number, queue: number, size: number,
   ): number;
   index_edges(ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number): void;
 };
@@ -57,21 +57,29 @@ export function indexConnections(ids: number[], connections: Chapter["links"]) {
     graph.blood_free(ptr, bytes);
   }
 
-  function shortestPath(from: number, to: number): Chapter["links"] {
+  // Filtered maps that only use adjacency never need comparison flags.
+  let comparisonFlags: Uint32Array | undefined;
+  function shortestPath(from: number, to: number, mode: "all" | "historical" = "all"): Chapter["links"] {
     const start = vertices.get(from), goal = vertices.get(to);
     if (start === undefined || goal === undefined || start === goal) return [];
     const size = vertices.size;
-    const total = bytes + size * 8;
+    const flags = mode === "historical" ? connections.length : 0;
+    const total = bytes + flags * 4 + size * 8;
     const base = graph.blood_alloc(total, 16) >>> 0;
     if (!base) throw new Error("Cannot allocate path search");
     try {
       new Uint32Array(graph.memory.buffer, base, packed.length).set(packed);
       const offsets = base + count * 4;
-      const prev = base + bytes;
+      const comparisons = base + bytes;
+      if (flags) {
+        comparisonFlags ??= Uint32Array.from(connections, edge => edge[4] ? 1 : 0);
+        new Uint32Array(graph.memory.buffer, comparisons, flags).set(comparisonFlags);
+      }
+      const prev = comparisons + flags * 4;
       const queue = prev + size * 4;
       const length = graph.shortest_path(
         base, count, offsets, rows, offsets + rows * 4, count,
-        start, goal, prev, size, queue, size,
+        comparisons, flags, start, goal, prev, size, queue, size,
       );
       const result = new Uint32Array(graph.memory.buffer, queue, length);
       return Array.from(result.reverse(), edge => connections[edge]);

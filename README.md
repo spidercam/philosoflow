@@ -60,7 +60,9 @@ The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutiv
 
 In **Library → Compare**, choose two thinkers without a direct link and expand **Trace the connection** to explore a shortest path between them. Each step shows the original editorial note and links to the next intermediate profile. Historical arrows keep their recorded direction even when the path goes backwards. Shared ideas mark comparisons, so a path does not imply a chain of influence.
 
-Blood’s `shortest_path` runs a breadth-first search over the same index, visiting links in source order to settle ties. It returns the original edge numbers in reverse order. The adapter restores traversal order and retrieves the annotated links. The graph checks compare path lengths for every ordered pair against an independent JavaScript traversal.
+Select **Follow historical arrows only** to trace reception from the first thinker to the second. Blood skips comparisons and backward steps during the search, so it can find a longer historical route even when the shortest route mixes directions. For example, Plato → Aristotle → Thomas Aquinas → G. K. Chesterton includes criticism as well as influence. If a historical route exists only in reverse, Compare suggests swapping the thinkers.
+
+Blood’s `shortest_path` runs a breadth-first search over the same index, visiting links in source order to settle ties. It returns the original edge numbers in reverse order. The adapter restores traversal order and retrieves the annotated links. The graph checks compare path lengths in both modes for every ordered pair against an independent JavaScript traversal.
 
 ### Working on the graph engine
 
