@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { createRoot } from "react-dom/client";
 import { navClick, Portrait } from "./common";
 import { type EdgeHover, Edges } from "./edges";
-import { indexConnections } from "./graph";
+import { connectionsFor, indexConnections } from "./graph";
 import {
   ArrowRight,
   ArrowUp,
@@ -244,7 +244,10 @@ function App() {
       ),
     [current, kind, shown],
   );
-  const visibleConnections = useMemo(() => indexConnections([...shown], edges), [shown, edges]);
+  const visibleConnections = useMemo(
+    () => (isTimelineMap && trad === "All" && kind === "All" ? connectionsFor : indexConnections([...shown], edges)),
+    [isTimelineMap, trad, kind, shown, edges],
+  );
   const hoveredLink = !phone && isTimelineMap ? hoveredEdge?.link : undefined;
   const highlighted = useMemo(() => {
     if (hoveredLink) return new Set([hoveredLink[0], hoveredLink[1]]);

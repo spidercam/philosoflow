@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import { navClick, Portrait } from "./common";
-import { byId, links, type Person } from "./data";
+import { byId, type Person } from "./data";
 import { flows } from "./flows";
+import { connectionsFor } from "./graph";
 import { ArrowRight, Eye, HeartHandshake, Orbit, Scale, Waypoints } from "./icons";
 import { flowPath, thinkerPath } from "./slugs";
 
@@ -22,6 +23,7 @@ export function Timeline({
   open: (p: Person) => void;
 }) {
   const flow = flows[category];
+  const stepIndex = new Map(flow.steps.map(([id], i) => [id, i]));
   const eras = [...new Set(flow.steps.map(([id]) => era(byId(id))))];
   function jump(id: number) {
     const el = list.current!;
@@ -107,8 +109,8 @@ export function Timeline({
                   <ArrowRight />
                 </a>
                 <div className="responses">
-                  {links
-                    .filter(([a, b, , , d]) => a === id && !d && flow.steps.slice(i + 1).some(([next]) => b === next))
+                  {connectionsFor(id)
+                    .filter(([a, b, , , d]) => a === id && !d && (stepIndex.get(b) ?? -1) > i)
                     .map(([, b, , note]) => (
                       <button key={b} title={note} onClick={() => jump(b)}>
                         Follow to {byId(b).name}

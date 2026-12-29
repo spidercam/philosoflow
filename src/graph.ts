@@ -282,7 +282,21 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
   });
 }
 
-export const connectionsFor = indexConnections(
-  people.map((p) => p.id),
-  links,
-);
+let atlasConnections: ReturnType<typeof indexConnections<(typeof links)[number]>> | undefined;
+function atlas() {
+  if (!atlasConnections) {
+    atlasConnections = indexConnections(
+      people.map((p) => p.id),
+      links,
+    );
+  }
+  return atlasConnections;
+}
+
+export const connectionsFor = Object.assign((id: number) => atlas()(id), {
+  shortestPath: (from: number, to: number, mode: "all" | "historical" = "all") => atlas().shortestPath(from, to, mode),
+  sharedLineage: (from: number, to: number, direction: "ancestors" | "descendants") =>
+    atlas().sharedLineage(from, to, direction),
+  connectedComponents: () => atlas().connectedComponents(),
+  historicalCycleCount: () => atlas().historicalCycleCount(),
+});

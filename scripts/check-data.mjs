@@ -89,7 +89,7 @@ for (const { title, steps } of flows) {
     assert(current >= 0 && current >= last, title + " out-of-order period for " + id);
     last = current;
     // Follow buttons only point to later steps in the same flow.
-    for (const [from, to, , , shared] of links) {
+    for (const [from, to, , , shared] of connectionsFor(id)) {
       if (from === id && !shared) assert(!used.has(to), title + " hides historical link " + from + " → " + to);
     }
     used.add(id);

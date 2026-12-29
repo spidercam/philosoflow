@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { links, people } from "../src/data.ts";
 import { connectionsFor, indexConnections } from "../src/graph.ts";
+import { branches, branchPathBetween } from "../src/traditions.ts";
 
 for (const { id } of people) {
   assert.deepEqual(
@@ -142,6 +143,14 @@ const large = indexConnections(ids, [...chain, ...hub]);
 assert.deepEqual(large.shortestPath(ids.at(-1), 0), [hub.at(-1)]);
 assert.deepEqual(indexConnections(ids, chain).shortestPath(0, ids.at(-1)), chain);
 assert.equal(connectionsFor.shortestPath(6, 57).length, 2);
+const branchPath = branchPathBetween(branches[0], branches.at(-1));
+assert.ok(branchPath.length >= 2, "Expected multi-hop branch path");
+assert.equal(branchPath[0][0], branches[0]);
+assert.equal(branchPath.at(-1)[1], branches.at(-1));
+for (let i = 1; i < branchPath.length; i++) {
+  assert.equal(branchPath[i][0], branchPath[i - 1][1]);
+}
+assert.deepEqual(branchPathBetween(branches[0], branches[0]), []);
 const large0 = large(0);
 assert.equal(large0.length, hub.length + 1);
 if (large0[0] !== chain[0]) assert.deepEqual(large0[0], chain[0]);

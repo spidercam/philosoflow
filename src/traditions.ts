@@ -1118,3 +1118,15 @@ export function relatedBranches(branch: Branch) {
   for (const [a, b, isContrast] of adjacent) if (!isContrast && b === id) add(a);
   return result.slice(0, 3);
 }
+
+export function branchPathBetween(from: Branch, to: Branch): [Branch, Branch, boolean][] {
+  const start = branchIndex.get(from.id);
+  const goal = branchIndex.get(to.id);
+  if (start === undefined || goal === undefined || start === goal) return [];
+  let current = start;
+  return branchGraph.shortestPath(start, goal).map(([a, b, isContrast]) => {
+    const previous = current;
+    current = a === previous ? b : a;
+    return [branches[previous], branches[current], isContrast];
+  });
+}

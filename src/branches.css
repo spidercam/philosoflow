@@ -170,6 +170,11 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
 .pair small {margin-top:14px}
 .pair a {justify-content:start;margin-top:14px}
 .contrast,.trail {background:color-mix(in srgb,var(--gold) 7%,var(--paper));border-block:1px solid var(--line);padding:18px;margin:20px 0}
+.branch-path {margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.branch-path summary {cursor:pointer;color:var(--rust);font-weight:600}
+.branch-path ol {margin:10px 0 0;padding-left:20px}
+.branch-path li {margin:10px 0}
+.branch-path li a {display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:550}
 .trail {margin-bottom:34px}
 .trail h2 {font-size:28px}
 .trail p {max-width:68ch;margin-inline:auto;text-wrap:pretty}

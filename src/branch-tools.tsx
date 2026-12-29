@@ -5,7 +5,7 @@ import { bankLabels } from "./developments";
 import { flows } from "./flows";
 import { ArrowLeft, ArrowRight, Columns2, Waypoints, X } from "./icons";
 import { branchPath, branchUrl } from "./slugs";
-import { branches } from "./traditions";
+import { branches, branchPathBetween } from "./traditions";
 
 type Branch = (typeof branches)[number];
 type Navigate = (event: MouseEvent<HTMLAnchorElement>, url: string, after?: () => void) => void;
@@ -43,6 +43,7 @@ function Comparison({ branch, close, navigate }: { branch: Branch; close: () => 
     [...b.sources, ...b.offshoots].some((other) => other.name === item.name),
   );
   const connection = bridge(a, b);
+  const path = connection ? [] : branchPathBetween(a, b);
   return (
     <>
       <div className="pair">
@@ -78,6 +79,29 @@ function Comparison({ branch, close, navigate }: { branch: Branch; close: () => 
         {common.map((item) => (
           <p key={item.name}>Shared current · {item.name}</p>
         ))}
+        {path.length > 1 && (
+          <details className="branch-path" key={`${a.id}-${b.id}`}>
+            <summary>Trace the connection · {path.length} links</summary>
+            <ol>
+              {path.map(([from, to, isContrast]) => {
+                const note = bridge(from, to);
+                return (
+                  <li key={`${from.id}-${to.id}`}>
+                    <strong>
+                      {from.name} {isContrast ? "·" : "→"} {to.name}
+                    </strong>
+                    {note && <p>{note}</p>}
+                    {to !== b && (
+                      <a href={branchPath(to.id)} onClick={(e) => navigate(e, branchPath(to.id), close)}>
+                        Explore {to.name} <ArrowRight />
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        )}
       </section>
       <div className="pair">
         {pair.map((item) => (
