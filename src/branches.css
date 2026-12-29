@@ -345,3 +345,45 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
     }
   }
 }
+
+.walkthrough {
+  margin:-12px 0 34px;border-block:1px solid var(--line);padding:2px 12px;
+  background:color-mix(in srgb,var(--gold) 5%,transparent);text-align:left
+}
+.walkthrough>div:not(.step-copy),.walkthrough button {display:flex;align-items:center;justify-content:space-between;gap:7px}
+.walkthrough button {font:600 16px/1.2 "Source Sans 3 Variable",sans-serif;cursor:pointer;border:none;background:none;color:var(--blue);padding:0;min-height:42px}
+.walkthrough button:hover {text-decoration:underline;text-underline-offset:4px}
+.walkthrough button:disabled {color:var(--muted);cursor:default;text-decoration:none}
+.walkthrough progress {width:25%;height:6px;accent-color:var(--rust)}
+.step-copy {margin:0 auto;padding:4px 0;max-width:66ch}
+.step-copy strong,.changes dt {color:var(--rust);font-weight:600}
+.step-copy p {margin-top:4px;text-wrap:pretty}
+.chart .centre[data-focus-step=true] {outline-width:4px;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) {
+  .chart[data-guided=true] .threads>.lit {animation:reveal-current .32s ease-out}
+  @keyframes reveal-current {from {opacity:.15} to {opacity:1}}
+}
+.chart button[data-unrevealed=true] {visibility:hidden}
+.chart[data-guided=true] .threads>g:not(.lit) {opacity:.25}
+.chart button[data-lit=true] span {color:var(--tint);text-decoration:underline;text-underline-offset:4px}
+.chart button[data-lit=true]::after {box-shadow:0 0 0 6px color-mix(in srgb,var(--tint) 20%,transparent)}
+.chart button:not(.centre) .relation {display:block;color:var(--tint);font-size:15px;font-weight:600}
+.chart[data-kind=Divergence] {min-height:415px}
+.changes {margin:20px 0;border-top:1px solid var(--line)}
+.changes h3 {font:500 25px/1.1 var(--serif);margin:16px 0 12px}
+.changes dl,.changes dd {margin:0}
+.changes dl div {display:grid;grid-template-columns:100px 1fr;margin:7px 0;line-height:1.35}
+@media(max-width:760px) {
+  .chart[data-kind] {height:540px}
+  .chart[data-kind] button:not(.centre) {font-size:clamp(15px,4.2vw,20px);padding-inline:3px}
+  .chart[data-kind] button:not(.centre) .relation {font-size:14px;margin-top:4px}
+  .walkthrough {padding-inline:6px}
+  .walkthrough .kicker {font-size:12px;letter-spacing:.06em}
+  .walkthrough button {font-size:15px}
+  .changes dl div {display:block;margin-bottom:12px}
+}
+@media(min-width:761px) {
+  .chart[data-kind] .bank-label {top:auto;bottom:100%;width:50%;letter-spacing:.06em;font-size:12px}
+  .chart[data-kind] .sources .bank-label {right:50%}
+  .chart[data-kind] .offshoots .bank-label {left:50%}
+}

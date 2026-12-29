@@ -1,3 +1,4 @@
+import { bankLabels } from "./developments";
 import { useRef, useState, type MouseEvent } from "react";
 import { byId } from "./data";
 import { flows } from "./flows";
@@ -54,9 +55,9 @@ function Comparison({ branch, close, navigate }: { branch: Branch; close: () => 
     <div className="pair">{pair.map(item => <div key={item.id}>
       <div className="kicker">{item.name}</div>
       <p>{item.note}</p>
-      <small>Starting points</small>
+      <small>{bankLabels(item.id)[0]}</small>
       <p>{item.sources.map(s => s.name).join(" · ")}</p>
-      <small>Further paths</small>
+      <small>{bankLabels(item.id)[1]}</small>
       <p>{item.offshoots.map(s => s.name).join(" · ")}</p>
       <a href={branchPath(item.id)} onClick={e => navigate(e, branchPath(item.id), close)}>Explore {item.name} <ArrowRight/></a>
     </div>)}</div>

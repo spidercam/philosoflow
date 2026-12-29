@@ -1,3 +1,4 @@
+import { developments } from "../src/developments.ts";
 import { branches } from "../src/traditions.ts";
 import { localDay, puzzle } from "../src/symposium.ts";
 import { byId, links, people } from "../src/data.ts";
@@ -67,6 +68,32 @@ try {
     if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:"node_modules/axe-core/axe.min.js"});
     const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
     assert.deepEqual(violations,[]);
+  }
+  // Exercise every authored reveal, including branches with uneven banks.
+  for (const [id, guide] of Object.entries(developments)) {
+    await page.setViewportSize({width:id === "social-contract" ? 320 : 390,height:844});
+    await page.goto("https://site.test/branches/" + id + "/");
+    await button("How this idea developed").click();
+    const chart = page.locator(".chart");
+    assert.equal(await chart.getAttribute("data-kind"), guide.kind);
+    let visible = 0;
+    for (const [i, step] of guide.steps.entries()) {
+      if (i) await button("Next").click();
+      visible += step.length - 2;
+      assert.equal(await chart.locator("button:not(.centre):visible").count(), visible, id);
+      assert.equal(await chart.locator(".threads > g").count(), visible, id);
+      assert.equal(await chart.locator("[data-lit=true]").count(), step.length - 2);
+      assert(await page.locator(".step-copy").innerText().then(t => t.includes(step[1])));
+    }
+    if (id === "idealism") {
+      await audit();
+      await button("Back").click();
+      await button("Next").click();
+    }
+    await button("Finish").click();
+    assert(await button("How this idea developed").evaluate(el => el === document.activeElement));
+    assert.equal(await chart.locator("button:visible").count(), visible + 1);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
   }
   await page.setViewportSize({width:390,height:844});
   await page.goto("https://site.test/");
@@ -282,7 +309,7 @@ try {
   await branchSearch.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.waitForURL("**/branches/materialism/");
-  await page.getByRole("button",{name:"Perception", exact:true}).click();
+  await page.getByRole("button",{name:/^Perception /}).click();
   await page.getByRole("link",{name:"Explore this branch"}).click();
   await page.waitForURL("**/branches/perception/");
   await page.setViewportSize({width:1280,height:800});
@@ -305,6 +332,7 @@ try {
   await page.getByRole("heading", { name: "German Idealism" }).waitFor();
   await audit();
   await page.getByRole("link", { name: "Map", exact: true }).click();
+  await page.waitForLoadState("load");
   await page.setViewportSize({width:390,height:844});
   await page.clock.install({time:new Date("2026-12-27T12:00:00")});
   await page.getByRole("link", {name:"Daily", exact:true}).click();

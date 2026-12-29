@@ -1,3 +1,4 @@
+import { bankLabels, developments } from "../src/developments.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { mkdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -184,10 +185,11 @@ export async function prerender(
       '<div id="root"></div>',
       `<div id="root">${bodyHtml}</div>`,
     );
-    // Drop repeated template indentation in the head across hundreds of pages.
-    return html.replace(/<head>[\s\S]*?<\/head>/, (head) =>
-      head.replace(/\n +</g, "\n<"),
-    );
+    // Keep all guide text in the static export. Strip template indentation
+    // and optional slashes on HTML void elements, preserving inline spaces.
+    return html.replace(/\n +(?=<)/g, "\n")
+      .replace(/<(meta|link|img)( [^>]*?) \/>/g, "<$1$2>")
+      .replace(/<head>[\s\S]*?<\/head>/, head => head.replace(/>\n</g, "><"));
   }
 
   function siteHeaderHtml() {
@@ -652,24 +654,31 @@ export async function prerender(
     const guide = branchThinkers.length ? reading[branchThinkers[0].id] : null;
     const branchContrasts = contrasts.filter(([x, y]) => x === b.id || y === b.id);
     const related = relatedBranches(b);
+    const guideSteps = developments[b.id];
+    const labels = bankLabels(b.id);
+    const relation = item => " · " + esc(guideSteps.relations[item.name]);
 
     const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
     <p class="meta">${esc(b.category)} · ${esc(flow.title)} · ${esc(b.theme ?? "")}</p>
     <h1>${esc(b.name)}</h1>
     <p><strong>${esc(prompt)}</strong></p>
     <p>${esc(b.note)}</p>
-    <h2>Starting Points</h2>
+    <h2>${esc(guideSteps.kind)} · How this idea developed</h2>
+      <ol>${guideSteps.steps.map(([title, text]) => `<li><strong>${esc(title)}</strong> ${esc(text)}</li>`).join("")}</ol>
+      <h2>What changed in ${esc(b.name)}?</h2>
+      <dl>${Object.entries(guideSteps.changes).map(([label,text]) => `<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join("")}</dl>
+    <h2>${esc(labels[0])}</h2>
     <ul>${b.sources
       .map(
         (s) =>
-          `<li><strong>${esc(s.name)}</strong>${s.theme ? ` (${esc(s.theme)})` : ""}: ${esc(s.note)}</li>`,
+          `<li><strong>${esc(s.name)}${relation(s)}</strong>${s.theme ? ` (${esc(s.theme)})` : ""}: ${esc(s.note)}</li>`,
       )
       .join("")}</ul>
-    <h2>Further Paths</h2>
+    <h2>${esc(labels[1])}</h2>
     <ul>${b.offshoots
       .map(
         (o) =>
-          `<li><strong>${esc(o.name)}</strong>${o.theme ? ` (${esc(o.theme)})` : ""}: ${esc(o.note)}</li>`,
+          `<li><strong>${esc(o.name)}${relation(o)}</strong>${o.theme ? ` (${esc(o.theme)})` : ""}: ${esc(o.note)}</li>`,
       )
       .join("")}</ul>
     ${

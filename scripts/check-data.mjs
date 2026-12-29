@@ -1,3 +1,4 @@
+import { bankLabels, developments } from "../src/developments.ts";
 import { neighborhood } from "../src/map-layout.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { asia } from "../src/asia.ts";
@@ -309,12 +310,20 @@ for (const { theme } of flows) {
 }
 const branchIds = new Set(branches.map(b => b.id));
 assert.equal(branchIds.size, branches.length);
+assert.deepEqual(new Set(Object.keys(developments)), branchIds, "Each branch needs one development guide");
 assert.deepEqual(new Set(Object.keys(questions)), branchIds);
 assert.equal(new Set(Object.values(questions)).size, branches.length);
 for (const branch of branches) {
   assert(relatedBranches(branch).length, "No related branch for " + branch.name);
   assert(questions[branch.id].endsWith("?"), branch.id);
   const currents = [...branch.sources, ...branch.offshoots];
+  const guide = developments[branch.id];
+  assert(guide?.steps.length >= 2, branch.id);
+  const names = currents.map(item => item.name).sort();
+  assert.deepEqual(Object.keys(guide.relations).sort(), names, branch.id);
+  assert.deepEqual(guide.steps.flatMap(step => step.slice(2)).sort(), names, branch.id);
+  assert(branch.sources.length && branch.offshoots.length && bankLabels(branch.id).length === 2);
+  assert([...Object.values(guide.changes), ...Object.values(guide.relations), ...guide.steps.flat()].every(s => s.trim()));
   const slugs = new Set(currents.map(item => slugify(item.name)));
   assert(slugs.size === currents.length && !slugs.has(""), branch.id);
   assert(branch.thinkers?.length, branch.id);

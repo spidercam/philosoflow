@@ -2,6 +2,12 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* WebKit ignores the stable gutter with a custom scrollbar. Keep the
+   navigation aligned when switching between the map and longer pages. */
+@supports (-webkit-hyphens: auto) and selector(::-webkit-scrollbar) {
+  html { overflow-y: scroll; }
+}
+
 @media (forced-colors: none) {
   html {
     --site-scroll-thumb: color-mix(in srgb, var(--border, var(--line, #d6cbb8)) 80%, var(--muted, #64594b));

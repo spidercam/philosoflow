@@ -2,6 +2,17 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // Production prerenders each branch. In development serve the same entry
+  // point on direct visits, keeping the browser URL for the branch router.
+  plugins: [{
+    name: "branch-pages",
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        request.url = request.url?.replace(/^\/branches\/[a-z0-9-]+\/?(?=\?|$)/, "/branches/index.html");
+        next();
+      });
+    },
+  }],
   build: {
     rollupOptions: {
       input: {

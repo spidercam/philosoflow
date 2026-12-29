@@ -16,23 +16,24 @@ type Branch = Current & {
   id: string;
   category: Category;
   reading: [string, string];
-  sources: [Current, Current, Current];
-  offshoots: [Current, Current];
+  sources: Current[];
+  offshoots: Current[];
 };
 
 type Path = [name: string, note: string];
 
 function branch(
   category: Category, name: string, theme: string, thinkers: number[], note: string,
-  a: Path, b: Path, c: Path, d: Path, e: Path,
+  ...paths: [Path, Path, Path, Path, Path] | [{ sources: Path[]; offshoots: Path[] }]
 ): Branch {
+  const { sources, offshoots } = paths.length === 1 ? paths[0] : { sources: paths.slice(0, 3), offshoots: paths.slice(3) };
   const person = byId(thinkers[0]);
   const current = ([name, note]: Path): Current => ({ name, note });
   return {
     category, id: slugify(name), name, theme, thinkers, note,
     reading: [person.name, person.url],
-    sources: [current(a), current(b), current(c)],
-    offshoots: [current(d), current(e)],
+    sources: sources.map(current),
+    offshoots: offshoots.map(current),
   };
 }
 
@@ -343,11 +344,15 @@ export const branches: Branch[] = [
   ),
   branch("Justice", "Social Contract", "17th–18th c.", [32, 35, 39],
     "Why would free people agree to be governed? Hobbes, Locke and Rousseau imagine life without established authority to test what powers anyone would have reason to grant.",
-    ["Security", "A promise of peace may be fragile when no one can enforce it."],
-    ["Consent", "Locke asks what can authorize one person to rule another."],
-    ["Equality", "If no one is born a master, political hierarchy needs justification."],
-    ["Liberalism", "Rights can limit what a government may do even after consent."],
-    ["Fairness", "Rawls asks what terms people would accept without knowing their future place."],
+    { sources: [
+      ["Equality", "If no one is born a master, political hierarchy needs justification."],
+      ["Consent", "Locke asks what can authorize one person to rule another."],
+    ], offshoots: [
+      ["Security", "A promise of peace may be fragile when no one can enforce it."],
+      ["Liberalism", "Rights can limit what a government may do even after consent."],
+      ["General will", "Rousseau asks how citizens can obey laws they make together for the common good and thereby remain free."],
+      ["Fairness", "Rawls asks what terms people would accept without knowing their future place."],
+    ] },
   ),
   branch("Justice", "Liberalism", "17th–19th c.", [35, 44, 42],
     "Can a majority silence an opinion it considers dangerous? Liberal thinkers ask what space each person needs to judge, speak and live independently of political authority.",
@@ -639,11 +644,14 @@ export const branches: Branch[] = [
   ),
   branch("Knowledge", "The Will to Believe", "1896", [121],
     "A friendship might grow if you trust someone first. Waiting for proof of their friendship could cost you the chance. William James asks when we may commit ourselves to a possibility that evidence alone cannot settle.",
-    ["Live options", "Could you sincerely imagine becoming friends with this person?"],
-    ["Forced choice", "If the invitation expires tonight, silence amounts to declining."],
-    ["Stakes", "A chance to meet again tomorrow would change the cost of waiting."],
-    ["Pragmatism", "Consider how your willingness to trust helps bring about the friendship."],
-    ["Skepticism", "How should the risk of believing falsely weigh against the risk of missing a truth?"],
+    { sources: [
+      ["Pragmatism", "Consider how your willingness to trust helps bring about the friendship."],
+      ["Skepticism", "How should the risk of believing falsely weigh against the risk of missing a truth?"],
+    ], offshoots: [
+      ["Live options", "Could you sincerely imagine becoming friends with this person?"],
+      ["Forced choice", "If the invitation expires tonight, silence amounts to declining."],
+      ["Stakes", "A chance to meet again tomorrow would change the cost of waiting."],
+    ] },
   ),
   branch("Morality", "Moral Attention", "20th century", [193],
     "In Iris Murdoch’s example, a mother-in-law behaves impeccably while privately judging her daughter-in-law harshly. She begins to question her own jealousy. Could learning to see the younger woman more fairly count as moral progress in itself?",
@@ -655,11 +663,14 @@ export const branches: Branch[] = [
   ),
   branch("Morality", "Double Effect", "Medieval to modern", [126, 56],
     "Diverting a runaway trolley saves five people but kills one on a side track. The doctrine of double effect asks whether harm is part of the plan or a foreseen side effect. Philippa Foot tests how much this distinction can explain.",
-    ["Natural Law", "Aquinas considers how defending yourself can also result in the death of an attacker."],
-    ["Intention", "What would you say if someone asked why you pulled the switch?"],
-    ["Means", "If the person on the side track escaped, would your plan to save the five still work?"],
-    ["Proportionality", "Even an unintended harm calls for a sufficiently serious reason to risk it."],
-    ["Utilitarianism", "Would saving the same number of lives justify using someone’s death as the means?"],
+    { sources: [
+      ["Natural Law", "Aquinas considers how defending yourself can also result in the death of an attacker."],
+      ["Utilitarianism", "Would saving the same number of lives justify using someone’s death as the means?"],
+    ], offshoots: [
+      ["Intention", "What would you say if someone asked why you pulled the switch?"],
+      ["Means", "If the person on the side track escaped, would your plan to save the five still work?"],
+      ["Proportionality", "Even an unintended harm calls for a sufficiently serious reason to risk it."],
+    ] },
   ),
   branch("Reasoning", "Zeno’s Paradoxes", "5th century BCE", [127, 7],
     "Achilles gives a tortoise a head start. By the time he reaches its starting point, it has moved a little farther. Zeno can repeat this argument forever. Does it follow that Achilles can never catch up?",
@@ -671,11 +682,14 @@ export const branches: Branch[] = [
   ),
   branch("Reasoning", "Sense and Reference", "1892", [49],
     "The morning star is the evening star. Both names pick out Venus, yet the discovery took real work. Frege distinguishes the object a name refers to from the way the name presents that object to us.",
-    ["Identity", "Compare the discovery about Venus with the claim that the morning star is the morning star."],
-    ["Reference", "Point a telescope at each star at the right time and the same planet comes into view."],
-    ["Sense", "Someone can understand both descriptions while thinking they pick out different objects."],
-    ["Belief reports", "Can you replace one name with the other when describing what an ancient observer believed?"],
-    ["Predicate Logic", "Write the discovery as an equality between two names. What information about the discovery survives?"],
+    { sources: [
+      ["Identity", "Compare the discovery about Venus with the claim that the morning star is the morning star."],
+      ["Predicate Logic", "Write the discovery as an equality between two names. What information about the discovery survives?"],
+    ], offshoots: [
+      ["Reference", "Point a telescope at each star at the right time and the same planet comes into view."],
+      ["Sense", "Someone can understand both descriptions while thinking they pick out different objects."],
+      ["Belief reports", "Can you replace one name with the other when describing what an ancient observer believed?"],
+    ] },
   ),
 ];
 

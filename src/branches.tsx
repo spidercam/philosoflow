@@ -1,3 +1,4 @@
+import { bankLabels, developments, type Development } from "./developments";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { StudyTools, Trail } from "./branch-tools";
@@ -85,12 +86,13 @@ function thinkersFor(item: Current) {
 const entries = branches.flatMap(branch =>
   [branch, ...branch.sources, ...branch.offshoots].map(item => {
     const people = thinkersFor(item)?.map(id => byId(id).name).join(", ");
-    const context = item === branch ? branch.category :
-      (branch.sources.includes(item) ? "Source of " : "Path from ") + branch.name;
+    const guide = developments[branch.id];
+    const context = item === branch ? branch.category + " · " + guide.kind :
+      guide.relations[item.name] + " · " + branch.name;
     return {
       branch, href: itemHref(branch, item), hash: saveHash(branch, item), name: item.name, context, people,
       isBranch: item === branch,
-      search: normalizeText([item.name, item.theme, people, item === branch ? branch.category + " " + questions[branch.id] : ""].join(" ")),
+      search: normalizeText([item.name, item.theme, people, item === branch ? context + " " + questions[branch.id] : ""].join(" ")),
     };
   })
 ).sort((a, b) => Number(b.isBranch) - Number(a.isBranch) || a.name.localeCompare(b.name, "en"));
@@ -142,7 +144,7 @@ function BranchIndex({ dialog, category, filter, currentHash }: {
         <button aria-label="Close index" onClick={() => dialog.current?.close()}><X/></button>
       </div>
       <input ref={input} type="search" value={query} aria-label="Search branches, currents and thinkers"
-        placeholder="Search by name, question or thinker" onChange={event => setQuery(event.target.value)}/>
+        placeholder="Search by name, question, thinker or structure" onChange={event => setQuery(event.target.value)}/>
       <div className="filters" role="group" aria-label="Filter by category">
         {["", ...flows.map(f => f.theme)].map(name => <button key={name} aria-pressed={category === name}
           onClick={() => filter(name)}>{name || "All"}</button>)}
@@ -192,26 +194,79 @@ function BranchList({ group, branch }: { group: Branch[]; branch: Branch }) {
   </aside>;
 }
 
-// Each thread fans out from a pin, then runs parallel to its neighbours at the centre.
-function River({ items, active }: { items: Current[]; active: Current }) {
-  const incoming = items.length === 3;
+function tint(guide: Development, item: Current) {
+  const label = guide.relations[item.name];
+  const color = /^(Antithesis|Challenges|Critiques|Questions|Revises|Counterexample|Opposes|Confronts)$/.test(label) ? "rust" :
+    guide.kind === "Synthesis" && ["Integrates", "Connects", "Adapts", "Combines"].includes(label) ? "gold" : "blue";
+  return { "--tint": "var(--" + color + ")" } as React.CSSProperties;
+}
+
+// Each thread begins at its button's pin. Mobile transposes the same coordinates.
+function River({ items, incoming, guide, visible, active }: {
+  items: Current[]; incoming: boolean; guide: Development; visible: (item: Current) => boolean;
+  active: (item: Current) => boolean;
+}) {
+  const kind = guide.kind;
   return <svg className="river" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
     <g className="threads">{items.map((item, i) => {
+      if (!visible(item)) return null;
       const offset = i - (items.length - 1) / 2;
       const y = 150 + offset * 300 / items.length;
-      const end = 150 + offset * (incoming ? 31 : 46);
-      return <g key={item.name} className={active === item ? "lit" : ""}>
-        {Array.from({ length: 17 }, (_, j) => {
-          const spread = (j - 8) * (incoming ? 1.55 : 2.3);
-          return <path key={j} d={`M0 ${y} C128 ${y + spread * .4} 133 ${end + spread} 240 ${end + spread} H300`}
-            stroke="currentColor" strokeWidth={j % 4 ? 1 : 1.7} fill="none" />;
+      const end = 150 + offset * (items.length > 2 ? 30 : 46);
+      const comparison = guide.relations[item.name] === "Compare";
+      return <g key={item.name} style={tint(guide, item)} className={active(item) ? "lit" : ""}>
+        {Array.from({ length: comparison ? 1 : 17 }, (_, j) => {
+          const spread = comparison ? 0 : (j - 8) * (items.length > 2 ? 1.55 : 2.3);
+          const target = end + spread;
+          let d = `M0 ${y} C128 ${y + spread * .4} 133 ${target} 240 ${target} H300`;
+          if (incoming && kind === "Dialectic") {
+            d = `M0 ${y} C90 ${y} 90 ${300-target} 165 ${300-target} S240 ${target} 300 ${target}`;
+          } else if (incoming && kind === "Critique") {
+            d = `M0 ${y} L85 ${y+spread} L155 ${target} H300`;
+          } else if (!incoming && kind === "Analysis") {
+            d = `M0 ${y} H54 Q100 ${y} 100 ${(y+target)/2} T150 ${target} H300`;
+          } else if (!incoming && kind === "Divergence") {
+            d = `M0 ${y} Q45 ${y} 210 ${150+spread} H300`;
+          }
+          return <path key={j} d={d} stroke="currentColor" strokeDasharray={comparison ? "7 5" : undefined}
+            strokeWidth={comparison ? 3 : j % 4 ? 1 : 1.7} fill="none" />;
         })}
       </g>;
     })}</g>
   </svg>;
 }
 
-function Diagram({ branch, selected, journey }: { branch: Branch; selected: Current; journey?: string }) {
+function Walkthrough({ guide, step, move }: { guide: Development; step: number; move: (index: number) => void }) {
+  const current = guide.steps[step];
+  const last = step === guide.steps.length - 1;
+  return <section className="walkthrough" aria-label="How this idea developed">
+    <div>
+      <span className="kicker">{guide.kind}</span>
+      <button onClick={() => move(current ? -1 : 0)}>
+        {current ? "Show full diagram" : "How this idea developed"} {current ? <X/> : <ArrowRight/>}
+      </button>
+    </div>
+    {current && <>
+      <div className="step-copy" aria-live="polite" aria-atomic="true">
+        <strong>{step + 1} of {guide.steps.length} · {current[0]}</strong>
+        <p>{current[1]}</p>
+      </div>
+      <div>
+        <button disabled={!step} onClick={() => move(step - 1)}><ArrowLeft/> Back</button>
+        <progress aria-label="Reading progress" value={step + 1} max={guide.steps.length}/>
+        <button onClick={() => move(last ? -1 : step + 1)}>{last ? "Finish" : "Next"} <ArrowRight/></button>
+      </div>
+    </>}
+  </section>;
+}
+
+function Diagram({ branch, selected: selection, journey }: { branch: Branch; selected: Current; journey?: string }) {
+  const guide = developments[branch.id];
+  const labels = bankLabels(branch.id);
+  const [step, setStep] = useState(-1);
+  useEffect(() => setStep(-1), [selection]);
+  const readingStep = guide.steps[step];
+  const selected = readingStep ? branch : selection;
   const saves = useBranchSaves();
   const hash = saveHash(branch, selected);
   const saved = saves.items.some(item => item.hash === hash);
@@ -221,35 +276,52 @@ function Diagram({ branch, selected, journey }: { branch: Branch; selected: Curr
   const person = byId(ids[0]);
   const [work, question] = passages[hash] ?? reading[person.id];
   const details = useRef<HTMLElement>(null);
+  const revealed = readingStep && new Set(guide.steps.slice(0, step + 1).flatMap(s => s.slice(2)));
+  const visible = (item: Current) => !revealed || revealed.has(item.name);
+  const active = (item: Current) => readingStep ? readingStep.includes(item.name, 2) : item === selected;
+  const start = useRef<HTMLDivElement>(null);
+  function move(index: number) {
+    if (index < 0) start.current?.querySelector("button")?.focus({ preventScroll: true });
+    setStep(index);
+    requestAnimationFrame(() => {
+      const container = start.current;
+      if (!container) return;
+      if (container.getBoundingClientRect().top < 0) container.scrollIntoView();
+    });
+  }
   function inspect(item: Current) {
+    setStep(-1);
     pushBranch(itemHref(branch, item, journey));
     requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest" }));
   }
   const next = selected === branch ? undefined : branchNamed(selected.name);
   const source = next?.reading ?? (selected !== branch && direct ? [person.name, person.url] : branch.reading);
   function bank(items: Current[], label: string) {
-    return <div className={items.length === 3 ? "sources" : "offshoots"} role="group" aria-label={label}>
+    const incoming = items === branch.sources;
+    return <div className={incoming ? "sources" : "offshoots"} role="group" aria-label={label}>
       <span className="bank-label kicker" aria-hidden="true">{label}</span>
-      <River items={items} active={selected}/>
-      {items.map(item => <button key={item.name} aria-pressed={selected === item}
+      <River items={items} incoming={incoming} guide={guide} visible={visible} active={active}/>
+      {items.map(item => <button key={item.name} aria-pressed={!readingStep && selected === item}
+        style={tint(guide, item)} data-lit={!!readingStep && active(item)} data-unrevealed={!visible(item)}
         onClick={() => inspect(item)}>
-        <span>{item.name}</span>{item.theme && <small>{item.theme}</small>}
+        <span>{item.name}</span><small className="relation">{guide.relations[item.name]}</small>
       </button>)}
     </div>;
   }
   return <>
-    <div className="chart">
-      {bank(branch.sources, "Starting points")}
-      <button className={branch.name.split(" ").some(word => word.length > 10) ? "centre compact" : "centre"} aria-pressed={selected === branch} onClick={() => inspect(branch)}>
+    <div ref={start}><Walkthrough guide={guide} step={step} move={move}/></div>
+    <div className="chart" data-kind={guide.kind} data-guided={!!readingStep}>
+      {bank(branch.sources, labels[0])}
+      <button className={branch.name.split(" ").some(word => word.length > 10) ? "centre compact" : "centre"} aria-pressed={selected === branch} data-focus-step={readingStep?.length === 2} onClick={() => inspect(branch)}>
         <GitBranch aria-hidden="true"/>{branch.name}<small>{branch.theme}</small>
       </button>
-      {bank(branch.offshoots, "Further paths")}
+      {bank(branch.offshoots, labels[1])}
     </div>
     <article id="branch-details" tabIndex={-1} ref={details} aria-live="polite">
       <div>
-        <div className="kicker">{selected === branch ? "Synthesis" :
-          branch.sources.includes(selected) ? "Starting point for " + branch.name : "Path from " + branch.name}</div>
+        <div className="kicker">{selected === branch ? guide.kind : guide.relations[selected.name] + " · " + branch.name}</div>
         <h2>{selected.name}</h2>
+        {selected !== branch && selected.theme && <small>{selected.theme}</small>}
         <button className="save-current" aria-pressed={saved} onClick={() => saves.toggle({hash,title})}>
           {saved ? <><Check/>Saved</> : <><Bookmark/>Save to Library</>}
         </button>
@@ -263,6 +335,11 @@ function Diagram({ branch, selected, journey }: { branch: Branch; selected: Curr
           const { name, date } = byId(id);
           return <a key={id} href={thinkerPath(name)}><img src={`/portraits/${id}.webp`} alt=""/><span>{name}<small aria-hidden="true">{date}</small></span></a>;
         })}</div>
+        <section className="changes">
+          <h3>What changed{selected !== branch && " in " + branch.name}?</h3>
+          <dl>{Object.entries(guide.changes).map(([label, text]) =>
+            <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        </section>
         <details className="read-guide" key={hash}>
           <summary><BookOpen/>Reading guide{!passages[hash] && " · " + person.name}</summary>
           <p>{work}</p><p>{question}</p>
@@ -353,7 +430,7 @@ function Explorer({ branch, current, journey, browse }: {
             <a href={branchPath(next.id)} onClick={e => navigateBranch(e, branchPath(next.id))} aria-label={"Next branch, " + next.name} title={next.name}><ArrowRight/></a>
           </div>
           {trail && <Trail trail={trail} branch={branch} navigate={navigateBranch}/>}
-          <Diagram branch={branch} selected={selected} journey={trail?.id}/>
+          <Diagram key={branch.id} branch={branch} selected={selected} journey={trail?.id}/>
         </div>
       </div>
   </>;
