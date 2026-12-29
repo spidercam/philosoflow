@@ -810,6 +810,9 @@ export const names: Record<number, string> = {
   81: "Toegye · 이황",
   82: "Yulgok · 이이",
   83: "Dasan · 정약용",
+  259: "Sūnzǐ · 孫子",
+  260: "Shāng Yāng · 商鞅",
+  261: "Shēn Bùhài · 申不害",
 };
 export const glossary = [
   ["Atomism", "The view that complex things arise from combinations of indivisible units.", 23],
