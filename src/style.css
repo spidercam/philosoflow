@@ -334,14 +334,14 @@ footer {
   content: "";
   display: inline-block;
   width: 34px;
-  border-top: 1.5px dashed #675a48;
+  border-top: 1.5px dashed var(--muted);
   vertical-align: middle;
   margin-right: 10px;
 }
 .legend span:first-child:before {
   border: 0;
   height: 10px;
-  background: #675a48;
+  background: var(--muted);
   clip-path: polygon(0 42%, 75% 42%, 70% 0, 100% 50%, 70% 100%, 75% 58%, 0 58%);
 }
 article {
@@ -1717,4 +1717,61 @@ h1 + .option {
   .timeline-eras button {
     font-size: 0.75rem;
   }
+}
+
+dialog.search-dialog {
+  height: min(700px, 85dvh);
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.search-dialog .flow {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 0;
+}
+.search-dialog .flow > :not(.listing) { flex: none; }
+.search-scopes {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 10px;
+}
+.search-scopes button {
+  flex: 1;
+  justify-content: center;
+  min-height: 42px;
+  border-bottom: 2px solid transparent;
+}
+.search-scopes button[aria-pressed="true"] {
+  color: var(--rust);
+  border-color: currentColor;
+}
+.search-summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--caption);
+  color: var(--muted);
+  margin-block: 10px;
+}
+.search-dialog .listing {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 0 -10px;
+  padding: 0 10px env(safe-area-inset-bottom);
+}
+.search-dialog .listing a:first-child { border-top-color: transparent; }
+.search-dialog .result-icon { background: var(--surface); }
+.search-empty { align-self: center; }
+.search-empty button { color: var(--rust); min-height: 44px; }
+@media (max-width: 520px), (pointer: coarse) {
+  .search-summary span + span { display: none; }
+}
+@media (max-height: 500px) {
+  .search-dialog .flow h1 { display: none; }
+  .search-dialog .flow input { margin-top: 0; width: calc(100% - 48px); }
+  .search-dialog .flow .close { position: absolute; }
+  .search-summary { margin-block: 3px; }
+  .search-scopes { margin-top: 0; }
 }

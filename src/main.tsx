@@ -243,7 +243,9 @@ function App() {
     [current, kind, shown],
   );
   const visibleConnections = useMemo(() => indexConnections([...shown], edges), [shown, edges]);
+  const hoveredLink = !phone && isTimelineMap ? hoveredEdge?.link : undefined;
   const highlighted = useMemo(() => {
+    if (hoveredLink) return new Set([hoveredLink[0], hoveredLink[1]]);
     if (hover === undefined) return;
     const ids = new Set([hover]);
     for (const [a, b] of visibleConnections(hover)) {
@@ -251,7 +253,7 @@ function App() {
       ids.add(b);
     }
     return ids;
-  }, [hover, visibleConnections]);
+  }, [hover, hoveredLink, visibleConnections]);
   const related = (id: number) => highlighted === undefined || highlighted.has(id);
 
   function listing(list: Person[]) {
@@ -390,6 +392,27 @@ function App() {
                 ))}
               {root !== undefined ? (
                 <button onClick={() => open(byId(root))}>View profile</button>
+              ) : phone && isTimelineMap && !index && trad === "All" ? (
+                <label className="period era-picker">
+                  Jump to era <ChevronDown />
+                  <select
+                    aria-label="Jump to era"
+                    value=""
+                    onChange={(event) => {
+                      const row = rows.findIndex((ids) => ids.some((id) => byId(id).era === event.target.value));
+                      if (row >= 0) map.current?.scrollTo({ top: row * 190 * phoneScale });
+                    }}
+                  >
+                    <option value="" disabled>
+                      Jump to era
+                    </option>
+                    {current.eras.map((band) => (
+                      <option key={band.name} value={band.name}>
+                        {band.name} · {band.years}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               ) : (
                 (index || !isGreekHebrewMap) && (
                   <button className="period" onClick={() => setPanel("Filters")}>
@@ -514,6 +537,7 @@ function App() {
                       phone={phone}
                       isTimelineMap={isTimelineMap}
                       hover={hover}
+                      hoveredLink={hoveredLink}
                       inspect={inspect}
                       onHoverEdge={setHoveredEdge}
                     />
@@ -527,7 +551,7 @@ function App() {
                       : visible
                     ).map((p) => (
                       <a
-                        className="node"
+                        className={hoveredLink && related(p.id) ? "node endpoint" : "node"}
                         key={p.id}
                         href={thinkerPath(p.name)}
                         style={{
@@ -567,8 +591,8 @@ function App() {
                   const rect = map.current?.getBoundingClientRect();
                   if (!rect) return null;
                   const [a, b, , , d] = hoveredEdge.link;
-                  const tipX = clampVal(hoveredEdge.x - rect.left, 120, Math.max(120, rect.width - 120));
-                  const tipY = clampVal(hoveredEdge.y - rect.top - 16, 48, Math.max(48, rect.height - 24));
+                  const tipX = clampVal(hoveredEdge.x - rect.left, 158, rect.width - 158);
+                  const tipY = clampVal(hoveredEdge.y - rect.top - 16, 86, Math.max(86, rect.height - 24));
                   return (
                     <div className="edge-tooltip" role="tooltip" style={{ left: tipX, top: tipY }}>
                       <strong>
@@ -590,6 +614,7 @@ function App() {
                   offset={offset}
                   panBounds={panBounds}
                   setGliding={setGliding}
+                  triggerGlide={triggerGlide}
                   setOffset={setOffset}
                   clampOffset={clampOffset}
                   panToWorldX={panToWorldX}
@@ -618,16 +643,26 @@ function App() {
                   </button>
                 ) : (
                   <div className="box zoom">
-                    <button aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => changeZoom(zoom - 0.25)}>
+                    <button
+                      aria-label="Zoom out"
+                      title="Zoom out"
+                      disabled={zoom <= 0.5}
+                      onClick={() => changeZoom(zoom - 0.25)}
+                    >
                       <Minus />
                     </button>
                     <span className="zoom-level" aria-live="polite">
                       {Math.round(zoom * 100)}%
                     </span>
-                    <button aria-label="Zoom in" disabled={zoom >= 2} onClick={() => changeZoom(zoom + 0.25)}>
+                    <button
+                      aria-label="Zoom in"
+                      title="Zoom in"
+                      disabled={zoom >= 2}
+                      onClick={() => changeZoom(zoom + 0.25)}
+                    >
                       <Plus />
                     </button>
-                    <button aria-label="Reset view" onClick={reset}>
+                    <button aria-label="Reset view" title="Reset view" onClick={reset}>
                       <Maximize />
                     </button>
                   </div>
@@ -636,7 +671,7 @@ function App() {
                   <span hidden={kind === "Shared"}>{kind === "Critique" ? "Critique" : "Influence"}</span>
                   <span hidden={kind === "Influence" || kind === "Critique"}>Shared ideas</span>
                 </button>
-                <button className="box help" aria-label="Map help" onClick={() => setPanel("About")}>
+                <button className="box help" aria-label="Map help" title="Map help" onClick={() => setPanel("About")}>
                   <CircleHelp />
                 </button>
               </footer>

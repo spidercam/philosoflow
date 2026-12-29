@@ -77,7 +77,7 @@ export function MapModal({
   return (
     <dialog
       ref={modal}
-      className={panel === "Library" ? "library" : ""}
+      className={panel === "Library" ? "library" : panel === "Search" ? "search-dialog" : ""}
       onCancel={(e) => {
         e.preventDefault();
         close();

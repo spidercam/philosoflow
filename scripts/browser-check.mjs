@@ -36,6 +36,7 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
       await page.locator(".site-actions button").first().waitFor();
       for (const width of [390, 835, 1024, 1280]) {
         await page.setViewportSize({ width, height: 800 });
+        await page.locator(".more-toggle").waitFor({ state: width <= 580 ? "visible" : "detached" });
         const boxes = await page
           .locator(".site-header, .site-header .brand, .site-nav > *, .site-actions > *")
           .evaluateAll(async (items) => {
@@ -49,10 +50,32 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
         else assert.deepEqual(boxes, positions.get(width), route + " header at " + width);
       }
     }
+    await page.goto("https://site.test/");
+    const slider = page.getByRole("slider", { name: "Pan timeline" });
+    await page.getByRole("button", { name: "Later thinkers" }).click();
+    assert.ok(Number(await slider.getAttribute("aria-valuenow")) > 0);
+    await slider.press("End");
+    assert.equal(await slider.getAttribute("aria-valuenow"), "100");
+    await slider.press("Home");
+    assert.equal(await slider.getAttribute("aria-valuenow"), "0");
+    const thumb = await page.locator(".timeline-thumb").boundingBox();
+    await page.mouse.move(thumb.x + thumb.width - 4, thumb.y + thumb.height / 2);
+    await page.mouse.down();
+    assert.equal(await slider.getAttribute("aria-valuenow"), "0");
+    await page.mouse.move(thumb.x + 200, thumb.y + thumb.height / 2);
+    await page.mouse.up();
+    assert.ok(Number(await slider.getAttribute("aria-valuenow")) > 0);
     await page.goto("https://site.test/maps/foundations/");
     await page.getByRole("button", { name: "Search thinkers" }).click();
     const search = page.getByRole("searchbox");
+    const scopes = page.getByRole("group", { name: "Result type" });
+    await scopes.getByRole("button", { name: "Maps" }).click();
+    await search.press("ArrowUp");
+    assert.ok(await page.locator("#results").evaluate((list) => list.scrollTop > 0));
+    assert.equal(await page.locator("dialog[open]").evaluate((dialog) => dialog.scrollTop), 0);
     await search.fill("Aristotle");
+    await page.getByRole("button", { name: /Show all results/ }).click();
+    assert.equal(await page.locator("#results").evaluate((list) => list.scrollTop), 0);
     await page
       .getByRole("option", { name: /Aristotle/ })
       .first()
@@ -208,6 +231,11 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.getByRole("button", { name: /^History /, pressed: true }).waitFor();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("https://site.test/");
+    const eraPicker = page.getByLabel("Jump to era");
+    await eraPicker.selectOption("Modern");
+    assert.ok(await page.locator(".map").evaluate((map) => map.scrollTop > map.scrollHeight / 2));
+    await eraPicker.selectOption("Ancient");
+    assert.equal(await page.locator(".map").evaluate((map) => map.scrollTop), 0);
     await button("Filters").click();
     await button("Korean").click();
     const koreanCount = people.filter((p) => p.tradition === "Korean").length;
@@ -469,6 +497,7 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.waitForLoadState("load");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.clock.install({ time: new Date("2026-12-27T12:00:00") });
+    await page.getByRole("button", { name: "More", exact: true }).click();
     await page.getByRole("link", { name: "Daily", exact: true }).click();
     await page.waitForURL("**/daily/");
     const daily = puzzle(localDay(new Date("2026-12-27T12:00:00")));

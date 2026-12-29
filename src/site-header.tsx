@@ -1,5 +1,5 @@
 import { type MouseEventHandler, useEffect, useState } from "react";
-import { GitBranch, List, Moon, Network, Search, Sun } from "./icons";
+import { ChevronDown, GitBranch, List, Moon, Network, Search, Sun } from "./icons";
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./site-header.css";
 
@@ -104,7 +104,7 @@ export function SiteHeader({
           Branches
         </a>
         {onIndexClick ? (
-          <button aria-pressed={current === "index"} onClick={onIndexClick}>
+          <button type="button" aria-pressed={current === "index"} onClick={onIndexClick}>
             <List />
             Index
           </button>
@@ -114,28 +114,18 @@ export function SiteHeader({
             Index
           </a>
         )}
-        {onLibraryClick ? <button onClick={onLibraryClick}>Library</button> : <a href="/?panel=library">Library</a>}
-        {onAboutClick ? (
-          <button className="about-link" onClick={onAboutClick}>
-            About
+        {onLibraryClick ? (
+          <button type="button" onClick={onLibraryClick}>
+            Library
           </button>
         ) : (
-          <a href="/?panel=about">About</a>
+          <a href="/?panel=library">Library</a>
         )}
-        <a
-          href="/daily/"
-          className={onSearchClick ? "daily-link" : undefined}
-          aria-current={current === "daily" ? "page" : undefined}
-        >
-          Daily
-        </a>
-        <a href="/support/" aria-current={current === "support" ? "page" : undefined}>
-          Support
-        </a>
+        <SecondaryNav current={current} onAbout={onAboutClick} />
       </nav>
       <div className={onSearchClick ? "header-actions site-actions" : "site-actions"}>
         {onSearchClick ? (
-          <button className="search box" aria-label="Search thinkers" onClick={onSearchClick}>
+          <button type="button" className="search box" aria-label="Search thinkers" onClick={onSearchClick}>
             <Search />
             <span>Search thinkers…</span>
             <kbd>/</kbd>
@@ -148,6 +138,7 @@ export function SiteHeader({
           </a>
         )}
         <button
+          type="button"
           className={onSearchClick ? "box theme-toggle" : "site-theme-toggle"}
           aria-label={night ? "Use day theme" : "Use evening theme"}
           title={night ? "Switch to day theme" : "Switch to evening theme"}
@@ -157,5 +148,45 @@ export function SiteHeader({
         </button>
       </div>
     </header>
+  );
+}
+
+export function SecondaryNav({ current, onAbout }: { current?: SiteHeaderPage; onAbout?: () => void }) {
+  const [compact, setCompact] = useState(() => matchMedia("(max-width: 580px)").matches);
+  useEffect(() => {
+    const media = matchMedia("(max-width: 580px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  const links = (
+    <>
+      {onAbout ? (
+        <button type="button" onClick={onAbout}>
+          About
+        </button>
+      ) : (
+        <a href="/?panel=about">About</a>
+      )}
+      <a href="/daily/" aria-current={current === "daily" ? "page" : undefined}>
+        Daily
+      </a>
+      <a href="/support/" aria-current={current === "support" ? "page" : undefined}>
+        Support
+      </a>
+    </>
+  );
+  if (!compact) return links;
+  return (
+    <>
+      <button type="button" className="more-toggle" popoverTarget="more-links">
+        More <ChevronDown />
+      </button>
+      <div id="more-links" popover="auto" onClick={(e) => e.currentTarget.hidePopover()}>
+        {links}
+      </div>
+    </>
   );
 }

@@ -185,12 +185,32 @@ function excerptAround(original: string, token: string, maxLen = 78): string {
 export function runSearch(rawQuery: string): SearchResult[] {
   const q = normalizeText(rawQuery).trim();
   if (!q) {
-    return indexedThinkers.map((t) => ({
-      kind: "thinker",
-      person: t.person,
-      href: t.href,
-      score: 0,
-    }));
+    return [
+      ...indexedThinkers
+        .map(({ person, href }) => ({
+          kind: "thinker" as const,
+          person,
+          href,
+          score: 0,
+        }))
+        .sort((a, b) => a.person.name.localeCompare(b.person.name, "en")),
+      ...indexedMaps.map(({ index, title, subtitle, href }) => ({
+        kind: "map" as const,
+        index,
+        title,
+        subtitle,
+        href,
+        score: 0,
+      })),
+      ...indexedFlows.map(({ index, title, subtitle, href }) => ({
+        kind: "flow" as const,
+        index,
+        title,
+        subtitle,
+        href,
+        score: 0,
+      })),
+    ];
   }
 
   const tokens = q.split(/\s+/).filter(Boolean);

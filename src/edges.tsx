@@ -9,6 +9,7 @@ type EdgeProps = {
   phone: boolean;
   isTimelineMap: boolean;
   hover?: number;
+  hoveredLink?: EdgeHover["link"];
   inspect: (e: Chapter["links"][number]) => void;
   onHoverEdge?: (info: EdgeHover | undefined) => void;
 };
@@ -19,6 +20,7 @@ export const Edges = memo(function Edges({
   phone,
   isTimelineMap,
   hover,
+  hoveredLink,
   inspect,
   onHoverEdge,
 }: EdgeProps) {
@@ -32,9 +34,10 @@ export const Edges = memo(function Edges({
           [tx, ty] = positions[b];
         const [x, y] = c.split(" ").slice(-2).map(Number);
         const angle = Math.atan2(ty - y, tx - x);
-        const isLongSpan = !phone && isTimelineMap && Math.hypot(tx - fx, ty - fy) > 1100;
+        const isLongSpan = isTimelineMap && (phone ? Math.abs(ty - fy) > 570 : Math.hypot(tx - fx, ty - fy) > 1100);
+        const emphasized = hoveredLink ? hoveredLink === link : hover === a || hover === b;
         const edgeOpacity =
-          hover !== undefined ? ([a, b].includes(hover) ? 1 : 0.1) : isLongSpan ? 0.24 : isTimelineMap ? 0.82 : 1;
+          hoveredLink || hover !== undefined ? (emphasized ? 1 : 0.1) : isLongSpan ? 0.18 : isTimelineMap ? 0.82 : 1;
         const path = phone
           ? (routes?.[a + "-" + b] ?? phonePath(fx, fy, tx, ty, lane))
           : "M" + fx + " " + fy + c + " " + (tx - 53 * Math.cos(angle)) + " " + (ty - 53 * Math.sin(angle));
@@ -66,7 +69,7 @@ export const Edges = memo(function Edges({
               opacity={edgeOpacity}
               fill="none"
               stroke="var(--line)"
-              strokeWidth="1.65"
+              strokeWidth={emphasized && isTimelineMap ? 2.6 : 1.65}
               strokeDasharray={d ? "6 6" : label === "Critique" ? "9 3 2 3" : undefined}
               markerEnd={d ? undefined : "url(#" + from.tradition.replaceAll(" ", "-") + ")"}
             />

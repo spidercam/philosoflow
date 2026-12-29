@@ -1,19 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { navClick, Portrait } from "./common";
 import { ArrowRight, GitBranch, Network } from "./icons";
 import { runSearch, type SearchResult } from "./search";
+
+const scopes = { all: "All", thinker: "Thinkers", map: "Maps", flow: "Flows" } as const;
+type Scope = keyof typeof scopes;
+
 export function SearchPanel({ openSearchResult }: { openSearchResult: (item: SearchResult) => void }) {
   const searchListRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [query, setQuery] = useState("");
-  const searchResults = useMemo(() => runSearch(query), [query]);
+  const input = useRef<HTMLInputElement>(null);
+  const [scope, setScope] = useState<Scope>("all");
+  const matches = useMemo(() => runSearch(query), [query]);
+  const searchResults = scope === "all" ? matches : matches.filter((item) => item.kind === scope);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setActiveIdx(0);
-  }, [query]);
+    searchListRef.current?.scrollTo(0, 0);
+  }, [query, scope]);
 
   function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (!searchResults.length) return;
+    if (e.nativeEvent.isComposing || !searchResults.length) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       const next = (activeIdx + 1) % searchResults.length;
@@ -33,6 +41,7 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
   return (
     <>
       <input
+        ref={input}
         type="search"
         aria-controls="results"
         aria-autocomplete="list"
@@ -43,6 +52,27 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={handleSearchKeyDown}
       />
+      <div className="search-scopes" role="group" aria-label="Result type">
+        {(Object.keys(scopes) as Scope[]).map((key) => (
+          <button
+            type="button"
+            key={key}
+            aria-pressed={scope === key}
+            onClick={() => {
+              setScope(key);
+              input.current?.focus();
+            }}
+          >
+            {scopes[key]}
+          </button>
+        ))}
+      </div>
+      <div className="search-summary">
+        <span role="status">
+          {searchResults.length} {searchResults.length === 1 ? "result" : "results"}
+        </span>
+        <span aria-hidden="true">↑ ↓ Navigate · Enter to open</span>
+      </div>
       <div className="listing" ref={searchListRef} id="results" aria-label="Search results" role="listbox">
         {searchResults.map((item, i) => {
           const isActive = i === activeIdx;
@@ -57,7 +87,7 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
                 tabIndex={-1}
                 aria-selected={isActive}
                 className={isActive ? "active" : undefined}
-                onMouseEnter={() => setActiveIdx(i)}
+                onMouseMove={() => setActiveIdx(i)}
                 onClick={(e) => navClick(e, () => openSearchResult(item))}
               >
                 <Portrait p={p} />
@@ -81,7 +111,7 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
               tabIndex={-1}
               aria-selected={isActive}
               className={isActive ? "active" : undefined}
-              onMouseEnter={() => setActiveIdx(i)}
+              onMouseMove={() => setActiveIdx(i)}
               onClick={(e) => navClick(e, () => openSearchResult(item))}
             >
               <span className="result-icon">{item.kind === "map" ? <Network /> : <GitBranch />}</span>
@@ -93,8 +123,24 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
             </a>
           );
         })}
-        {!searchResults.length && <p role="status">No matches. Try a name, school, map, flow or idea.</p>}
       </div>
+      {!searchResults.length && (
+        <div className="search-empty">
+          {matches.length ? (
+            <button
+              type="button"
+              onClick={() => {
+                setScope("all");
+                input.current?.focus();
+              }}
+            >
+              Show all results ({matches.length}) <ArrowRight />
+            </button>
+          ) : (
+            <p>No matches. Try a shorter name or a broader topic.</p>
+          )}
+        </div>
+      )}
     </>
   );
 }
