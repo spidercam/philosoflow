@@ -10,6 +10,7 @@ import { bankLabels, developments } from "../src/developments.ts";
 import { flows } from "../src/flows.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { journeys } from "../src/journeys.ts";
+import { relationshipLabel } from "../src/map-layout.ts";
 import { reading } from "../src/reading.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
 import { branches, relatedBranches } from "../src/traditions.ts";
@@ -369,7 +370,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
         ? `<h2>Connections</h2><ul>${thinkerLinks
             .map(([a, b, , note, shared]) => {
               const other = byId(a === p.id ? b : a);
-              const rel = shared ? "Shared ideas with" : a === p.id ? "Influenced" : "Influenced by";
+              const rel = shared ? "Shared ideas with" : relationshipLabel(a, b, shared, p.id);
               return `<li>${rel} <a href="${thinkerPath(other.name)}">${esc(other.name)}</a>: ${esc(note)}</li>`;
             })
             .join("")}</ul>`

@@ -1725,9 +1725,9 @@ export const later: [number, string, string, string, string, string, string?][] 
     "Thomas Sowell",
     "b. 1930",
     "Economics of public policy",
-    "If more students enter a selective college, who ultimately benefits? Sowell argues that admissions preferences can put some students at an academic disadvantage. His contested claim turns on how those same students would have fared elsewhere.",
+    "In A Conflict of Visions, Sowell draws on Adam Smith to ask how institutions can work within the limits of human sympathy and knowledge. In his study of admissions preferences, he makes a contested claim that some students would have fared better at a less selective college.",
     "https://www.hoover.org/research/affirmative-action-around-world-empirical-study",
-    "Affirmative Action Around the World mismatch incentives A Conflict of Visions",
+    "Affirmative Action Around the World mismatch incentives A Conflict of Visions constrained vision The Quest for Cosmic Justice Marxism Philosophy and Economics",
   ],
   [
     312,

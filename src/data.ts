@@ -878,7 +878,7 @@ export const chapters: Chapter[] = [
 
 // Each strand begins with a thinker and follows links in reading order.
 // A final true flag marks a comparison rather than historical transmission.
-type Strand = [number, ...[number, string, boolean?][]];
+type Strand = [number, ...[number, string, (boolean | "reverse")?][]];
 function strands(title: string, ...lines: Strand[]): Chapter {
   const positions: Chapter["positions"] = {};
   const rows: number[][] = [];
@@ -894,8 +894,10 @@ function strands(title: string, ...lines: Strand[]): Chapter {
         const from = ids[i - 1],
           [px, py] = positions[from];
         const mid = Math.round((x + px) / 2);
-        const [, note, shared] = steps[i - 1];
-        links.push([from, id, `C${mid} ${py} ${mid} ${y}`, note, shared]);
+        const [, note, kind] = steps[i - 1];
+        // A later text can portray thinkers on either side of it in a strand.
+        if (kind === "reverse") links.push([id, from, `C${mid} ${y} ${mid} ${py}`, note]);
+        else links.push([from, id, `C${mid} ${py} ${mid} ${y}`, note, kind]);
       }
     });
     for (let i = 0; i < ids.length; i += 2) {
@@ -1189,11 +1191,10 @@ chapters.push({
       true,
     ],
     [
-      92,
       91,
-      "C640 310 760 310",
-      "Compare Cooper’s case for higher education in A Voice from the South with the forbidden reading lesson in chapter VI of Douglass’s Narrative. Who benefits when learning is restricted?",
-      true,
+      92,
+      "C760 310 640 310",
+      "Cooper quotes Douglass in A Voice from the South. Why does a Black passenger asserting equal rights provoke such hostility?",
     ],
     [
       91,
@@ -1393,10 +1394,7 @@ chapters.push(
         116,
         "Sartre drew on Kierkegaard’s analysis of anxiety and choice to develop secular existentialism and the idea of radical freedom.",
       ],
-      [
-        117,
-        "Close allies in postwar Paris, Sartre and Camus broke publicly over revolutionary violence and the ethics of revolt.",
-      ],
+      [117, "Reviewing Sartre’s Nausea in 1938, Camus asks how to live once we recognize the absurd."],
     ],
   ),
   strands(
@@ -1431,7 +1429,7 @@ chapters.push(
       ],
       [
         124,
-        "Kuhn challenged Popper’s picture of continuous falsification by showing how normal science operates inside shared paradigms until crises trigger revolutions.",
+        "Kuhn challenges Popper’s emphasis on testing theories. Most research, he argues, solves puzzles within an accepted theory.",
       ],
     ],
     [
@@ -1468,7 +1466,7 @@ chapters.push({
       5,
       127,
       "C360 130 490 90",
-      "In Plato’s Parmenides, Zeno turns the tables on critics of Parmenides by asking what contradictions follow if there are many things. How far this captures Zeno’s own aims remains disputed.",
+      "Plato portrays Zeno defending Parmenides by tracing contradictions in plurality. Zeno’s own aims remain disputed.",
     ],
     [
       127,
@@ -1506,7 +1504,7 @@ chapters.push({
       130,
       23,
       "C1330 450 1330 294",
-      "Aristotle treats Leucippus and Democritus together in Metaphysics I.4. The same letters in a different order can spell a different word, just as a new arrangement of atoms can make a different object.",
+      "Aristotle explains Leucippus and Democritus’s atoms by analogy with letters. Rearrange them and the word changes.",
     ],
   ],
 });
@@ -1573,8 +1571,7 @@ chapters.push(
       ],
       [
         141,
-        "Al-Farabi asks what end should unite a city. Ibn Khaldun asks which bonds actually keep a ruling group together as its circumstances change.",
-        true,
+        "In the Muqaddimah, Ibn Khaldun disputes an argument he attributes to al-Farabi. Could humanity begin again without midwives?",
       ],
     ],
     [
@@ -1585,7 +1582,7 @@ chapters.push(
       ],
       [
         28,
-        "Ibn Tufayl’s island philosopher reaches a kind of insight he struggles to put into words. Al-Ghazali describes a similar gap between knowing a definition of an experience and undergoing it.",
+        "Ibn Tufayl’s island philosopher and Al-Ghazali both ask what a description can convey of an experience.",
         true,
       ],
     ],
@@ -1677,8 +1674,8 @@ chapters.push(
       ],
       [
         158,
-        "The Zhuangzi plays with the boundaries of a standpoint. The White Horse Dialogue tests a different boundary by changing which horses can satisfy a request.",
-        true,
+        "In “Autumn Waters,” the Zhuangzi casts Gongsun Long as a debater who discovers the limits of his skill.",
+        "reverse",
       ],
     ],
     [
@@ -1787,7 +1784,7 @@ chapters.push(
       33,
       [
         173,
-        "Malebranche takes up Descartes’s sharp distinction between mind and body, arguing that finite creatures have no causal power of their own and God alone moves both bodies and thoughts.",
+        "Malebranche takes Descartes’s distinction between mind and body further. Only God can cause changes in either.",
       ],
       [
         174,
@@ -1803,7 +1800,7 @@ chapters.push(
       ],
       [
         176,
-        "Both satirized French absolutism and admired English liberties. Montesquieu looked to institutional checks and local customs, while Voltaire championed religious toleration and sharp public critique.",
+        "Montesquieu admired English checks on power. Voltaire praised the freedom to practice different religions.",
         true,
       ],
     ],
@@ -1815,7 +1812,7 @@ chapters.push(
       ],
       [
         178,
-        "Both appealed to inherited judgment against radical theory. Reid defended common-sense beliefs in perception and agency, while Burke defended gradual institutional wisdom against revolutionary redesign.",
+        "Reid defends ordinary judgments about what we perceive. Burke asks reformers to respect inherited political judgment.",
         true,
       ],
     ],
@@ -2017,10 +2014,7 @@ chapters.push(
     "Scripture and the Infinite",
     [
       15,
-      [
-        209,
-        "Philo reads the stories of Genesis as accounts of the soul as well as the world. Origen draws on this Alexandrian tradition when he looks for spiritual instruction in difficult passages.",
-      ],
+      [209, "Origen follows Philo’s example in reading the stories of Genesis as accounts of the soul."],
       [
         210,
         "Gregory takes up Origen’s practice of reading a biblical journey as the education of a soul. In The Life of Moses, the ascent of Sinai becomes a model of growth in virtue.",
@@ -2028,10 +2022,7 @@ chapters.push(
     ],
     [
       25,
-      [
-        211,
-        "Proclus develops Plotinus’s account of how many things can depend on the One. His Elements of Theology traces a pattern of remaining, proceeding and returning at each level of reality.",
-      ],
+      [211, "Proclus develops Plotinus’s account of the One through a pattern of remaining, proceeding and returning."],
       [
         212,
         "The Divine Names draws on Proclus’s account of evil as a lack of good. Its Christian author asks how anything could be wholly evil if it depends on divine goodness for its existence.",
@@ -2064,20 +2055,16 @@ chapters.push(
       27,
       [
         218,
-        "Al-Razi challenges Avicenna’s account of essential definition. If you can already tell that a proposed definition includes every essential feature, what does the definition teach you?",
+        "Al-Razi asks what Avicenna’s definitions can teach us if we must already know an essence to check its definition.",
       ],
       [
         217,
-        "Al-Razi doubts that definitions can reveal essences. Ibn Taymiyya also asks how a definition could be necessary for learning when people acquire concepts by seeing examples.",
-        true,
+        "Ibn Taymiyya challenges al-Razi’s rule for deciding what to do when reason and revelation seem to conflict.",
       ],
     ],
     [
       216,
-      [
-        30,
-        "In the Summa Theologiae I.50.2, Aquinas rejects the view he attributes to Avicebron, the Latin name for Ibn Gabirol. He argues that an angel can receive existence without being made of matter.",
-      ],
+      [30, "In Summa Theologiae I.50.2, Aquinas rejects Ibn Gabirol’s view that even spiritual beings have matter."],
     ],
   ),
   strands(
@@ -2086,7 +2073,7 @@ chapters.push(
       35,
       [
         220,
-        "Edwards adapts Locke’s language of simple ideas to religious experience. Hearing that honey is sweet differs from tasting it, just as hearing about holiness differs from sensing its beauty.",
+        "Edwards uses Locke’s simple ideas to explain religious experience. Hearing that honey is sweet differs from tasting it.",
       ],
       [
         219,
@@ -2119,8 +2106,7 @@ chapters.push(
       228,
       [
         70,
-        "Bhartṛhari asks how a sequence of sounds yields a single understanding. Dignāga asks how hearing a word such as cow can rule out what the speaker does not mean.",
-        true,
+        "Dignāga borrows Bhartṛhari’s critique of how language represents things in his discussion of past, present and future.",
       ],
       [
         224,
@@ -2128,23 +2114,21 @@ chapters.push(
       ],
       [
         225,
-        "Kumārila asks what warrants trust in a cognition when no error has surfaced. Gaṅgeśa asks how we come to know that a particular cognition is accurate.",
-        true,
+        "Gaṅgeśa examines a view inherited from Kumārila’s school. Can a word refer to something independently of its sentence?",
       ],
     ],
     [
       73,
       [
         227,
-        "Rāmānuja describes souls and the world as the body of Brahman. Madhva also defends the reality of individual souls but insists on a permanent distinction between God and every soul.",
-        true,
+        "Madhva rejects Rāmānuja’s account of souls as the body of Brahman. For Madhva, each soul remains distinct from God.",
       ],
     ],
     [
       66,
       [
         226,
-        "Śāntideva brings the Buddhist teaching that no permanent self can be found into an argument about compassion. If pain has no fixed owner, why restrict relief to the pain we call ours?",
+        "Śāntideva draws on Buddhist teachings about the self. If pain has no permanent owner, why relieve only our own?",
       ],
     ],
   ),
@@ -2154,7 +2138,7 @@ chapters.push(
       68,
       [
         229,
-        "Zhiyi reads the verse on dependent arising in Nāgārjuna’s Fundamental Verses 24.18 as a guide to three truths. A thing is empty, provisionally named and understood through the middle way.",
+        "In Nāgārjuna’s verse 24.18, Zhiyi finds three truths. Things are empty, provisionally named and understood through the middle way.",
       ],
       [
         230,
@@ -2171,7 +2155,7 @@ chapters.push(
       ],
       [
         232,
-        "The Cheng brothers taught many of the same students. Cheng Hao’s image of a single body emphasizes humaneness, while Cheng Yi’s advice on study emphasizes discerning principle in particular affairs.",
+        "Cheng Hao pictures humaneness as sharing one body. His brother Cheng Yi asks how study reveals principle.",
         true,
       ],
     ],
@@ -2179,7 +2163,7 @@ chapters.push(
       64,
       [
         233,
-        "At their meeting at Goose Lake in 1175, Lu and Zhu Xi disputed how students should begin. Lu worried that extensive study could distract a learner from recovering the moral heart-mind.",
+        "At Goose Lake in 1175, Lu challenged Zhu Xi’s program of study. Could it distract students from their own moral awareness?",
       ],
       [
         65,
@@ -2250,7 +2234,7 @@ chapters.push(
       76,
       [
         242,
-        "Dōgen treats seated meditation and daily monastic work as embodying awakening, while Zeami trains the actor’s body until performance achieves effortless grace. Both ground insight in disciplined bodily practice.",
+        "Dōgen finds awakening in sitting and daily work. Zeami trains actors until each movement seems effortless.",
         true,
       ],
       [
@@ -2270,7 +2254,7 @@ chapters.push(
       ],
       [
         244,
-        "Ogyū Sorai praised Jinsai’s turn to ancient texts but criticized his account of the Way as natural, arguing instead that the ancient sage-kings instituted rites and language to bring social peace.",
+        "Sorai praises Jinsai’s return to ancient texts but argues that the sage-kings created the Way that Jinsai calls natural.",
       ],
       [
         245,
@@ -2348,7 +2332,7 @@ chapters.push(
       ],
       [
         255,
-        "Working in Buridan’s Parisian circle, Oresme extended medieval natural philosophy by graphing changing qualities and questioning whether sense perception can prove the Earth stands still.",
+        "In Buridan’s circle in Paris, Oresme graphed changing qualities and asked whether observation proves Earth is at rest.",
       ],
     ],
     [
@@ -2381,7 +2365,7 @@ chapters.push(
       60,
       [
         259,
-        "Mozi asks whether attacking a neighbor can be right. Chapter 3 of The Art of War asks how to subdue one at the least cost. Both give reasons to spare a city, even when their judgments about conquest differ.",
+        "Mozi questions the justice of attacking a neighbor. The Art of War asks how to win without besieging a city.",
         true,
       ],
       [
@@ -2399,7 +2383,7 @@ chapters.push(
       ],
       [
         61,
-        "Chapter 43 of the Han Feizi credits Shen Buhai with techniques for supervising officials. Han Fei argues that even a skilled ruler will struggle if ministers can pick among contradictory laws.",
+        "Han Feizi 43 praises Shen Buhai’s methods of supervising ministers but asks how they can work with conflicting laws.",
       ],
     ],
   ),
@@ -2455,8 +2439,7 @@ chapters.push(
       3,
       [
         268,
-        "Socrates asks Athenians to explain what they mean by virtue. Oruka asks individual Kenyan sages to defend judgments that an outsider might mistake for a communal consensus.",
-        true,
+        "Oruka describes his interviews with Kenyan sages as Socratic dialogues that draw out each speaker’s reasons.",
       ],
       [
         269,
@@ -2471,7 +2454,7 @@ chapters.push(
       42,
       [
         270,
-        "Wollstonecraft asks how girls could demonstrate capacities they have been discouraged from developing. Sor Juana describes the education she pursued even when forbidden to open a book.",
+        "Wollstonecraft questions judgments of girls denied schooling. Sor Juana recalls studying despite a ban on reading.",
         true,
       ],
       [
@@ -2600,8 +2583,7 @@ chapters.push(
       66,
       [
         289,
-        "The Buddha’s advice to the Kālāmas asks listeners to examine the consequences of a teaching. Krishnamurti asks whether following any spiritual authority can bring insight.",
-        true,
+        "Asked in 1955 if he agreed with the Buddha, Krishnamurti challenged the appeal to authority. Can a teacher’s word settle what is true?",
       ],
     ],
   ),
@@ -2621,10 +2603,7 @@ chapters.push(
     ],
     [
       43,
-      [
-        292,
-        "Lacan draws on the struggle for recognition in Hegel as interpreted by Alexandre Kojève. He asks how desire comes to depend on what another person desires.",
-      ],
+      [292, "Through Kojève, Lacan reads Hegel’s master and slave as a study of dependence on another’s recognition."],
       [
         294,
         "Kristeva takes up Lacan’s account of entry into a world of language and law. Powers of Horror asks how a child first establishes a fragile bodily boundary.",
@@ -2752,7 +2731,7 @@ branch(
   61,
   "C770 504 889 339",
   "M100 830 Q10 830 10 715 Q10 640 151 640",
-  "Chapters 20 and 21 of the Han Feizi interpret passages of the Laozi. They show how teachings about the Way could be read as advice on government, though the authorship of the chapters is debated.",
+  "Han Feizi 20–21 reads the Laozi as advice on government. Scholars dispute who wrote these chapters.",
 );
 branch(
   9,
@@ -2765,10 +2744,18 @@ branch(
 );
 branch(
   42,
+  259,
+  61,
+  "C855 152 888 246",
+  "M300 70 Q394 70 394 150 V548 Q394 640 249 640",
+  "The Han Feizi asks why armies grow weaker when every household owns the military writings of Sun and Wu. Who actually puts on armor?",
+);
+branch(
+  42,
   260,
   61,
   "C1170 152 1170 253",
-  "M200 260 Q394 260 394 376 V547 Q394 640 249 640",
+  "M200 260 Q8 260 8 354 V555 Q8 640 151 640",
   "Chapter 43 of the Han Feizi credits Shang Yang’s laws with making Qin strong. Han Fei warns that without a way to check ministers, that strength can serve their private ambitions.",
 );
 chapters.push(
@@ -2778,7 +2765,7 @@ chapters.push(
       302,
       [
         12,
-        "Nathan invites David to judge a story about a stolen lamb in 2 Samuel 12. In 1 Kings 3, Solomon devises a test of his own to learn which claimant would give up a child to save its life.",
+        "Nathan’s story of a stolen lamb draws a verdict from David. Solomon tests two claims to a child. What does each ruse reveal?",
         true,
       ],
     ],
@@ -2794,7 +2781,7 @@ chapters.push(
       300,
       [
         10,
-        "When Jeremiah faces a death sentence, elders quote Micah’s warning about Jerusalem in Jeremiah 26:17–19. They recall that King Hezekiah listened to the warning and spared the prophet.",
+        "In Jeremiah 26:17–19, elders defend Jeremiah by recalling that King Hezekiah spared Micah after a similar warning.",
       ],
       [
         303,
@@ -2855,6 +2842,205 @@ chapters.push({
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
   [
+    67,
+    285,
+    "Gandhi invokes Mahāvīra to distinguish nonviolence from running away in fear while hoping someone else will strike.",
+  ],
+  [
+    6,
+    306,
+    "In On Moral Virtue, Plutarch draws on Plato’s division of the soul to explain how reason can train desire.",
+  ],
+  [301, 26, "In City of God XVIII.28, Augustine reads Hosea’s promise to a rejected people as extending to Gentiles."],
+  [84, 303, "In 2 Chronicles 34, Huldah interprets a rediscovered law book that the narrator attributes to Moses."],
+  [302, 14, "Sirach 47 names Nathan as a prophet in David’s time just before praising the king."],
+  [9, 14, "Sirach 48 praises Isaiah for consoling Jerusalem with his vision of what lay ahead."],
+  [80, 230, "Fazang draws on Wŏnhyo’s commentaries on the Awakening of Faith in his own reading of the text."],
+  [
+    231,
+    64,
+    "In Reflections on Things at Hand, Zhu Xi highlights Cheng Hao’s teaching that everything has a complement.",
+  ],
+  [
+    57,
+    242,
+    "In Shikadō, Zeami quotes the Analects on when to speak as advice about which pupils are ready for instruction.",
+  ],
+  [
+    108,
+    140,
+    "Ibn Arabi recalls Averroes asking whether spiritual insight agrees with reasoning. His answer was both yes and no.",
+  ],
+  [
+    84,
+    215,
+    "In the Kuzari, Halevi’s rabbi grounds his account of faith in the public revelation of the Torah through Moses.",
+  ],
+  [
+    84,
+    265,
+    "The Hatata attributed to Zera Yacob questions the miracle stories handed down about Moses. How can a reader test them?",
+  ],
+  [
+    7,
+    270,
+    "After describing experiments in her kitchen, Sor Juana jokes that Aristotle would have written better had he cooked.",
+  ],
+  [
+    75,
+    77,
+    "Hakuin defends the Platform Sutra attributed to Huineng and urges readers to test its teaching in practice.",
+  ],
+  [
+    33,
+    144,
+    "Cavendish challenges Descartes’s separation of thought and extension. Why couldn’t matter itself perceive?",
+  ],
+  [35, 146, "Astell challenges Locke’s suggestion that God might give matter the power to think."],
+  [
+    33,
+    174,
+    "Vico challenges the use of Cartesian method in education. How can students learn judgment if they set aside everything uncertain?",
+  ],
+  [114, 269, "Hountondji’s doctoral research examined Husserl’s project of making philosophy a universal science."],
+  [
+    45,
+    271,
+    "At Marx’s death in 1883, Martí praises his defense of the weak but fears a remedy that pits people against each other.",
+  ],
+  [
+    43,
+    272,
+    "Zea draws on Hegel to ask how Latin America can overcome its colonial past while retaining what it has learned.",
+  ],
+  [291, 274, "In Borderlands, Anzaldúa invokes Jung’s shadow to name the parts of ourselves we disown."],
+  [
+    115,
+    79,
+    "Watsuji asks why Heidegger gives time priority over space. What does feeling cold reveal about a shared world?",
+  ],
+  [64, 83, "Jeong challenges Zhu Xi’s account of Principle. How can something without awareness govern the world?"],
+  [
+    72,
+    288,
+    "Aurobindo disputes the view he attributes to Śaṅkara that the world is an illusion. His yoga aims to transform life here.",
+  ],
+  [166, 181, "Grice and Strawson defend the distinction Quine attacks between truths of meaning and truths of fact."],
+  [
+    185,
+    207,
+    "Deleuze’s Bergsonism explores how moments can differ yet flow into one another in Bergson’s account of duration.",
+  ],
+  [
+    166,
+    190,
+    "Quine supervised the dissertation that became Lewis’s Convention, a study of coordination without explicit agreement.",
+  ],
+  [40, 194, "Williams questions Kantian impartiality. Must a man saving his wife first ask whether he may favor her?"],
+  [
+    172,
+    201,
+    "Fraser challenges Habermas’s history of the public sphere by tracing the rival forums excluded groups created.",
+  ],
+  [51, 208, "Lyotard uses Wittgenstein’s language games to ask who sets the rules for what counts as knowledge."],
+  [
+    35,
+    219,
+    "Newman challenges Locke on degrees of assent. Can we fully accept a conclusion our evidence only makes probable?",
+  ],
+  [290, 280, "Gilligan asks how Freud’s use of boys as the model of development shaped his judgments about girls."],
+  [
+    122,
+    281,
+    "Noddings asks how women’s experience of care could enrich Dewey’s account of learning through experience.",
+  ],
+  [280, 282, "Tronto asks what readers of Gilligan miss about class and race when they associate care with women."],
+  [
+    170,
+    284,
+    "Reading Foucault on resistance helped hooks ask how Black women could challenge a film through the act of looking.",
+  ],
+  [
+    33,
+    297,
+    "Sosa questions Descartes’s dream argument. Do I believe I sit by the fire in my dream or only imagine it?",
+  ],
+  [
+    194,
+    298,
+    "Fricker extends Williams’s account of accuracy and sincerity. What if prejudice keeps us from trusting an honest speaker?",
+  ],
+  [
+    95,
+    311,
+    "In A Conflict of Visions, Sowell uses Smith’s story of a man more troubled by a threat to his finger than by a distant earthquake to illustrate the limits of sympathy.",
+  ],
+  [
+    178,
+    311,
+    "Sowell draws on Burke in A Conflict of Visions to ask what flaws we should expect in even the best laws.",
+  ],
+  [
+    45,
+    311,
+    "Sowell asks whether profit rates must fall as firms invest in machinery. He finds counteracting forces in Marx’s Capital.",
+  ],
+  [
+    55,
+    311,
+    "In The Quest for Cosmic Justice, Sowell asks what officials would need to know to secure Rawls’s fair equality of opportunity.",
+  ],
+  [
+    275,
+    311,
+    "Sowell challenges Nagel’s case for compensation. How could a government measure each person’s disadvantages at birth?",
+  ],
+  [
+    6,
+    313,
+    "In Plato’s Republic, Strauss sees a puzzle. Why would citizens indifferent to philosophy agree to let philosophers rule?",
+  ],
+  [
+    314,
+    292,
+    "Lacan attended Kojève’s lectures on Hegel. Kojève’s account of recognition helped him ask how wanting to be wanted shapes desire.",
+  ],
+  [
+    186,
+    50,
+    "Whitehead taught Russell at Cambridge. Together they wrote Principia Mathematica to derive mathematics from logic.",
+  ],
+  [
+    179,
+    51,
+    "In On Certainty, Wittgenstein asks what it would mean to doubt that the hands Moore holds up as proof are his own.",
+  ],
+  [
+    166,
+    183,
+    "Davidson adapts Quine’s translation problem. How can we infer what speakers mean and what they believe at once?",
+  ],
+  [
+    114,
+    116,
+    "Sartre takes up Husserl’s idea that consciousness is always directed at something, as fear is directed at a threatening dog.",
+  ],
+  [
+    115,
+    116,
+    "Sartre draws on Heidegger’s account of being in the world to ask how our projects give things practical significance.",
+  ],
+  [
+    115,
+    237,
+    "Nishitani studied with Heidegger in Freiburg from 1937 to 1939, when both were exploring Nietzsche’s account of nihilism.",
+  ],
+  [
+    170,
+    283,
+    "In Gender Trouble, Butler uses Foucault’s work on power to ask how political representation shapes who counts as a woman.",
+  ],
+  [
     178,
     308,
     "Paine wrote Rights of Man in reply to Burke’s Reflections on the Revolution in France. He challenges Burke’s account of the authority of the settlement of 1688.",
@@ -2875,12 +3061,7 @@ export const bridges: [number, number, string, boolean?][] = [
     314,
     "In his Paris lectures on Hegel’s Phenomenology of Spirit, Kojève makes the struggle between master and slave central to his account of human history.",
   ],
-  [
-    55,
-    312,
-    "Rawls asks how institutions should distribute primary goods. Dworkin’s hypothetical auction asks what an equal share of resources would look like when people want different things.",
-    true,
-  ],
+  [55, 312, "In “Justice and Rights,” Dworkin asks what gives Rawls’s hypothetical agreement its moral force."],
   [
     104,
     105,
@@ -2916,7 +3097,7 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     58,
     243,
-    "Itō Jinsai treated the Mencius alongside the Analects as the clearest guide to moral cultivation, locating virtue in the growth of innate moral beginnings rather than abstract principle.",
+    "Jinsai reads the Mencius alongside the Analects to explain how our first moral impulses grow into virtues.",
   ],
   [
     245,
@@ -2927,19 +3108,15 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     224,
     71,
-    "Dharmakīrti develops Dignāga’s account of exclusion in response to objections from Kumārila. He asks why distinct objects can prompt the same judgment when they serve the same purpose.",
+    "Answering Kumārila on exclusion, Dharmakīrti asks how different objects can prompt one judgment by serving the same purpose.",
   ],
   [
     71,
     225,
-    "Dharmakīrti and Gaṅgeśa both test what makes smoke evidence for fire. Dharmakīrti looks to causal dependence, while Gaṅgeśa examines how a reasoner knows that the sign never strays from what it indicates.",
+    "Why does smoke imply fire? Dharmakīrti looks to causation. Gaṅgeśa asks how we rule out exceptions.",
     true,
   ],
-  [
-    232,
-    64,
-    "Zhu Xi draws on Cheng Yi in his reconstruction of the missing discussion of investigating things in the Great Learning. Patient inquiry into particular cases prepares the way for wider understanding.",
-  ],
+  [232, 64, "Zhu Xi draws on Cheng Yi to reconstruct a missing passage of the Great Learning on investigating things."],
   [
     75,
     238,
@@ -3011,25 +3188,19 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     55,
     172,
-    "In their 1995 exchange, Rawls and Habermas debate whether principles of justice should be tested by a hypothetical original position or by actual public discourse.",
-    true,
+    "In 1995 Habermas asks whether Rawls’s original position leaves citizens enough room to shape their common life.",
   ],
   [
     116,
     167,
-    "Once collaborators on Les Temps Modernes, Merleau-Ponty challenges Sartre’s sharp contrast between absolute freedom and inert things by emphasizing situated, habitual freedom.",
-    true,
+    "Merleau-Ponty challenges Sartre on freedom. How easily can a worker come to see a familiar situation differently?",
   ],
   [
     173,
     38,
     "Hume cites Malebranche’s critique of necessary connection in the Enquiry, adopting his doubts about perceiving causal power while dropping his appeal to divine agency.",
   ],
-  [
-    175,
-    39,
-    "Rousseau engages Montesquieu’s Spirit of the Laws in The Social Contract, agreeing that climate and custom shape institutions while insisting that legitimate authority rests on the general will.",
-  ],
+  [175, 39, "Rousseau accepts Montesquieu’s point that climate shapes laws. He asks what makes those laws legitimate."],
   [
     36,
     176,
@@ -3043,15 +3214,10 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     131,
     3,
-    "In Plato’s Protagoras the two speakers argue over whether virtue can be taught. Protagoras points to the way an entire city trains children in justice, while Socrates asks why accomplished statesmen cannot pass their excellence to their sons.",
+    "Plato’s Protagoras says a whole city teaches justice. Socrates asks why statesmen cannot teach virtue to their sons.",
     true,
   ],
-  [
-    135,
-    63,
-    "Pyrrho’s followers and the Zhuangzi both question how securely we can rank things as good or bad. Compare their responses to uncertainty without assuming any contact between the traditions.",
-    true,
-  ],
+  [135, 63, "Pyrrho’s followers and the Zhuangzi ask how confidently we can judge what is good or bad.", true],
   [
     7,
     137,
@@ -3071,7 +3237,7 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     144,
     145,
-    "Cavendish and Conway both give matter a life of its own. Cavendish distinguishes kinds of matter within nature, while Conway describes creatures changing along a continuum of body and spirit.",
+    "Cavendish distinguishes kinds of matter. Conway traces a continuum from body to spirit. Both find life throughout nature.",
     true,
   ],
   [
@@ -3351,12 +3517,7 @@ export const bridges: [number, number, string, boolean?][] = [
     97,
     "Early Rand drew inspiration from Nietzsche’s celebration of heroic individuality before rejecting his irrationalism in favor of objective reason.",
   ],
-  [
-    98,
-    30,
-    "Colleagues at the University of Paris, Bonaventure and Aquinas debated how far Aristotelian philosophy should shape Christian theology and whether reason can prove the world had a beginning.",
-    true,
-  ],
+  [98, 30, "Bonaventure and Aquinas disagree about whether reason can prove that the world had a beginning.", true],
   [
     30,
     99,

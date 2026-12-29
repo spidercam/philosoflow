@@ -4,7 +4,7 @@ import { flows } from "./flows";
 import { connectionsFor } from "./graph.ts";
 import { ArrowRight, ArrowUpRight, ChevronLeft, GitBranch, Network } from "./icons";
 import { ProfileTools, type useReader } from "./library";
-import { relation } from "./map-layout";
+import { relationshipLabel } from "./map-layout";
 import { flowPath, mapPath, thinkerPath } from "./slugs";
 
 type ProfileProps = {
@@ -97,21 +97,7 @@ export function Profile({
       <div className="connections">
         {connectionsFor(selected.id).map(([a, b, , note, d]) => {
           const other = byId(a === selected.id ? b : a);
-          const label = relation(a, b, d);
-          const direction =
-            label === "Critique"
-              ? a === selected.id
-                ? "Challenged by"
-                : "Critiqued"
-              : label === "Tradition & reception"
-                ? a === selected.id
-                  ? "Received by"
-                  : "Draws on"
-                : d
-                  ? "Shared ideas"
-                  : a === selected.id
-                    ? "Influenced"
-                    : "Influenced by";
+          const direction = relationshipLabel(a, b, d, selected.id);
           return (
             <a
               key={other.id}

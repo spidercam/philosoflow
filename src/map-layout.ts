@@ -37,6 +37,45 @@ export function phonePath(x: number, y: number, u: number, v: number, lane = 0) 
 }
 
 const challenges = new Set([
+  "138-141",
+  "218-217",
+  "73-227",
+  "84-265",
+  "33-144",
+  "35-146",
+  "33-174",
+  "99-31",
+  "30-99",
+  "28-108",
+  "93-30",
+  "33-94",
+  "178-308",
+  "100-110",
+  "45-271",
+  "115-79",
+  "64-83",
+  "72-288",
+  "66-289",
+  "166-181",
+  "40-194",
+  "172-201",
+  "35-219",
+  "290-280",
+  "122-281",
+  "280-282",
+  "33-297",
+  "45-311",
+  "55-311",
+  "275-311",
+  "55-312",
+  "55-172",
+  "116-167",
+  "123-124",
+  "96-43",
+  "116-117",
+  "179-51",
+  "310-309",
+  "313-314",
   "266-267",
   "286-285",
   "285-74",
@@ -98,6 +137,25 @@ const challenges = new Set([
   "38-90",
 ]);
 const indirect = new Set([
+  "67-285",
+  "158-63",
+  "259-61",
+  "301-26",
+  "302-14",
+  "84-303",
+  "9-14",
+  "224-225",
+  "57-242",
+  "84-215",
+  "7-270",
+  "75-77",
+  "157-63",
+  "135-136",
+  "75-238",
+  "84-214",
+  "0-1",
+  "3-268",
+  "43-292",
   "251-254",
   "25-257",
   "229-239",
@@ -117,4 +175,18 @@ export function relation(a: number, b: number, shared = false) {
   if (shared) return "Shared ideas";
   if (challenges.has(a + "-" + b)) return "Critique";
   return indirect.has(a + "-" + b) ? "Tradition & reception" : "Influence";
+}
+
+export function relationshipLabel(a: number, b: number, shared: boolean | undefined, viewer: number) {
+  const source = viewer === a;
+  switch (relation(a, b, shared)) {
+    case "Shared ideas":
+      return "Shared ideas";
+    case "Critique":
+      return source ? "Challenged by" : "Critiqued";
+    case "Tradition & reception":
+      return source ? "Received by" : "Draws on";
+    default:
+      return source ? "Influenced" : "Influenced by";
+  }
 }

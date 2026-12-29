@@ -53,14 +53,14 @@ export const flows: Flow[] = [
         "Aristotle brings form into the individual. An acorn can become an oak because of the kind of thing it already is.",
       ],
       [
-        103,
-        "Atoms and the swerve",
-        "Lucretius pictures a wholly material cosmos of atoms falling and swerving in void, leaving room for novelty and freedom without divine intervention.",
-      ],
-      [
         62,
         "The use of emptiness",
         "The Daodejing points to the hollow hub of a wheel. An absence can be as important to what something does as the material we can touch.",
+      ],
+      [
+        103,
+        "Atoms and the swerve",
+        "Lucretius pictures a wholly material cosmos of atoms falling and swerving in void, leaving room for novelty and freedom without divine intervention.",
       ],
       [
         68,
@@ -78,6 +78,11 @@ export const flows: Flow[] = [
         "Wang Bi asks how what has no determinate shape can ground the many shapes we encounter.",
       ],
       [
+        250,
+        "Ritual and ascent",
+        "If the human soul descends completely into the material world, thought alone cannot lift it back. Iamblichus gives sacred ritual a role in reuniting the soul with the divine.",
+      ],
+      [
         156,
         "Spontaneous emergence",
         "Guo Xiang questions the need for an independent maker behind the changing world.",
@@ -91,11 +96,6 @@ export const flows: Flow[] = [
         85,
         "Eternity and time",
         "In The Consolation of Philosophy, Boethius distinguishes unending time from eternity—possessing a whole life at once—to ask how divine foreknowledge leaves room for free choice.",
-      ],
-      [
-        250,
-        "Ritual and ascent",
-        "If the human soul descends completely into the material world, thought alone cannot lift it back. Iamblichus gives sacred ritual a role in reuniting the soul with the divine.",
       ],
       [
         251,
@@ -123,6 +123,11 @@ export const flows: Flow[] = [
         "Śaṅkara argues that the distinction we ordinarily draw between our deepest self and Brahman rests on a misunderstanding. Knowledge can undo it.",
       ],
       [
+        239,
+        "Universal Buddhahood",
+        "Saichō defends the Lotus Sutra’s claim that every sentient being shares Buddha-nature, rejecting doctrines that permanently divide beings into fixed spiritual ranks.",
+      ],
+      [
         137,
         "The source of unity",
         "Al-Kindi reasons from the mixture of unity and multiplicity in ordinary things to a cause that is wholly one.",
@@ -138,24 +143,19 @@ export const flows: Flow[] = [
         "Avicenna separates two questions. What is this thing? What accounts for its existing at all?",
       ],
       [
-        216,
-        "Spiritual matter",
-        "If a thing can receive a form, must there be something in it that receives that form? Ibn Gabirol follows this question beyond the physical world.",
-      ],
-      [
         159,
         "Movement and stillness",
         "Zhou Dunyi traces the emergence of diverse things to the interplay of activity and stillness.",
       ],
       [
+        216,
+        "Spiritual matter",
+        "If a thing can receive a form, must there be something in it that receives that form? Ibn Gabirol follows this question beyond the physical world.",
+      ],
+      [
         93,
         "The ontological argument",
         "In the Proslogion, Anselm argues that conceiving of a greatest possible being already implies its existence in reality, not merely in thought.",
-      ],
-      [
-        239,
-        "Universal Buddhahood",
-        "Saichō defends the Lotus Sutra’s claim that every sentient being shares Buddha-nature, rejecting doctrines that permanently divide beings into fixed spiritual ranks.",
       ],
       [
         73,
@@ -173,6 +173,11 @@ export const flows: Flow[] = [
         "Ibn Arabi asks how the variety of the world can express the unity of its divine source.",
       ],
       [
+        76,
+        "Being and time",
+        "Dōgen asks us to consider a mountain, a bamboo stalk or a person as an expression of time. Time is woven into what each thing is.",
+      ],
+      [
         30,
         "The act of existing",
         "Aquinas takes up Avicenna’s distinction. In created things, existence is something received. In God, essence and existence coincide.",
@@ -186,11 +191,6 @@ export const flows: Flow[] = [
         99,
         "Haecceity and being",
         "Duns Scotus asks what makes an individual this unique thing rather than another of the same kind, answering with haecceity while arguing that being applies univocally across God and creatures.",
-      ],
-      [
-        76,
-        "Being and time",
-        "Dōgen asks us to consider a mountain, a bamboo stalk or a person as an expression of time. Time is woven into what each thing is.",
       ],
       [
         256,
@@ -218,14 +218,19 @@ export const flows: Flow[] = [
         "Cavendish explains coordinated natural activity through matter that moves and perceives on its own.",
       ],
       [
+        145,
+        "Degrees of spirit",
+        "Conway imagines a living continuum in which creatures can grow more bodily or more spiritual.",
+      ],
+      [
         34,
         "One substance",
         "Spinoza rejects the split between substances. Thought and extension are two ways of understanding one reality.",
       ],
       [
-        145,
-        "Degrees of spirit",
-        "Conway imagines a living continuum in which creatures can grow more bodily or more spiritual.",
+        173,
+        "God as sole cause",
+        "Malebranche denies that bodies or minds move one another directly; every regular sequence is sustained by divine agency.",
       ],
       [
         36,
@@ -236,11 +241,6 @@ export const flows: Flow[] = [
         37,
         "A world of perception",
         "Berkeley asks what work material substance does once we have described perceivers and everything perceived.",
-      ],
-      [
-        173,
-        "God as sole cause",
-        "Malebranche denies that bodies or minds move one another directly; every regular sequence is sustained by divine agency.",
       ],
       [
         40,
@@ -268,6 +268,11 @@ export const flows: Flow[] = [
         "Schopenhauer argues that beneath every appearance lies a restless, striving Will, making desire and suffering woven into existence itself.",
       ],
       [
+        151,
+        "Human predicates",
+        "Feuerbach asks what remains of the idea of God once we remove every attribute drawn from human experience.",
+      ],
+      [
         290,
         "A divided mind",
         "Freud treats an ordinary dream as a clue to mental activity that the dreamer cannot report directly while awake.",
@@ -288,14 +293,9 @@ export const flows: Flow[] = [
         "Earlier and later stay fixed. McTaggart asks whether a world described entirely by those relations could contain genuine change.",
       ],
       [
-        151,
-        "Human predicates",
-        "Feuerbach asks what remains of the idea of God once we remove every attribute drawn from human experience.",
-      ],
-      [
-        115,
-        "The question of Being",
-        "In Being and Time, Heidegger asks what it means to be at all, beginning with human existence as already immersed in a meaningful world.",
+        78,
+        "Before subject and object",
+        "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
       ],
       [
         50,
@@ -308,6 +308,11 @@ export const flows: Flow[] = [
         "Aurobindo interprets the emergence of mind as the unfolding of a capacity already present in the material world.",
       ],
       [
+        88,
+        "Wonder at existence",
+        "In Orthodoxy, Chesterton argues that treating the world’s order as mere mechanical habit blinds us to the astonishment that anything exists at all.",
+      ],
+      [
         291,
         "Compensating dreams",
         "Jung interprets some dreams as counterweights to a conscious picture of the self that has become too narrow.",
@@ -318,9 +323,9 @@ export const flows: Flow[] = [
         "On the growing block view, the arrival of a new event increases the sum of what exists without removing any earlier event.",
       ],
       [
-        78,
-        "Before subject and object",
-        "Nishida asks whether experience begins with a ready-made subject facing an object. He looks instead to the undivided activity from which that contrast emerges.",
+        115,
+        "The question of Being",
+        "In Being and Time, Heidegger asks what it means to be at all, beginning with human existence as already immersed in a meaningful world.",
       ],
       [
         247,
@@ -328,19 +333,14 @@ export const flows: Flow[] = [
         "Kuki examines the encounter that had no necessity of occurring yet alters a life, asking how contingency belongs to reality alongside necessity.",
       ],
       [
-        237,
-        "From nihilism to emptiness",
-        "Nishitani asks whether the sense that nothing matters still assumes a self standing apart from the world to judge it.",
-      ],
-      [
         87,
         "Myth and sub-creation",
         "In On Fairy-Stories, Tolkien argues that inventing coherent secondary worlds does not escape reality; it mirrors creation and helps us see familiar things afresh.",
       ],
       [
-        88,
-        "Wonder at existence",
-        "In Orthodoxy, Chesterton argues that treating the world’s order as mere mechanical habit blinds us to the astonishment that anything exists at all.",
+        237,
+        "From nihilism to emptiness",
+        "Nishitani asks whether the sense that nothing matters still assumes a self standing apart from the world to judge it.",
       ],
       [
         292,
@@ -388,14 +388,14 @@ export const flows: Flow[] = [
         "Psychological continuity can branch. If both successors remember your life, concern for the future may reach beyond strict identity.",
       ],
       [
-        277,
-        "No final screening",
-        "Dennett challenges the idea that there must be one place where the brain’s many discriminations become a finished experience.",
-      ],
-      [
         278,
         "The explanatory gap",
         "Chalmers asks what could connect an account of the functions a brain performs to the felt quality of an experience.",
+      ],
+      [
+        277,
+        "No final screening",
+        "Dennett challenges the idea that there must be one place where the brain’s many discriminations become a finished experience.",
       ],
     ],
   },
@@ -435,14 +435,14 @@ export const flows: Flow[] = [
         "Reports about Pyrrho raise the possibility that tranquility follows when we loosen our grip on fixed judgments.",
       ],
       [
-        102,
-        "Weighing what is probable",
-        "Cicero defends Academic skepticism as a practical discipline: when certainty escapes us, comparing rival arguments still guides reasonable action.",
-      ],
-      [
         63,
         "The butterfly’s perspective",
         "Zhuangzi’s dream reverses the usual question. What gives the waking person authority to decide which experience is the real one?",
+      ],
+      [
+        102,
+        "Weighing what is probable",
+        "Cicero defends Academic skepticism as a practical discipline: when certainty escapes us, comparing rival arguments still guides reasonable action.",
       ],
       [
         136,
@@ -465,24 +465,24 @@ export const flows: Flow[] = [
         "Vasubandhu notes that a dream can present an orderly world. How much can we conclude about external objects from the way experience is organized?",
       ],
       [
-        212,
-        "The limits of naming",
-        "Calling God wise may import the limits of human wisdom. Withdrawing the description can check that error without supplying a better definition.",
-      ],
-      [
         70,
         "Perception and concepts",
         "Dignāga separates a particular flash of color from the judgment that it is a blue flower. What does perception supply before we classify what we see?",
       ],
       [
-        224,
-        "Trust before verification",
-        "A demand for independent proof of every belief threatens an endless regress. Kumārila gives a special role to evidence that exposes an error.",
+        212,
+        "The limits of naming",
+        "Calling God wise may import the limits of human wisdom. Withdrawing the description can check that error without supplying a better definition.",
       ],
       [
         75,
         "Sudden awakening",
         "The Platform Sutra associates Huineng with seeing one’s nature directly. What kind of understanding can emerge in a moment rather than accumulate one lesson at a time?",
+      ],
+      [
+        224,
+        "Trust before verification",
+        "A demand for independent proof of every belief threatens an endless regress. Kumārila gives a special role to evidence that exposes an error.",
       ],
       [
         234,
@@ -495,6 +495,11 @@ export const flows: Flow[] = [
         "Much of what we know comes from other people. Saadia asks how perception and reasoning can establish when a report deserves trust.",
       ],
       [
+        232,
+        "Learning case by case",
+        "Cheng Yi asks students to look for order in conduct, texts and everyday encounters. Sustained investigation can bring scattered insights together.",
+      ],
+      [
         28,
         "The limits of certainty",
         "Al-Ghazali questions the reliability of the senses and even the reach of reason. His account of recovered confidence gives divine light a central role.",
@@ -503,11 +508,6 @@ export const flows: Flow[] = [
         215,
         "A community as witness",
         "Halevi contrasts the reach of an abstract argument with the authority a community gives to an event it remembers together.",
-      ],
-      [
-        232,
-        "Learning case by case",
-        "Cheng Yi asks students to look for order in conduct, texts and everyday encounters. Sustained investigation can bring scattered insights together.",
       ],
       [
         139,
@@ -520,11 +520,6 @@ export const flows: Flow[] = [
         "In The Decisive Treatise, Averroes argues that truth cannot contradict truth, defending demonstrative philosophy alongside careful scriptural interpretation.",
       ],
       [
-        98,
-        "Divine illumination",
-        "In The Journey of the Mind to God, Bonaventure argues that certain knowledge of unchanging truths depends on the mind’s participation in eternal light.",
-      ],
-      [
         64,
         "Investigating things",
         "Zhu Xi recommends sustained inquiry into concrete cases. Understanding a principle in a familiar relationship prepares us to recognize it elsewhere.",
@@ -535,14 +530,19 @@ export const flows: Flow[] = [
         "A reader seeking prestige and one seeking to act rightly can study the same words. Lu asks how the aim of study shapes what the reader comes to know.",
       ],
       [
-        242,
-        "Seeing from the audience’s eyes",
-        "Zeami teaches the actor to cultivate detached sight, observing one’s own posture and timing from the spectators’ vantage point rather than from private feeling alone.",
+        98,
+        "Divine illumination",
+        "In The Journey of the Mind to God, Bonaventure argues that certain knowledge of unchanging truths depends on the mind’s participation in eternal light.",
       ],
       [
         255,
         "Appearances in motion",
         "A sailor on a smoothly moving ship sees the shore drift past. Oresme argues that everyday observation alone cannot settle whether the sky turns around the Earth or the Earth rotates on its axis.",
+      ],
+      [
+        242,
+        "Seeing from the audience’s eyes",
+        "Zeami teaches the actor to cultivate detached sight, observing one’s own posture and timing from the spectators’ vantage point rather than from private feeling alone.",
       ],
       [
         256,
@@ -555,16 +555,6 @@ export const flows: Flow[] = [
         "Wang Yangming asks whether someone who can describe filial care but never practices it really understands it. Genuine moral knowledge is already active.",
       ],
       [
-        265,
-        "Inherited belief",
-        "The Hatata asks why being raised among believers should count as evidence for what they believe.",
-      ],
-      [
-        33,
-        "Methodical doubt",
-        "Descartes deliberately suspends beliefs that might be false. The very act of doubting gives him a starting point.",
-      ],
-      [
         112,
         "What do I know?",
         "Montaigne revives ancient skepticism in his Essays, showing how custom and pride distort our certainty and urging intellectual humility.",
@@ -573,6 +563,16 @@ export const flows: Flow[] = [
         113,
         "Idols of the mind",
         "In the Novum Organum, Bacon diagnoses recurring mental biases and outlines systematic induction to test nature rather than rely on authority.",
+      ],
+      [
+        33,
+        "Methodical doubt",
+        "Descartes deliberately suspends beliefs that might be false. The very act of doubting gives him a starting point.",
+      ],
+      [
+        265,
+        "Inherited belief",
+        "The Hatata asks why being raised among believers should count as evidence for what they believe.",
       ],
       [
         94,
@@ -585,29 +585,29 @@ export const flows: Flow[] = [
         "Locke begins with what experience supplies, including the mind’s awareness of its own activity. He challenges appeals to innate principles.",
       ],
       [
-        270,
-        "A kitchen experiment",
-        "Sor Juana notices how heat changes an egg. Who gets recognized as a student of nature depends in part on where the experiment takes place.",
-      ],
-      [
         36,
         "Innate dispositions",
         "Replying to Locke, Leibniz compares the mind to veined marble. Its internal structure favors some shapes before a sculptor begins.",
       ],
       [
-        77,
-        "The limits of an answer",
-        "Hakuin’s kōans invite a student to demonstrate understanding. A clever explanation memorized from a teacher may leave the original difficulty untouched.",
+        270,
+        "A kitchen experiment",
+        "Sor Juana notices how heat changes an egg. Who gets recognized as a student of nature depends in part on where the experiment takes place.",
       ],
       [
-        245,
-        "Knowing mono no aware",
-        "Norinaga treats literary responsiveness as a form of knowing: to grasp the poignancy of things requires feeling them directly rather than forcing them under abstract moral formulas.",
+        174,
+        "Knowing what we make",
+        "Vico argues that human beings grasp history, language and law from the inside because human activity created them.",
       ],
       [
         37,
         "The object of knowledge",
         "Berkeley asks how an idea could resemble something wholly outside experience. He identifies sensible objects with collections of ideas.",
+      ],
+      [
+        77,
+        "The limits of an answer",
+        "Hakuin’s kōans invite a student to demonstrate understanding. A clever explanation memorized from a teacher may leave the original difficulty untouched.",
       ],
       [
         147,
@@ -620,11 +620,6 @@ export const flows: Flow[] = [
         "Hume asks what warrants projecting past regularities into the future. Appealing to past successes already assumes the principle at stake.",
       ],
       [
-        174,
-        "Knowing what we make",
-        "Vico argues that human beings grasp history, language and law from the inside because human activity created them.",
-      ],
-      [
         177,
         "Direct perception",
         "Reid challenges the theory of ideas by arguing that sensation immediately acquaints us with external objects rather than mental copies.",
@@ -633,6 +628,11 @@ export const flows: Flow[] = [
         40,
         "Conditions of experience",
         "Kant replies that the mind contributes rules, including causality, that let us experience an objective succession of events.",
+      ],
+      [
+        245,
+        "Knowing mono no aware",
+        "Norinaga treats literary responsiveness as a form of knowing: to grasp the poignancy of things requires feeling them directly rather than forcing them under abstract moral formulas.",
       ],
       [
         96,
@@ -660,14 +660,34 @@ export const flows: Flow[] = [
         "Husserl brackets everyday assumptions to examine how perception, memory and meaning actually appear to consciousness.",
       ],
       [
+        122,
+        "Learning from experience",
+        "Dewey rejects the spectator view of knowledge, treating inquiry as active experimentation aimed at resolving real problems.",
+      ],
+      [
+        52,
+        "Double consciousness",
+        "Du Bois brings the social position of the knower into focus. How does racial domination shape the ways people understand themselves?",
+      ],
+      [
         179,
         "Two hands",
         "When a skeptical argument conflicts with something you know well, which side owes the other an explanation?",
       ],
       [
-        122,
-        "Learning from experience",
-        "Dewey rejects the spectator view of knowledge, treating inquiry as active experimentation aimed at resolving real problems.",
+        101,
+        "Revelation over natural theology",
+        "Barth challenges the claim that unaided human reason can climb from nature to God, insisting that theology starts from God’s own self-disclosure.",
+      ],
+      [
+        51,
+        "Background certainties",
+        "In On Certainty, Wittgenstein asks what must stand fast for doubt and investigation to make sense in the first place.",
+      ],
+      [
+        203,
+        "Learning to look",
+        "A camera can slow a gesture or magnify a detail. New techniques of seeing can make familiar actions available for investigation.",
       ],
       [
         289,
@@ -675,9 +695,29 @@ export const flows: Flow[] = [
         "Krishnamurti asks how far instruction can take a student toward an insight that each person must arrive at independently.",
       ],
       [
+        204,
+        "Situated inquiry",
+        "The division of labor shapes which facts reach a researcher’s desk. Examining those conditions becomes part of understanding the evidence.",
+      ],
+      [
+        248,
+        "Logic of the imagination",
+        "Miki argues that myth, technology and institutions arise through the creative imagination, which mediates between bodily feeling and conceptual reason in history.",
+      ],
+      [
+        86,
+        "Reason and naturalism",
+        "In Miracles, Lewis asks whether human reasoning can be trusted if every thought is explained solely by non-rational physical causes.",
+      ],
+      [
         118,
         "Fusion of horizons",
         "In Truth and Method, Gadamer argues that understanding a text or tradition happens through dialogue between its horizon and our own.",
+      ],
+      [
+        189,
+        "Knowing how",
+        "A cyclist can balance without stating any rules of balance. Ryle asks whether exercising a skill always requires first consulting a proposition.",
       ],
       [
         123,
@@ -695,9 +735,9 @@ export const flows: Flow[] = [
         "Zea reads Mexican positivism through the problems its advocates hoped to solve. A familiar doctrine can do unfamiliar work.",
       ],
       [
-        124,
-        "Paradigm shifts",
-        "Kuhn shows how scientific communities work within shared paradigms until accumulating anomalies spark a conceptual revolution.",
+        89,
+        "Presuppositions and truth",
+        "In The God Who Is There, Schaeffer argues that every worldview rests on basic assumptions and asks whether a philosophy can be lived out consistently in daily life.",
       ],
       [
         183,
@@ -705,49 +745,19 @@ export const flows: Flow[] = [
         "A translator needs a starting point. Taking speakers to be broadly right about their surroundings makes particular mistakes intelligible.",
       ],
       [
-        52,
-        "Double consciousness",
-        "Du Bois brings the social position of the knower into focus. How does racial domination shape the ways people understand themselves?",
+        124,
+        "Paradigm shifts",
+        "Kuhn shows how scientific communities work within shared paradigms until accumulating anomalies spark a conceptual revolution.",
       ],
       [
-        51,
-        "Background certainties",
-        "In On Certainty, Wittgenstein asks what must stand fast for doubt and investigation to make sense in the first place.",
+        208,
+        "Justifying knowledge",
+        "A measurement of efficiency can guide a choice of means. Can it also tell a community which questions deserve an answer?",
       ],
       [
-        203,
-        "Learning to look",
-        "A camera can slow a gesture or magnify a detail. New techniques of seeing can make familiar actions available for investigation.",
-      ],
-      [
-        248,
-        "Logic of the imagination",
-        "Miki argues that myth, technology and institutions arise through the creative imagination, which mediates between bodily feeling and conceptual reason in history.",
-      ],
-      [
-        204,
-        "Situated inquiry",
-        "The division of labor shapes which facts reach a researcher’s desk. Examining those conditions becomes part of understanding the evidence.",
-      ],
-      [
-        189,
-        "Knowing how",
-        "A cyclist can balance without stating any rules of balance. Ryle asks whether exercising a skill always requires first consulting a proposition.",
-      ],
-      [
-        86,
-        "Reason and naturalism",
-        "In Miracles, Lewis asks whether human reasoning can be trusted if every thought is explained solely by non-rational physical causes.",
-      ],
-      [
-        89,
-        "Presuppositions and truth",
-        "In The God Who Is There, Schaeffer argues that every worldview rests on basic assumptions and asks whether a philosophy can be lived out consistently in daily life.",
-      ],
-      [
-        101,
-        "Revelation over natural theology",
-        "Barth challenges the claim that unaided human reason can climb from nature to God, insisting that theology starts from God’s own self-disclosure.",
+        170,
+        "Power and knowledge",
+        "Foucault examines how historical regimes of classification and expertise determine which claims count as true or normal.",
       ],
       [
         295,
@@ -768,16 +778,6 @@ export const flows: Flow[] = [
         90,
         "Natural theology and reason",
         "Sproul defends the classical view that human reason can recognize objective order in creation, preparing the ground for faith rather than bypassing logic.",
-      ],
-      [
-        170,
-        "Power and knowledge",
-        "Foucault examines how historical regimes of classification and expertise determine which claims count as true or normal.",
-      ],
-      [
-        208,
-        "Justifying knowledge",
-        "A measurement of efficiency can guide a choice of means. Can it also tell a community which questions deserve an answer?",
       ],
       [
         297,
@@ -852,11 +852,6 @@ export const flows: Flow[] = [
         "Mencius finds an unplanned impulse to help in the sight of a child in danger. The next question is how to extend that concern beyond the immediate encounter.",
       ],
       [
-        59,
-        "Virtue as an achievement",
-        "Xunzi challenges the image of a sprout. Teachers and rituals reshape spontaneous desires much as a craftsperson straightens bent wood.",
-      ],
-      [
         24,
         "Freedom from disturbance",
         "Epicurus tests desires by whether satisfying them brings lasting ease. A simple pleasure can be enough.",
@@ -865,6 +860,16 @@ export const flows: Flow[] = [
         20,
         "Virtue and fortune",
         "The Stoic answer is more demanding. For Zeno, losing health or wealth cannot by itself take away a good life.",
+      ],
+      [
+        59,
+        "Virtue as an achievement",
+        "Xunzi challenges the image of a sprout. Teachers and rituals reshape spontaneous desires much as a craftsperson straightens bent wood.",
+      ],
+      [
+        14,
+        "Wisdom in everyday conduct",
+        "Ben Sira brings moral judgment into ordinary exchanges. How should one speak about an absent friend or respond to a request for help?",
       ],
       [
         104,
@@ -897,11 +902,6 @@ export const flows: Flow[] = [
         "In his Meditations, Marcus Aurelius trains himself to meet injustice and hardship with restraint, duty and compassion for fellow citizens.",
       ],
       [
-        14,
-        "Wisdom in everyday conduct",
-        "Ben Sira brings moral judgment into ordinary exchanges. How should one speak about an absent friend or respond to a request for help?",
-      ],
-      [
         210,
         "Unfinished virtue",
         "A finish line makes sense for a race. Gregory asks whether love of the good can have a point beyond which further growth would be a defect.",
@@ -917,11 +917,6 @@ export const flows: Flow[] = [
         "Śāntideva invites us to rehearse another person’s point of view. The exercise puts pressure on the special importance we give to our own discomfort.",
       ],
       [
-        142,
-        "Choosing company",
-        "Ibn Bajja asks when limiting social ties might protect a person’s capacity to think well.",
-      ],
-      [
         160,
         "Kinship with all things",
         "Zhang Zai extends the obligations of family life to a world whose inhabitants share a common material source.",
@@ -932,19 +927,14 @@ export const flows: Flow[] = [
         "Cheng Hao draws on a medical use of the term for a lack of humaneness. Insensitivity can make a real connection hard to feel.",
       ],
       [
-        30,
-        "Practical reason",
-        "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
-      ],
-      [
         107,
         "Intention and consent",
         "Abelard argues that moral goodness and blame rest not in the outward deed alone, but in what a person knowingly consents to do.",
       ],
       [
-        238,
-        "Insight and habit",
-        "Recognizing a harmful impulse does not make it disappear. Jinul gives continued practice a role even after a decisive moment of awakening.",
+        142,
+        "Choosing company",
+        "Ibn Bajja asks when limiting social ties might protect a person’s capacity to think well.",
       ],
       [
         240,
@@ -952,9 +942,19 @@ export const flows: Flow[] = [
         "Hōnen asks what path remains open when strict monastic perfection seems unattainable, placing single-minded reliance on Amida’s vow at the center of religious life.",
       ],
       [
+        238,
+        "Insight and habit",
+        "Recognizing a harmful impulse does not make it disappear. Jinul gives continued practice a role even after a decisive moment of awakening.",
+      ],
+      [
         235,
         "The limits of merit",
         "Keeping a tally of good acts can strengthen the very self-concern a religious practice seeks to loosen. Shinran asks what action looks like when the tally falls away.",
+      ],
+      [
+        30,
+        "Practical reason",
+        "Aquinas connects habits of character with natural law. Reason can discern goods that give human action direction.",
       ],
       [
         213,
@@ -1021,16 +1021,16 @@ export const flows: Flow[] = [
         "Kinds of pleasure",
         "Mill revises the utilitarian calculation. Someone acquainted with two pleasures might prefer one for its quality even at a cost in comfort.",
       ],
-      [
-        191,
-        "Two rational standpoints",
-        "My future welfare gives me reasons to act. So does everyone else’s welfare. What decides between them when they conflict?",
-      ],
       [152, "Ownness", "Stirner asks who gains authority over us when we treat an ideal as binding in its own right."],
       [
         46,
         "Choosing a life",
         "Kierkegaard explores what happens when an individual has to commit. A complete theory cannot make that choice on our behalf.",
+      ],
+      [
+        191,
+        "Two rational standpoints",
+        "My future welfare gives me reasons to act. So does everyone else’s welfare. What decides between them when they conflict?",
       ],
       [
         48,
@@ -1048,14 +1048,14 @@ export const flows: Flow[] = [
         "Knowing many facts about someone can coexist with failing to address them as a person. Buber asks what changes in the speaker when a genuine meeting occurs.",
       ],
       [
-        222,
-        "A command in the present",
-        "A personal appeal calls for an answer now. Rosenzweig explores how a response to divine love can extend into love of a neighbor.",
-      ],
-      [
         236,
         "Reason confronting failure",
         "Tanabe asks what can interrupt a person’s ability to justify their own conduct. Acknowledging the limits of self-correction opens a role for help from beyond the self.",
+      ],
+      [
+        222,
+        "A command in the present",
+        "A personal appeal calls for an answer now. Rosenzweig explores how a response to divine love can extend into love of a neighbor.",
       ],
       [
         79,
@@ -1063,59 +1063,9 @@ export const flows: Flow[] = [
         "Watsuji asks what a promise would mean without someone to whom it is made. Ethical life takes shape in relations of trust and responsibility.",
       ],
       [
-        53,
-        "Situated freedom",
-        "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
-      ],
-      [
-        223,
-        "Making room for another",
-        "Someone else’s pain can disappear behind our own urge to be helpful. Weil treats the ability to wait and listen as a moral achievement.",
-      ],
-      [
         116,
         "Condemned to be free",
         "Sartre argues that without a fixed human essence to excuse us, every choice defines who we are and exposes bad faith.",
-      ],
-      [
-        117,
-        "Living with the absurd",
-        "Camus asks how to affirm life and solidarity without illusions when the universe offers no built-in guarantee of meaning.",
-      ],
-      [
-        126,
-        "Natural goodness",
-        "Foot grounds moral evaluation in what human beings need to flourish, while her trolley problem tests how intentions and side effects differ.",
-      ],
-      [
-        125,
-        "Virtue and tradition",
-        "In After Virtue, MacIntyre argues that moral life becomes intelligible through shared practices, roles and the narrative unity of a life.",
-      ],
-      [
-        86,
-        "Objective value",
-        "In The Abolition of Man, Lewis argues that reducing moral judgments to private feelings leaves people with no rational ground to resist manipulation.",
-      ],
-      [
-        87,
-        "Power and renunciation",
-        "Across his essays and fiction, Tolkien asks why the urge to dominate corrupts even good intentions, making restraint and pity harder than conquest.",
-      ],
-      [
-        56,
-        "Intention and virtue",
-        "Anscombe urges a return to questions about action and character. What must we know about someone’s intention before judging the deed?",
-      ],
-      [
-        193,
-        "Learning to see",
-        "Resentment can decide which details we notice long before a choice arises. Patient attention can loosen its grip.",
-      ],
-      [
-        192,
-        "Changing places",
-        "To test a prescription, imagine occupying each affected person’s position, including their preferences. Can you still endorse it?",
       ],
       [
         97,
@@ -1128,6 +1078,56 @@ export const flows: Flow[] = [
         "Levinas argues that ethics begins before rules or reciprocity, in the unchosen responsibility awakened by encountering another person.",
       ],
       [
+        53,
+        "Situated freedom",
+        "Beauvoir argues that one’s freedom is bound up with the freedom of others. Oppression changes what people can actually choose.",
+      ],
+      [
+        223,
+        "Making room for another",
+        "Someone else’s pain can disappear behind our own urge to be helpful. Weil treats the ability to wait and listen as a moral achievement.",
+      ],
+      [
+        117,
+        "Living with the absurd",
+        "Camus asks how to affirm life and solidarity without illusions when the universe offers no built-in guarantee of meaning.",
+      ],
+      [
+        56,
+        "Intention and virtue",
+        "Anscombe urges a return to questions about action and character. What must we know about someone’s intention before judging the deed?",
+      ],
+      [
+        86,
+        "Objective value",
+        "In The Abolition of Man, Lewis argues that reducing moral judgments to private feelings leaves people with no rational ground to resist manipulation.",
+      ],
+      [
+        87,
+        "Power and renunciation",
+        "Across his essays and fiction, Tolkien asks why the urge to dominate corrupts even good intentions, making restraint and pity harder than conquest.",
+      ],
+      [
+        193,
+        "Learning to see",
+        "Resentment can decide which details we notice long before a choice arises. Patient attention can loosen its grip.",
+      ],
+      [
+        192,
+        "Changing places",
+        "To test a prescription, imagine occupying each affected person’s position, including their preferences. Can you still endorse it?",
+      ],
+      [
+        126,
+        "Natural goodness",
+        "Foot grounds moral evaluation in what human beings need to flourish, while her trolley problem tests how intentions and side effects differ.",
+      ],
+      [
+        125,
+        "Virtue and tradition",
+        "In After Virtue, MacIntyre argues that moral life becomes intelligible through shared practices, roles and the narrative unity of a life.",
+      ],
+      [
         194,
         "Personal projects",
         "The projects that give a person reasons to go on living can also make some apparently beneficial actions unthinkable.",
@@ -1136,6 +1136,11 @@ export const flows: Flow[] = [
         281,
         "Receiving care",
         "Noddings looks for signs that an act of care has reached the other person. A good intention alone cannot tell us that.",
+      ],
+      [
+        311,
+        "The limits of sympathy",
+        "Sowell draws on Adam Smith to ask how people can cooperate despite the limits of their sympathy for strangers.",
       ],
       [
         280,
@@ -1275,29 +1280,19 @@ export const flows: Flow[] = [
         "Locke gives political power limits. A government that attacks the rights it was entrusted to protect can lose its claim to obedience.",
       ],
       [
-        244,
-        "The Way created by sages",
-        "Ogyū Sorai treats the Way as a political achievement rather than a law of nature: rites, music and institutions were crafted by ancient sages to bring peace to the realm.",
-      ],
-      [
         148,
         "Reason at home",
         "Masham connects public virtue with the education available to the people who shape a child’s first habits.",
       ],
       [
+        244,
+        "The Way created by sages",
+        "Ogyū Sorai treats the Way as a political achievement rather than a law of nature: rites, music and institutions were crafted by ancient sages to bring peace to the realm.",
+      ],
+      [
         146,
         "Education and independence",
         "Astell examines how a society that discourages women from reasoning can then mistake the effects of that training for nature.",
-      ],
-      [
-        39,
-        "Collective self-rule",
-        "Rousseau asks whether people could obey laws they make as equal participants. Private interests can pull them away from the common good.",
-      ],
-      [
-        95,
-        "Commercial society",
-        "In The Wealth of Nations, Adam Smith examines how division of labor and voluntary trade generate prosperity, while warning against monopolies and asking what public duties remain for the state.",
       ],
       [
         175,
@@ -1308,6 +1303,16 @@ export const flows: Flow[] = [
         176,
         "Toleration and critique",
         "Voltaire challenges religious persecution and arbitrary authority, using public satire to expose cruelty justified in the name of orthodoxy.",
+      ],
+      [
+        39,
+        "Collective self-rule",
+        "Rousseau asks whether people could obey laws they make as equal participants. Private interests can pull them away from the common good.",
+      ],
+      [
+        95,
+        "Commercial society",
+        "In The Wealth of Nations, Adam Smith examines how division of labor and voluntary trade generate prosperity, while warning against monopolies and asking what public duties remain for the state.",
       ],
       [
         178,
@@ -1325,14 +1330,14 @@ export const flows: Flow[] = [
         "Wollstonecraft challenges Rousseau’s different educational ideals for boys and girls. How can women exercise civic judgment if they are trained for dependence?",
       ],
       [
-        43,
-        "Recognition",
-        "Hegel locates freedom in relationships and institutions. A claim to independence depends on recognition by other people.",
-      ],
-      [
         83,
         "The ethics of public office",
         "Jeong Yakyong brings the question of justice to the local magistrate. Decisions about famine relief and taxation reveal whose welfare administration serves.",
+      ],
+      [
+        43,
+        "Recognition",
+        "Hegel locates freedom in relationships and institutions. A claim to independence depends on recognition by other people.",
       ],
       [
         44,
@@ -1340,14 +1345,9 @@ export const flows: Flow[] = [
         "Mill asks when society may compel an individual. Disapproval alone gives too little reason to interfere with a person’s choices.",
       ],
       [
-        246,
-        "Independence and self-respect",
-        "Fukuzawa argues that a free nation cannot be built on passive subjects: citizens must cultivate independent judgment and equal standing rather than relying on hereditary rank.",
-      ],
-      [
-        45,
-        "Ownership and labor",
-        "Marx asks what formal freedom means when one group owns the means of production and another must sell its labor.",
+        91,
+        "Literacy and freedom",
+        "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
       ],
       [
         153,
@@ -1355,9 +1355,14 @@ export const flows: Flow[] = [
         "Engels reads the layout of an industrial city as evidence of who bears the costs of production.",
       ],
       [
-        91,
-        "Literacy and freedom",
-        "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
+        45,
+        "Ownership and labor",
+        "Marx asks what formal freedom means when one group owns the means of production and another must sell its labor.",
+      ],
+      [
+        246,
+        "Independence and self-respect",
+        "Fukuzawa argues that a free nation cannot be built on passive subjects: citizens must cultivate independent judgment and equal standing rather than relying on hereditary rank.",
       ],
       [
         271,
@@ -1390,14 +1395,19 @@ export const flows: Flow[] = [
         "Luxemburg distinguishes the immediate gains of organizing from the transformation of the institutions workers confront.",
       ],
       [
+        88,
+        "Distributism",
+        "Rejecting both concentrated corporate capitalism and state socialism, Chesterton argues that widespread ownership of property and small institutions best guards ordinary liberty.",
+      ],
+      [
         74,
         "Democracy beyond the ballot",
         "Ambedkar asks whether equal votes can sustain democracy in a society divided by caste. Political equality needs social relationships in which people can meet as equals.",
       ],
       [
-        293,
-        "Fear of independence",
-        "Fromm examines why someone newly free to choose might seek security by letting others supply the choices.",
+        205,
+        "The limits of choice",
+        "A wide choice of products can leave people with little say over what gets produced or how they spend their working lives.",
       ],
       [
         313,
@@ -1405,9 +1415,19 @@ export const flows: Flow[] = [
         "Strauss asks whether a society’s own account of justice can tell us enough to judge its laws.",
       ],
       [
+        293,
+        "Fear of independence",
+        "Fromm examines why someone newly free to choose might seek security by letting others supply the choices.",
+      ],
+      [
         314,
         "An end to struggle?",
         "Kojève imagines a political order in which no one has to fight to be recognized as an equal.",
+      ],
+      [
+        171,
+        "The culture industry",
+        "Adorno argues that standardized mass media trains citizens to accept the existing order by turning even leisure and dissent into commodities.",
       ],
       [
         54,
@@ -1420,14 +1440,19 @@ export const flows: Flow[] = [
         "Beauvoir shows how social arrangements can present a hierarchy between the sexes as a fact of nature.",
       ],
       [
+        262,
+        "Two kinds of liberty",
+        "Berlin calls freedom from interference negative liberty and the power to direct one’s own life positive liberty. A government can claim to know your true wishes while silencing your objections.",
+      ],
+      [
         307,
         "A case for continuity",
         "Kirk asks reformers to look for the practical knowledge a community has stored in its customs.",
       ],
       [
-        262,
-        "Two kinds of liberty",
-        "Berlin calls freedom from interference negative liberty and the power to direct one’s own life positive liberty. A government can claim to know your true wishes while silencing your objections.",
+        55,
+        "Fair institutions",
+        "Rawls asks which basic institutions we would choose if we did not know our own talents, wealth or social standing.",
       ],
       [
         310,
@@ -1440,44 +1465,9 @@ export const flows: Flow[] = [
         "Buckley appeals to changes in living standards and political participation to defend the promise of American institutions.",
       ],
       [
-        55,
-        "Fair institutions",
-        "Rawls asks which basic institutions we would choose if we did not know our own talents, wealth or social standing.",
-      ],
-      [
-        273,
-        "The cost of progress",
-        "Dussel asks whether the people made to bear the costs of an economic order can challenge its very measure of success.",
-      ],
-      [
-        197,
-        "A history of transfers",
-        "Two identical distributions can have very different histories. Entitlement depends on acquisition, transfer and the repair of past wrongs.",
-      ],
-      [
-        88,
-        "Distributism",
-        "Rejecting both concentrated corporate capitalism and state socialism, Chesterton argues that widespread ownership of property and small institutions best guards ordinary liberty.",
-      ],
-      [
         169,
         "Decolonization and recognition",
         "Fanon examines how colonial rule relies on both material force and psychological domination, asking what new humanity must emerge after empire.",
-      ],
-      [
-        171,
-        "The culture industry",
-        "Adorno argues that standardized mass media trains citizens to accept the existing order by turning even leisure and dissent into commodities.",
-      ],
-      [
-        205,
-        "The limits of choice",
-        "A wide choice of products can leave people with little say over what gets produced or how they spend their working lives.",
-      ],
-      [
-        312,
-        "Equal concern",
-        "Dworkin asks whether fairness to applicants requires a medical school to rank them by grades and test scores alone.",
       ],
       [
         263,
@@ -1495,9 +1485,24 @@ export const flows: Flow[] = [
         "Sowell asks how a preference affects a student’s chances of earning a degree. Counting offers of admission leaves that question open.",
       ],
       [
+        312,
+        "Equal concern",
+        "Dworkin asks whether fairness to applicants requires a medical school to rank them by grades and test scores alone.",
+      ],
+      [
         198,
         "Freedom to achieve",
         "A bicycle expands mobility only for someone who can ride it on accessible roads. Resources alone tell us too little about freedom.",
+      ],
+      [
+        273,
+        "The cost of progress",
+        "Dussel asks whether the people made to bear the costs of an economic order can challenge its very measure of success.",
+      ],
+      [
+        197,
+        "A history of transfers",
+        "Two identical distributions can have very different histories. Entitlement depends on acquisition, transfer and the repair of past wrongs.",
       ],
       [
         274,
@@ -1592,24 +1597,24 @@ export const flows: Flow[] = [
         "The meaning of an utterance can settle which sense of a word is relevant. Can we build the whole entirely from parts whose meanings depend on it?",
       ],
       [
-        70,
-        "A sign that supports inference",
-        "For Dignāga a good reason must apply to the case, occur in relevant similar cases and be absent from counterexamples. Smoke on a hill becomes a test of how we reason to fire.",
-      ],
-      [
         85,
         "Translating logic",
         "Boethius’s Latin translations and commentaries on Aristotle’s Categories and On Interpretation preserved the study of logic and the problem of universals for medieval philosophy.",
       ],
       [
-        71,
-        "Why the sign works",
-        "Dharmakīrti asks what prevents an exception. An effect can indicate its cause because it depends on it. Mere coincidence gives us no such guarantee.",
+        70,
+        "A sign that supports inference",
+        "For Dignāga a good reason must apply to the case, occur in relevant similar cases and be absent from counterexamples. Smoke on a hill becomes a test of how we reason to fire.",
       ],
       [
         80,
         "Reconciling a dispute",
         "Wŏnhyo asks whether two claims that seem contradictory answer the same question under the same assumptions. Recovering their different contexts can dissolve the conflict.",
+      ],
+      [
+        71,
+        "Why the sign works",
+        "Dharmakīrti asks what prevents an exception. An effect can indicate its cause because it depends on it. Mere coincidence gives us no such guarantee.",
       ],
       [
         27,
@@ -1657,6 +1662,11 @@ export const flows: Flow[] = [
         "Frege’s notation separates “everyone loves someone” from “someone is loved by everyone.” The order of the quantifiers matters.",
       ],
       [
+        186,
+        "Mathematics from logic",
+        "How much arithmetic can Whitehead and Russell prove from logic alone in Principia Mathematica?",
+      ],
+      [
         50,
         "The form beneath grammar",
         "Russell uses quantification to analyze descriptions. A sentence can appear to name an object while actually making a claim about existence and uniqueness.",
@@ -1667,14 +1677,14 @@ export const flows: Flow[] = [
         "Early Wittgenstein represents complex statements through the truth possibilities of simpler ones. Later he questions whether one logical model captures every use of language.",
       ],
       [
-        165,
-        "Choosing a framework",
-        "Carnap treats the choice of linguistic rules as a practical question about what we want a language to do.",
-      ],
-      [
         164,
         "Languages about languages",
         "Tarski uses a richer metalanguage to define truth for the sentences of a specified formal language.",
+      ],
+      [
+        165,
+        "Choosing a framework",
+        "Carnap treats the choice of linguistic rules as a practical question about what we want a language to do.",
       ],
       [
         162,
@@ -1687,19 +1697,14 @@ export const flows: Flow[] = [
         "Gödel assigns numbers to formulas and proofs so that arithmetic can express claims about formal reasoning itself.",
       ],
       [
-        161,
-        "Mechanical procedures",
-        "Turing describes a machine that reads and writes symbols one step at a time, giving precise form to the idea of following a rule.",
-      ],
-      [
-        56,
-        "Practical reasoning",
-        "Anscombe returns to Aristotle’s question about reasoning toward action. What happens when a conclusion takes the form of doing something?",
-      ],
-      [
         180,
         "Doing things with words",
         "A wedding vow can misfire if the ceremony is invalid. Truth and falsity alone cannot capture all the ways an utterance can go wrong.",
+      ],
+      [
+        161,
+        "Mechanical procedures",
+        "Turing describes a machine that reads and writes symbols one step at a time, giving precise form to the idea of following a rule.",
       ],
       [
         181,
@@ -1707,19 +1712,24 @@ export const flows: Flow[] = [
         "An assumption of cooperation lets a listener reason from what a speaker said to what they meant to convey.",
       ],
       [
+        56,
+        "Practical reasoning",
+        "Anscombe returns to Aristotle’s question about reasoning toward action. What happens when a conclusion takes the form of doing something?",
+      ],
+      [
         182,
         "Failed reference",
         "A sentence can make perfect sense even when a particular use of it fails to pick out a subject.",
       ],
       [
-        90,
-        "First principles",
-        "In Classical Apologetics, Sproul argues that coherent thought and theology alike depend on the law of non-contradiction and the principle of causality.",
-      ],
-      [
         206,
         "Repeatable signs",
         "A sign has to remain legible in situations its author never anticipated. That openness limits how completely intention can settle meaning.",
+      ],
+      [
+        90,
+        "First principles",
+        "In Classical Apologetics, Sproul argues that coherent thought and theology alike depend on the law of non-contradiction and the principle of causality.",
       ],
       [
         184,
