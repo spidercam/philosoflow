@@ -70,7 +70,7 @@ function Game({ day }: { day: number }) {
     }
     document.addEventListener("keydown", choose);
     return () => document.removeEventListener("keydown", choose);
-  });
+  }, [finished, answered, day, index, hint, history]);
 
   function advance() {
     save({ index: index + 1, hint: false });

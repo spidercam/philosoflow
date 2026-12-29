@@ -31,8 +31,12 @@ await import("./check-data.mjs");
 await import("./check-graph.mjs");
 const { prerender } = await import("./prerender.mjs");
 
-async function waitForMeta() {
+async function waitForMeta(timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
   while (!existsSync(donePath)) {
+    if (Date.now() > deadline) {
+      throw new Error(`Timed out waiting for esbuild after ${timeoutMs}ms`);
+    }
     await new Promise((resolve) => setTimeout(resolve, 2));
   }
   if (readFileSync(donePath, "utf8").trim() !== "0") {

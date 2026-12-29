@@ -634,6 +634,8 @@ function App() {
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (event.key !== "b" || event.ctrlKey || event.altKey || event.metaKey || document.querySelector("dialog[open]")) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
       event.preventDefault();
       browse();
     }

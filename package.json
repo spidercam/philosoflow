@@ -6,6 +6,7 @@
     "test:browser": "node scripts/browser-check.mjs",
     "dev": "vite",
     "build": "sh scripts/build.sh",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "bench:graph": "node --experimental-strip-types scripts/bench-graph.mjs",
     "build:graph": "node scripts/build-graph.mjs && node --experimental-strip-types scripts/check-graph.mjs",

@@ -17,6 +17,7 @@ import { questions } from "../src/branch-questions.ts";
 import { branches, branchGraph, relatedBranches } from "../src/traditions.ts";
 import { trails, contrasts } from "../src/branch-journeys.ts";
 import { slugify, mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
+import { decks } from "../src/symposium.ts";
 
 const portraits = new Set(readdirSync("public/portraits"));
 const ids = new Set();
@@ -377,11 +378,25 @@ for (const [a,b,note] of contrasts) {
 }
 assert.equal(connectionsFor.historicalCycleCount(), 0, "Historical connections must be acyclic");
 assert.equal(branchGraph.connectedComponents().length, 1, "Branches of thought must form a single connected graph");
+assert(decks.length > 0, "Symposium decks must not be empty");
+let symposiumClues = 0;
+for (const [theme, clues] of decks) {
+  assert(theme.trim(), "Empty symposium deck theme");
+  const entries = Object.entries(clues);
+  assert(entries.length >= 3, `Symposium deck "${theme}" needs at least 3 entries`);
+  for (const [id, clue] of entries) {
+    assert(ids.has(Number(id)), `Unknown thinker ID ${id} in symposium deck "${theme}"`);
+    assert(clue.trim(), `Empty clue for thinker ${id} in symposium deck "${theme}"`);
+    symposiumClues++;
+  }
+}
 console.log(
   branches.length,
   "branches,",
   trails.length,
-  "branch journeys, and",
+  "branch journeys,",
+  decks.length,
+  `symposium decks (${symposiumClues} clues), and`,
   connectionsFor.connectedComponents().length,
   "atlas components verified (0 historical cycles)",
 );

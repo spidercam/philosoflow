@@ -132,10 +132,11 @@ function App() {
   const scrubTrack = useRef<HTMLDivElement>(null);
   useEffect(() => {
     function keys(e: KeyboardEvent) {
-      if (e.key === "/" && !modal.current?.open) {
-        e.preventDefault();
-        setPanel("Search");
-      }
+      if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || modal.current?.open) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+      e.preventDefault();
+      setPanel("Search");
     }
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);

@@ -21,6 +21,19 @@ done
 
 mkdir -p node_modules/.cache
 temp=$(mktemp -d node_modules/.cache/.dist-XXXXXX)
+pid_tsc=""
+pid_esbuild=""
+pid_copy=""
+pid_site=""
+cleanup() {
+  for pid in $pid_tsc $pid_esbuild $pid_copy $pid_site; do
+    kill "$pid" 2>/dev/null || true
+  done
+  [ -n "${temp:-}" ] && rm -rf "$temp"
+}
+trap 'trap - EXIT; cleanup; exit 130' INT
+trap 'trap - EXIT; cleanup; exit 143' TERM
+trap cleanup EXIT
 stage="$temp/site"
 mkdir -p "$stage"
 meta="$temp/meta.json"
@@ -36,9 +49,9 @@ pid_tsc=$!
   GOMAXPROCS=4 "$ESBUILD" src/main.tsx src/support.tsx src/daily.tsx src/branches.tsx \
     --bundle --splitting --format=esm --minify --target=es2022 --jsx=automatic \
     '--define:process.env.NODE_ENV="production"' \
-    --entry-names=assets/[name]-[hash] \
-    --chunk-names=assets/[name]-[hash] \
-    --asset-names=assets/[name]-[hash] \
+    '--entry-names=assets/[name]-[hash]' \
+    '--chunk-names=assets/[name]-[hash]' \
+    '--asset-names=assets/[name]-[hash]' \
     --loader:.woff2=file --loader:.woff=file \
     --external:/athens.webp --external:/temple.svg --external:/og-image.png \
     --external:/apple-touch-icon.png --external:/icon-192.png --external:/icon-512.png \
@@ -71,12 +84,15 @@ pid_site=$!
 
 fail=0
 wait "$pid_tsc" || fail=1
+pid_tsc=""
 wait "$pid_esbuild" || fail=1
+pid_esbuild=""
 wait "$pid_copy" || fail=1
+pid_copy=""
 wait "$pid_site" || fail=1
+pid_site=""
 
 if [ "$fail" -ne 0 ]; then
-  rm -rf "$temp"
   exit 1
 fi
 
@@ -86,11 +102,8 @@ if [ -e dist ]; then
 fi
 if ! mv "$stage" dist; then
   [ -e "$prev" ] && mv "$prev" dist
-  rm -rf "$temp"
   exit 1
 fi
 if [ -e "$prev/.git" ]; then
   mv "$prev/.git" dist/.git
 fi
-
-rm -rf "$temp" >/dev/null 2>&1 </dev/null &
