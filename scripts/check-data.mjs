@@ -1,3 +1,5 @@
+import { routes } from "../src/genealogies.ts";
+import { exchanges } from "../src/exchanges.ts";
 import { histories, debates, workUrl } from "../src/branch-history.ts";
 import { bankLabels, developments } from "../src/developments.ts";
 import { neighborhood } from "../src/map-layout.ts";
@@ -314,6 +316,21 @@ assert.equal(branchIds.size, branches.length);
 assert.deepEqual(new Set(Object.keys(developments)), branchIds, "Each branch needs one development guide");
 assert.deepEqual(new Set(Object.keys(questions)), branchIds);
 assert.equal(new Set(Object.values(questions)).size, branches.length);
+assert.equal(new Set(routes.map(route => route.id)).size, routes.length);
+for (const {id, stops} of routes) {
+  assert(stops.length >= 2 && slugify(id) === id, id);
+  assert.equal(new Set(stops.map(s => s.work[0])).size, stops.length, id);
+  for (const {work, title, text} of stops) {
+    assert(branchIds.has(work[0]) && title && text && new URL(workUrl(work)).protocol === "https:", id);
+  }
+}
+for (const [key, [challenge, response, open, source, reply]] of Object.entries(exchanges)) {
+  const [id, current] = key.split("/");
+  const branch = branches.find(b => b.id === id);
+  assert([...branch.sources, ...branch.offshoots].some(c => slugify(c.name) === current), key);
+  assert(challenge && response && open.endsWith("?"), key);
+  for (const ref of [source,reply]) assert(!ref || ref === "hegel" || branchIds.has(ref), key);
+}
 const datedBranches = new Set();
 for (const [question, ...works] of histories) {
   assert(question.endsWith("?") && works.length >= 2, question);

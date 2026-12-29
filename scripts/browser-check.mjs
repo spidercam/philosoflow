@@ -70,6 +70,56 @@ try {
     const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
     assert.deepEqual(violations,[]);
   }
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto("https://site.test/branches/idealism/");
+    const hit = page.locator(".river-hit").nth(1);
+    await hit.scrollIntoViewIfNeeded();
+    const point = await hit.evaluate(path => {
+      const p = path.getPointAtLength(36).matrixTransform(path.getScreenCTM());
+      return {x:p.x, y:p.y};
+    });
+    await page.mouse.click(point.x, point.y);
+    await page.waitForURL("**/branches/idealism/#empiricism");
+    await page.locator(".exchange").getByRole("link", {name:/Second Analogy/}).waitFor();
+    await page.locator(".sources button").first().press("Enter");
+    await page.waitForURL("**/branches/idealism/#rationalism");
+    await page.goBack();
+    await page.locator(".exchange").getByRole("link", {name:/David Hume/}).waitFor();
+  }
+  await page.getByRole("link", {name:"Genealogies",exact:true}).click();
+  const player = page.getByRole("region", {name:"Idea genealogies"});
+  await player.waitFor();
+  await player.getByRole("button", {name:/Immanuel Kant/}).click();
+  await player.getByRole("link", {name:"Political liberty"}).click();
+  await page.waitForURL("**/branches/?concept=liberty&stop=2");
+  await page.reload();
+  await player.locator('[aria-current=step]').filter({hasText:"Immanuel Kant"}).waitFor();
+  await audit();
+  await page.goBack();
+  await page.waitForURL("**/branches/?concept=freedom&stop=3");
+  await page.setViewportSize({width:320,height:844});
+  await player.getByLabel("Idea genealogies", {exact:true}).selectOption("knowledge");
+  await button("Next stop").click();
+  await button("Previous stop").click();
+  await player.getByLabel("Time per stop").selectOption("6000");
+  await button("Play").click();
+  await page.waitForURL("**/branches/?concept=knowledge&stop=2",{timeout:10000});
+  await button("Pause").click();
+  await player.getByRole("button", {name:/Immanuel Kant/}).click();
+  await player.getByRole("link", {name:"Connection · David Hume"}).click();
+  await page.locator(".exchange").getByRole("link", {name:/Second Analogy/}).waitFor();
+  await button("Back to diagram").click();
+  await page.goBack();
+  await button("Replay").click();
+  await button("Pause").click();
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await player.getByRole("link",{name:"Explore Platonism"}).click();
+  await page.locator("#trace-works summary").click();
+  await page.getByRole("link",{name:"Open historical playback"}).click();
+  await page.waitForURL("**/branches/?concept=works-platonism");
+  await button("Next stop").click();
+  await player.getByRole("link", {name:"Explore Aristotelianism"}).waitFor();
   // Exercise every authored reveal, including branches with uneven banks.
   for (const [id, guide] of Object.entries(developments)) {
     await page.setViewportSize({width:id === "social-contract" ? 320 : 390,height:844});
@@ -85,6 +135,7 @@ try {
       visible += step.length - 2;
       assert.equal(await chart.locator("button:not(.centre):visible").count(), visible, id);
       assert.equal(await chart.locator(".threads > g").count(), visible, id);
+      assert.equal(await chart.locator(".river-hit").count(), visible, id);
       assert.equal(await chart.locator("[data-lit=true]").count(), step.length - 2);
       assert(await page.locator(".step-copy").innerText().then(t => t.includes(step[1])));
     }

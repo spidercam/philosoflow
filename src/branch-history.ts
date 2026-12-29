@@ -1,6 +1,6 @@
 // Dates refer to these works or witnesses, not the beginnings of whole traditions.
 // A number identifies a Project Gutenberg edition. Omit the URL for a library lookup.
-type Work = [branch: string, date: string, author: string, title: string, edition?: number | string];
+export type Work = [branch: string, date: string, author: string, title: string, edition?: number | string];
 type Thread = [question: string, ...works: Work[]];
 const aristotle = "https://classics.mit.edu/Aristotle/";
 const hume = "https://davidhume.org/texts/e/";

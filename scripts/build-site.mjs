@@ -45,14 +45,15 @@ function assetTags(meta, entryPoint) {
   for (const [outFile, info] of Object.entries(meta.outputs)) {
     if (info.entryPoint !== entryPoint) continue;
     const toUrl = (file) => "/" + relative(stage, file).replaceAll("\\", "/");
+    // Empty shared chunks need no preload tag on every prerendered page.
     const preloads = (info.imports ?? [])
-      .filter((imp) => imp.kind === "import-statement" && imp.path.endsWith(".js"))
+      .filter((imp) => imp.kind === "import-statement" && imp.path.endsWith(".js") && meta.outputs[imp.path]?.bytes)
       .map((imp) => toUrl(imp.path));
     const css = info.cssBundle ? [toUrl(info.cssBundle)] : [];
     return [
-      `    <script type="module" crossorigin src="${toUrl(outFile)}"></script>`,
-      ...preloads.map((href) => `    <link rel="modulepreload" crossorigin href="${href}">`),
-      ...css.map((href) => `    <link rel="stylesheet" crossorigin href="${href}">`),
+      `<script type="module" crossorigin src="${toUrl(outFile)}"></script>`,
+      ...preloads.map((href) => `<link rel="modulepreload" crossorigin href="${href}">`),
+      ...css.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
     ].join("\n");
   }
   throw new Error(`Missing esbuild output for ${entryPoint}`);

@@ -425,3 +425,75 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
   .directory .index-body {overflow:auto}
   .directory .index-results {flex:none;overflow:visible}
 }
+
+/* The adjacent native button is the keyboard equivalent of each SVG hit area. */
+.river-hit {pointer-events:stroke;cursor:pointer}
+.chart .threads>g:has(.river-hit:hover) {opacity:1;filter:drop-shadow(0 0 2px currentColor)}
+.river-hint {color:var(--muted);font-size:15px;margin:10px 0 0}
+#branch-details {scroll-margin-top:12px}
+.exchange {margin-bottom:20px}
+.exchange p {margin:10px 0}
+.exchange strong {color:var(--blue);font-weight:600}
+.exchange a,.genealogy a {display:inline-block;margin:6px 18px 6px 0;font-weight:550}
+.exchange svg,.genealogy svg {vertical-align:middle}
+
+.genealogy {max-width:1100px;margin:auto;border-block:1px solid var(--line);padding:20px 0;text-align:center;outline:none}
+.gene-picker,.gene-controls,.gene-options {display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.genealogy select,.genealogy button {cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--line);font:inherit;min-height:42px;border-radius:6px}
+.genealogy select {max-width:100%;padding:5px 12px;background:var(--paper)}
+.genealogy h2 {margin:24px auto 10px;font-size:clamp(30px,3vw,42px);text-wrap:balance}
+.gene-note {color:var(--muted);font-size:16px;text-wrap:pretty}
+.gene-line {display:flex;align-items:stretch;margin:26px auto 18px}
+.gene-line button {flex:1;min-width:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;border:none;line-height:1.2;color:var(--muted)}
+.gene-line span {margin-top:auto;font-variant-numeric:tabular-nums;font-size:15px}
+.gene-line b {flex:1;font-weight:550;padding:0 6px;text-wrap:balance}
+.gene-line i {position:relative;width:100%;height:38px;display:grid;place-items:center}
+.gene-line i::before {content:"";position:absolute;background:var(--line);width:100%;height:2px;right:50%}
+.gene-line button:first-child i::before {display:none}
+.gene-line .reached i::before {background:var(--blue)}
+.gene-line i::after {content:"";background:var(--paper);border:2px solid var(--muted);border-radius:50%;width:11px;height:11px;z-index:1}
+.gene-line .reached i::after {background:var(--blue);border-color:var(--blue)}
+.gene-line button:is([aria-current],:hover) {color:var(--rust)}
+.gene-line button:is([aria-current],:hover) i::after {background:var(--rust);border-color:var(--rust);outline:2px solid var(--rust);outline-offset:4px}
+.gene-controls button {width:44px;color:var(--rust)}
+.gene-controls .play {background:var(--blue);color:var(--paper);width:104px;font-weight:600}
+.gene-controls button:disabled {cursor:default;opacity:.45}
+.gene-controls button:enabled:hover {border-color:var(--rust);text-decoration:underline}
+.gene-stop {text-align:left;margin:22px auto 12px;padding:20px 5%;border-block:1px solid var(--line);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.gene-stop>div {max-width:68ch;margin:auto}
+.gene-stop h3 {font:500 32px/1.1 var(--serif);margin:8px 0}
+.gene-stop p {font-size:19px;margin-bottom:12px;text-wrap:pretty}
+.gene-options {gap:4px 18px}
+.gene-options a {margin:5px 0}
+@media(prefers-reduced-motion:no-preference) {
+  .gene-line i::before {transition:background .4s}
+  .gene-stop>div {animation:reveal-current .3s ease-out}
+}
+@media(min-width:1000px) and (max-width:1220px) {
+  .masthead:has(.study-actions .notebook:nth-of-type(3)) {flex-direction:column;gap:8px}
+}
+@media(max-width:760px) {
+  .genealogy {padding:14px 0}
+  .gene-picker {gap:6px}
+  .genealogy h2 {margin:14px auto 8px}
+  .gene-note {font-size:14px}
+  .gene-line {margin:12px auto}
+  .gene-line button {justify-content:end;padding-bottom:0}
+  .gene-line b {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .gene-line span {font-size:13px;padding:0 2px;overflow-wrap:anywhere}
+  .gene-controls {gap:6px}
+  .gene-controls .play {width:80px}
+  .gene-stop {margin:14px auto;padding:15px 4%}
+  .gene-stop h3 {font-size:28px}
+  .gene-stop p {font-size:17px}
+  .gene-options {flex-direction:column}
+  .study-actions {justify-content:center;column-gap:14px}
+}
+@media(max-width:760px) {
+  .exchange {margin-top:18px}
+  .masthead:has(+ .genealogy) .study-actions {display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .masthead:has(+ .genealogy) .notebook {justify-self:stretch}
+}
+.exchange details {margin-top:8px}
+.exchange summary,.return-river {cursor:pointer;color:var(--rust);font-weight:550}
+.return-river {background:none;border:0;padding:8px 0;font:inherit;text-decoration:underline;text-underline-offset:4px}

@@ -1,3 +1,6 @@
+import { concepts, hegel, routes, timelines, conceptUrl } from "./genealogies";
+import { GenealogyPlayer } from "./genealogy-player";
+import { exchanges } from "./exchanges";
 import { debatesFor, historyByBranch, workUrl } from "./branch-history";
 import { banks, bankLabels, developments, type Development } from "./developments";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
@@ -240,7 +243,8 @@ function tint(guide: Development, item: Current) {
 }
 
 // Each thread begins at its button's pin. Mobile transposes the same coordinates.
-function River({ items, incoming, guide, visible, active }: {
+function River({ items, incoming, guide, visible, active, inspect }: {
+  inspect: (item: Current) => void;
   items: Current[]; incoming: boolean; guide: Development; visible: (item: Current) => boolean;
   active: (item: Current) => boolean;
 }) {
@@ -252,7 +256,9 @@ function River({ items, incoming, guide, visible, active }: {
       const y = 150 + offset * 300 / items.length;
       const end = 150 + offset * (items.length > 2 ? 30 : 46);
       const comparison = guide.relations[item.name] === "Compare";
-      return <g key={item.name} style={tint(guide, item)} className={active(item) ? "lit" : ""}>
+      return <g key={item.name} style={tint(guide, item)} className={active(item) ? "lit" : ""}
+        onClick={() => inspect(item)}>
+        <title>{item.name} · {guide.relations[item.name]}</title>
         {Array.from({ length: comparison ? 1 : 17 }, (_, j) => {
           const spread = comparison ? 0 : (j - 8) * (items.length > 2 ? 1.55 : 2.3);
           const target = end + spread;
@@ -266,8 +272,11 @@ function River({ items, incoming, guide, visible, active }: {
           } else if (!incoming && kind === "Divergence") {
             d = `M0 ${y} Q45 ${y} 210 ${150+spread} H300`;
           }
-          return <path key={j} d={d} stroke="currentColor" strokeDasharray={comparison ? "7 5" : undefined}
+          const hit = comparison || j === 8;
+          const thread = <path key={j} d={d} stroke="currentColor" strokeDasharray={comparison ? "7 5" : undefined}
             strokeWidth={comparison ? 3 : j % 4 ? 1 : 1.7} fill="none" />;
+          return hit ? [thread, <path key="hit" className="river-hit" d={d} fill="none" stroke="transparent"
+            strokeWidth="30" vectorEffect="non-scaling-stroke"/>] : thread;
         })}
       </g>;
     })}</g>
@@ -301,6 +310,8 @@ function Walkthrough({ guide, step, move }: { guide: Development; step: number; 
 function Context({ branch, current }: { branch: Branch; current?: string }) {
   const { question, works, work } = historyByBranch.get(branch.id)!;
   const disputes = debatesFor(branch.id);
+  const timeline = timelines.find(t => t.question === question)!;
+  const playback = conceptUrl(timeline, works.indexOf(work));
   const root = useRef<HTMLDivElement>(null);
   function follow(event: MouseEvent<HTMLAnchorElement>, href: string) {
     // Preserve the expanded section on Back without replacing a saved current.
@@ -327,6 +338,7 @@ function Context({ branch, current }: { branch: Branch; current?: string }) {
     <details id="trace-works">
       <summary><span>Trace the idea</span> {question}</summary>
       <p>Dates refer to the works or surviving accounts. These comparisons don’t always imply historical influence.</p>
+      <a href={playback} onClick={e => navigateBranch(e, playback)}>Open historical playback <ArrowRight/></a>
       <ol>{works.map(([id, date, author, title]) => {
         const item = branches.find(b => b.id === id)!;
         const here = branch === item;
@@ -353,6 +365,35 @@ function Context({ branch, current }: { branch: Branch; current?: string }) {
       </details>;
     })}
   </div>;
+}
+
+function Exchange({ branch, item }: { branch: Branch; item: Current }) {
+  const guide = developments[branch.id];
+  const partner = branchNamed(item.name);
+  const own = exchanges[branch.id + "/" + slugify(item.name)];
+  const pair = own ?? (partner && exchanges[partner.id + "/" + slugify(branch.name)]);
+  const step = guide.steps.find(s => s.includes(item.name, 2))!;
+  const comparison = guide.relations[item.name] === "Compare";
+  const readings = pair ? [pair[3],pair[4]] : [branch.id, partner?.id];
+  return <section className="exchange" aria-label="Intellectual connection">
+    <div className="kicker">{comparison ? "Comparison" : "Connection"} · {branch.name} / {item.name}</div>
+    <p><strong>{pair ? "Challenge" : step[0]}</strong> · {pair?.[0] ?? step[1]}</p>
+    <p><strong>{pair ? "Response" : guide.relations[item.name]}</strong> · {pair?.[1] ?? item.note}</p>
+    <p><strong>Open question</strong> · {pair?.[2] ?? questions[partner?.id ?? branch.id]}</p>
+    <div>{readings.map(id => {
+      if (!id) return null;
+      const work = id === "hegel" ? hegel : historyByBranch.get(id)!.work;
+      const analogy = id === "idealism" && readings.includes("causation");
+      const href = analogy ? "https://www.gutenberg.org/files/4280/4280-h/4280-h.htm#:~:text=B.%20SECOND%20ANALOGY" : workUrl(work);
+      return <a key={id} href={href}>{work[4] ? "Read" : "WorldCat"} · {work[2]}, <cite>{work[3]}{analogy && " · Second Analogy"}</cite> <ArrowUpRight/></a>;
+    })}</div>
+    {pair && <details><summary>Diagram note</summary><p>{item.note}</p></details>}
+    <button className="return-river" onClick={() => {
+      const target = document.querySelector<HTMLButtonElement>('.chart button[aria-pressed="true"]');
+      target?.focus({preventScroll:true});
+      target?.closest(".chart")?.scrollIntoView({block:"center"});
+    }}>Back to diagram</button>
+  </section>;
 }
 
 function Diagram({ branch, selected: selection, journey, current }: {
@@ -389,7 +430,7 @@ function Diagram({ branch, selected: selection, journey, current }: {
   function inspect(item: Current) {
     setStep(-1);
     pushBranch(itemHref(branch, item, journey));
-    requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest" }));
+    requestAnimationFrame(() => details.current?.scrollIntoView({ block: "start" }));
   }
   const next = selected === branch ? undefined : branchNamed(selected.name);
   const source = next?.reading ?? (selected !== branch && direct ? [person.name, person.url] : branch.reading);
@@ -397,7 +438,7 @@ function Diagram({ branch, selected: selection, journey, current }: {
     const incoming = items === branch.sources;
     return <div className={incoming ? "sources" : "offshoots"} role="group" aria-label={label}>
       <span className="bank-label kicker" aria-hidden="true">{label}</span>
-      <River items={items} incoming={incoming} guide={guide} visible={visible} active={active}/>
+      <River items={items} incoming={incoming} guide={guide} visible={visible} active={active} inspect={inspect}/>
       {items.map(item => <button key={item.name} aria-pressed={!readingStep && selected === item}
         style={tint(guide, item)} data-lit={!!readingStep && active(item)} data-unrevealed={!visible(item)}
         onClick={() => inspect(item)}>
@@ -414,6 +455,7 @@ function Diagram({ branch, selected: selection, journey, current }: {
       </button>
       {bank(branch.offshoots, labels[1])}
     </div>
+    <p className="river-hint">Select a river or its label to explore the connection.</p>
     <Context key={current} branch={branch} current={current}/>
     <article id="branch-details" tabIndex={-1} ref={details} aria-live="polite">
       <div>
@@ -427,7 +469,7 @@ function Diagram({ branch, selected: selection, journey, current }: {
         {next && <a className="follow" href={branchPath(next.id)} onClick={e => navigateBranch(e, branchPath(next.id), () => document.querySelector(".traditions")?.scrollIntoView())}>Explore this branch <ArrowRight/></a>}
       </div>
       <div>
-        <p>{selected.note}</p>
+        {selected === branch ? <p>{selected.note}</p> : <Exchange branch={branch} item={selected}/>}
         {!direct && <small>For context · {branch.name}, {branch.theme}</small>}
         <div className="people">{ids.map(id => {
           const { name, date } = byId(id);
@@ -559,6 +601,17 @@ function parseBranchLocation() {
 function App() {
   useSyncExternalStore(subscribe, getLocationKey);
   const { branch, current, journey, legacy } = parseBranchLocation();
+  const params = new URLSearchParams(location.search);
+  const route = !branch && routes.find(r => r.id === params.get("concept"));
+  const stop = Number(params.get("stop")) - 1;
+  const index = route && route.stops[stop] ? stop : 0;
+  useEffect(() => {
+    if (route) {
+      updateBranchHead(route.name + " · Idea genealogies | Philosoflow", route.question, "/branches/");
+      document.querySelector<HTMLElement>("#gene-route")?.focus({ preventScroll: true });
+      document.querySelector(".genealogy")?.scrollIntoView({block:"nearest"});
+    }
+  }, [route]);
   useEffect(() => {
     if (legacy && branch) {
       history.replaceState(null, "", branchUrl(branch.id, current, journey));
@@ -596,14 +649,24 @@ function App() {
           <button className="open-index" aria-haspopup="dialog" aria-keyshortcuts="b" onClick={event => browse("", event.currentTarget)}>
             <Search/>Find a branch<kbd aria-hidden="true">B</kbd>
           </button>
-          {branch && <a className="notebook" href="/branches/" onClick={e => navigateBranch(e, "/branches/")}>All categories</a>}
+          {!route && <a className="notebook" href={conceptUrl(concepts[0])}
+            onClick={e => navigateBranch(e, conceptUrl(concepts[0]))}><GitBranch/>Genealogies</a>}
+          {(branch || route) && <a className="notebook" href="/branches/" onClick={e => navigateBranch(e, "/branches/")}>All categories</a>}
           <StudyTools branch={branch} navigate={navigateBranch}/>
           <a className="notebook" href="/?panel=library&tab=notebook"><Bookmark/>Notebook</a>
         </div>
       </div>
       <BranchIndex dialog={dialog} category={filter} filter={setFilter} currentHash={currentHash}/>
       {branch ? <Explorer branch={branch} current={current} journey={journey} browse={browse}/> :
-        <Categories browse={browse}/>}
+        route ? <GenealogyPlayer key={route.id} route={route} index={index} jump={pushBranch}
+          navigate={(e,url) => navigateBranch(e,url,() => {
+            if (url.includes("concept=") || url.includes("#debate-")) return;
+            requestAnimationFrame(() => {
+              const target = document.querySelector<HTMLElement>(url.includes("#") ? "#branch-details" : ".branch-tools");
+              target?.focus({ preventScroll: true });
+              target?.scrollIntoView();
+            });
+          })}/> : <Categories browse={browse}/>}
     </main>
   </>;
 }
