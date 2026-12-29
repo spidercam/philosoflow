@@ -285,6 +285,7 @@ export const people = [
                 (id >= 143 && id <= 148) ||
                 (id >= 173 && id <= 178) ||
                 id === 220 ||
+                id === 308 ||
                 (id >= 257 && id <= 258)
               ? "Early Modern"
               : "Modern",
@@ -2803,8 +2804,83 @@ chapters.push(
     ],
   ),
 );
+chapters.push({
+  title: "Political Disagreements",
+  positions: {
+    308: [170, 150],
+    307: [510, 150],
+    310: [890, 150],
+    309: [1230, 150],
+    313: [170, 420],
+    314: [510, 420],
+    311: [890, 420],
+    312: [1230, 420],
+  },
+  rows: [
+    [308, 307],
+    [310, 309],
+    [313, 314],
+    [311, 312],
+  ],
+  routes: {},
+  links: [
+    [
+      308,
+      307,
+      "C300 115 380 115",
+      "Paine denies that past generations can bind their successors. Kirk asks the living to give inherited practices the benefit of the doubt. Who owes an explanation when a custom comes under challenge?",
+      true,
+    ],
+    [
+      310,
+      309,
+      "C1020 115 1100 115",
+      "At the Cambridge Union in 1965, Baldwin argued that unpaid Black labor helped build American prosperity. Buckley answered by pointing to recent gains. Can evidence of progress settle a question about who paid for the American Dream?",
+    ],
+    [
+      313,
+      314,
+      "C300 385 380 385",
+      "Responding to Strauss’s On Tyranny, Kojève argues that philosophers must test their ideas in the political world. Strauss worries that the pressure to win public agreement can distort the search for truth.",
+    ],
+    [
+      311,
+      312,
+      "C1020 385 1100 385",
+      "Sowell questions whether racial preferences help the students they target. Dworkin defends a university’s right to consider race in pursuit of a public purpose. What evidence would justify using that discretion?",
+      true,
+    ],
+  ],
+});
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [
+    178,
+    308,
+    "Paine wrote Rights of Man in reply to Burke’s Reflections on the Revolution in France. He challenges Burke’s account of the authority of the settlement of 1688.",
+  ],
+  [
+    178,
+    307,
+    "Kirk opens The Conservative Mind with Burke and takes up his account of a partnership among the dead, the living and those yet to be born.",
+  ],
+  [
+    52,
+    310,
+    "Du Bois describes seeing oneself through the eyes of others. Baldwin recalls discovering that the heroes of his childhood films would have treated him as an enemy.",
+    true,
+  ],
+  [
+    43,
+    314,
+    "In his Paris lectures on Hegel’s Phenomenology of Spirit, Kojève makes the struggle between master and slave central to his account of human history.",
+  ],
+  [
+    55,
+    312,
+    "Rawls asks how institutions should distribute primary goods. Dworkin’s hypothetical auction asks what an equal share of resources would look like when people want different things.",
+    true,
+  ],
   [
     104,
     105,

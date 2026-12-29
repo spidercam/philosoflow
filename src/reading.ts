@@ -923,6 +923,35 @@ export const reading: Record<number, [string, string]> = {
     "Which obligation to a relative could you extend to a stranger today?",
   ],
   306: ["On Moral Virtue, 445B–D", "Should doing the right thing count for more when you have to struggle to do it?"],
+  307: [
+    "Ten Conservative Principles, principles 2–4",
+    "What evidence would persuade you that a long-standing custom has outlived its purpose?",
+  ],
+  308: [
+    "Rights of Man, Part I, on the Revolution of 1688",
+    "Can a generation promise that its grandchildren will obey a particular royal family?",
+  ],
+  309: [
+    "Cambridge Union debate, 1965, reply to Baldwin",
+    "What can rising incomes tell us about the fairness of the institutions that produced them?",
+  ],
+  310: [
+    "Cambridge Union debate, 1965, speech for the motion",
+    "What changes when Baldwin speaks of picking cotton in the first person?",
+  ],
+  311: [
+    "Affirmative Action Around the World, chapter 6",
+    "Which students would you compare to find out whether a change in admissions helped its intended beneficiaries?",
+  ],
+  312: ["Why Bakke Has No Case", "Who gets to decide which qualities make someone a deserving medical student?"],
+  313: [
+    "On Tyranny, Restatement on Xenophon’s Hiero",
+    "What might a philosopher lose by trying to persuade a ruler to act?",
+  ],
+  314: [
+    "Tyranny and Wisdom",
+    "How could a philosopher discover an error that everyone in a small circle of pupils shares?",
+  ],
 };
 export const excerpts: Record<number, [string, string, string]> = {
   6: [

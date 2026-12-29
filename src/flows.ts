@@ -1315,6 +1315,11 @@ export const flows: Flow[] = [
         "Burke warns that sweeping away inherited institutions in the name of abstract rights destroys the slow trust that keeps liberty stable.",
       ],
       [
+        308,
+        "The authority of the living",
+        "Paine asks how a generation that claims the right to choose its government could deny that choice to its descendants.",
+      ],
+      [
         42,
         "Who counts as an equal?",
         "Wollstonecraft challenges Rousseau’s different educational ideals for boys and girls. How can women exercise civic judgment if they are trained for dependence?",
@@ -1395,6 +1400,16 @@ export const flows: Flow[] = [
         "Fromm examines why someone newly free to choose might seek security by letting others supply the choices.",
       ],
       [
+        313,
+        "Judging a regime",
+        "Strauss asks whether a society’s own account of justice can tell us enough to judge its laws.",
+      ],
+      [
+        314,
+        "An end to struggle?",
+        "Kojève imagines a political order in which no one has to fight to be recognized as an equal.",
+      ],
+      [
         54,
         "A public world",
         "Arendt asks what disappears when people lose the space to speak and act together. Politics involves the capacity to start something new.",
@@ -1405,9 +1420,24 @@ export const flows: Flow[] = [
         "Beauvoir shows how social arrangements can present a hierarchy between the sexes as a fact of nature.",
       ],
       [
+        307,
+        "A case for continuity",
+        "Kirk asks reformers to look for the practical knowledge a community has stored in its customs.",
+      ],
+      [
         262,
         "Two kinds of liberty",
         "Berlin calls freedom from interference negative liberty and the power to direct one’s own life positive liberty. A government can claim to know your true wishes while silencing your objections.",
+      ],
+      [
+        310,
+        "Who built the country?",
+        "Baldwin counts the labor of enslaved people among the foundations of American wealth. What does the country owe their descendants?",
+      ],
+      [
+        309,
+        "Measuring progress",
+        "Buckley appeals to changes in living standards and political participation to defend the promise of American institutions.",
       ],
       [
         55,
@@ -1445,6 +1475,11 @@ export const flows: Flow[] = [
         "A wide choice of products can leave people with little say over what gets produced or how they spend their working lives.",
       ],
       [
+        312,
+        "Equal concern",
+        "Dworkin asks whether fairness to applicants requires a medical school to rank them by grades and test scores alone.",
+      ],
+      [
         263,
         "Freedom from fear",
         "Shklar asks us to judge institutions from the position of those most vulnerable to official cruelty. Can they protest mistreatment in safety?",
@@ -1453,6 +1488,11 @@ export const flows: Flow[] = [
         172,
         "Deliberative democracy",
         "Habermas argues that laws earn legitimacy when all affected can test them through free and equal public debate.",
+      ],
+      [
+        311,
+        "Consequences of admissions",
+        "Sowell asks how a preference affects a student’s chances of earning a degree. Counting offers of admission leaves that question open.",
       ],
       [
         198,
