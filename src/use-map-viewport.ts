@@ -74,13 +74,28 @@ export function useMapViewport(
     }
     return Math.min(worldW / 2, Math.max(480, (w / 2 - 36) / scale));
   }, [isTimelineMap, trad, visible, current, w, scale, worldW]);
-  const [cx, cy] =
-    target === undefined || !(target in current.positions)
-      ? [isTimelineMap ? defaultTimelineX : center(w, current.title), isTimelineMap ? worldH / 2 : 320]
-      : current.positions[target];
+  const fitsVertically = worldH * scale <= h + 2;
+  const defaultX = isTimelineMap ? defaultTimelineX : center(w, current.title);
+  const defaultY = isTimelineMap ? worldH / 2 : 320;
+  let cx = defaultX;
+  let cy = defaultY;
+  if (target !== undefined && target in current.positions) {
+    const [tx, ty] = current.positions[target];
+    if (isTimelineMap) {
+      const minX = (w / 2 - 36) / scale;
+      const maxX = worldW - (w / 2 - 72) / scale;
+      cx = minX >= maxX ? worldW / 2 : clampVal(tx, minX, maxX);
+    } else {
+      cx = tx;
+    }
+    if (!fitsVertically) {
+      const minY = (h / 2 - 16) / scale;
+      const maxY = worldH - (h / 2 - 16) / scale;
+      cy = minY >= maxY ? defaultY : clampVal(ty, minY, maxY);
+    }
+  }
   const left = w / 2 - cx * scale;
   const top = h / 2 - cy * scale;
-  const fitsVertically = worldH * scale <= h + 2;
   const effectiveOffsetY = fitsVertically ? 0 : offset[1];
   const panBounds = isTimelineMap
     ? {

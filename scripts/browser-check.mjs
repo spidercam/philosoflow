@@ -55,6 +55,25 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
       }
     }
     await page.goto("https://site.test/");
+    const worldTransform = () =>
+      page.locator(".world").evaluate((el) => {
+        const match = el.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/);
+        return match ? match.slice(1).map(Number) : null;
+      });
+    const initialTransform = await worldTransform();
+    assert.ok(initialTransform, "Full Timeline should set a world transform");
+    await page.locator(".map .node").filter({ hasText: "Jeremiah" }).click();
+    await page.getByRole("button", { name: "Focus map" }).click();
+    await page.getByRole("button", { name: "Exit focus · Jeremiah" }).click();
+    await page.locator(".map.full-timeline").waitFor();
+    await page.waitForFunction(
+      ([expectedX, expectedY]) => {
+        const el = document.querySelector(".world");
+        const match = el?.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+        return match && Math.abs(Number(match[1]) - expectedX) < 1 && Math.abs(Number(match[2]) - expectedY) < 1;
+      },
+      [initialTransform[0], initialTransform[1]],
+    );
     const slider = page.getByRole("slider", { name: "Pan timeline" });
     await page.getByRole("button", { name: "Later thinkers" }).click();
     assert.ok(Number(await slider.getAttribute("aria-valuenow")) > 0);
