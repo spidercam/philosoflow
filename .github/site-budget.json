@@ -1,16 +1,16 @@
 {
-  "exportKiB": 9100,
+  "exportKiB": 10200,
   "loadMs": 5000,
   "routes": {
     "/": {
-      "jsKiB": 202,
+      "jsKiB": 216,
       "cssKiB": 18,
       "imageKiB": 271,
       "fontKiB": 76,
       "totalKiB": 1900
     },
     "/maps/foundations/": {
-      "jsKiB": 202,
+      "jsKiB": 216,
       "cssKiB": 18,
       "imageKiB": 271,
       "fontKiB": 41,

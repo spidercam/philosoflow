@@ -35,6 +35,8 @@ import { flowPath, mapPath, thinkerPath } from "./slugs";
 
 const periods = [
   "Ancient",
+  "African",
+  "Latin American",
   "Chinese",
   "South Asian",
   "Japanese",

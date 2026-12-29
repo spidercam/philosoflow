@@ -268,6 +268,11 @@ export const flows: Flow[] = [
         "Schopenhauer argues that beneath every appearance lies a restless, striving Will, making desire and suffering woven into existence itself.",
       ],
       [
+        290,
+        "A divided mind",
+        "Freud treats an ordinary dream as a clue to mental activity that the dreamer cannot report directly while awake.",
+      ],
+      [
         185,
         "Lived time",
         "A clock places instants side by side. In experience the past colors the present, so even a repeated note can sound different.",
@@ -296,6 +301,16 @@ export const flows: Flow[] = [
         50,
         "Logical atomism",
         "Russell takes analysis in another direction. Can complex facts be understood by finding their simplest constituents?",
+      ],
+      [
+        288,
+        "Consciousness in matter",
+        "Aurobindo interprets the emergence of mind as the unfolding of a capacity already present in the material world.",
+      ],
+      [
+        291,
+        "Compensating dreams",
+        "Jung interprets some dreams as counterweights to a conscious picture of the self that has become too narrow.",
       ],
       [
         188,
@@ -328,6 +343,11 @@ export const flows: Flow[] = [
         "In Orthodoxy, Chesterton argues that treating the world’s order as mere mechanical habit blinds us to the astonishment that anything exists at all.",
       ],
       [
+        292,
+        "An image of unity",
+        "Lacan asks how an external image can organize a sense of self even as it conceals the disarray of bodily experience.",
+      ],
+      [
         167,
         "Embodied perception",
         "Merleau-Ponty argues that our body is not an object among others, but the living standpoint through which a world appears at all.",
@@ -338,14 +358,44 @@ export const flows: Flow[] = [
         "We often begin with fixed objects and list their differences. Deleuze asks how differences in intensity give rise to distinct forms in the first place.",
       ],
       [
+        276,
+        "One role, many bodies",
+        "The early Putnam asks whether the same mental state could be realized in many kinds of physical material.",
+      ],
+      [
+        279,
+        "Rules and meaning",
+        "Searle argues that a program specifies how to manipulate symbols while leaving open what gives them meaning.",
+      ],
+      [
+        275,
+        "A point of view",
+        "Nagel asks whether a description that leaves out every particular point of view can capture an experience that belongs to one.",
+      ],
+      [
         190,
         "Ways things could be",
         "Lewis explains possibility by asking what happens somewhere in the plurality of worlds. Necessity requires holding across them all.",
       ],
       [
+        294,
+        "Drawing a bodily boundary",
+        "Kristeva examines the role of disgust in maintaining a distinction between what belongs to the self and what must be expelled.",
+      ],
+      [
         195,
         "What matters in survival",
         "Psychological continuity can branch. If both successors remember your life, concern for the future may reach beyond strict identity.",
+      ],
+      [
+        277,
+        "No final screening",
+        "Dennett challenges the idea that there must be one place where the brain’s many discriminations become a finished experience.",
+      ],
+      [
+        278,
+        "The explanatory gap",
+        "Chalmers asks what could connect an account of the functions a brain performs to the felt quality of an experience.",
       ],
     ],
   },
@@ -505,6 +555,11 @@ export const flows: Flow[] = [
         "Wang Yangming asks whether someone who can describe filial care but never practices it really understands it. Genuine moral knowledge is already active.",
       ],
       [
+        265,
+        "Inherited belief",
+        "The Hatata asks why being raised among believers should count as evidence for what they believe.",
+      ],
+      [
         33,
         "Methodical doubt",
         "Descartes deliberately suspends beliefs that might be false. The very act of doubting gives him a starting point.",
@@ -528,6 +583,11 @@ export const flows: Flow[] = [
         35,
         "The origins of ideas",
         "Locke begins with what experience supplies, including the mind’s awareness of its own activity. He challenges appeals to innate principles.",
+      ],
+      [
+        270,
+        "A kitchen experiment",
+        "Sor Juana notices how heat changes an egg. Who gets recognized as a student of nature depends in part on where the experiment takes place.",
       ],
       [
         36,
@@ -610,6 +670,11 @@ export const flows: Flow[] = [
         "Dewey rejects the spectator view of knowledge, treating inquiry as active experimentation aimed at resolving real problems.",
       ],
       [
+        289,
+        "Following a teacher",
+        "Krishnamurti asks how far instruction can take a student toward an insight that each person must arrive at independently.",
+      ],
+      [
         118,
         "Fusion of horizons",
         "In Truth and Method, Gadamer argues that understanding a text or tradition happens through dialogue between its horizon and our own.",
@@ -623,6 +688,11 @@ export const flows: Flow[] = [
         166,
         "A web of belief",
         "Quine argues that even a stubborn observation rarely determines by itself which part of a theory must change.",
+      ],
+      [
+        272,
+        "Ideas in transit",
+        "Zea reads Mexican positivism through the problems its advocates hoped to solve. A familiar doctrine can do unfamiliar work.",
       ],
       [
         124,
@@ -680,6 +750,21 @@ export const flows: Flow[] = [
         "Barth challenges the claim that unaided human reason can climb from nature to God, insisting that theology starts from God’s own self-disclosure.",
       ],
       [
+        295,
+        "Right by accident",
+        "Gettier separates the reason a belief is held from the fact that makes it true. The two can come apart even when the believer reasons well.",
+      ],
+      [
+        266,
+        "Thinking across languages",
+        "Wiredu uses translation to test whether a puzzle belongs to the world or to one way of talking about it.",
+      ],
+      [
+        296,
+        "Telling the difference",
+        "Goldman asks whether a perceiver can discriminate the actual scene from relevant alternatives that would mislead them.",
+      ],
+      [
         90,
         "Natural theology and reason",
         "Sproul defends the classical view that human reason can recognize objective order in creation, preparing the ground for faith rather than bypassing logic.",
@@ -693,6 +778,31 @@ export const flows: Flow[] = [
         208,
         "Justifying knowledge",
         "A measurement of efficiency can guide a choice of means. Can it also tell a community which questions deserve an answer?",
+      ],
+      [
+        297,
+        "Success through skill",
+        "Sosa calls a belief apt when the thinker gets it right because of the competence exercised in forming it.",
+      ],
+      [
+        269,
+        "Whose claim?",
+        "Hountondji asks what evidence of disagreement disappears when an observer reconstructs a single collective worldview.",
+      ],
+      [
+        268,
+        "Arguments in conversation",
+        "Oruka’s interviews make it possible to ask a second question of someone who has just explained a received belief.",
+      ],
+      [
+        299,
+        "Beginning with knowledge",
+        "Williamson asks how much we can explain about belief and evidence by taking knowledge as our starting point.",
+      ],
+      [
+        298,
+        "Unequal credibility",
+        "Fricker asks how prejudice can distort an audience’s judgment before it has weighed the evidence a speaker offers.",
       ],
     ],
   },
@@ -913,6 +1023,11 @@ export const flows: Flow[] = [
         "Nietzsche turns the inquiry back on moral ideals. Under what conditions did people come to praise self-denial?",
       ],
       [
+        287,
+        "Service as worship",
+        "Vivekananda draws an ethical demand from the unity of existence. Service gives a person a way to practice that conviction.",
+      ],
+      [
         221,
         "Meeting a Thou",
         "Knowing many facts about someone can coexist with failing to address them as a person. Buber asks what changes in the speaker when a genuine meeting occurs.",
@@ -1001,6 +1116,21 @@ export const flows: Flow[] = [
         194,
         "Personal projects",
         "The projects that give a person reasons to go on living can also make some apparently beneficial actions unthinkable.",
+      ],
+      [
+        281,
+        "Receiving care",
+        "Noddings looks for signs that an act of care has reached the other person. A good intention alone cannot tell us that.",
+      ],
+      [
+        280,
+        "Listening for care",
+        "Gilligan hears moral reasoning in a child’s effort to keep a relationship intact even when the child hesitates to state a rule.",
+      ],
+      [
+        267,
+        "Room for dissent",
+        "Gyekye asks how duties to a community can coexist with the right to criticize its expectations.",
       ],
       [
         196,
@@ -1190,14 +1320,29 @@ export const flows: Flow[] = [
         "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
       ],
       [
+        271,
+        "Local knowledge",
+        "Martí asks prospective leaders to learn the history of their own societies before borrowing a model of government.",
+      ],
+      [
         92,
         "Who can speak?",
         "Cooper asks what a society can know about justice if Black women are denied the education and authority to speak for themselves.",
       ],
       [
+        286,
+        "Freedom to invent",
+        "Tagore questions a national program that prizes uniform action above the different talents of its participants.",
+      ],
+      [
         52,
         "The color line",
         "Du Bois examines how racial exclusion shapes political participation, education and the distribution of economic power.",
+      ],
+      [
+        285,
+        "Withdrawing consent",
+        "Gandhi locates a source of political power in ordinary acts of cooperation that subjects can withhold.",
       ],
       [
         154,
@@ -1208,6 +1353,11 @@ export const flows: Flow[] = [
         74,
         "Democracy beyond the ballot",
         "Ambedkar asks whether equal votes can sustain democracy in a society divided by caste. Political equality needs social relationships in which people can meet as equals.",
+      ],
+      [
+        293,
+        "Fear of independence",
+        "Fromm examines why someone newly free to choose might seek security by letting others supply the choices.",
       ],
       [
         54,
@@ -1228,6 +1378,11 @@ export const flows: Flow[] = [
         55,
         "Fair institutions",
         "Rawls asks which basic institutions we would choose if we did not know our own talents, wealth or social standing.",
+      ],
+      [
+        273,
+        "The cost of progress",
+        "Dussel asks whether the people made to bear the costs of an economic order can challenge its very measure of success.",
       ],
       [
         197,
@@ -1270,6 +1425,11 @@ export const flows: Flow[] = [
         "A bicycle expands mobility only for someone who can ride it on accessible roads. Resources alone tell us too little about freedom.",
       ],
       [
+        274,
+        "Linguistic borders",
+        "Anzaldúa asks who gains authority when a school treats the language of a child’s home as a mistake.",
+      ],
+      [
         264,
         "Freedom as non-domination",
         "For Pettit, a citizen must be able to contest the exercise of public power. Even a benevolent government can dominate people who have no way to challenge it.",
@@ -1293,6 +1453,21 @@ export const flows: Flow[] = [
         202,
         "Exclusion by agreement",
         "A contract can organize domination among groups. Mills asks how political theory changes if racial hierarchy is part of the starting point.",
+      ],
+      [
+        282,
+        "Time to participate",
+        "Tronto asks whose care work gives other citizens the time to govern and whose needs remain off the agenda.",
+      ],
+      [
+        284,
+        "Setting the agenda",
+        "hooks asks how race and class shape which women can speak for a movement and which problems it takes up.",
+      ],
+      [
+        283,
+        "The force of repetition",
+        "Butler asks how repeated acts make a social expectation look like a natural fact about a body.",
       ],
     ],
   },

@@ -251,9 +251,9 @@ export function MapModal({
                 </p>
                 <h2>Scope and sources</h2>
                 <p>
-                  The maps trace selected Chinese, South Asian, Korean, Japanese, Greek, Hebrew, Islamic, Jewish,
-                  Christian and modern philosophical traditions through the twentieth century. Each flow follows a
-                  recurring question. Timeline order shows chronology, not necessarily influence. Read
+                  The maps trace selected African, Latin American, Chinese, South Asian, Korean, Japanese, Greek,
+                  Hebrew, Islamic, Jewish, Christian and modern philosophical traditions through the present. Each flow
+                  follows a recurring question. Timeline order shows chronology, not necessarily influence. Read
                   {phone
                     ? "down the map, following the arrows within each strand."
                     : "roughly from left to right within each strand."}{" "}

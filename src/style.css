@@ -1586,6 +1586,16 @@ h1 + .option {
   }
 }
 
+.African {
+  --tone: #76501e;
+  --line: #ab7734;
+  --tint: #f5dfb5;
+}
+.Latin.American {
+  --tone: #30675f;
+  --line: #49867d;
+  --tint: #cde9df;
+}
 .Chinese {
   --tone: #914832;
   --line: #b87552;

@@ -7,6 +7,8 @@ function person(
   id: number,
   tradition:
     | (typeof asia)[number][1]
+    | "African"
+    | "Latin American"
     | "Greek"
     | "Hebrew"
     | "Roman"
@@ -144,6 +146,116 @@ export const people = [
     "sextus-empiricus",
     "Ancient",
     "Pyrrhonian skepticism epochē",
+  ),
+  person(
+    265,
+    "African",
+    "Zera Yacob",
+    "trad. 1599–1692",
+    "Reason and faith",
+    "Why would a just creator give people reason and then forbid them to use it? The Ethiopian Hatata tests competing religious teachings against the light of reason available to everyone. Scholars dispute the text’s attribution to a seventeenth-century author.",
+    "https://intellectualhistory.site.ox.ac.uk/article/in-search-of-zera-yacob-philosophy-in-early-modern-ethiopia",
+    "Early Modern",
+    "Zär’a Ya‘əqob Zara Yaqob Ethiopia Ḥatäta",
+  ),
+  person(
+    266,
+    "African",
+    "Kwasi Wiredu",
+    "1931–2022",
+    "Conceptual decolonization",
+    "What happens when a philosophical problem moves from English into Akan? Wiredu tried thinking it through in both languages. Sometimes what looked like a necessary distinction turned out to depend on the grammar of just one.",
+    "https://iep.utm.edu/wiredu/",
+    "Modern",
+    "Ghana Akan Twi decolonisation",
+  ),
+  person(
+    267,
+    "African",
+    "Kwame Gyekye",
+    "1939–2019",
+    "Moderate communitarianism",
+    "A community gives a child a language and a sense of right and wrong. How can that child grow up to challenge its customs? Gyekye argues that our capacity to judge for ourselves sets limits on what the community may demand.",
+    "akan-person",
+    "Modern",
+    "Ghana Akan personhood",
+  ),
+  person(
+    268,
+    "African",
+    "Henry Odera Oruka",
+    "1944–1995",
+    "Sage philosophy",
+    "Two people can recite the same proverb. Only one can tell you when it fails. In conversations with Kenyan sages, Oruka sought out the reasoning by which individuals defend or reject what they have been taught.",
+    "african-sage",
+    "Modern",
+    "H Odera Oruka Kenya philosophic sagacity oral philosophy",
+  ),
+  person(
+    269,
+    "African",
+    "Paulin Hountondji",
+    "1942–2024",
+    "Critique of ethnophilosophy",
+    "Who gets to disagree when a writer says that an entire people holds one philosophy? Hountondji challenged accounts of African thought that erased disputes among its authors. He wanted readers to be able to identify and answer particular arguments.",
+    "africana-contemporary",
+    "Modern",
+    "Paulin J Hountondji Benin African philosophy",
+  ),
+  person(
+    270,
+    "Latin American",
+    "Sor Juana Inés de la Cruz",
+    "c. 1648–1695",
+    "Women and learning",
+    "Why does an egg hold together in hot fat but break apart in syrup? In her reply to a critic, Sor Juana turns kitchen observations into evidence of intellectual work. Even the duties assigned to women give her occasions to investigate nature.",
+    "https://sites.berry.edu/dslade/wp-content/uploads/sites/8/2016/01/Sor-Juana.pdf",
+    "Early Modern",
+    "Juana Ines de Asbaje Mexico New Spain Sor Filotea",
+  ),
+  person(
+    271,
+    "Latin American",
+    "José Martí",
+    "1853–1895",
+    "Anti-colonial republicanism",
+    "Could a constitution that worked in Paris govern a country its authors barely knew? In Our America, Martí argues that the skills of government begin with knowing the people, histories and landscapes that imported political formulas leave out.",
+    "latin-american-philosophy",
+    "Modern",
+    "Jose Marti Cuba Nuestra América",
+  ),
+  person(
+    272,
+    "Latin American",
+    "Leopoldo Zea",
+    "1912–2004",
+    "History of ideas",
+    "Does a borrowed idea stay the same when it crosses an ocean? Zea studied how Mexican thinkers put French positivism to work in struggles over education and political order. The uses they found for it belong to the history of the idea.",
+    "philosophy-mexico",
+    "Modern",
+    "Leopoldo Zea Aguilar Mexico positivismo",
+  ),
+  person(
+    273,
+    "Latin American",
+    "Enrique Dussel",
+    "1934–2023",
+    "Philosophy of liberation",
+    "What does a celebration of 1492 sound like to the descendants of the conquered? Dussel retells the history of European modernity from the Americas. He asks who bore the costs of what others experienced as progress.",
+    "liberation",
+    "Modern",
+    "Argentina Mexico ética de la liberación colonialism",
+  ),
+  person(
+    274,
+    "Latin American",
+    "Gloria Anzaldúa",
+    "1942–2004",
+    "Borderlands thought",
+    "What if you are told that you speak both of your languages incorrectly? Anzaldúa moves among varieties of English and Spanish to show how policing speech can divide people against themselves. She finds a capacity to live with contradiction in the experience of crossing borders.",
+    "https://openlab.bmcc.cuny.edu/equity-and-english-101/wp-content/uploads/sites/2036/2022/08/Anzaldua_HowtoTameaWildTongue.pdf",
+    "Modern",
+    "Gloria Evangelina Anzaldua Chicana Mexico mestiza Nepantla",
   ),
   ...asia.map(([id, region, era, name, date, school, summary, source, aliases]) =>
     person(id, region, name, date, school, summary, source, era, aliases),
@@ -2226,6 +2338,251 @@ chapters.push(
       ],
     ],
   ),
+  strands(
+    "Personhood and Community",
+    [
+      33,
+      [
+        265,
+        "Descartes sets aside inherited opinions to find a secure starting point. The Hatata asks how to judge rival religious teachings when each side claims divine authority.",
+        true,
+      ],
+    ],
+    [
+      51,
+      [
+        266,
+        "Wittgenstein asks how a word works in everyday use. Wiredu tests a philosophical use of English by asking how a speaker of Akan would express the same thought.",
+        true,
+      ],
+      [
+        267,
+        "Gyekye challenges Wiredu’s account of the standing earned through participation in a community. In his view, even a newborn already possesses full moral personhood.",
+      ],
+    ],
+    [
+      3,
+      [
+        268,
+        "Socrates asks Athenians to explain what they mean by virtue. Oruka asks individual Kenyan sages to defend judgments that an outsider might mistake for a communal consensus.",
+        true,
+      ],
+      [
+        269,
+        "Oruka records disagreements in spoken interviews. Hountondji studies arguments in published texts. Both challenge the idea that a single voice can speak for a people.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "Colonialism and Liberation",
+    [
+      42,
+      [
+        270,
+        "Wollstonecraft asks how girls could demonstrate capacities they have been discouraged from developing. Sor Juana describes the education she pursued even when forbidden to open a book.",
+        true,
+      ],
+      [
+        274,
+        "Sor Juana defends her right to interpret learned texts. Anzaldúa asks who gets to decide which languages a writer can use to be taken seriously.",
+        true,
+      ],
+    ],
+    [
+      169,
+      [
+        271,
+        "Fanon warns that independence can leave a colonial elite’s habits intact. Martí asks how a new republic can govern itself with formulas learned abroad.",
+        true,
+      ],
+      [
+        272,
+        "Martí asks how a borrowed political model fits local conditions. Zea studies what Mexican reformers actually did with a borrowed philosophy.",
+        true,
+      ],
+    ],
+    [
+      168,
+      [
+        273,
+        "Dussel takes up Levinas’s account of the demand made by another person. In Philosophy of Liberation he asks how that demand sounds when it comes from people at the margins of a world economy.",
+      ],
+    ],
+  ),
+  strands(
+    "The Conscious Mind",
+    [
+      33,
+      [
+        275,
+        "Descartes asks what can be known with certainty from the first person. Nagel asks which features of that perspective escape a description available to everyone.",
+        true,
+      ],
+      [
+        278,
+        "In Facing Up to the Problem of Consciousness, Chalmers uses Nagel’s question about what an experience is like to distinguish feeling from the functions a system performs.",
+      ],
+    ],
+    [
+      161,
+      [
+        276,
+        "Putnam’s early functionalism adapts Turing’s model of a machine with internal states. A state such as pain might be identified by its relations to inputs, outputs and other states.",
+      ],
+      [
+        279,
+        "Putnam asks whether a machine’s organization could specify a mental state. Searle asks whether following even the right program would give symbols a meaning.",
+        true,
+      ],
+    ],
+    [
+      189,
+      [
+        277,
+        "Dennett studied with Ryle at Oxford. Ryle’s attack on the ghost in the machine finds an echo in Dennett’s question about who would watch a show inside the brain.",
+      ],
+    ],
+  ),
+  strands(
+    "Care and Dependence",
+    [
+      40,
+      [
+        280,
+        "Kant asks which rules anyone could follow. Gilligan asks what we miss when we listen only for rules in a child’s account of a moral decision.",
+        true,
+      ],
+      [
+        281,
+        "Gilligan listens to how people reason about responsibilities. Noddings examines what must pass between two people for a caring relationship to exist.",
+        true,
+      ],
+      [
+        282,
+        "Noddings looks for a response from the person receiving care. Tronto asks how institutions can hear such responses when they organize care on a large scale.",
+        true,
+      ],
+    ],
+    [
+      53,
+      [
+        283,
+        "In Sex and Gender in Simone de Beauvoir’s Second Sex, Butler asks how becoming a woman can involve both social constraints and an active process of interpretation.",
+      ],
+    ],
+    [
+      92,
+      [
+        284,
+        "Cooper asks who can speak for Black women in debates over race. In From Margin to Center, hooks asks whose lives shaped the feminist movement’s account of women’s problems.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "Freedom and Self-Rule in India",
+    [
+      286,
+      [
+        285,
+        "In The Poet and the Charkha Gandhi answers Tagore’s worry about compulsory sameness. He defends a daily share of spinning as solidarity with people who lack paid work.",
+      ],
+      [
+        74,
+        "In his reply to Gandhi appended to Annihilation of Caste, Ambedkar questions whether an ideal of hereditary occupations can be separated from the realities of caste.",
+      ],
+    ],
+    [
+      72,
+      [
+        287,
+        "Vivekananda draws on Śaṅkara’s nondual Vedānta in his Practical Vedanta lectures. He asks what recognizing the same self in others requires in everyday conduct.",
+      ],
+      [
+        288,
+        "Vivekananda asks how a person can realize a divinity already present. Aurobindo asks how a hidden consciousness could gradually express itself through the evolution of life.",
+        true,
+      ],
+    ],
+    [
+      66,
+      [
+        289,
+        "The Buddha’s advice to the Kālāmas asks listeners to examine the consequences of a teaching. Krishnamurti asks whether following any spiritual authority can bring insight.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "The Unconscious",
+    [
+      48,
+      [
+        290,
+        "Nietzsche asks what drives might lie behind a moral conviction. Freud asks what wishes might find expression in the details of a dream.",
+        true,
+      ],
+      [
+        291,
+        "Jung challenges Freud’s emphasis on wish fulfillment. In General Aspects of Dream Psychology he considers how dreams might compensate for a one-sided conscious outlook.",
+      ],
+    ],
+    [
+      43,
+      [
+        292,
+        "Lacan draws on the struggle for recognition in Hegel as interpreted by Alexandre Kojève. He asks how desire comes to depend on what another person desires.",
+      ],
+      [
+        294,
+        "Kristeva takes up Lacan’s account of entry into a world of language and law. Powers of Horror asks how a child first establishes a fragile bodily boundary.",
+      ],
+    ],
+    [
+      45,
+      [
+        293,
+        "In Marx’s Concept of Man, Fromm interprets alienated labor as a loss of the power to recognize oneself in one’s own activity.",
+      ],
+    ],
+  ),
+  strands(
+    "Knowledge and Luck",
+    [
+      50,
+      [
+        295,
+        "Russell’s stopped clock gives the right time twice a day. Gettier constructs cases in which even a justified inference can lead to a true answer by luck.",
+        true,
+      ],
+      [
+        296,
+        "In A Causal Theory of Knowing, Goldman responds to Gettier by asking whether the fact that makes a belief true played the right role in producing it.",
+      ],
+    ],
+    [
+      7,
+      [
+        297,
+        "Aristotle asks what makes an action the expression of a virtue. Sosa asks what makes a true belief the achievement of an intellectual skill.",
+        true,
+      ],
+      [
+        299,
+        "Sosa explains a kind of knowledge through competent performance. Williamson asks what happens if knowledge itself is a starting point for explanation.",
+        true,
+      ],
+    ],
+    [
+      52,
+      [
+        298,
+        "Du Bois describes seeing oneself through the eyes of a prejudiced society. Fricker asks how prejudice affects the credibility a listener grants a speaker.",
+        true,
+      ],
+    ],
+  ),
 );
 
 // Connections between strands use explicit control points and phone routes.
@@ -2880,6 +3237,73 @@ export const bridges: [number, number, string, boolean?][] = [
     253,
     256,
     "Nicholas of Cusa owned and annotated Eriugena’s Periphyseon, echoing its dialectic of divine transcendence and immanence in On Learned Ignorance.",
+  ],
+  [
+    267,
+    57,
+    "Gyekye asks how far a community can claim the loyalty of its members. Confucius considers how a child can respectfully challenge a parent’s conduct in Analects 4.18.",
+    true,
+  ],
+  [
+    269,
+    272,
+    "Hountondji asks who can contest a supposedly collective African philosophy. Zea asks why an argument made in Latin America should have to prove its originality to count as philosophy.",
+    true,
+  ],
+  [
+    273,
+    169,
+    "Dussel asks what the conquest of the Americas meant to the conquered. Fanon examines what it takes to undo the colonial division between settlers and subjects.",
+    true,
+  ],
+  [
+    274,
+    284,
+    "Anzaldúa switches languages to make readers experience a border. In Choosing the Margin as a Space of Radical Openness, hooks asks what can be seen from the edge of a dominant culture.",
+    true,
+  ],
+  [
+    161,
+    279,
+    "In Minds, Brains, and Programs, Searle challenges the inference from success in a Turing-style conversation to understanding the language being used.",
+  ],
+  [
+    278,
+    277,
+    "In Facing Backwards on the Problem of Consciousness, Dennett challenges Chalmers to explain what a theory would still owe us after accounting for every discrimination and report.",
+  ],
+  [
+    282,
+    199,
+    "Tronto asks how societies allocate the work of care. Nussbaum asks what opportunities a just society must secure for people who need sustained assistance.",
+    true,
+  ],
+  [
+    284,
+    122,
+    "In Teaching to Transgress, hooks asks how students can share authority in a classroom. Dewey asks how a school can give children practice in democratic life.",
+    true,
+  ],
+  [
+    290,
+    292,
+    "Lacan’s call for a return to Freud gives special weight to the wordplay in dreams and slips. He treats these shifts in meaning as evidence of how the unconscious is structured.",
+  ],
+  [
+    290,
+    293,
+    "In the appendix to Escape from Freedom, Fromm contrasts his account of character shaped by social conditions with Freud’s emphasis on instinctual drives.",
+  ],
+  [
+    295,
+    299,
+    "Williamson opens Knowledge and Its Limits by considering the repeated failure of attempts to repair analyses of knowledge after Gettier’s counterexamples.",
+  ],
+  [
+    268,
+    298,
+    "Oruka asks whose reasoning gets recorded as philosophy. Fricker asks what happens when an audience discounts someone’s words before considering their reasons.",
+    true,
   ],
 ];
 export const links: Chapter["links"] = [

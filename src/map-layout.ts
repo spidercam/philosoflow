@@ -37,6 +37,12 @@ export function phonePath(x: number, y: number, u: number, v: number, lane = 0) 
 }
 
 const challenges = new Set([
+  "266-267",
+  "286-285",
+  "285-74",
+  "290-291",
+  "161-279",
+  "278-277",
   "262-264",
   "249-250",
   "7-251",

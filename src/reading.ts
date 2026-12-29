@@ -770,6 +770,143 @@ export const reading: Record<number, [string, string]> = {
     "Republicanism, chapter 2, Liberty as Non-domination",
     "If a master never interferes, what would emancipation change?",
   ],
+  265: [
+    "Hatata, on the disagreement of religions",
+    "How could you test the religion of your childhood by the same standard as a stranger’s?",
+  ],
+  266: [
+    "Conceptual Decolonization in African Philosophy, on thinking in an African language",
+    "Which distinctions would you have to explain if your language had no single verb corresponding to “to be”?",
+  ],
+  267: [
+    "Tradition and Modernity, chapter 2, Person and Community in African Thought",
+    "Could an unpopular dissenter be a model member of a community?",
+  ],
+  268: [
+    "Sage Philosophy, the dialogue with Paul Mbuya Akoko",
+    "Where does the speaker move from reporting a custom to giving a reason for it?",
+  ],
+  269: [
+    "African Philosophy: Myth and Reality, An Alienated Literature",
+    "Who does the answering when a book claims to speak for a whole society?",
+  ],
+  270: [
+    "Reply to Sor Filotea, the kitchen experiments",
+    "How does a story about cooking help Sor Juana defend a woman’s right to study?",
+  ],
+  271: [
+    "Our America, on the natural man and the learned book",
+    "What would a university have to teach to prepare the rulers Martí imagines?",
+  ],
+  272: [
+    "Positivism in Mexico, introduction",
+    "When does adapting someone else’s philosophy become an original philosophical act?",
+  ],
+  273: [
+    "The Invention of the Americas, lecture 1, Eurocentrism",
+    "What changes in the story of modernity if you begin in the Atlantic colonies?",
+  ],
+  274: [
+    "Borderlands/La Frontera, How to Tame a Wild Tongue",
+    "When the language changes without warning, who has to do the work of translation?",
+  ],
+  275: [
+    "What Is It Like to Be a Bat?, on imagination",
+    "Which facts about echolocation would you need to know to imagine a bat’s point of view?",
+  ],
+  276: [
+    "The Nature of Mental States, on the octopus",
+    "What would have to be shared by two creatures for both to be in pain?",
+  ],
+  277: [
+    "Consciousness Explained, chapter 5, Multiple Drafts Versus the Cartesian Theater",
+    "What evidence could settle whether a percept was revised before or after it became conscious?",
+  ],
+  278: [
+    "Facing Up to the Problem of Consciousness, section 2",
+    "Which part of seeing red would a complete account of color discrimination explain?",
+  ],
+  279: [
+    "Minds, Brains, and Programs, the systems reply",
+    "Where would you look for understanding if you treated the entire room as the speaker?",
+  ],
+  280: [
+    "In a Different Voice, chapter 2, Images of Relationship",
+    "What does Amy notice about the dilemma that the scoring system might miss?",
+  ],
+  281: ["Caring, chapter 3, The Cared-For", "How might a pupil acknowledge care without saying thank you?"],
+  282: [
+    "Caring Democracy, on privileged irresponsibility",
+    "Which responsibilities can someone avoid simply by having the power to delegate them?",
+  ],
+  283: [
+    "Performative Acts and Gender Constitution, opening discussion of embodiment",
+    "How does repeating a gesture help produce the identity it seems to express?",
+  ],
+  284: [
+    "Feminist Theory: From Margin to Center, chapter 1",
+    "Which political priorities change when the least powerful participants set the agenda?",
+  ],
+  285: [
+    "Hind Swaraj, chapter 17, Passive Resistance",
+    "Why does Gandhi think the choice of who suffers can change the meaning of resistance?",
+  ],
+  286: [
+    "The Cult of the Charkha, on mechanical repetition",
+    "When might joining in a common task weaken your ability to act for yourself?",
+  ],
+  287: [
+    "Paper on Hinduism, on the divinity of the soul",
+    "What changes in your attitude toward someone if you take their divinity as a starting point?",
+  ],
+  288: [
+    "The Life Divine, book I, chapter 1, The Human Aspiration",
+    "What would justify expecting a further step in evolution beyond the human mind?",
+  ],
+  289: [
+    "Dissolution of the Order of the Star, opening declaration",
+    "Could you accept Krishnamurti’s argument solely on his authority?",
+  ],
+  290: [
+    "The Interpretation of Dreams, chapter 6, The Work of Condensation",
+    "How could one detail in a dream lead to several different interpretations at once?",
+  ],
+  291: [
+    "General Aspects of Dream Psychology, on compensation",
+    "How could the same dream mean different things to a timid person and a reckless one?",
+  ],
+  292: [
+    "The Mirror Stage as Formative of the I Function, opening scene",
+    "What does the mirror promise the child that its own movements cannot yet deliver?",
+  ],
+  293: [
+    "Escape from Freedom, chapter 5, Automaton Conformity",
+    "How would you recognize a preference you had adopted to escape loneliness?",
+  ],
+  294: [
+    "Powers of Horror, chapter 1, Approaching Abjection",
+    "What makes a rejected mouthful different from an object you simply dislike?",
+  ],
+  295: [
+    "Is Justified True Belief Knowledge?, case I",
+    "Which fact makes Smith’s conclusion true, and which fact led him to believe it?",
+  ],
+  296: [
+    "Discrimination and Perceptual Knowledge, the barn example",
+    "How far away would the façades have to be before they stopped affecting what you know?",
+  ],
+  297: [
+    "A Virtue Epistemology, the archer analogy",
+    "What must connect an archer’s skill to the hit for the shot to deserve credit?",
+  ],
+  298: [
+    "Epistemic Injustice, chapter 1, Testimonial Injustice",
+    "What has the speaker lost even if the listener later learns the truth from someone else?",
+  ],
+  299: [
+    "Knowledge and Its Limits, chapter 1, A State of Mind",
+    "What would become of your evidence if you discovered that a trusted instrument had malfunctioned?",
+  ],
 };
 export const excerpts: Record<number, [string, string, string]> = {
   6: [
