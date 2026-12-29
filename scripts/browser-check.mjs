@@ -1,3 +1,4 @@
+import { debates, historyByBranch, workUrl } from "../src/branch-history.ts";
 import { developments } from "../src/developments.ts";
 import { branches } from "../src/traditions.ts";
 import { localDay, puzzle } from "../src/symposium.ts";
@@ -73,6 +74,8 @@ try {
   for (const [id, guide] of Object.entries(developments)) {
     await page.setViewportSize({width:id === "social-contract" ? 320 : 390,height:844});
     await page.goto("https://site.test/branches/" + id + "/");
+    await page.locator(".work-line a").waitFor();
+    assert.equal(await page.locator(".work-line a").getAttribute("href"), workUrl(historyByBranch.get(id).work));
     await button("How this idea developed").click();
     const chart = page.locator(".chart");
     assert.equal(await chart.getAttribute("data-kind"), guide.kind);
@@ -95,6 +98,36 @@ try {
     assert.equal(await chart.locator("button:visible").count(), visible + 1);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
   }
+  await page.goto("https://site.test/branches/platonism/");
+  await page.locator("#trace-works summary").click();
+  await page.locator("#trace-works").getByRole("link", {name:"Aristotelianism"}).click();
+  await page.waitForURL("**/branches/aristotelianism/#trace-works");
+  await page.locator("#trace-works[open]").waitFor();
+  await page.goBack();
+  await page.waitForURL("**/branches/platonism/#trace-works");
+  await page.locator("#trace-works[open]").waitFor();
+  await page.goForward();
+  await page.waitForURL("**/branches/aristotelianism/#trace-works");
+  await page.reload();
+  await page.locator("#trace-works[open] [aria-current=step]").waitFor();
+  await audit();
+  await button("Find a branch").click();
+  const directoryFilters = page.getByRole("dialog", {name:"Branch index"});
+  const structure = directoryFilters.getByLabel("Filter by structure");
+  await directoryFilters.getByLabel("Open debates").check();
+  assert.equal(await directoryFilters.getByRole("link").count(), debates.length);
+  await structure.selectOption("Dialectic");
+  await directoryFilters.getByRole("button", {name:"Justice"}).click();
+  await directoryFilters.getByRole("searchbox").fill("Rawls");
+  await directoryFilters.getByRole("link", {name:/Fairness & Libertarianism/}).click();
+  await page.locator("#debate-libertarianism[open]").getByRole("link").click();
+  await page.waitForURL("**/branches/libertarianism/#debate-fairness");
+  await page.locator("#debate-fairness[open]").waitFor();
+  await page.goBack();
+  await page.locator("#debate-libertarianism[open]").waitFor();
+  await audit();
+  await page.goto("https://site.test/branches/hermeneutics/#history");
+  await page.getByRole("button", {name:/^History /,pressed:true}).waitFor();
   await page.setViewportSize({width:390,height:844});
   await page.goto("https://site.test/");
   await button("Filters").click();

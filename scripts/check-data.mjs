@@ -1,3 +1,4 @@
+import { histories, debates, workUrl } from "../src/branch-history.ts";
 import { bankLabels, developments } from "../src/developments.ts";
 import { neighborhood } from "../src/map-layout.ts";
 import { connectionsFor } from "../src/graph.ts";
@@ -313,6 +314,22 @@ assert.equal(branchIds.size, branches.length);
 assert.deepEqual(new Set(Object.keys(developments)), branchIds, "Each branch needs one development guide");
 assert.deepEqual(new Set(Object.keys(questions)), branchIds);
 assert.equal(new Set(Object.values(questions)).size, branches.length);
+const datedBranches = new Set();
+for (const [question, ...works] of histories) {
+  assert(question.endsWith("?") && works.length >= 2, question);
+  for (const work of works) {
+    const [id, date, author, title] = work;
+    assert(!datedBranches.has(id) && date && author && title, id);
+    assert.equal(new URL(workUrl(work)).protocol, "https:", id);
+    datedBranches.add(id);
+  }
+}
+assert.deepEqual(datedBranches, branchIds);
+assert.equal(new Set(debates.map(d => d[2])).size, debates.length);
+assert.equal(new Set(debates.map(([a,b]) => [a,b].sort().join("/"))).size, debates.length);
+for (const [a,b,question,left,right] of debates) {
+  assert(branchIds.has(a) && branchIds.has(b) && a !== b && question.endsWith("?") && left && right, question);
+}
 for (const branch of branches) {
   assert(relatedBranches(branch).length, "No related branch for " + branch.name);
   assert(questions[branch.id].endsWith("?"), branch.id);
@@ -325,6 +342,7 @@ for (const branch of branches) {
   assert(branch.sources.length && branch.offshoots.length && bankLabels(branch.id).length === 2);
   assert([...Object.values(guide.changes), ...Object.values(guide.relations), ...guide.steps.flat()].every(s => s.trim()));
   const slugs = new Set(currents.map(item => slugify(item.name)));
+  assert(!slugs.has("trace-works") && ![...slugs].some(s => s.startsWith("debate-")), branch.id);
   assert(slugs.size === currents.length && !slugs.has(""), branch.id);
   assert(branch.thinkers?.length, branch.id);
   for (const item of [branch, ...currents]) {

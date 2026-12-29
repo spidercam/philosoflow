@@ -1,3 +1,4 @@
+import { historyByBranch, workUrl } from "../src/branch-history.ts";
 import { bankLabels, developments } from "../src/developments.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -172,11 +173,10 @@ export async function prerender(
       `<meta name="twitter:image" content="${esc(ogImage)}" />`,
     );
 
+    // The page and its breadcrumbs share one Schema.org context.
     const ldBlock = Array.isArray(jsonLd)
-      ? jsonLd.map(jsonLdScript).join("\n    ")
-      : jsonLd
-        ? jsonLdScript(jsonLd)
-        : "";
+      ? jsonLdScript({ "@context": "https://schema.org", "@graph": jsonLd.map(({ "@context": _, ...entity }) => entity) })
+      : jsonLd ? jsonLdScript(jsonLd) : "";
     if (ldBlock) {
       html = html.replace("</head>", `    ${ldBlock}\n  </head>`);
     }
@@ -655,6 +655,7 @@ export async function prerender(
     const branchContrasts = contrasts.filter(([x, y]) => x === b.id || y === b.id);
     const related = relatedBranches(b);
     const guideSteps = developments[b.id];
+    const { work } = historyByBranch.get(b.id);
     const labels = bankLabels(b.id);
     const relation = item => " · " + esc(guideSteps.relations[item.name]);
 
@@ -663,6 +664,7 @@ export async function prerender(
     <h1>${esc(b.name)}</h1>
     <p><strong>${esc(prompt)}</strong></p>
     <p>${esc(b.note)}</p>
+    <p>${esc(work[1])} · ${esc(work[2])}, <a href="${esc(workUrl(work))}">${esc(work[3])}${work[4] ? "" : " (WorldCat)"}</a></p>
     <h2>${esc(guideSteps.kind)} · How this idea developed</h2>
       <ol>${guideSteps.steps.map(([title, text]) => `<li><strong>${esc(title)}</strong> ${esc(text)}</li>`).join("")}</ol>
       <h2>What changed in ${esc(b.name)}?</h2>

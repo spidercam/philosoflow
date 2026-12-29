@@ -1,4 +1,5 @@
-import { bankLabels, developments, type Development } from "./developments";
+import { debatesFor, historyByBranch, workUrl } from "./branch-history";
+import { banks, bankLabels, developments, type Development } from "./developments";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { StudyTools, Trail } from "./branch-tools";
@@ -87,12 +88,13 @@ const entries = branches.flatMap(branch =>
   [branch, ...branch.sources, ...branch.offshoots].map(item => {
     const people = thinkersFor(item)?.map(id => byId(id).name).join(", ");
     const guide = developments[branch.id];
-    const context = item === branch ? branch.category + " · " + guide.kind :
+    const { work } = historyByBranch.get(branch.id)!;
+    const context = item === branch ? branch.category + " · " + guide.kind + " · " + branch.theme :
       guide.relations[item.name] + " · " + branch.name;
     return {
       branch, href: itemHref(branch, item), hash: saveHash(branch, item), name: item.name, context, people,
       isBranch: item === branch,
-      search: normalizeText([item.name, item.theme, people, item === branch ? context + " " + questions[branch.id] : ""].join(" ")),
+      search: normalizeText([item.name, item.theme, people, item === branch ? [context, questions[branch.id], ...work.slice(1, 4)].join(" ") : ""].join(" ")),
     };
   })
 ).sort((a, b) => Number(b.isBranch) - Number(a.isBranch) || a.name.localeCompare(b.name, "en"));
@@ -106,25 +108,41 @@ function BranchIndex({ dialog, category, filter, currentHash }: {
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("");
+  const [debating, setDebating] = useState(false);
   const phrase = normalizeText(query.trim());
   const terms = phrase.split(/\s+/);
   function rank(entry: typeof entries[number]) {
     const name = normalizeText(entry.name);
     return name === phrase ? 0 : name.startsWith(phrase) ? 1 : 2;
   }
-  const matches = entries.filter(entry => (!category || entry.branch.category === category) &&
-    (phrase ? terms.every(term => entry.search.includes(term)) : entry.isBranch))
+  const filtered = entries.filter(entry => (!category || entry.branch.category === category) &&
+    (!kind || developments[entry.branch.id].kind === kind))
     .sort((a,b) => rank(a) - rank(b));
+  const seen = new Set<string>();
+  const matches = filtered.flatMap(entry => {
+    if (debating && !entry.isBranch) return [];
+    const options = debating ? debatesFor(entry.branch.id) : [undefined];
+    return options.flatMap(debate => {
+      const search = debate ? entry.search + " " + normalizeText(debate.question) : entry.search;
+      if (!terms.every(term => search.includes(term)) || (!phrase && !entry.isBranch)) return [];
+      if (debate && seen.has(debate.question)) return [];
+      if (debate) seen.add(debate.question);
+      return [{ entry, debate }];
+    });
+  });
 
-  useEffect(() => { results.current?.scrollTo(0, 0); }, [category, query]);
+  useEffect(() => { results.current?.scrollTo(0, 0); }, [category, query, kind, debating]);
   function reset() {
     filter("");
     setQuery("");
+    setKind("");
+    setDebating(false);
   }
   return <dialog className="directory" ref={dialog} aria-labelledby="index-title" onClose={reset}
     onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
     onKeyDown={event => {
-      if (event.nativeEvent.isComposing) return;
+      if (event.nativeEvent.isComposing || event.target instanceof HTMLSelectElement) return;
       const links = results.current?.querySelectorAll("a");
       if (!links?.length) return;
       if (event.key === "Enter" && event.target === input.current) {
@@ -144,25 +162,45 @@ function BranchIndex({ dialog, category, filter, currentHash }: {
         <button aria-label="Close index" onClick={() => dialog.current?.close()}><X/></button>
       </div>
       <input ref={input} type="search" value={query} aria-label="Search branches, currents and thinkers"
-        placeholder="Search by name, question, thinker or structure" onChange={event => setQuery(event.target.value)}/>
+        placeholder="Search ideas, thinkers or works" onChange={event => setQuery(event.target.value)}/>
       <div className="filters" role="group" aria-label="Filter by category">
         {["", ...flows.map(f => f.theme)].map(name => <button key={name} aria-pressed={category === name}
           onClick={() => filter(name)}>{name || "All"}</button>)}
       </div>
-      <div className="kicker" role="status">{matches.length} {phrase ? matches.length === 1 ? "result" : "results" : "branches"}</div>
+      <div className="branch-refine">
+        <select aria-label="Filter by structure" value={kind} onChange={e => setKind(e.target.value)}>
+          <option value="">All structures</option>
+          {Object.keys(banks).map(k => <option key={k}>{k}</option>)}
+        </select>
+        <label><input type="checkbox" checked={debating} onChange={e => setDebating(e.target.checked)}/> Open debates</label>
+      </div>
+      <div className="kicker" role="status">{matches.length} {debating ? (matches.length === 1 ? "debate" : "debates") : phrase ? (matches.length === 1 ? "result" : "results") : "branches"}</div>
       <div className="index-results" ref={results}>
-        {matches.map(entry => <a key={entry.href} href={entry.href}
-          aria-current={entry.hash === currentHash ? "page" : undefined}
-          onClick={event => navigateBranch(event, entry.href, () => {
-            dialog.current?.close();
-            requestAnimationFrame(() => document.querySelector<HTMLElement>(entry.isBranch ? ".branch-tools" : "#branch-details")?.focus());
-          })}>
-          <span>{entry.name}
-            {entry.isBranch && <small className="prompt">{questions[entry.branch.id]}</small>}
-            <small>{entry.context}{entry.people && " · " + entry.people}</small>
-          </span>
-          <ArrowRight/>
-        </a>)}
+        {matches.map(({entry, debate}) => {
+          const target = debate && "debate-" + debate.other;
+          const href = target ? branchUrl(entry.branch.id, target) : entry.href;
+          const other = debate && branches.find(b => b.id === debate.other)!;
+          return <a key={href} href={href}
+            aria-current={entry.hash === currentHash ? "page" : undefined}
+            onClick={event => navigateBranch(event, href, () => {
+              dialog.current?.close();
+              requestAnimationFrame(() => {
+                if (target) {
+                  const panel = document.getElementById(target) as HTMLDetailsElement | null;
+                  if (panel) panel.open = true;
+                  panel?.querySelector("summary")?.focus();
+                } else document.querySelector<HTMLElement>(entry.isBranch ? ".branch-tools" : "#branch-details")?.focus();
+              });
+            })}>
+            <span>{entry.name}{other && " & " + other.name}
+              {entry.isBranch && <small className="prompt">{debate?.question ?? questions[entry.branch.id]}</small>}
+              <small>{other
+                ? [entry.branch, other].map(b => developments[b.id].kind).join(" · ")
+                : [entry.context, entry.people].filter(Boolean).join(" · ")}</small>
+            </span>
+            <ArrowRight/>
+          </a>;
+        })}
         {!matches.length && <p>No matches. Try a shorter name or <button onClick={() => {reset(); input.current?.focus();}}>show all branches</button>.</p>}
       </div>
     </div>
@@ -260,11 +298,70 @@ function Walkthrough({ guide, step, move }: { guide: Development; step: number; 
   </section>;
 }
 
-function Diagram({ branch, selected: selection, journey }: { branch: Branch; selected: Current; journey?: string }) {
+function Context({ branch, current }: { branch: Branch; current?: string }) {
+  const { question, works, work } = historyByBranch.get(branch.id)!;
+  const disputes = debatesFor(branch.id);
+  const root = useRef<HTMLDivElement>(null);
+  function follow(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    // Preserve the expanded section on Back without replacing a saved current.
+    if (!current && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+      const section = event.currentTarget.closest("details");
+      if (section) history.replaceState(null, "", location.pathname + location.search + "#" + section.id);
+    }
+    navigateBranch(event, href);
+  }
+  useEffect(() => {
+    if (!current) return;
+    const target = Array.from(root.current!.querySelectorAll("details")).find(d => d.id === current);
+    if (target) {
+      target.open = true;
+      target.querySelector("summary")?.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    }
+  }, [current, branch]);
+  return <div className="branch-context" ref={root}>
+    <div className="work-line">
+      <span><strong>{work[1]}</strong> · {work[2]}, <cite>{work[3]}</cite></span>
+      <a href={workUrl(work)}>{work[4] ? "Read text" : "Find in WorldCat"} <ArrowUpRight/></a>
+    </div>
+    <details id="trace-works">
+      <summary><span>Trace the idea</span> {question}</summary>
+      <p>Dates refer to the works or surviving accounts. These comparisons don’t always imply historical influence.</p>
+      <ol>{works.map(([id, date, author, title]) => {
+        const item = branches.find(b => b.id === id)!;
+        const here = branch === item;
+        const href = branchUrl(id, "trace-works");
+        return <li key={id} aria-current={here ? "step" : undefined}>
+          <strong>{date}</strong>
+          <div>
+            {here ? <b>{item.name}</b> : <a href={href} onClick={e => follow(e, href)}>{item.name} <ArrowRight/></a>}
+            <small>{author} · <cite>{title}</cite></small>
+            <p>{developments[id].changes.Introduced}</p>
+          </div>
+        </li>;
+      })}</ol>
+    </details>
+    {disputes.map(({other, question, position, objection}) => {
+      const name = branches.find(b => b.id === other)!.name;
+      const href = branchUrl(other, "debate-" + branch.id);
+      return <details key={other} id={"debate-" + other}>
+        <summary><span>Open debate</span> {question}</summary>
+        <p><strong>{branch.name}</strong> · {position}</p>
+        <p><strong>{name}</strong> · {objection}</p>
+        <a href={href} onClick={e => follow(e, href)}>Follow the objection to {name} <ArrowRight/></a>
+        <small>These are reconstructed arguments. The thinkers may never have addressed each other directly.</small>
+      </details>;
+    })}
+  </div>;
+}
+
+function Diagram({ branch, selected: selection, journey, current }: {
+  branch: Branch; selected: Current; journey?: string; current?: string;
+}) {
   const guide = developments[branch.id];
   const labels = bankLabels(branch.id);
   const [step, setStep] = useState(-1);
-  useEffect(() => setStep(-1), [selection]);
+  useEffect(() => setStep(-1), [selection, current]);
   const readingStep = guide.steps[step];
   const selected = readingStep ? branch : selection;
   const saves = useBranchSaves();
@@ -317,6 +414,7 @@ function Diagram({ branch, selected: selection, journey }: { branch: Branch; sel
       </button>
       {bank(branch.offshoots, labels[1])}
     </div>
+    <Context key={current} branch={branch} current={current}/>
     <article id="branch-details" tabIndex={-1} ref={details} aria-live="polite">
       <div>
         <div className="kicker">{selected === branch ? guide.kind : guide.relations[selected.name] + " · " + branch.name}</div>
@@ -430,7 +528,7 @@ function Explorer({ branch, current, journey, browse }: {
             <a href={branchPath(next.id)} onClick={e => navigateBranch(e, branchPath(next.id))} aria-label={"Next branch, " + next.name} title={next.name}><ArrowRight/></a>
           </div>
           {trail && <Trail trail={trail} branch={branch} navigate={navigateBranch}/>}
-          <Diagram key={branch.id} branch={branch} selected={selected} journey={trail?.id}/>
+          <Diagram key={branch.id} branch={branch} current={current} selected={selected} journey={trail?.id}/>
         </div>
       </div>
   </>;

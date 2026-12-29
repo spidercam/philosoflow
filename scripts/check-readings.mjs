@@ -1,7 +1,9 @@
+import { histories, workUrl } from "../src/branch-history.ts";
 // Optional online check. Rate limits and access controls require manual review.
 import { people } from "../src/data.ts";
 import { excerpts } from "../src/reading.ts";
-const queue = [...new Set([...people.map(p=>p.url), ...Object.values(excerpts).map(q=>q[2])])];
+const editions = histories.flatMap(([, ...works]) => works.filter(work => work[4]).map(workUrl));
+const queue = [...new Set([...editions, ...people.map(p=>p.url), ...Object.values(excerpts).map(q=>q[2])])];
 const count=queue.length;
 let broken=0,unverified=0;
 async function worker(){
