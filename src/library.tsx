@@ -7,6 +7,7 @@ import { connectionsFor } from "./graph";
 import { ArrowLeftRight, ArrowRight, Bookmark, BookOpen, Check, Columns2, Moon, Network, Search, Sun } from "./icons";
 import { journeys } from "./journeys";
 import { relation } from "./map-layout";
+import { Pronunciation } from "./pronunciation";
 import { excerpts, glossary, names, reading } from "./reading";
 import { normalizeText } from "./slugs";
 
@@ -446,13 +447,6 @@ export function ProfileTools({
   const saved = r.book.saved.includes(p.id);
   const [work, prompt] = reading[p.id],
     quote = excerpts[p.id];
-  const [speaking, speak] = useState(false);
-  useEffect(
-    () => () => {
-      if (speaking) window.speechSynthesis?.cancel();
-    },
-    [speaking],
-  );
   return (
     <>
       <div className="actions">
@@ -482,26 +476,7 @@ export function ProfileTools({
           <BookOpen /> Reading guide
         </summary>
         {names[p.id] && <p>{names[p.id]}</p>}
-        {"speechSynthesis" in window && (
-          <button
-            onClick={() => {
-              if (speaking) {
-                speak(false);
-                return;
-              }
-              const u = new SpeechSynthesisUtterance(p.name);
-              u.rate = 0.82;
-              u.lang =
-                ({ Chinese: "zh-CN", Japanese: "ja-JP", Korean: "ko-KR" } as Record<string, string>)[p.tradition] ??
-                "en-US";
-              u.onend = u.onerror = () => speak(false);
-              speak(true);
-              speechSynthesis.speak(u);
-            }}
-          >
-            {speaking ? "Stop" : "Hear name"} · device voice
-          </button>
-        )}
+        {window.speechSynthesis && window.SpeechSynthesisUtterance && <Pronunciation key={p.id} person={p} />}
         <h2>Where to start</h2>
         <p>{work}</p>
         <p>{prompt}</p>
