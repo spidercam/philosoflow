@@ -25,5 +25,6 @@ export { default as Search } from "lucide-react/icons/search";
 export { default as Shuffle } from "lucide-react/icons/shuffle";
 export { default as SlidersHorizontal } from "lucide-react/icons/sliders-horizontal";
 export { default as Sun } from "lucide-react/icons/sun";
+export { default as TreeDeciduous } from "lucide-react/icons/tree-deciduous";
 export { default as Waypoints } from "lucide-react/icons/waypoints";
 export { default as X } from "lucide-react/icons/x";

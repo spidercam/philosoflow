@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useBranchSaves } from "./branch-saves";
 import { Portrait } from "./common";
-import { byId, type Person, people } from "./data";
+import { byId, type Person } from "./data";
 import { flows } from "./flows";
 import { connectionsFor } from "./graph";
-import { ArrowLeftRight, ArrowRight, Bookmark, BookOpen, Check, Columns2, Moon, Network, Search, Sun } from "./icons";
+import { ArrowRight, Bookmark, BookOpen, Check, Columns2, Moon, Network, Sun } from "./icons";
 import { journeys } from "./journeys";
-import { relation } from "./map-layout";
 import { excerpts, glossary, names, reading } from "./reading";
-import { normalizeText } from "./slugs";
 
-const sorted = [...people].sort((a, b) => a.name.localeCompare(b.name));
+const Comparison = lazy(() => import("./comparison"));
 const key = "philosophy-flow.reader.v1";
 type RecordBook = {
   saved: number[];
@@ -29,7 +27,7 @@ function restore(): RecordBook {
     if (data)
       return {
         saved: ids(data.saved, byId),
-        recent: ids(data.recent, byId),
+        recent: [...new Set(ids(data.recent, byId))].slice(0, 40),
         paths: ids(data.paths, (n) => journeys[n]),
         night: data.night === true,
         last: Number.isInteger(data.last) && journeys[data.last] ? data.last : null,
@@ -58,7 +56,12 @@ export function useReader(person?: Person) {
     }
   }, [book]);
   useEffect(() => {
-    if (person) set((b) => (b.recent[0] === person.id ? b : { ...b, recent: [person.id, ...b.recent].slice(0, 40) }));
+    if (person)
+      set((b) =>
+        b.recent[0] === person.id
+          ? b
+          : { ...b, recent: [person.id, ...b.recent.filter((id) => id !== person.id)].slice(0, 40) },
+      );
   }, [person]);
   function toggle(field: "saved" | "paths", id: number) {
     set((b) => ({ ...b, [field]: b[field].includes(id) ? b[field].filter((n) => n !== id) : [id, ...b[field]] }));
@@ -72,198 +75,6 @@ export function useReader(person?: Person) {
 }
 type Reader = ReturnType<typeof useReader>;
 type Open = (p: Person) => void;
-function ConnectionPath({ from, to, open, historical }: { from: number; to: number; open: Open; historical: boolean }) {
-  const { path, reverse } = useMemo(() => {
-    const path = connectionsFor.shortestPath(from, to, historical ? "historical" : "all");
-    const reverse = historical && !path.length && connectionsFor.shortestPath(to, from, "historical").length > 0;
-    return { path, reverse };
-  }, [from, to, historical]);
-  if (historical && !path.length)
-    return (
-      <p role="status">
-        The atlas has no historical path from {byId(from).name} to {byId(to).name}.{" "}
-        {reverse
-          ? "Swap thinkers to follow the arrows in the other direction."
-          : "Turn off the filter to include shared ideas and follow arrows in either direction."}
-      </p>
-    );
-  if (!path.length) return <p>No connection between these thinkers is recorded in the atlas yet.</p>;
-  if (path.length === 1) {
-    const [, , , note, comparison] = path[0];
-    return (
-      <div className="inset">
-        <h2>{comparison ? "Shared ideas" : "Historical connection"}</h2>
-        <p>{note}</p>
-      </div>
-    );
-  }
-  let current = from;
-  return (
-    <details className="guide connection-path" key={from + "-" + to}>
-      <summary>Trace the connection · {path.length} links</summary>
-      <ol>
-        {path.map(([a, b, , note, comparison]) => {
-          const previous = current;
-          current = a === previous ? b : a;
-          const next = byId(current);
-          return (
-            <li key={current}>
-              <small>{relation(a, b, comparison)}</small>
-              <strong>
-                {byId(previous).name} {comparison ? "·" : a === previous ? "→" : "←"} {next.name}
-              </strong>
-              <p>{note}</p>
-              {current !== to && (
-                <button onClick={() => open(next)}>
-                  Read about {next.name} <ArrowRight />
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </details>
-  );
-}
-function SharedLineage({ from, to, open }: { from: number; to: number; open: Open }) {
-  const { ancestors, descendants } = useMemo(
-    () => ({
-      ancestors: connectionsFor.sharedLineage(from, to, "ancestors"),
-      descendants: connectionsFor.sharedLineage(from, to, "descendants"),
-    }),
-    [from, to],
-  );
-  if (!ancestors.length && !descendants.length) return null;
-  const summary =
-    ancestors.length && descendants.length
-      ? `Shared lineage · ${ancestors.length} ${ancestors.length === 1 ? "influence" : "influences"}, ${descendants.length} ${descendants.length === 1 ? "heir" : "heirs"}`
-      : ancestors.length
-        ? `Shared influences · ${ancestors.length}`
-        : `Shared legacy · ${descendants.length}`;
-  const list = (title: string, ids: number[]) =>
-    ids.length ? (
-      <>
-        <p className="lineage-heading">
-          <strong>{title}</strong>
-        </p>
-        <div className="lineage-list">
-          {ids.slice(0, 8).map((id) => {
-            const p = byId(id);
-            return (
-              <button key={id} className="box" onClick={() => open(p)}>
-                {p.name} <ArrowRight />
-              </button>
-            );
-          })}
-        </div>
-      </>
-    ) : null;
-  return (
-    <details className="guide shared-lineage" key={`lineage-${from}-${to}`}>
-      <summary>{summary}</summary>
-      {list("Common historical influences", ancestors)}
-      {list("Thinkers influenced by both", descendants)}
-    </details>
-  );
-}
-function Comparison({ reader: r, open }: { reader: Reader; open: Open }) {
-  const [query, setQuery] = useState("");
-  const [historical, setHistorical] = useState(false);
-  const pair = r.pair.map(byId);
-  const qNorm = normalizeText(query.trim());
-
-  const shared = flows.filter((f) => pair.every((p) => f.steps.some(([id]) => id === p.id)));
-  const matchesQuery = (p: Person) => !qNorm || normalizeText(`${p.name} ${p.school} ${p.tradition}`).includes(qNorm);
-  return (
-    <>
-      <div className="compare-bar">
-        <label className="compare-search">
-          <Search aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter thinkers by name or school…"
-            aria-label="Filter thinkers to compare"
-          />
-        </label>
-        <button className="box swap-btn" aria-label="Swap thinkers" onClick={() => r.pairWith([r.pair[1], r.pair[0]])}>
-          <ArrowLeftRight />
-          Swap
-        </button>
-      </div>
-      <div className="duo">
-        {pair.map((p, i) => {
-          const options = sorted.filter((q) => q.id === p.id || matchesQuery(q));
-          return (
-            <div key={i}>
-              <Portrait p={p} eager />
-              <select
-                aria-label={i ? "Second thinker" : "First thinker"}
-                value={p.id}
-                onChange={(e) => r.pairWith(r.pair.map((v, k) => (i === k ? +e.target.value : v)))}
-              >
-                {options.map((q) => (
-                  <option key={q.id} disabled={q.id === r.pair[1 - i]} value={q.id}>
-                    {q.name}
-                  </option>
-                ))}
-              </select>
-              <small>
-                {p.date} · {p.school}
-              </small>
-            </div>
-          );
-        })}
-      </div>
-      <label className="path-filter">
-        <input type="checkbox" checked={historical} onChange={(e) => setHistorical(e.target.checked)} />
-        Follow historical arrows only
-      </label>
-      <ConnectionPath from={r.pair[0]} to={r.pair[1]} open={open} historical={historical} />
-      <SharedLineage from={r.pair[0]} to={r.pair[1]} open={open} />
-      {shared.map((f) => (
-        <div key={f.theme}>
-          <h2>{f.question}</h2>
-          <div className="duo">
-            {pair.map((p) => {
-              const [, label, body] = f.steps.find(([id]) => id === p.id)!;
-              return (
-                <div key={p.id}>
-                  <strong>{label}</strong>
-                  <p>{body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-      <h2>What problem does each address?</h2>
-      <div className="duo">
-        {pair.map((p) => (
-          <div key={p.id}>
-            <strong>{p.name}</strong>
-            <p>{p.summary}</p>
-          </div>
-        ))}
-      </div>
-      <h2>Test each position</h2>
-      <div className="duo">
-        {pair.map((p) => (
-          <div key={p.id}>
-            <p>{reading[p.id][1]}</p>
-            <a href={p.url} target="_blank" rel="noreferrer">
-              {reading[p.id][0]} · Further reading
-            </a>
-            <button onClick={() => open(p)}>
-              Read profile <ArrowRight />
-            </button>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
 export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
   const { book: b, journey: i, tab } = r;
   const discoveries = useBranchSaves();
@@ -357,10 +168,14 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
             <div>{journeys.map((_, k) => path(k))}</div>
           </>
         ))}
-      {tab === "Compare" && <Comparison reader={r} open={open} />}
+      {tab === "Compare" && (
+        <Suspense fallback={<p role="status">Loading comparison…</p>}>
+          <Comparison reader={r} open={open} />
+        </Suspense>
+      )}
       {tab === "Notebook" && (
         <>
-          <p>Saved on this device. Your last 40 profile visits form a reading trail, newest first.</p>
+          <p>Saved on this device. Your 40 most recently viewed thinkers appear here, newest first.</p>
           {b.last !== null && (
             <>
               <h2>Continue reading</h2>
@@ -389,7 +204,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
           {b.paths.length ? b.paths.map(path) : <p>Choose Save journey while reading to keep it here.</p>}
           {(["saved", "recent"] as const).map((field) => (
             <div key={field}>
-              <h2>{field === "saved" ? "Bookmarks" : "Reading trail"}</h2>
+              <h2>{field === "saved" ? "Bookmarks" : "Recently viewed"}</h2>
               {b[field].length ? (
                 (field === "recent" ? b.recent : b.saved).map((id, k) => (
                   <button className="option" key={k} onClick={() => open(byId(id))}>

@@ -872,9 +872,24 @@ export const flows: Flow[] = [
         "Seneca turns Stoicism into everyday counsel on anger, time and mortality, asking how to live attentively before life slips away.",
       ],
       [
+        304,
+        "Who learns virtue?",
+        "Musonius asks parents who want their daughters to be just and courageous why they would reserve philosophical training for their sons.",
+      ],
+      [
+        306,
+        "Educating desire",
+        "For Plutarch, the work of forming character goes beyond resisting temptation. With practice, our feelings can come to support a sound decision.",
+      ],
+      [
         105,
         "What is up to us",
         "Epictetus divides everything into what lies in our power and what does not, locating freedom in how we examine our impressions.",
+      ],
+      [
+        305,
+        "Circles of concern",
+        "Hierocles invites us to practice treating distant people as we would those a little closer to home. The exercise extends care outward one relationship at a time.",
       ],
       [
         106,
@@ -1150,9 +1165,29 @@ export const flows: Flow[] = [
         "In Exodus and Deuteronomy, covenant law binds community and king alike, setting limits on power and demanding care for the stranger and the poor.",
       ],
       [
+        302,
+        "The king judges himself",
+        "Nathan lets David condemn a stranger before revealing whose conduct the story describes. Can a ruler be trusted to judge a case in which he has a stake?",
+      ],
+      [
         8,
         "Justice at the city gate",
         "Amos measures public life by what happens to the poor where disputes are heard. Religious observance cannot excuse a corrupt court.",
+      ],
+      [
+        301,
+        "A promise that lasts",
+        "Hosea compares a community’s loyalty to dew that vanishes by morning. What would count as evidence of a lasting commitment between public ceremonies?",
+      ],
+      [
+        300,
+        "Judgment for sale",
+        "Micah pictures a city where the wealthy can buy a favorable verdict and a prophet’s reassurance. Who can still challenge those in power?",
+      ],
+      [
+        303,
+        "A reader outside the court",
+        "Josiah sends his officials to ask Huldah what a rediscovered law means for his kingdom. Even a king who takes the law seriously depends on someone else to interpret it.",
       ],
       [
         57,

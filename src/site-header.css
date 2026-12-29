@@ -104,7 +104,7 @@ html {
   display: flex;
   align-items: center;
   height: 79px;
-  gap: clamp(12px, 1.5vw, 28px);
+  gap: clamp(12px, 1.2vw, 28px);
 }
 
 .site-nav :is(a, button) {
@@ -282,10 +282,11 @@ html {
   }
 }
 
+@media (max-width: 640px) {
+  .site-nav svg.lucide { display: none; }
+}
+
 @media (max-width: 580px) {
-  .site-nav svg.lucide {
-    display: none;
-  }
   .site-nav {
     font-size: 15.04px;
     justify-content: space-between;

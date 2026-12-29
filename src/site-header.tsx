@@ -1,5 +1,5 @@
 import { type MouseEventHandler, useEffect, useState } from "react";
-import { ChevronDown, GitBranch, List, Moon, Network, Search, Sun } from "./icons";
+import { ChevronDown, GitBranch, List, Moon, Network, Search, Sun, TreeDeciduous } from "./icons";
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./site-header.css";
 
@@ -96,12 +96,13 @@ export function SiteHeader({
           <Network />
           Map
         </a>
+        <a href="/branches/" aria-current={current === "branches" ? "page" : undefined}>
+          <TreeDeciduous />
+          Branches
+        </a>
         <a href={flowsHref} aria-current={current === "flows" ? "page" : undefined} onClick={onFlowsClick}>
           <GitBranch />
           Flows
-        </a>
-        <a href="/branches/" aria-current={current === "branches" ? "page" : undefined}>
-          Branches
         </a>
         {onIndexClick ? (
           <button type="button" aria-pressed={current === "index"} onClick={onIndexClick}>

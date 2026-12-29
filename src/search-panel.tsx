@@ -1,19 +1,43 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { navClick, Portrait } from "./common";
+import { people } from "./data";
 import { ArrowRight, GitBranch, Network } from "./icons";
 import { runSearch, type SearchResult } from "./search";
 
 const scopes = { all: "All", thinker: "Thinkers", map: "Maps", flow: "Flows" } as const;
-type Scope = keyof typeof scopes;
+// Portrait IDs are assigned in publication order.
+const newest = people
+  .map((p) => p.id)
+  .sort((a, b) => b - a)
+  .slice(0, 12);
+const shelves = { added: "Recently added", viewed: "Recently viewed" } as const;
+type Scope = keyof typeof scopes | keyof typeof shelves;
 
-export function SearchPanel({ openSearchResult }: { openSearchResult: (item: SearchResult) => void }) {
+export function SearchPanel({
+  recent,
+  compare,
+  openSearchResult,
+}: {
+  recent: number[];
+  compare: () => void;
+  openSearchResult: (item: SearchResult) => void;
+}) {
   const searchListRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const [scope, setScope] = useState<Scope>("all");
   const matches = useMemo(() => runSearch(query), [query]);
-  const searchResults = scope === "all" ? matches : matches.filter((item) => item.kind === scope);
+  const shelf = scope === "added" ? newest : scope === "viewed" ? recent : null;
+  const searchResults = matches.filter((item) =>
+    shelf ? item.kind === "thinker" && shelf.includes(item.person.id) : scope === "all" || item.kind === scope,
+  );
+  // Keep relevance ranking for searches, including exact matches ahead of mentions.
+  if (shelf && !query.trim()) {
+    searchResults.sort((a, b) =>
+      a.kind === "thinker" && b.kind === "thinker" ? shelf.indexOf(a.person.id) - shelf.indexOf(b.person.id) : 0,
+    );
+  }
 
   useLayoutEffect(() => {
     setActiveIdx(0);
@@ -52,26 +76,39 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={handleSearchKeyDown}
       />
-      <div className="search-scopes" role="group" aria-label="Result type">
-        {(Object.keys(scopes) as Scope[]).map((key) => (
-          <button
-            type="button"
-            key={key}
-            aria-pressed={scope === key}
-            onClick={() => {
-              setScope(key);
-              input.current?.focus();
-            }}
-          >
-            {scopes[key]}
-          </button>
-        ))}
-      </div>
+      {([scopes, shelves] as const).map((group) => (
+        <div
+          key={Object.keys(group)[0]}
+          className={group === scopes ? "search-scopes" : "search-shelves"}
+          role="group"
+          aria-label={group === scopes ? "Result type" : "Thinker collections"}
+        >
+          {Object.entries(group).map(([key, label]) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={scope === key}
+              onClick={() => {
+                setScope(key as Scope);
+                input.current?.focus();
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      ))}
       <div className="search-summary">
         <span role="status">
           {searchResults.length} {searchResults.length === 1 ? "result" : "results"}
         </span>
-        <span aria-hidden="true">↑ ↓ Navigate · Enter to open</span>
+        {scope === "viewed" && !query && recent.length >= 2 ? (
+          <button className="compare-recent" onClick={compare}>
+            Compare last two
+          </button>
+        ) : (
+          <span aria-hidden="true">↑ ↓ Navigate · Enter to open</span>
+        )}
       </div>
       <div className="listing" ref={searchListRef} id="results" aria-label="Search results" role="listbox">
         {searchResults.map((item, i) => {
@@ -126,7 +163,9 @@ export function SearchPanel({ openSearchResult }: { openSearchResult: (item: Sea
       </div>
       {!searchResults.length && (
         <div className="search-empty">
-          {matches.length ? (
+          {scope === "viewed" && !recent.length ? (
+            <p>Open a thinker to start your reading history on this device.</p>
+          ) : matches.length ? (
             <button
               type="button"
               onClick={() => {

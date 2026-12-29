@@ -907,6 +907,22 @@ export const reading: Record<number, [string, string]> = {
     "Knowledge and Its Limits, chapter 1, A State of Mind",
     "What would become of your evidence if you discovered that a trusted instrument had malfunctioned?",
   ],
+  300: [
+    "Micah 3:11–12",
+    "Who can expose a corrupt judgment when the people paid to advise the judge also profit from it?",
+  ],
+  301: ["Hosea 6:4–6", "What does the image of morning dew tell you about a promise that was sincere when made?"],
+  302: ["2 Samuel 12:1–9", "Would David have reached the same verdict if Nathan had named him at the start?"],
+  303: ["2 Kings 22:14–20", "What can a ruler’s change of heart accomplish when the city’s fate is already settled?"],
+  304: [
+    "Lectures III–IV, on educating women and men",
+    "If two people need the same virtues, should they receive the same training?",
+  ],
+  305: [
+    "Stobaeus, Anthology 4.27.23, on the circles of kinship",
+    "Which obligation to a relative could you extend to a stranger today?",
+  ],
+  306: ["On Moral Virtue, 445B–D", "Should doing the right thing count for more when you have to struggle to do it?"],
 };
 export const excerpts: Record<number, [string, string, string]> = {
   6: [

@@ -159,7 +159,14 @@ export function MapModal({
                 ))}
               </>
             ) : panel === "Search" ? (
-              <SearchPanel openSearchResult={openSearchResult} />
+              <SearchPanel
+                compare={() => {
+                  reader.pairWith(reader.book.recent.slice(0, 2));
+                  library("Compare");
+                }}
+                recent={reader.book.recent}
+                openSearchResult={openSearchResult}
+              />
             ) : panel === "Choose map" ? (
               <div className="map-options">
                 {allMaps.map((c, i) => {

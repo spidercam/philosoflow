@@ -298,6 +298,39 @@ export const people = [
     ),
   ),
   person(
+    304,
+    "Roman",
+    "Musonius Rufus",
+    "c. 30–100 CE",
+    "Stoicism",
+    "If a daughter needs courage as much as a son does, why teach philosophy to only one of them? Musonius argues that both have the capacity to reason. Both need practice in judging what is good and acting on it.",
+    "https://iep.utm.edu/musonius/",
+    "Ancient",
+    "Gaius Musonius Rufus education daughters",
+  ),
+  person(
+    305,
+    "Roman",
+    "Hierocles",
+    "2nd c. CE",
+    "Stoicism",
+    "Draw a circle around yourself, then wider circles around family, neighbors and eventually everyone. Hierocles asks you to pull the outer circles inward. How might you treat a cousin differently if you called him a brother?",
+    "https://modernstoicism.com/stoicism-and-the-family-by-liz-gloyn/",
+    "Ancient",
+    "Hierocles the Stoic circles of concern oikeiosis",
+  ),
+  person(
+    306,
+    "Roman",
+    "Plutarch",
+    "c. 45–120 CE",
+    "Middle Platonism",
+    "Two people resist the same temptation. One struggles against a powerful desire while the other wants what good judgment recommends. Plutarch sees a difference between self-control and a character whose feelings have learned to work with reason.",
+    "plutarch",
+    "Ancient",
+    "Plutarch of Chaeronea Moralia Parallel Lives",
+  ),
+  person(
     12,
     "Hebrew",
     "Solomon",
@@ -484,6 +517,50 @@ export const people = [
     "exodus/20",
     undefined,
     "Torah Pentateuch Moshe Mosaic Law Exodus Deuteronomy",
+  ),
+  person(
+    300,
+    "Hebrew",
+    "Micah",
+    "8th c. BCE",
+    "Prophetic justice",
+    "What happens when everyone who can challenge a ruler has a price? Micah pictures judges taking bribes, priests charging for instruction and prophets selling answers. He imagines a plow cutting through the ground where their city once stood.",
+    "https://www.biblegateway.com/passage/?search=Micah+3%3A11-12&version=NRSVUE",
+    "Ancient",
+    "Micah of Moresheth Mica Michah",
+  ),
+  person(
+    301,
+    "Hebrew",
+    "Hosea",
+    "8th c. BCE",
+    "Covenant loyalty",
+    "How long does a promise last? In Hosea 6, a people’s loyalty evaporates like dew in the morning sun. The poem asks what a lavish sacrifice can mean when the commitment behind it disappears so quickly.",
+    "hosea/6",
+    "Ancient",
+    "Hoshea Osee",
+  ),
+  person(
+    302,
+    "Hebrew",
+    "Nathan",
+    "trad. 10th c. BCE",
+    "Royal accountability",
+    "A rich man takes a poor neighbor’s only lamb to feed a guest. King David is furious. In 2 Samuel 12, Nathan turns the verdict back on David, who arranged Uriah’s death and took his wife. Why is someone else’s abuse of power so easy to see?",
+    "2samuel/12",
+    "Ancient",
+    "Nathan the prophet Natan David Bathsheba",
+  ),
+  person(
+    303,
+    "Hebrew",
+    "Huldah",
+    "late 7th c. BCE",
+    "Prophetic interpretation",
+    "When a scroll of the law turns up in the temple, King Josiah sends a delegation to Huldah. In 2 Kings 22 she gives two answers. Disaster still awaits Jerusalem, but the king’s grief and humility change what he himself will live to see.",
+    "2kings/22",
+    "Ancient",
+    "Hulda Chuldah Josiah",
   ),
   person(
     8,
@@ -1226,12 +1303,9 @@ chapters.push(
         "Seneca brings Stoic ethics into Roman public life through letters and essays on anger, grief and the shortness of life.",
       ],
       [
-        105,
-        "Epictetus sharpens Stoic discipline around the boundary between what is within our control and what lies outside it.",
-      ],
-      [
-        106,
-        "In his Meditations, Marcus Aurelius repeatedly quotes Epictetus to steady his judgment amid imperial duties.",
+        306,
+        "In On Anger, Seneca argues that reason can punish wrongdoing without anger. In On Moral Virtue, Plutarch defends a role for emotions that reason has trained.",
+        true,
       ],
     ],
     [
@@ -1243,6 +1317,22 @@ chapters.push(
       [
         102,
         "Cicero knew Lucretius’s poem and weighed Epicureanism against Stoic and Academic arguments across his Latin dialogues.",
+      ],
+    ],
+    [
+      304,
+      [
+        105,
+        "Epictetus studied under Musonius Rufus in Rome. In Discourses 3.23 he remembers how Rufus could make each listener feel that the lecture was about his own faults.",
+      ],
+      [
+        106,
+        "In his Meditations, Marcus Aurelius repeatedly quotes Epictetus to steady his judgment amid imperial duties.",
+      ],
+      [
+        305,
+        "Marcus Aurelius begins Meditations 2 by preparing to cooperate with difficult people. Hierocles offers an exercise for seeing even distant strangers as kin.",
+        true,
       ],
     ],
   ),
@@ -2680,8 +2770,52 @@ branch(
   "M200 260 Q394 260 394 376 V547 Q394 640 249 640",
   "Chapter 43 of the Han Feizi credits Shang Yang’s laws with making Qin strong. Han Fei warns that without a way to check ministers, that strength can serve their private ambitions.",
 );
+chapters.push(
+  strands(
+    "Justice & Power",
+    [
+      302,
+      [
+        12,
+        "Nathan invites David to judge a story about a stolen lamb in 2 Samuel 12. In 1 Kings 3, Solomon devises a test of his own to learn which claimant would give up a child to save its life.",
+        true,
+      ],
+    ],
+    [
+      8,
+      [
+        301,
+        "Amos 5 asks what happens to the poor at the city gate. Hosea 6 asks how long a promise lasts. Both use those tests to question the value of sacrifice.",
+        true,
+      ],
+    ],
+    [
+      300,
+      [
+        10,
+        "When Jeremiah faces a death sentence, elders quote Micah’s warning about Jerusalem in Jeremiah 26:17–19. They recall that King Hezekiah listened to the warning and spared the prophet.",
+      ],
+      [
+        303,
+        "Huldah tells Josiah that his response to a scroll has been heard in 2 Kings 22. In Jeremiah 36, his son Jehoiakim cuts up Jeremiah’s scroll and burns it as it is read aloud.",
+        true,
+      ],
+    ],
+  ),
+);
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [
+    104,
+    105,
+    "Seneca asks how much of our time we give away. Epictetus asks which choices remain ours even when someone else commands our time.",
+    true,
+  ],
+  [
+    304,
+    305,
+    "Musonius’s teaching shaped the later Stoic Hierocles. Both turn household relationships into exercises in moral responsibility, from educating children to caring for extended family.",
+  ],
   [
     239,
     234,

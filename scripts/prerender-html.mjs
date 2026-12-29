@@ -75,18 +75,8 @@ export function renderPage({
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:image" content="${esc(ogImage)}" />`,
   );
-  html = html.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:title" content="${esc(title)}" />`,
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:description" content="${esc(description)}" />`,
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:image" content="${esc(ogImage)}" />`,
-  );
+  // Keep twitter:card and let it use the matching Open Graph title, description and image.
+  html = html.replace(/<meta\s+name="twitter:(?:title|description|image)"\s+content="[^"]*"\s*\/>/g, "");
 
   // The page and its breadcrumbs share one Schema.org context.
   const ldBlock = Array.isArray(jsonLd)
@@ -112,7 +102,7 @@ export function renderPage({
 
 export function siteHeaderHtml() {
   const iconSpace = '<svg class="lucide" aria-hidden="true"></svg>';
-  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/branches/">Branches</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
+  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="/branches/">${iconSpace}Branches</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
 }
 
 export function renderSitemapXml(sitemapUrls) {

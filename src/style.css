@@ -1757,6 +1757,25 @@ dialog.search-dialog {
   color: var(--rust);
   border-color: currentColor;
 }
+.search-shelves {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.search-shelves button {
+  min-height: 36px;
+  justify-content: center;
+  flex: 1;
+  padding-inline: 4px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: var(--caption);
+}
+.search-shelves button[aria-pressed="true"] {
+  background: var(--wash);
+  border-color: currentColor;
+  color: var(--rust);
+}
 .search-summary {
   display: flex;
   justify-content: space-between;
@@ -1764,6 +1783,7 @@ dialog.search-dialog {
   color: var(--muted);
   margin-block: 10px;
 }
+.compare-recent { color: var(--rust); min-height: 32px; }
 .search-dialog .listing {
   overflow-y: auto;
   overscroll-behavior: contain;

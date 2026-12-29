@@ -1,6 +1,6 @@
 # Philosoflow
 
-An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 300 thinkers, 439 explained connections, 51 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
+An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 307 thinkers, 447 explained connections, 52 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
 
 The site uses React and TypeScript with Vite for development and esbuild for production, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
 
@@ -61,6 +61,10 @@ Raphael’s *School of Athens* inspired the limestone, blue and terracotta palet
 When you open a thinker’s profile, the site looks up incoming and outgoing connections without scanning every link in the collection. Search uses the same index to find matches in connection notes. Neighborhood maps and static thinker pages also use it. Filtered maps build a separate index so highlighting follows only visible connections.
 
 The [TypeScript adapter](src/graph.ts) converts stable thinker IDs to consecutive numbers. The [Blood function `index_edges`](graph/lib.blood) groups links by both endpoints in linear time, preserving their original order. The adapter then retrieves the original links, including their direction, comparison flags and editorial notes.
+
+In **Search**, **Recently added** lists the 12 newest profiles by descending portrait ID. **Recently viewed** keeps the last 40 distinct thinkers on this device. Choose **Compare last two** to reopen the most recent pair side by side. Typing in either collection ranks matches by relevance.
+
+**Library → Compare** includes 12 featured questions with editorial notes on agreements and differences. The notes follow the pair in either order. Other pairs show their profiles, shared flow questions where available, and the connections recorded in the atlas.
 
 In **Library → Compare**, choose two thinkers without a direct link and expand **Trace the connection** to explore a shortest path between them. Each step shows the original editorial note and links to the next intermediate profile. Historical arrows keep their recorded direction even when the path goes backwards. Shared ideas mark comparisons, so a path does not imply a chain of influence.
 

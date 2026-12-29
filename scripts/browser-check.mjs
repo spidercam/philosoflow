@@ -34,6 +34,10 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     for (const route of ["/", "/branches/", "/daily/", "/support/"]) {
       await page.goto("https://site.test" + route);
       await page.locator(".site-actions button").first().waitFor();
+      const primary = page.locator(".site-nav > a:nth-child(-n+3)");
+      assert.deepEqual(await primary.allTextContents(), ["Map", "Branches", "Flows"]);
+      const icons = await primary.locator("svg").evaluateAll((items) => items.map((item) => item.innerHTML));
+      assert.equal(new Set(icons).size, 3, "Map, Branches and Flows need distinct icons");
       for (const width of [390, 835, 1024, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         await page.locator(".more-toggle").waitFor({ state: width <= 580 ? "visible" : "detached" });
@@ -108,6 +112,33 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     };
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 844 });
+      await page.goto("https://site.test/maps/philosophy-in-rome/");
+      await button("Search thinkers").click();
+      await button("Recently added").click();
+      assert.equal(await panel.getByRole("option").count(), 12);
+      await search.fill("Musonius");
+      await search.press("Enter");
+      await page.waitForURL("**/thinkers/musonius-rufus/");
+      for (const slug of ["epictetus", "musonius-rufus"]) {
+        await page.goto("https://site.test/thinkers/" + slug + "/");
+        await button("Compare").waitFor();
+      }
+      await page.goto("https://site.test/?panel=search");
+      await button("Recently viewed").click();
+      const viewed = panel.getByRole("option");
+      assert.match(await viewed.first().innerText(), /Musonius Rufus/);
+      assert.match(await viewed.nth(1).innerText(), /Epictetus/);
+      assert.equal(await viewed.filter({ hasText: "Musonius Rufus" }).count(), 1);
+      await audit();
+      await button("Compare last two").click();
+      await heading("How do we learn to live well?");
+      await button("Swap thinkers").click();
+      assert.equal(await page.getByLabel("First thinker").inputValue(), "105");
+      await panel.getByText("Where they agree").waitFor();
+      await panel.getByLabel("Featured comparisons").selectOption({ index: 2 });
+      await heading("Do we need anger?");
+      await panel.getByText("Where they differ").waitFor();
+      await audit();
       await page.goto("https://site.test/branches/idealism/");
       const hit = page.locator(".river-hit").nth(1);
       await hit.scrollIntoViewIfNeeded();
