@@ -10,12 +10,9 @@ import {Timeline} from "./timeline";
 import { useCallback,useLayoutEffect, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  GitBranch,
   ChevronDown,
   ArrowUp,
   Network,
-  List,
-  Search,
   Shuffle,
   Minus,
   Plus,
@@ -26,18 +23,15 @@ import {
   CircleHelp,
   SlidersHorizontal,
   Check,
-  Moon,
-  Sun,
 
 } from "./icons";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource/eb-garamond/latin-500.css";
-import "@fontsource/eb-garamond/latin-500-italic.css";
 import { people, links, byId, type Person } from "./data";
 import { allMaps, DEFAULT_MAP_INDEX, isFullTimelineMap, useNavigation } from "./navigation";
 import "./style.css";
 import "./polish.css";
-import "./site-header.css";
+import { SiteHeader } from "./site-header";
 import { flows } from "./flows";
 import { mapPath, flowPath, thinkerPath } from "./slugs";
 import {SearchPanel} from "./search-panel";
@@ -271,91 +265,48 @@ function App() {
 
   return (
     <>
-      <header className="site-header">
-        <a
-          className="brand"
-          href="/"
-          onClick={(e) =>
-            navClick(e, () => {
-              switchMap(DEFAULT_MAP_INDEX, undefined, true);
-              setIndex(false);
-              setSchools(false);
+      <SiteHeader
+        current={timeline ? "flows" : index ? "index" : "map"}
+        night={reader.book.night}
+        onToggleNight={() =>
+          reader.set({ ...reader.book, night: !reader.book.night })
+        }
+        onBrandClick={(e) =>
+          navClick(e, () => {
+            switchMap(DEFAULT_MAP_INDEX, undefined, true);
+            setIndex(false);
+            setSchools(false);
+            setTrad("All");
+            setKind("All");
+          })
+        }
+        mapHref={isHome || root !== undefined ? "/" : mapPath(current.title)}
+        onMapClick={(e) =>
+          navClick(e, () => {
+            setTimeline(false);
+            if (index) {
               setTrad("All");
               setKind("All");
-            })
-          }
-        >
-          <img src="/temple.svg" alt="" />
-          <span>Philoso<i>flow</i></span>
-        </a>
-        <nav className="site-nav" aria-label="Primary">
-          <a
-            href={isHome||root!==undefined ? "/" : mapPath(current.title)}
-            aria-current={!timeline && !index ? "page" : undefined}
-            onClick={(e) =>
-              navClick(e, () => {
-                setTimeline(false);
-                if (index) {
-                  setTrad("All");
-                  setKind("All");
-                  reset();
-                }
-                setIndex(false);
-              })
+              reset();
             }
-          >
-            <Network />
-            Map
-          </a>
-          <a
-            href={flowPath(flows[category].theme)}
-            aria-current={timeline ? "page" : undefined}
-            onClick={(e) => navClick(e, () => showFlow(category))}
-          >
-            <GitBranch />
-            Flows
-          </a>
-          <a href="/branches/">Branches</a>
-          <button
-            aria-pressed={index && !timeline}
-            onClick={() => {
-              setTimeline(false);
-              if (!index) {
-                setTrad("All");
-                setKind("All");
-                reset();
-              }
-              setIndex(true);
-            }}
-          >
-            <List />
-            Index
-          </button>
-          <button onClick={()=>library("Journeys")}>Library</button>
-          <button className="about-link" onClick={() => setPanel("About")}>About</button>
-          <a href="/daily/" className="daily-link">Daily</a>
-          <a href="/support/">Support</a>
-        </nav>
-        <div className="header-actions site-actions">
-          <button
-            className="search box"
-            aria-label="Search thinkers"
-            onClick={() => setPanel("Search")}
-          >
-            <Search />
-            <span>Search thinkers…</span>
-            <kbd>/</kbd>
-          </button>
-          <button
-            className="box theme-toggle"
-            aria-label={reader.book.night ? "Use day theme" : "Use evening theme"}
-            title={reader.book.night ? "Switch to day theme" : "Switch to evening theme"}
-            onClick={() => reader.set({ ...reader.book, night: !reader.book.night })}
-          >
-            {reader.book.night ? <Sun /> : <Moon />}
-          </button>
-        </div>
-      </header>
+            setIndex(false);
+          })
+        }
+        flowsHref={flowPath(flows[category].theme)}
+        onFlowsClick={(e) => navClick(e, () => showFlow(category))}
+        onIndexClick={() => {
+          setTimeline(false);
+          if (!index) {
+            setTrad("All");
+            setKind("All");
+            reset();
+          }
+          setIndex(true);
+        }}
+        onLibraryClick={() => library("Journeys")}
+        onAboutClick={() => setPanel("About")}
+        onSearchClick={() => setPanel("Search")}
+      />
       <main>
         {timeline ? (
           <Timeline explore={()=>library("Journeys")}

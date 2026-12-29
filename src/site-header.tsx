@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { type MouseEventHandler, useEffect, useState } from "react";
 import { GitBranch, List, Moon, Network, Search, Sun } from "./icons";
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./site-header.css";
 
-type Page = "branches" | "daily" | "support";
+export type SiteHeaderPage =
+  | "map"
+  | "flows"
+  | "branches"
+  | "index"
+  | "daily"
+  | "support";
+
 const READER_KEY = "philosophy-flow.reader.v1";
 
 function readNight(): boolean {
@@ -14,20 +21,52 @@ function readNight(): boolean {
   }
 }
 
-export function SiteHeader({ current }: { current: Page }) {
-  const [night, setNight] = useState(readNight);
+export interface SiteHeaderProps {
+  current?: SiteHeaderPage;
+  night?: boolean;
+  onToggleNight?: () => void;
+  onBrandClick?: MouseEventHandler<HTMLAnchorElement>;
+  mapHref?: string;
+  onMapClick?: MouseEventHandler<HTMLAnchorElement>;
+  flowsHref?: string;
+  onFlowsClick?: MouseEventHandler<HTMLAnchorElement>;
+  onIndexClick?: () => void;
+  onLibraryClick?: () => void;
+  onAboutClick?: () => void;
+  onSearchClick?: () => void;
+}
+
+export function SiteHeader({
+  current,
+  night: controlledNight,
+  onToggleNight,
+  onBrandClick,
+  mapHref = "/",
+  onMapClick,
+  flowsHref = "/flows/reality/",
+  onFlowsClick,
+  onIndexClick,
+  onLibraryClick,
+  onAboutClick,
+  onSearchClick,
+}: SiteHeaderProps) {
+  const isControlledTheme = controlledNight !== undefined;
+  const [localNight, setLocalNight] = useState(readNight);
+  const night = isControlledTheme ? controlledNight : localNight;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = night ? "evening" : "day";
+    if (isControlledTheme) return;
+    document.documentElement.dataset.theme = localNight ? "evening" : "day";
     try {
       const saved = JSON.parse(localStorage.getItem(READER_KEY) ?? "{}") || {};
-      localStorage.setItem(READER_KEY, JSON.stringify({ ...saved, night }));
+      localStorage.setItem(READER_KEY, JSON.stringify({ ...saved, night: localNight }));
     } catch {
       /* Storage is optional. */
     }
-  }, [night]);
+  }, [isControlledTheme, localNight]);
 
   useEffect(() => {
+    if (onSearchClick) return;
     function onKey(e: KeyboardEvent) {
       if (
         e.key === "/" &&
@@ -46,54 +85,96 @@ export function SiteHeader({ current }: { current: Page }) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [onSearchClick]);
+
+  const handleToggleNight =
+    onToggleNight ?? (() => setLocalNight((v) => !v));
 
   return (
     <header className="site-header">
-      <a className="brand" href="/">
+      <a className="brand" href="/" onClick={onBrandClick}>
         <img src="/temple.svg" alt="" />
         <span>Philoso<i>flow</i></span>
       </a>
       <nav className="site-nav" aria-label="Primary">
-        <a href="/">
+        <a
+          href={mapHref}
+          aria-current={current === "map" ? "page" : undefined}
+          onClick={onMapClick}
+        >
           <Network />
           Map
         </a>
-        <a href="/flows/reality/">
+        <a
+          href={flowsHref}
+          aria-current={current === "flows" ? "page" : undefined}
+          onClick={onFlowsClick}
+        >
           <GitBranch />
           Flows
         </a>
         <a href="/branches/" aria-current={current === "branches" ? "page" : undefined}>
           Branches
         </a>
-        <a href="/?view=index">
-          <List />
-          Index
-        </a>
-        <a href="/?panel=library">Library</a>
-        <a href="/?panel=about">About</a>
-        <a href="/daily/" aria-current={current === "daily" ? "page" : undefined}>
+        {onIndexClick ? (
+          <button aria-pressed={current === "index"} onClick={onIndexClick}>
+            <List />
+            Index
+          </button>
+        ) : (
+          <a href="/?view=index">
+            <List />
+            Index
+          </a>
+        )}
+        {onLibraryClick ? (
+          <button onClick={onLibraryClick}>Library</button>
+        ) : (
+          <a href="/?panel=library">Library</a>
+        )}
+        {onAboutClick ? (
+          <button className="about-link" onClick={onAboutClick}>About</button>
+        ) : (
+          <a href="/?panel=about">About</a>
+        )}
+        <a
+          href="/daily/"
+          className={onSearchClick ? "daily-link" : undefined}
+          aria-current={current === "daily" ? "page" : undefined}
+        >
           Daily
         </a>
         <a href="/support/" aria-current={current === "support" ? "page" : undefined}>
           Support
         </a>
       </nav>
-      <div className="site-actions">
-        <a
-          className="site-search"
-          href="/?panel=search"
-          aria-label="Search thinkers"
-        >
-          <Search />
-          <span>Search thinkers…</span>
-          <kbd>/</kbd>
-        </a>
+      <div className={onSearchClick ? "header-actions site-actions" : "site-actions"}>
+        {onSearchClick ? (
+          <button
+            className="search box"
+            aria-label="Search thinkers"
+            onClick={onSearchClick}
+          >
+            <Search />
+            <span>Search thinkers…</span>
+            <kbd>/</kbd>
+          </button>
+        ) : (
+          <a
+            className="site-search"
+            href="/?panel=search"
+            aria-label="Search thinkers"
+          >
+            <Search />
+            <span>Search thinkers…</span>
+            <kbd>/</kbd>
+          </a>
+        )}
         <button
-          className="site-theme-toggle"
+          className={onSearchClick ? "box theme-toggle" : "site-theme-toggle"}
           aria-label={night ? "Use day theme" : "Use evening theme"}
           title={night ? "Switch to day theme" : "Switch to evening theme"}
-          onClick={() => setNight((v) => !v)}
+          onClick={handleToggleNight}
         >
           {night ? <Sun /> : <Moon />}
         </button>

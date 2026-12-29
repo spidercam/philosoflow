@@ -67,7 +67,7 @@ try {
     if(engine!==chromium)return;
     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))));
     if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:"node_modules/axe-core/axe.min.js"});
-    const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
+    const violations=await page.evaluate(async()=>(await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa","wcag22aa"]}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
     assert.deepEqual(violations,[]);
   }
   for (const width of [390, 1280]) {
@@ -445,6 +445,9 @@ try {
   await page.getByText("Round 1 / 5").waitFor();
   await button("Statistics").click();
   assert.match(await panel.innerText(), /Current streak\s*1/);
+  await page.goto("https://site.test/support/");
+  await page.getByRole("heading", { name: /Support Philosoflow/ }).waitFor();
+  await audit();
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

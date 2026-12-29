@@ -2,12 +2,8 @@ import { createRoot } from "react-dom/client";
 import { ArrowLeft } from "./icons";
 import { SiteHeader } from "./site-header";
 import "@fontsource-variable/source-sans-3/index.css";
-import "@fontsource/eb-garamond/latin-400.css";
-import "@fontsource/eb-garamond/latin-400-italic.css";
 import "@fontsource/eb-garamond/latin-500.css";
-import "@fontsource/eb-garamond/latin-500-italic.css";
-import "./style.css";
-import "./polish.css";
+import "@fontsource/eb-garamond/latin-400-italic.css";
 import "./support.css";
 
 function BuyMeACoffeeIcon() {

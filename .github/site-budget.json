@@ -15,6 +15,27 @@
       "imageKiB": 271,
       "fontKiB": 41,
       "totalKiB": 1900
+    },
+    "/branches/": {
+      "jsKiB": 265,
+      "cssKiB": 15,
+      "imageKiB": 10,
+      "fontKiB": 41,
+      "totalKiB": 450
+    },
+    "/daily/": {
+      "jsKiB": 165,
+      "cssKiB": 10,
+      "imageKiB": 271,
+      "fontKiB": 41,
+      "totalKiB": 650
+    },
+    "/support/": {
+      "jsKiB": 95,
+      "cssKiB": 10,
+      "imageKiB": 10,
+      "fontKiB": 41,
+      "totalKiB": 250
     }
   },
   "search": {
