@@ -7,7 +7,6 @@ import { connectionsFor } from "./graph";
 import { ArrowLeftRight, ArrowRight, Bookmark, BookOpen, Check, Columns2, Moon, Network, Search, Sun } from "./icons";
 import { journeys } from "./journeys";
 import { relation } from "./map-layout";
-import { Pronunciation } from "./pronunciation";
 import { excerpts, glossary, names, reading } from "./reading";
 import { normalizeText } from "./slugs";
 
@@ -476,7 +475,6 @@ export function ProfileTools({
           <BookOpen /> Reading guide
         </summary>
         {names[p.id] && <p>{names[p.id]}</p>}
-        {window.speechSynthesis && window.SpeechSynthesisUtterance && <Pronunciation key={p.id} person={p} />}
         <h2>Where to start</h2>
         <p>{work}</p>
         <p>{prompt}</p>

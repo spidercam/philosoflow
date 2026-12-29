@@ -498,47 +498,6 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.goto("https://site.test/support/");
     await page.getByRole("heading", { name: /Support Philosoflow/ }).waitFor();
     await audit();
-    // Exercise the guide without requiring installed voices or playing audio in CI.
-    await page.addInitScript(() => {
-      const voices = [
-        ["Samantha", "en-US"],
-        ["Daniel", "en-GB"],
-        ["Tingting", "zh-CN"],
-      ].map(([name, lang]) => ({ name, lang, voiceURI: name }));
-      Object.defineProperty(window, "SpeechSynthesisUtterance", {
-        value: class {
-          constructor(text) {
-            this.text = text;
-            this.rate = 1;
-          }
-        },
-      });
-      Object.defineProperty(window, "speechSynthesis", {
-        value: Object.assign(new EventTarget(), {
-          getVoices: () => voices,
-          speak: (u) => {
-            window.lastSpeech = [u.voice.name, u.text, u.rate];
-          },
-          cancel: () => {
-            window.lastSpeech = null;
-          },
-        }),
-      });
-    });
-    for (const [slug, voice, text] of [
-      ["plato", "Daniel", "Plato"],
-      ["sun-tzu", "Tingting", "孫子"],
-      ["aristotle", "Samantha", "Aristotle"],
-      ["dogen", "Samantha", "Dōgen"],
-    ]) {
-      await page.goto(`https://site.test/thinkers/${slug}/`);
-      await page.locator(".guide summary").click();
-      await page.locator(".pronunciation button").click();
-      assert.deepEqual(await page.evaluate(() => window.lastSpeech), [voice, text, 1]);
-      await page.locator(".pronunciation button").click();
-      assert.equal(await page.evaluate(() => window.lastSpeech), null);
-      if (slug === "plato") await page.getByLabel("Pronunciation voice").selectOption("Samantha");
-    }
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

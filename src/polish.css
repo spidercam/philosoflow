@@ -130,6 +130,3 @@ select:hover{border-color:var(--rust)}
 @media(min-width:901px) and (max-width:1020px){header:has(.daily-link) .search{width:40px;padding:0;justify-content:center}header:has(.daily-link) .search :is(span,kbd){display:none}}
 
 @media(max-width:340px){nav:has(.daily-link) :is(a,button){padding-inline:1px}}
-.pronunciation{display:flex;align-items:center;gap:12px}
-.pronunciation button{flex:none}
-.pronunciation select{min-width:0;flex:1;font-size:.94rem;text-overflow:ellipsis}
