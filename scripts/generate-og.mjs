@@ -23,22 +23,10 @@ const [
   avicenna,
   beauvoir,
 ] = await Promise.all([
-  dataUri(
-    "node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2",
-    "font/woff2",
-  ),
-  dataUri(
-    "node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2",
-    "font/woff2",
-  ),
-  dataUri(
-    "node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-italic.woff2",
-    "font/woff2",
-  ),
-  dataUri(
-    "node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
-    "font/woff2",
-  ),
+  dataUri("node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2", "font/woff2"),
+  dataUri("node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2", "font/woff2"),
+  dataUri("node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-500-italic.woff2", "font/woff2"),
+  dataUri("node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2", "font/woff2"),
   dataUri("public/temple.svg", "image/svg+xml"),
   dataUri("public/athens.webp", "image/webp"),
   dataUri("public/portraits/3.webp", "image/webp"),
@@ -262,7 +250,9 @@ const html = `<!doctype html>
     </svg>
     ${nodes
       .map(
-        (n) => `<div class="node" style="left:${n.x}px;top:${n.y}px;width:${n.r * 2}px;height:${n.r * 2}px;border:3.5px solid ${n.tone};z-index:4;">
+        (
+          n,
+        ) => `<div class="node" style="left:${n.x}px;top:${n.y}px;width:${n.r * 2}px;height:${n.r * 2}px;border:3.5px solid ${n.tone};z-index:4;">
       <div class="node-inner" style="background:${n.tint};">
         <img src="${n.src}" alt="" />
       </div>

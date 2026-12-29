@@ -1,68 +1,46 @@
-import { historyByBranch, workUrl } from "../src/branch-history.ts";
-import { bankLabels, developments } from "../src/developments.ts";
-import { connectionsFor } from "../src/graph.ts";
 import { mkdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { people, chapters, byId } from "../src/data.ts";
-import { fullTimeline } from "../src/timeline-map.ts";
-import { flows } from "../src/flows.ts";
-import { reading } from "../src/reading.ts";
-import { journeys } from "../src/journeys.ts";
-import { branches, relatedBranches } from "../src/traditions.ts";
-import { questions } from "../src/branch-questions.ts";
+import { historyByBranch, workUrl } from "../src/branch-history.ts";
 import { contrasts, trails } from "../src/branch-journeys.ts";
+import { questions } from "../src/branch-questions.ts";
+import { byId, chapters, people } from "../src/data.ts";
+import { bankLabels, developments } from "../src/developments.ts";
+import { flows } from "../src/flows.ts";
+import { connectionsFor } from "../src/graph.ts";
+import { journeys } from "../src/journeys.ts";
+import { reading } from "../src/reading.ts";
+import { fullTimeline } from "../src/timeline-map.ts";
+import { branches, relatedBranches } from "../src/traditions.ts";
 
 const allMaps = [fullTimeline, ...chapters];
 const branchById = new Map(branches.map((b) => [b.id, b]));
+
 import {
-  SITE_URL,
-  SITE_NAME,
-  OG_IMAGE,
-  DEFAULT_TITLE,
-  DEFAULT_DESCRIPTION,
-  mapSlug,
-  flowSlug,
-  thinkerSlug,
-  mapPath,
-  flowPath,
-  thinkerPath,
   branchPath,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  flowPath,
+  flowSlug,
+  mapPath,
+  mapSlug,
+  SITE_NAME,
+  SITE_URL,
+  thinkerPath,
+  thinkerSlug,
   truncateDescription,
 } from "../src/slugs.ts";
+import {
+  esc,
+  parseIsoYears,
+  renderNotFoundHtml,
+  renderPage as renderPageHtml,
+  renderSitemapXml,
+  siteHeaderHtml,
+} from "./prerender-html.mjs";
 
-function parseIsoYears(dateStr) {
-  const s = dateStr.trim();
-  const bceRange = s.match(/^(?:c\.\s*)?(\d{1,4})[–-](\d{1,4})\s*BCE$/);
-  if (bceRange) {
-    return {
-      birthDate: "-" + bceRange[1].padStart(4, "0"),
-      deathDate: "-" + bceRange[2].padStart(4, "0"),
-    };
-  }
-  const ceRange = s.match(/^(?:c\.\s*)?(\d{1,4})[–-](\d{1,4})(?:\s*CE)?$/);
-  if (ceRange) {
-    return {
-      birthDate: ceRange[1].padStart(4, "0"),
-      deathDate: ceRange[2].padStart(4, "0"),
-    };
-  }
-  const born = s.match(/^b\.\s*(\d{1,4})$/);
-  if (born) return { birthDate: born[1].padStart(4, "0") };
-  const diedBce = s.match(/^d\.\s*(\d{1,4})\s*BCE$/);
-  if (diedBce) return { deathDate: "-" + diedBce[1].padStart(4, "0") };
-  const diedCe = s.match(/^d\.\s*(\d{1,4})(?:\s*CE)?$/);
-  if (diedCe) return { deathDate: diedCe[1].padStart(4, "0") };
-  return {};
-}
-
-export async function prerender(
-  DIST = "dist",
-  templatesArg = null,
-  getAssets = null,
-  dirsReady = null,
-) {
+export async function prerender(DIST = "dist", templatesArg = null, getAssets = null, dirsReady = null) {
   const templates =
     typeof templatesArg === "string"
       ? {
@@ -71,25 +49,12 @@ export async function prerender(
           daily: readFileSync(join(DIST, "daily", "index.html"), "utf8"),
           support: readFileSync(join(DIST, "support", "index.html"), "utf8"),
         }
-      : templatesArg ?? {
+      : (templatesArg ?? {
           main: readFileSync(join(DIST, "index.html"), "utf8"),
           branches: readFileSync(join(DIST, "branches", "index.html"), "utf8"),
           daily: readFileSync(join(DIST, "daily", "index.html"), "utf8"),
           support: readFileSync(join(DIST, "support", "index.html"), "utf8"),
-        };
-
-  function esc(str) {
-    return String(str)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
-  }
-
-  function jsonLdScript(data) {
-    const safe = JSON.stringify(data).replaceAll("</", "<\\/");
-    return `<script type="application/ld+json">${safe}</script>`;
-  }
+        });
 
   const pendingPages = [];
   const immediateWrites = [];
@@ -120,82 +85,7 @@ export async function prerender(
     }
   }
 
-  function renderPage({
-    template = templates.main,
-    title,
-    description,
-    canonical,
-    ogType = "website",
-    ogImage = OG_IMAGE,
-    jsonLd,
-    bodyHtml,
-  }) {
-    let html = template;
-    html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
-    html = html.replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-      `<meta name="description" content="${esc(description)}" />`,
-    );
-    html = html.replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
-      `<link rel="canonical" href="${esc(canonical)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
-      `<meta property="og:type" content="${esc(ogType)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
-      `<meta property="og:title" content="${esc(title)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
-      `<meta property="og:description" content="${esc(description)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
-      `<meta property="og:url" content="${esc(canonical)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
-      `<meta property="og:image" content="${esc(ogImage)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
-      `<meta name="twitter:title" content="${esc(title)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
-      `<meta name="twitter:description" content="${esc(description)}" />`,
-    );
-    html = html.replace(
-      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
-      `<meta name="twitter:image" content="${esc(ogImage)}" />`,
-    );
-
-    // The page and its breadcrumbs share one Schema.org context.
-    const ldBlock = Array.isArray(jsonLd)
-      ? jsonLdScript({ "@context": "https://schema.org", "@graph": jsonLd.map(({ "@context": _, ...entity }) => entity) })
-      : jsonLd ? jsonLdScript(jsonLd) : "";
-    if (ldBlock) {
-      html = html.replace("</head>", `    ${ldBlock}\n  </head>`);
-    }
-
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root">${bodyHtml}</div>`,
-    );
-    // Keep all guide text in the static export. Strip template indentation
-    // and optional slashes on HTML void elements, preserving inline spaces.
-    return html.replace(/\n +(?=<)/g, "\n")
-      .replace(/<(meta|link|img)( [^>]*?) \/>/g, "<$1$2>")
-      .replace(/<head>[\s\S]*?<\/head>/, head => head.replace(/>\n</g, "><"));
-  }
-
-  function siteHeaderHtml() {
-    const iconSpace = '<svg class="lucide" aria-hidden="true"></svg>';
-    return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/branches/">Branches</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
-  }
+  const renderPage = (options) => renderPageHtml({ template: templates.main, ...options });
 
   // Precompute thinker -> branches index for rich internal linking.
   const branchesByThinker = new Map();
@@ -210,12 +100,7 @@ export async function prerender(
     }
   }
 
-  const sitemapUrls = [
-    `${SITE_URL}/`,
-    `${SITE_URL}/branches/`,
-    `${SITE_URL}/daily/`,
-    `${SITE_URL}/support/`,
-  ];
+  const sitemapUrls = [`${SITE_URL}/`, `${SITE_URL}/branches/`, `${SITE_URL}/daily/`, `${SITE_URL}/support/`];
 
   // 1. Homepage: dist/index.html
   {
@@ -232,10 +117,7 @@ export async function prerender(
       .join("")}</ul>
     <h2>Thematic Flows</h2>
     <ul>${flows
-      .map(
-        (f) =>
-          `<li><a href="${flowPath(f.theme)}">${esc(f.theme)} — ${esc(f.title)}</a>: ${esc(f.question)}</li>`,
-      )
+      .map((f) => `<li><a href="${flowPath(f.theme)}">${esc(f.theme)} — ${esc(f.title)}</a>: ${esc(f.question)}</li>`)
       .join("")}</ul>
     <h2>Branches of Thought (${branches.length})</h2>
     <p><a href="/branches/">Explore all ${branches.length} branches of philosophy</a> across metaphysics, epistemology, ethics, political philosophy, and logic.</p>
@@ -253,10 +135,7 @@ export async function prerender(
       .join("")}</ul>
     <h2>All Thinkers (${people.length})</h2>
     <ul>${sortedPeople
-      .map(
-        (p) =>
-          `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> (${esc(p.date)}) — ${esc(p.school)}</li>`,
-      )
+      .map((p) => `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> (${esc(p.date)}) — ${esc(p.school)}</li>`)
       .join("")}</ul>
   </article></main>`;
 
@@ -334,9 +213,7 @@ export async function prerender(
       )
       .join("")}</ul>
     <h2>Other Maps</h2>
-    <ul>${allMaps
-      .map((other) => `<li><a href="${mapPath(other.title)}">${esc(other.title)}</a></li>`)
-      .join("")}</ul>
+    <ul>${allMaps.map((other) => `<li><a href="${mapPath(other.title)}">${esc(other.title)}</a></li>`).join("")}</ul>
   </article></main>`;
 
     const jsonLd = [
@@ -367,10 +244,7 @@ export async function prerender(
       },
     ];
 
-    writeHtml(
-      join("maps", slug, "index.html"),
-      renderPage({ title, description, canonical, jsonLd, bodyHtml }),
-    );
+    writeHtml(join("maps", slug, "index.html"), renderPage({ title, description, canonical, jsonLd, bodyHtml }));
   }
 
   // 3. Flows: dist/flows/<slug>/index.html
@@ -396,10 +270,7 @@ export async function prerender(
       .join("")}</ol>
     <h2>All Flows</h2>
     <ul>${flows
-      .map(
-        (other) =>
-          `<li><a href="${flowPath(other.theme)}">${esc(other.theme)} (${esc(other.title)})</a></li>`,
-      )
+      .map((other) => `<li><a href="${flowPath(other.theme)}">${esc(other.theme)} (${esc(other.title)})</a></li>`)
       .join("")}</ul>
   </article></main>`;
 
@@ -439,10 +310,7 @@ export async function prerender(
       },
     ];
 
-    writeHtml(
-      join("flows", slug, "index.html"),
-      renderPage({ title, description, canonical, jsonLd, bodyHtml }),
-    );
+    writeHtml(join("flows", slug, "index.html"), renderPage({ title, description, canonical, jsonLd, bodyHtml }));
   }
 
   // 4. Thinkers: dist/thinkers/<slug>/index.html
@@ -472,16 +340,10 @@ export async function prerender(
     <h1>${esc(p.name)}</h1>
     <p class="meta">${esc(p.date)} · ${esc(p.tradition)} · ${esc(p.school)}</p>
     <p>${esc(p.summary)}</p>
-    ${
-      guide
-        ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>`
-        : ""
-    }
+    ${guide ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>` : ""}
     <p><a href="${esc(p.url)}" rel="noreferrer">Further reading</a></p>
     <h2>Maps</h2>
-    <ul>${thinkerMaps
-      .map((c) => `<li><a href="${mapPath(c.title)}">${esc(c.title)}</a></li>`)
-      .join("")}</ul>
+    <ul>${thinkerMaps.map((c) => `<li><a href="${mapPath(c.title)}">${esc(c.title)}</a></li>`).join("")}</ul>
     ${
       thinkerBranches.length
         ? `<h2>Branches of Thought</h2><ul>${thinkerBranches
@@ -507,11 +369,7 @@ export async function prerender(
         ? `<h2>Connections</h2><ul>${thinkerLinks
             .map(([a, b, , note, shared]) => {
               const other = byId(a === p.id ? b : a);
-              const rel = shared
-                ? "Shared ideas with"
-                : a === p.id
-                  ? "Influenced"
-                  : "Influenced by";
+              const rel = shared ? "Shared ideas with" : a === p.id ? "Influenced" : "Influenced by";
               return `<li>${rel} <a href="${thinkerPath(other.name)}">${esc(other.name)}</a>: ${esc(note)}</li>`;
             })
             .join("")}</ul>`
@@ -576,9 +434,7 @@ export async function prerender(
     <p>${esc(description)}</p>
     ${flows
       .map((f) => {
-        const group = branches
-          .filter((b) => b.category === f.theme)
-          .sort((a, b) => a.name.localeCompare(b.name, "en"));
+        const group = branches.filter((b) => b.category === f.theme).sort((a, b) => a.name.localeCompare(b.name, "en"));
         return `<h2>${esc(f.theme)} (${esc(f.title)})</h2><p>${esc(f.question)}</p><ul>${group
           .map(
             (b) =>
@@ -657,7 +513,7 @@ export async function prerender(
     const guideSteps = developments[b.id];
     const { work } = historyByBranch.get(b.id);
     const labels = bankLabels(b.id);
-    const relation = item => " · " + esc(guideSteps.relations[item.name]);
+    const relation = (item) => " · " + esc(guideSteps.relations[item.name]);
 
     const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
     <p class="meta">${esc(b.category)} · ${esc(flow.title)} · ${esc(b.theme ?? "")}</p>
@@ -668,7 +524,9 @@ export async function prerender(
     <h2>${esc(guideSteps.kind)} · How this idea developed</h2>
       <ol>${guideSteps.steps.map(([title, text]) => `<li><strong>${esc(title)}</strong> ${esc(text)}</li>`).join("")}</ol>
       <h2>What changed in ${esc(b.name)}?</h2>
-      <dl>${Object.entries(guideSteps.changes).map(([label,text]) => `<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join("")}</dl>
+      <dl>${Object.entries(guideSteps.changes)
+        .map(([label, text]) => `<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`)
+        .join("")}</dl>
     <h2>${esc(labels[0])}</h2>
     <ul>${b.sources
       .map(
@@ -687,17 +545,12 @@ export async function prerender(
       branchThinkers.length
         ? `<h2>Key Thinkers</h2><ul>${branchThinkers
             .map(
-              (p) =>
-                `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> (${esc(p.date)}) — ${esc(p.school)}</li>`,
+              (p) => `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> (${esc(p.date)}) — ${esc(p.school)}</li>`,
             )
             .join("")}</ul>`
         : ""
     }
-    ${
-      guide
-        ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>`
-        : ""
-    }
+    ${guide ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>` : ""}
     ${
       branchContrasts.length
         ? `<h2>Comparisons</h2><ul>${branchContrasts
@@ -710,10 +563,7 @@ export async function prerender(
     }
     <h2>Related Branches</h2>
     <ul>${related
-      .map(
-        (r) =>
-          `<li><a href="${branchPath(r.id)}">${esc(r.name)}</a> — ${esc(questions[r.id])}</li>`,
-      )
+      .map((r) => `<li><a href="${branchPath(r.id)}">${esc(r.name)}</a> — ${esc(questions[r.id])}</li>`)
       .join("")}</ul>
     <p><a href="${esc(b.reading[1])}" rel="noreferrer">Further reading: ${esc(b.reading[0])}</a></p>
   </article></main>`;
@@ -814,8 +664,7 @@ export async function prerender(
   {
     const canonical = `${SITE_URL}/support/`;
     const title = `Support ${SITE_NAME}`;
-    const description =
-      "Support Philosoflow and help cover domain, hosting, and ongoing maintenance costs.";
+    const description = "Support Philosoflow and help cover domain, hosting, and ongoing maintenance costs.";
     const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
     <h1>Support Philosoflow</h1>
     <p>${esc(description)}</p>
@@ -836,86 +685,10 @@ export async function prerender(
   }
 
   // 9. Auto-generated sitemap.xml
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls
-  .map(
-    (loc) => `  <url>
-    <loc>${esc(loc)}</loc>
-  </url>`,
-  )
-  .join("\n")}
-</urlset>
-`;
-  writeHtml("sitemap.xml", sitemapXml);
+  writeHtml("sitemap.xml", renderSitemapXml(sitemapUrls));
 
   // 10. Clean 404.html
-  const notFoundHtml = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#faf6eb" />
-    <title>Page not found — ${SITE_NAME}</title>
-    <link rel="icon" href="/temple.svg" type="image/svg+xml" />
-    <style>
-      :root { color-scheme: light; }
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        background: #faf6eb;
-        color: #302c26;
-        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-      main {
-        max-width: 520px;
-        padding: 40px 36px;
-        background: #fffaf0;
-        border: 1px solid #d6cbb8;
-        border-radius: 14px;
-        text-align: center;
-      }
-      img { width: 44px; height: 44px; margin-bottom: 14px; }
-      h1 {
-        margin: 0 0 12px;
-        font: 500 2rem/1.15 Georgia, serif;
-        letter-spacing: -0.02em;
-      }
-      p { margin: 0 0 24px; color: #62594e; }
-      nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-      a {
-        display: inline-block;
-        padding: 10px 18px;
-        border-radius: 8px;
-        border: 1px solid #d6cbb8;
-        background: #faf6eb;
-        color: #984426;
-        text-decoration: none;
-        font-weight: 500;
-      }
-      a.primary { background: #984426; border-color: #984426; color: #fffaf0; }
-      a:hover { opacity: 0.9; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <img src="/temple.svg" alt="" />
-      <h1>Page not found</h1>
-      <p>The map, flow, branch, or thinker you were looking for isn’t at this address.</p>
-      <nav>
-        <a class="primary" href="/">Explore the Map</a>
-        <a href="/branches/">Branches of Thought</a>
-        <a href="${flowPath(flows[0].theme)}">Browse Flows</a>
-      </nav>
-    </main>
-  </body>
-</html>
-`;
-  writeHtml("404.html", notFoundHtml);
+  writeHtml("404.html", renderNotFoundHtml());
 
   const allDirsReady = dirsReady ?? Promise.all(leafDirsReady);
   const writeImmediate = allDirsReady.then(() =>
@@ -944,10 +717,6 @@ ${sitemapUrls
   );
 }
 
-if (
-  process.argv[1] &&
-  process.argv[1].endsWith("prerender.mjs") &&
-  pathToFileURL(process.argv[1]).href === import.meta.url
-) {
+if (process.argv[1]?.endsWith("prerender.mjs") && pathToFileURL(process.argv[1]).href === import.meta.url) {
   await prerender();
 }

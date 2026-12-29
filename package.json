@@ -6,6 +6,7 @@
     "test:browser": "node scripts/browser-check.mjs",
     "dev": "vite",
     "build": "sh scripts/build.sh",
+    "lint": "biome check src scripts",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "bench:graph": "node --experimental-strip-types scripts/bench-graph.mjs",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "^2.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",

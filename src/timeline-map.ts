@@ -1,4 +1,4 @@
-import { people, links, byId, type Chapter, type Person } from "./data.ts";
+import { byId, type Chapter, links, type Person, people } from "./data.ts";
 
 export type TimelineEraBand = {
   name: string;
@@ -44,9 +44,7 @@ function sortYear(date: string): number {
   if (mixed) return -Number(mixed[1]);
 
   // Century patterns, e.g. "trad. 10th c. BCE", "early 5th c. BCE", "5th–4th c. BCE", "7th c."
-  const cent = s.match(
-    /(\d+)(?:st|nd|rd|th)(?:[–-](\d+)(?:st|nd|rd|th))?\s*c\./,
-  );
+  const cent = s.match(/(\d+)(?:st|nd|rd|th)(?:[–-](\d+)(?:st|nd|rd|th))?\s*c\./);
   if (cent) {
     const c1 = Number(cent[1]);
     const c2 = cent[2] ? Number(cent[2]) : c1;
@@ -110,9 +108,7 @@ function lanePreference(p: Person): number {
 
 function assignRows(chunk: Person[]): [number, Person][] {
   // Place Western traditions toward upper rows (0, 1) and Hebrew/Asian toward lower row (2)
-  const ordered = [...chunk].sort(
-    (a, b) => lanePreference(a) - lanePreference(b) || a.id - b.id,
-  );
+  const ordered = [...chunk].sort((a, b) => lanePreference(a) - lanePreference(b) || a.id - b.id);
   if (ordered.length === 1) {
     const row = lanePreference(ordered[0]) === 2 ? 2 : 1;
     return [[row, ordered[0]]];
@@ -144,12 +140,7 @@ function assignRows(chunk: Person[]): [number, Person][] {
   ];
 }
 
-function buildCurve(
-  fx: number,
-  fy: number,
-  tx: number,
-  ty: number,
-): string {
+function buildCurve(fx: number, fy: number, tx: number, ty: number): string {
   const dx = tx - fx;
   const dy = ty - fy;
 

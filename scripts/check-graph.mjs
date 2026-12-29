@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
-import { people, links } from "../src/data.ts";
+import { links, people } from "../src/data.ts";
 import { connectionsFor, indexConnections } from "../src/graph.ts";
 
 for (const { id } of people) {
-  assert.deepEqual(connectionsFor(id), links.filter(([a, b]) => a === id || b === id));
+  assert.deepEqual(
+    connectionsFor(id),
+    links.filter(([a, b]) => a === id || b === id),
+  );
 }
-const sparse = [[7, 9000000, "", "first"], [7, 7, "", "self"], [9000000, 7, "", "last", true]];
+const sparse = [
+  [7, 9000000, "", "first"],
+  [7, 7, "", "self"],
+  [9000000, 7, "", "last", true],
+];
 const lookup = indexConnections([7, 9000000, 51], sparse);
 assert.deepEqual(lookup(7), sparse);
 assert.deepEqual(lookup(9000000), [sparse[0], sparse[2]]);
@@ -44,12 +51,15 @@ assert.deepEqual(lineageGraph.sharedLineage(30, 999, "ancestors"), []);
 assert.deepEqual(lineageGraph.connectedComponents(), [[10, 20, 30, 40, 50, 60], [70]]);
 assert.equal(lineageGraph.historicalCycleCount(), 0);
 
-const cyclicGraph = indexConnections([1, 2, 3, 4], [
-  [1, 2, "", "a"],
-  [2, 3, "", "b"],
-  [3, 1, "", "c"],
-  [3, 4, "", "d"],
-]);
+const cyclicGraph = indexConnections(
+  [1, 2, 3, 4],
+  [
+    [1, 2, "", "a"],
+    [2, 3, "", "b"],
+    [3, 1, "", "c"],
+    [3, 4, "", "d"],
+  ],
+);
 assert.equal(cyclicGraph.historicalCycleCount(), 4);
 
 // Check sharedLineage against an independent JS traversal on representative pairs.
@@ -59,31 +69,42 @@ function jsSharedLineage(startA, startB, direction) {
     for (const [id, d] of dist) {
       for (const [a, b, , , shared] of connectionsFor(id)) {
         if (shared) continue;
-        const next = direction === "ancestors" ? (b === id ? a : undefined) : (a === id ? b : undefined);
+        const next = direction === "ancestors" ? (b === id ? a : undefined) : a === id ? b : undefined;
         if (next !== undefined && !dist.has(next)) dist.set(next, d + 1);
       }
     }
     return dist;
   };
-  const da = bfs(startA), db = bfs(startB);
+  const da = bfs(startA),
+    db = bfs(startB);
   const index = new Map(people.map((p, i) => [p.id, i]));
   return people
-    .map(p => p.id)
-    .filter(id => id !== startA && id !== startB && da.has(id) && db.has(id))
-    .sort((x, y) =>
-      (da.get(x) + db.get(x)) - (da.get(y) + db.get(y)) ||
-      Math.max(da.get(x), db.get(x)) - Math.max(da.get(y), db.get(y)) ||
-      index.get(x) - index.get(y),
+    .map((p) => p.id)
+    .filter((id) => id !== startA && id !== startB && da.has(id) && db.has(id))
+    .sort(
+      (x, y) =>
+        da.get(x) + db.get(x) - (da.get(y) + db.get(y)) ||
+        Math.max(da.get(x), db.get(x)) - Math.max(da.get(y), db.get(y)) ||
+        index.get(x) - index.get(y),
     );
 }
-for (const [a, b] of [[34, 36], [58, 59], [7, 26], [35, 38], [6, 57]]) {
+for (const [a, b] of [
+  [34, 36],
+  [58, 59],
+  [7, 26],
+  [35, 38],
+  [6, 57],
+]) {
   for (const dir of ["ancestors", "descendants"]) {
     assert.deepEqual(connectionsFor.sharedLineage(a, b, dir), jsSharedLineage(a, b, dir));
   }
 }
 assert.equal(connectionsFor.historicalCycleCount(), 0);
 const atlasComponents = connectionsFor.connectedComponents();
-assert.equal(atlasComponents.reduce((sum, group) => sum + group.length, 0), people.length);
+assert.equal(
+  atlasComponents.reduce((sum, group) => sum + group.length, 0),
+  people.length,
+);
 
 // Check every ordered pair against independent distances and original edges.
 for (const mode of ["all", "historical"]) {
@@ -115,8 +136,8 @@ for (const mode of ["all", "historical"]) {
 
 // Force Wasm memory growth with a hub and a long chain.
 const ids = Array.from({ length: 25000 }, (_, i) => i);
-const chain = ids.slice(1).map(id => [id - 1, id, "", "chain"]);
-const hub = ids.slice(2).map(id => [0, id, "", "hub"]);
+const chain = ids.slice(1).map((id) => [id - 1, id, "", "chain"]);
+const hub = ids.slice(2).map((id) => [0, id, "", "hub"]);
 const large = indexConnections(ids, [...chain, ...hub]);
 assert.deepEqual(large.shortestPath(ids.at(-1), 0), [hub.at(-1)]);
 assert.deepEqual(indexConnections(ids, chain).shortestPath(0, ids.at(-1)), chain);
@@ -129,12 +150,7 @@ for (let i = 0; i < hub.length; i++) {
 }
 for (let i = 2; i < ids.length - 1; i++) {
   const row = large(i);
-  if (
-    row.length !== 3 ||
-    row[0] !== chain[i - 1] ||
-    row[1] !== chain[i] ||
-    row[2] !== hub[i - 2]
-  ) {
+  if (row.length !== 3 || row[0] !== chain[i - 1] || row[1] !== chain[i] || row[2] !== hub[i - 2]) {
     assert.deepEqual(row, [chain[i - 1], chain[i], hub[i - 2]]);
   }
 }

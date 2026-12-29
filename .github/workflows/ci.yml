@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Lint source and scripts
+        run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
       - name: Check data and graph

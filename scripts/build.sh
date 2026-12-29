@@ -2,12 +2,31 @@
 set -eu
 
 ESBUILD=""
-for f in node_modules/.pnpm/@esbuild+*/node_modules/@esbuild/*/bin/esbuild; do
-  if [ -x "$f" ]; then
-    ESBUILD="$f"
-    break
-  fi
-done
+os_name=$(uname -s)
+arch_name=$(uname -m)
+esbuild_target=""
+case "$os_name:$arch_name" in
+  Darwin:arm64) esbuild_target="darwin-arm64" ;;
+  Darwin:x86_64) esbuild_target="darwin-x64" ;;
+  Linux:x86_64|Linux:amd64) esbuild_target="linux-x64" ;;
+  Linux:arm64|Linux:aarch64) esbuild_target="linux-arm64" ;;
+esac
+if [ -n "$esbuild_target" ]; then
+  for f in "node_modules/.pnpm/@esbuild+${esbuild_target}"@*/node_modules/@esbuild/"${esbuild_target}"/bin/esbuild; do
+    if [ -x "$f" ]; then
+      ESBUILD="$f"
+      break
+    fi
+  done
+fi
+if [ -z "$ESBUILD" ]; then
+  for f in node_modules/.pnpm/@esbuild+*/node_modules/@esbuild/*/bin/esbuild; do
+    if [ -x "$f" ]; then
+      ESBUILD="$f"
+      break
+    fi
+  done
+fi
 [ -n "$ESBUILD" ] || ESBUILD="node_modules/.bin/esbuild"
 
 TSC=""

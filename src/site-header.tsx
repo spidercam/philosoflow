@@ -3,13 +3,7 @@ import { GitBranch, List, Moon, Network, Search, Sun } from "./icons";
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./site-header.css";
 
-export type SiteHeaderPage =
-  | "map"
-  | "flows"
-  | "branches"
-  | "index"
-  | "daily"
-  | "support";
+export type SiteHeaderPage = "map" | "flows" | "branches" | "index" | "daily" | "support";
 
 const READER_KEY = "philosophy-flow.reader.v1";
 
@@ -87,29 +81,22 @@ export function SiteHeader({
     return () => window.removeEventListener("keydown", onKey);
   }, [onSearchClick]);
 
-  const handleToggleNight =
-    onToggleNight ?? (() => setLocalNight((v) => !v));
+  const handleToggleNight = onToggleNight ?? (() => setLocalNight((v) => !v));
 
   return (
     <header className="site-header">
       <a className="brand" href="/" onClick={onBrandClick}>
         <img src="/temple.svg" alt="" />
-        <span>Philoso<i>flow</i></span>
+        <span>
+          Philoso<i>flow</i>
+        </span>
       </a>
       <nav className="site-nav" aria-label="Primary">
-        <a
-          href={mapHref}
-          aria-current={current === "map" ? "page" : undefined}
-          onClick={onMapClick}
-        >
+        <a href={mapHref} aria-current={current === "map" ? "page" : undefined} onClick={onMapClick}>
           <Network />
           Map
         </a>
-        <a
-          href={flowsHref}
-          aria-current={current === "flows" ? "page" : undefined}
-          onClick={onFlowsClick}
-        >
+        <a href={flowsHref} aria-current={current === "flows" ? "page" : undefined} onClick={onFlowsClick}>
           <GitBranch />
           Flows
         </a>
@@ -127,13 +114,11 @@ export function SiteHeader({
             Index
           </a>
         )}
-        {onLibraryClick ? (
-          <button onClick={onLibraryClick}>Library</button>
-        ) : (
-          <a href="/?panel=library">Library</a>
-        )}
+        {onLibraryClick ? <button onClick={onLibraryClick}>Library</button> : <a href="/?panel=library">Library</a>}
         {onAboutClick ? (
-          <button className="about-link" onClick={onAboutClick}>About</button>
+          <button className="about-link" onClick={onAboutClick}>
+            About
+          </button>
         ) : (
           <a href="/?panel=about">About</a>
         )}
@@ -150,21 +135,13 @@ export function SiteHeader({
       </nav>
       <div className={onSearchClick ? "header-actions site-actions" : "site-actions"}>
         {onSearchClick ? (
-          <button
-            className="search box"
-            aria-label="Search thinkers"
-            onClick={onSearchClick}
-          >
+          <button className="search box" aria-label="Search thinkers" onClick={onSearchClick}>
             <Search />
             <span>Search thinkers…</span>
             <kbd>/</kbd>
           </button>
         ) : (
-          <a
-            className="site-search"
-            href="/?panel=search"
-            aria-label="Search thinkers"
-          >
+          <a className="site-search" href="/?panel=search" aria-label="Search thinkers">
             <Search />
             <span>Search thinkers…</span>
             <kbd>/</kbd>

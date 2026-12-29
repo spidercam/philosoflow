@@ -6,6 +6,10 @@ run = "pnpm run dev"
 description = "Check data, typecheck, build, and prerender"
 run = "pnpm run build"
 
+[tasks.lint]
+description = "Lint and format-check source and scripts with Biome"
+run = "pnpm run lint"
+
 [tasks.check]
 description = "Verify thinker data, maps, flows, and slugs"
 run = "pnpm run check"
@@ -17,6 +21,7 @@ run = "pnpm run preview"
 [tasks.verify]
 description = "Validate the graph, build the atlas and run browser checks"
 run = [
+  "pnpm run lint",
   "pnpm run check",
   "pnpm run build",
   "pnpm run test:browser",

@@ -1,11 +1,11 @@
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { join, relative } from "node:path";
-import { people, chapters } from "../src/data.ts";
-import { fullTimeline } from "../src/timeline-map.ts";
+import { chapters, people } from "../src/data.ts";
 import { flows } from "../src/flows.ts";
+import { flowSlug, mapSlug, thinkerSlug } from "../src/slugs.ts";
+import { fullTimeline } from "../src/timeline-map.ts";
 import { branches } from "../src/traditions.ts";
-import { mapSlug, flowSlug, thinkerSlug } from "../src/slugs.ts";
 import { checkGraphSource } from "./build-graph.mjs";
 
 const [stage, metaPath, donePath] = process.argv.slice(2);
@@ -78,9 +78,4 @@ const templates = {
 
 const metaPromise = waitForMeta();
 
-await prerender(
-  stage,
-  templates,
-  async (entryPoint) => assetTags(await metaPromise, entryPoint),
-  dirsReady,
-);
+await prerender(stage, templates, async (entryPoint) => assetTags(await metaPromise, entryPoint), dirsReady);

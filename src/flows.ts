@@ -11,11 +11,7 @@ export const flows: Flow[] = [
     theme: "Reality",
     question: "What stays the same when everything changes?",
     steps: [
-      [
-        2,
-        "Order in change",
-        "A river endures through the movement of its water. Change itself can sustain a pattern.",
-      ],
+      [2, "Order in change", "A river endures through the movement of its water. Change itself can sustain a pattern."],
       [
         5,
         "Being and becoming",
@@ -905,11 +901,7 @@ export const flows: Flow[] = [
         "Two rational standpoints",
         "My future welfare gives me reasons to act. So does everyone else’s welfare. What decides between them when they conflict?",
       ],
-      [
-        152,
-        "Ownness",
-        "Stirner asks who gains authority over us when we treat an ideal as binding in its own right.",
-      ],
+      [152, "Ownness", "Stirner asks who gains authority over us when we treat an ideal as binding in its own right."],
       [
         46,
         "Choosing a life",
@@ -1048,6 +1040,21 @@ export const flows: Flow[] = [
         "Plato’s Republic asks whether a city can model a well-ordered soul. Its answer assigns authority to those trained to understand the good.",
       ],
       [
+        260,
+        "Rank for service",
+        "Shang Yang offers a route to rank through military service. Who gains power when the state decides which achievements deserve honor?",
+      ],
+      [
+        261,
+        "A silent ruler",
+        "Shen Buhai asks the ruler to listen before revealing his views. A minister who has to speak first gives the ruler a proposal to test.",
+      ],
+      [
+        259,
+        "The cost of victory",
+        "The Art of War ranks a siege last among a commander’s options. A ruler’s anger can pass, but the people killed in a campaign cannot return.",
+      ],
+      [
         7,
         "Citizens and constitutions",
         "Aristotle distinguishes governments serving a common good from those serving their rulers. His own account excludes many inhabitants from citizenship.",
@@ -1178,10 +1185,14 @@ export const flows: Flow[] = [
         "Engels reads the layout of an industrial city as evidence of who bears the costs of production.",
       ],
       [
-        91, "Literacy and freedom", "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
+        91,
+        "Literacy and freedom",
+        "Douglass discovers the political force of reading when his enslaver tries to stop him from learning. An order meant to enforce obedience becomes a lesson in how domination works.",
       ],
       [
-        92, "Who can speak?", "Cooper asks what a society can know about justice if Black women are denied the education and authority to speak for themselves.",
+        92,
+        "Who can speak?",
+        "Cooper asks what a society can know about justice if Black women are denied the education and authority to speak for themselves.",
       ],
       [
         52,
@@ -1207,6 +1218,11 @@ export const flows: Flow[] = [
         53,
         "The production of otherness",
         "Beauvoir shows how social arrangements can present a hierarchy between the sexes as a fact of nature.",
+      ],
+      [
+        262,
+        "Two kinds of liberty",
+        "Berlin calls freedom from interference negative liberty and the power to direct one’s own life positive liberty. A government can claim to know your true wishes while silencing your objections.",
       ],
       [
         55,
@@ -1239,6 +1255,11 @@ export const flows: Flow[] = [
         "A wide choice of products can leave people with little say over what gets produced or how they spend their working lives.",
       ],
       [
+        263,
+        "Freedom from fear",
+        "Shklar asks us to judge institutions from the position of those most vulnerable to official cruelty. Can they protest mistreatment in safety?",
+      ],
+      [
         172,
         "Deliberative democracy",
         "Habermas argues that laws earn legitimacy when all affected can test them through free and equal public debate.",
@@ -1247,6 +1268,11 @@ export const flows: Flow[] = [
         198,
         "Freedom to achieve",
         "A bicycle expands mobility only for someone who can ride it on accessible roads. Resources alone tell us too little about freedom.",
+      ],
+      [
+        264,
+        "Freedom as non-domination",
+        "For Pettit, a citizen must be able to contest the exercise of public power. Even a benevolent government can dominate people who have no way to challenge it.",
       ],
       [
         199,

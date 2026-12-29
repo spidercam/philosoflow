@@ -1,8 +1,7 @@
 export const SITE_URL = "https://www.philosoflow.org";
 export const SITE_NAME = "Philosoflow";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
-export const DEFAULT_TITLE =
-  "Philosoflow — From antiquity to modern thought";
+export const DEFAULT_TITLE = "Philosoflow — From antiquity to modern thought";
 export const DEFAULT_DESCRIPTION =
   "Trace reality, knowledge, morality, justice and reasoning from antiquity through modern philosophy with interactive maps and illustrated timelines.";
 
@@ -39,8 +38,5 @@ export function truncateDescription(text: string, maxLen = 158): string {
   if (clean.length <= maxLen) return clean;
   const cut = clean.slice(0, maxLen - 1);
   const lastSpace = cut.lastIndexOf(" ");
-  return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(
-    /[.,;:\s]+$/,
-    "",
-  ) + "…";
+  return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\s]+$/, "") + "…";
 }

@@ -1,13 +1,8 @@
-import { connectionsFor } from "./graph.ts";
-import { people, chapters, type Person } from "./data.ts";
-import { fullTimeline } from "./timeline-map.ts";
+import { chapters, type Person, people } from "./data.ts";
 import { flows } from "./flows.ts";
-import {
-  normalizeText,
-  mapPath,
-  flowPath,
-  thinkerPath,
-} from "./slugs.ts";
+import { connectionsFor } from "./graph.ts";
+import { flowPath, mapPath, normalizeText, thinkerPath } from "./slugs.ts";
+import { fullTimeline } from "./timeline-map.ts";
 
 export type SearchResult =
   | {
@@ -86,9 +81,7 @@ const indexedThinkers: IndexedThinker[] = people.map((p) => {
   const name = normalizeText(p.name);
   const aliases = normalizeText(p.aliases);
   const school = normalizeText(p.school);
-  const meta = normalizeText(
-    [p.tradition, p.era, p.date, regionExtras(p.tradition)].join(" "),
-  );
+  const meta = normalizeText([p.tradition, p.era, p.date, regionExtras(p.tradition)].join(" "));
   const thinkerMaps = chapters
     .filter((c) => p.id in c.positions)
     .map((c) => ({ title: c.title, norm: normalizeText(c.title) }));
@@ -108,8 +101,7 @@ const indexedThinkers: IndexedThinker[] = people.map((p) => {
       }
     }
   }
-  const connectionNotes = connectionsFor(p.id)
-    .map(([, , , note]) => ({ text: note, norm: normalizeText(note) }));
+  const connectionNotes = connectionsFor(p.id).map(([, , , note]) => ({ text: note, norm: normalizeText(note) }));
   const summary = normalizeText(p.summary);
 
   const all = [
@@ -253,8 +245,7 @@ export function runSearch(rawQuery: string): SearchResult[] {
             score += 30;
           } else if (t.summary.includes(tok)) {
             score += 20;
-            if (!matchedSnippet)
-              matchedSnippet = excerptAround(t.person.summary, tok);
+            if (!matchedSnippet) matchedSnippet = excerptAround(t.person.summary, tok);
           } else {
             const fd = t.flowDescriptions.find((d) => d.norm.includes(tok));
             if (fd) {
@@ -264,8 +255,7 @@ export function runSearch(rawQuery: string): SearchResult[] {
               const cn = t.connectionNotes.find((n) => n.norm.includes(tok));
               if (cn) {
                 score += 14;
-                if (!matchedSnippet)
-                  matchedSnippet = excerptAround(cn.text, tok);
+                if (!matchedSnippet) matchedSnippet = excerptAround(cn.text, tok);
               }
             }
           }
@@ -277,8 +267,7 @@ export function runSearch(rawQuery: string): SearchResult[] {
     if (!matchedName || tokens.length > 1) {
       if (matchedFlowConcept) context = `Flow · ${matchedFlowConcept}`;
       else if (matchedSchool) context = `School · ${t.person.school}`;
-      else if (matchedAlias && t.person.aliases)
-        context = `Also known as ${t.person.aliases}`;
+      else if (matchedAlias && t.person.aliases) context = `Also known as ${t.person.aliases}`;
       else if (matchedMap) context = `Map · ${matchedMap}`;
       else if (matchedSnippet) context = matchedSnippet;
     }
@@ -317,13 +306,10 @@ export function runSearch(rawQuery: string): SearchResult[] {
     if (!tokens.every((tok) => f.all.includes(tok))) continue;
     let score = 0;
     if (f.themeNorm === full || f.titleNorm === full) score += 640;
-    else if (f.themeNorm.startsWith(full) || f.titleNorm.startsWith(full))
-      score += 440;
+    else if (f.themeNorm.startsWith(full) || f.titleNorm.startsWith(full)) score += 440;
     for (const tok of tokens) {
-      if (f.themeNorm.startsWith(tok) || f.titleNorm.startsWith(tok))
-        score += 95;
-      else if (f.themeNorm.includes(tok) || f.titleNorm.includes(tok))
-        score += 60;
+      if (f.themeNorm.startsWith(tok) || f.titleNorm.startsWith(tok)) score += 95;
+      else if (f.themeNorm.includes(tok) || f.titleNorm.includes(tok)) score += 60;
       else if (f.questionNorm.includes(tok)) score += 35;
       else score += 20;
     }

@@ -1,5 +1,6 @@
 import { asia } from "./asia.ts";
 import { later } from "./later.ts";
+
 const sep = "https://plato.stanford.edu/entries/";
 const bible = "https://bible.usccb.org/bible/";
 function person(
@@ -18,9 +19,7 @@ function person(
   school: string,
   summary: string,
   reading: string,
-  era: string = ["Greek", "Hebrew", "Roman"].includes(tradition)
-    ? "Ancient"
-    : tradition,
+  era: string = ["Greek", "Hebrew", "Roman"].includes(tradition) ? "Ancient" : tradition,
   aliases = "",
 ) {
   return {
@@ -32,67 +31,122 @@ function person(
     tradition,
     era,
     aliases,
-    url: reading.startsWith("https://")
-      ? reading
-      : reading.includes("/")
-        ? bible + reading
-        : sep + reading + "/",
+    url: reading.startsWith("https://") ? reading : reading.includes("/") ? bible + reading : sep + reading + "/",
   };
 }
 export const people = [
   person(
-    127, "Greek", "Zeno of Elea", "5th c. BCE", "Eleatic philosophy",
+    127,
+    "Greek",
+    "Zeno of Elea",
+    "5th c. BCE",
+    "Eleatic philosophy",
     "Give a tortoise a head start. By the time Achilles reaches its starting point, it has moved a little farther. Zeno asks how Achilles can ever catch it when the same argument applies to every gap that remains.",
-    "zeno-elea", "Ancient", "Zenon of Elea Achilles tortoise dichotomy arrow paradox",
+    "zeno-elea",
+    "Ancient",
+    "Zenon of Elea Achilles tortoise dichotomy arrow paradox",
   ),
   person(
-    128, "Greek", "Empedocles", "5th c. BCE", "Four roots",
+    128,
+    "Greek",
+    "Empedocles",
+    "5th c. BCE",
+    "Four roots",
     "How can the same paints make a tree, a fish or a god? Empedocles compares painters mixing pigments to the making of living things. Earth, water, air and fire combine under Love and separate under Strife.",
-    "empedocles", "Ancient", "Empedokles of Acragas Agrigentum four elements Love Strife",
+    "empedocles",
+    "Ancient",
+    "Empedokles of Acragas Agrigentum four elements Love Strife",
   ),
   person(
-    129, "Greek", "Anaxagoras", "c. 500–428 BCE", "Pluralism",
+    129,
+    "Greek",
+    "Anaxagoras",
+    "c. 500–428 BCE",
+    "Pluralism",
     "How can eating bread help hair grow? Anaxagoras argues that even a crumb already contains a share of everything. We name a thing after what predominates in it. Mind (nous) set the original mixture spinning.",
-    "anaxagoras", "Ancient", "Anaxagoras of Clazomenae nous mind mixture",
+    "anaxagoras",
+    "Ancient",
+    "Anaxagoras of Clazomenae nous mind mixture",
   ),
   person(
-    130, "Greek", "Leucippus", "5th c. BCE", "Atomism",
+    130,
+    "Greek",
+    "Leucippus",
+    "5th c. BCE",
+    "Atomism",
     "If every place were full, where could anything move? Leucippus made empty space as essential to his account of nature as the solid atoms that move through it. Ancient reports often leave his ideas hard to separate from those of Democritus.",
-    "leucippus", "Ancient", "Leukippos Leucippos atoms void",
+    "leucippus",
+    "Ancient",
+    "Leukippos Leucippos atoms void",
   ),
   person(
-    131, "Greek", "Protagoras", "c. 490–420 BCE", "Sophistry",
+    131,
+    "Greek",
+    "Protagoras",
+    "c. 490–420 BCE",
+    "Sophistry",
     "A wind chills one walker and refreshes another. Which walker feels its real temperature? In Plato’s account of Protagoras, each person measures how things appear to them.",
-    "protagoras", "Ancient", "Protagoras of Abdera relativism",
+    "protagoras",
+    "Ancient",
+    "Protagoras of Abdera relativism",
   ),
   person(
-    132, "Greek", "Gorgias", "c. 485–380 BCE", "Rhetoric",
+    132,
+    "Greek",
+    "Gorgias",
+    "c. 485–380 BCE",
+    "Rhetoric",
     "Could a speech overpower someone as surely as a drug? In his defense of Helen, Gorgias asks how much blame she deserves if persuasive words carried her away.",
-    "sophists", "Ancient", "Gorgias of Leontini Helen persuasion",
+    "sophists",
+    "Ancient",
+    "Gorgias of Leontini Helen persuasion",
   ),
   person(
-    133, "Greek", "Xenophon", "c. 430–354 BCE", "Socratic ethics",
+    133,
+    "Greek",
+    "Xenophon",
+    "c. 430–354 BCE",
+    "Socratic ethics",
     "What use is a friend who never challenges you? Xenophon portrays Socrates helping companions examine their habits, from choosing friends to resisting the temptation to take an easy way out.",
-    "https://iep.utm.edu/xenophon/", "Ancient", "Xenophon of Athens Memorabilia",
+    "https://iep.utm.edu/xenophon/",
+    "Ancient",
+    "Xenophon of Athens Memorabilia",
   ),
   person(
-    134, "Greek", "Aristippus", "c. 435–356 BCE", "Cyrenaicism",
+    134,
+    "Greek",
+    "Aristippus",
+    "c. 435–356 BCE",
+    "Cyrenaicism",
     "Can you enjoy luxury and still be free to walk away? Stories about Aristippus praise his knack for enjoying whatever was available. Later Cyrenaics developed a theory that gives present pleasure pride of place.",
-    "cyrenaics", "Ancient", "Aristippus of Cyrene hedonism",
+    "cyrenaics",
+    "Ancient",
+    "Aristippus of Cyrene hedonism",
   ),
   person(
-    135, "Greek", "Pyrrho", "c. 360–270 BCE", "Skepticism",
+    135,
+    "Greek",
+    "Pyrrho",
+    "c. 360–270 BCE",
+    "Skepticism",
     "What would happen if you stopped insisting that things are good or bad by nature? Pyrrho wrote nothing. A report traced to his pupil Timon links a refusal to settle such questions with peace of mind.",
-    "pyrrho", "Ancient", "Pyrrhon of Elis Timon",
+    "pyrrho",
+    "Ancient",
+    "Pyrrhon of Elis Timon",
   ),
   person(
-    136, "Greek", "Sextus Empiricus", "2nd–3rd c. CE", "Pyrrhonism",
+    136,
+    "Greek",
+    "Sextus Empiricus",
+    "2nd–3rd c. CE",
+    "Pyrrhonism",
     "Honey tastes sweet. Must a skeptic deny even that? Sextus accepts how honey tastes to him while holding back from deciding whether sweetness belongs to honey itself.",
-    "sextus-empiricus", "Ancient", "Pyrrhonian skepticism epochē",
+    "sextus-empiricus",
+    "Ancient",
+    "Pyrrhonian skepticism epochē",
   ),
-  ...asia.map(
-    ([id, region, era, name, date, school, summary, source, aliases]) =>
-      person(id, region, name, date, school, summary, source, era, aliases),
+  ...asia.map(([id, region, era, name, date, school, summary, source, aliases]) =>
+    person(id, region, name, date, school, summary, source, era, aliases),
   ),
   ...later.map(([id, name, date, school, summary, reading, aliases = ""]) =>
     person(
@@ -101,9 +155,25 @@ export const people = [
         ? "Roman"
         : id <= 26 || id === 85 || (id >= 209 && id <= 212) || (id >= 249 && id <= 252)
           ? "Late Antiquity"
-          : id <= 31 || id === 93 || id === 98 || id === 99 || id === 107 || id === 108 || (id >= 137 && id <= 142) || (id >= 213 && id <= 218) || (id >= 253 && id <= 256)
+          : id <= 31 ||
+              id === 93 ||
+              id === 98 ||
+              id === 99 ||
+              id === 107 ||
+              id === 108 ||
+              (id >= 137 && id <= 142) ||
+              (id >= 213 && id <= 218) ||
+              (id >= 253 && id <= 256)
             ? "Medieval"
-            : id <= 40 || id === 94 || id === 95 || id === 100 || (id >= 109 && id <= 113) || (id >= 143 && id <= 148) || (id >= 173 && id <= 178) || id === 220 || (id >= 257 && id <= 258)
+            : id <= 40 ||
+                id === 94 ||
+                id === 95 ||
+                id === 100 ||
+                (id >= 109 && id <= 113) ||
+                (id >= 143 && id <= 148) ||
+                (id >= 173 && id <= 178) ||
+                id === 220 ||
+                (id >= 257 && id <= 258)
               ? "Early Modern"
               : "Modern",
       name,
@@ -362,7 +432,7 @@ export const people = [
     "Philo Judaeus",
   ),
 ];
-const personIndex = new Map(people.map(p => [p.id, p]));
+const personIndex = new Map(people.map((p) => [p.id, p]));
 export const byId = (id: number) => personIndex.get(id)!;
 export type Person = ReturnType<typeof person>;
 // Controls give each curve a clear path around intervening labels.
@@ -409,13 +479,7 @@ export const chapters: Chapter[] = [
         "C215 206 201 99",
         "The Milesian search for a first principle continues with Anaximander, traditionally described as a successor of Thales.",
       ],
-      [
-        1,
-        2,
-        "C420 99 460 99",
-        "Both explain natural order through the interplay of opposites.",
-        true,
-      ],
+      [1, 2, "C420 99 460 99", "Both explain natural order through the interplay of opposites.", true],
       [
         0,
         4,
@@ -472,13 +536,7 @@ export const chapters: Chapter[] = [
         "C185 435 180 520",
         "Amos invokes Israel’s deliverance from Egypt and covenant law to indict a society that exploits the poor.",
       ],
-      [
-        8,
-        9,
-        "C370 520 375 520",
-        "Amos 5 and Isaiah 1 both challenge ritual observance divorced from justice.",
-        true,
-      ],
+      [8, 9, "C370 520 375 520", "Amos 5 and Isaiah 1 both challenge ritual observance divorced from justice.", true],
       [
         9,
         10,
@@ -499,12 +557,7 @@ export const chapters: Chapter[] = [
         "C945 515 950 485",
         "Sirach 49 recalls Ezekiel’s vision of divine glory in its account of Israel’s exemplary figures.",
       ],
-      [
-        10,
-        14,
-        "C755 420 945 415",
-        "Sirach 49 recalls Jeremiah’s commission to uproot and plant, echoing Jeremiah 1.",
-      ],
+      [10, 14, "C755 420 945 415", "Sirach 49 recalls Jeremiah’s commission to uproot and plant, echoing Jeremiah 1."],
       [
         14,
         15,
@@ -667,10 +720,7 @@ chapters.push(
     "Late Antiquity & Medieval",
     [
       6,
-      [
-        25,
-        "Plotinus interprets Plato’s Good as the source of intelligibility and of being itself.",
-      ],
+      [25, "Plotinus interprets Plato’s Good as the source of intelligibility and of being itself."],
       [
         26,
         "Augustine credits Platonist writings, including works associated with Plotinus, with helping him conceive an immaterial reality.",
@@ -698,25 +748,15 @@ chapters.push(
         "Both read scripture philosophically and resist picturing God in human form. This is a comparison across centuries.",
         true,
       ],
-      [
-        30,
-        "Aquinas engages the Guide of the Perplexed on the limits of what human language can say about God.",
-      ],
-      [
-        31,
-        "Compare Aquinas’s account of a common nature with Ockham’s account of universals as mental signs.",
-        true,
-      ],
+      [30, "Aquinas engages the Guide of the Perplexed on the limits of what human language can say about God."],
+      [31, "Compare Aquinas’s account of a common nature with Ockham’s account of universals as mental signs.", true],
     ],
   ),
   strands(
     "Early Modern",
     [
       33,
-      [
-        34,
-        "Spinoza wrote an exposition of Cartesian philosophy before developing his own account of one substance.",
-      ],
+      [34, "Spinoza wrote an exposition of Cartesian philosophy before developing his own account of one substance."],
       [
         36,
         "Leibniz met Spinoza and resisted the idea that everything follows from one substance with strict necessity.",
@@ -728,14 +768,8 @@ chapters.push(
         37,
         "Berkeley challenges Locke’s distinction between primary qualities such as shape and secondary qualities such as color.",
       ],
-      [
-        38,
-        "Hume praises Berkeley’s attack on abstract ideas while drawing different skeptical conclusions.",
-      ],
-      [
-        40,
-        "Kant credits Hume’s challenge about causation with prompting him to rethink the limits of metaphysics.",
-      ],
+      [38, "Hume praises Berkeley’s attack on abstract ideas while drawing different skeptical conclusions."],
+      [40, "Kant credits Hume’s challenge about causation with prompting him to rethink the limits of metaphysics."],
     ],
     [
       32,
@@ -743,10 +777,7 @@ chapters.push(
         39,
         "Rousseau challenges Hobbes’s portrait of natural humanity, arguing that social conditions help produce the rivalries Hobbes describes.",
       ],
-      [
-        42,
-        "Wollstonecraft directly criticizes the education Rousseau prescribes for Sophie in Émile.",
-      ],
+      [42, "Wollstonecraft directly criticizes the education Rousseau prescribes for Sophie in Émile."],
     ],
   ),
   strands(
@@ -757,18 +788,9 @@ chapters.push(
         43,
         "Hegel inherits Kant’s question about the conditions of knowledge and challenges the limits Kant places on it.",
       ],
-      [
-        45,
-        "Marx reworks Hegelian ideas about conflict and development through the history of social production.",
-      ],
+      [45, "Marx reworks Hegelian ideas about conflict and development through the history of social production."],
     ],
-    [
-      41,
-      [
-        44,
-        "Mill defends Bentham’s utility principle while revising how pleasures should be compared.",
-      ],
-    ],
+    [41, [44, "Mill defends Bentham’s utility principle while revising how pleasures should be compared."]],
     [
       46,
       [
@@ -794,14 +816,8 @@ chapters.push(
         50,
         "Russell took up Frege’s project of grounding arithmetic in logic and identified a contradiction in his system.",
       ],
-      [
-        51,
-        "Wittgenstein studied with Russell and developed a distinct account of logical form in the Tractatus.",
-      ],
-      [
-        56,
-        "Anscombe studied with Wittgenstein and translated his Philosophical Investigations into English.",
-      ],
+      [51, "Wittgenstein studied with Russell and developed a distinct account of logical form in the Tractatus."],
+      [56, "Anscombe studied with Wittgenstein and translated his Philosophical Investigations into English."],
     ],
     [
       45,
@@ -841,10 +857,7 @@ chapters.push(
     ],
     [
       60,
-      [
-        59,
-        "Xunzi defends ritual and music against Mohist objections that they waste resources.",
-      ],
+      [59, "Xunzi defends ritual and music against Mohist objections that they waste resources."],
       [
         61,
         "The Han Feizi shares Xunzi’s concern with conflicting desires but places greater weight on impersonal rules. The traditional account of a teacher and pupil is uncertain.",
@@ -885,10 +898,7 @@ chapters.push(
         70,
         "Dignāga develops questions about perception and inference already explored in Vasubandhu’s work on debate.",
       ],
-      [
-        71,
-        "Dharmakīrti’s Commentary on Valid Cognition reworks Dignāga’s account of what makes a reason conclusive.",
-      ],
+      [71, "Dharmakīrti’s Commentary on Valid Cognition reworks Dignāga’s account of what makes a reason conclusive."],
     ],
     [
       72,
@@ -974,12 +984,33 @@ chapters.push(
 
 chapters.push({
   title: "Freedom & Education",
-  positions: {42:[160,310], 92:[520,310], 91:[880,310], 52:[1240,310]},
-  rows: [[42,92],[52,91]], routes: {},
+  positions: { 42: [160, 310], 92: [520, 310], 91: [880, 310], 52: [1240, 310] },
+  rows: [
+    [42, 92],
+    [52, 91],
+  ],
+  routes: {},
   links: [
-    [42,92,"C280 310 400 310","Wollstonecraft’s Vindication and Cooper’s essay on higher education ask how women can exercise judgment when education is denied them. Cooper puts racial exclusion at the center of the question.",true],
-    [92,91,"C640 310 760 310","Compare Cooper’s case for higher education in A Voice from the South with the forbidden reading lesson in chapter VI of Douglass’s Narrative. Who benefits when learning is restricted?",true],
-    [91,52,"C1000 310 1120 310","In chapter III of The Souls of Black Folk, Du Bois places Douglass in a tradition of political protest and examines the costs of giving up demands for civil rights."],
+    [
+      42,
+      92,
+      "C280 310 400 310",
+      "Wollstonecraft’s Vindication and Cooper’s essay on higher education ask how women can exercise judgment when education is denied them. Cooper puts racial exclusion at the center of the question.",
+      true,
+    ],
+    [
+      92,
+      91,
+      "C640 310 760 310",
+      "Compare Cooper’s case for higher education in A Voice from the South with the forbidden reading lesson in chapter VI of Douglass’s Narrative. Who benefits when learning is restricted?",
+      true,
+    ],
+    [
+      91,
+      52,
+      "C1000 310 1120 310",
+      "In chapter III of The Souls of Black Folk, Du Bois places Douglass in a tradition of political protest and examines the costs of giving up demands for civil rights.",
+    ],
   ],
 });
 
@@ -1184,10 +1215,7 @@ chapters.push(
         121,
         "James popularized Peirce’s pragmatic maxim, applying it to psychology, religious belief and lived human choices.",
       ],
-      [
-        122,
-        "Dewey extended James’s pragmatism into education, scientific inquiry and democratic public life.",
-      ],
+      [122, "Dewey extended James’s pragmatism into education, scientific inquiry and democratic public life."],
     ],
   ),
   strands(
@@ -1221,27 +1249,62 @@ chapters.push({
   title: "Nature and Change",
   rows: [[5, 127], [129, 7], [128, 130], [23]],
   positions: {
-    5: [210, 294], 127: [690, 90], 7: [1150, 90],
-    129: [690, 294], 128: [690, 498], 130: [1150, 498], 23: [1150, 294],
+    5: [210, 294],
+    127: [690, 90],
+    7: [1150, 90],
+    129: [690, 294],
+    128: [690, 498],
+    130: [1150, 498],
+    23: [1150, 294],
   },
   routes: {
     "5-128": "M100 70 C10 70 10 125 10 190 V390 Q10 450 51 450",
   },
   links: [
-    [5, 127, "C360 130 490 90",
-      "In Plato’s Parmenides, Zeno turns the tables on critics of Parmenides by asking what contradictions follow if there are many things. How far this captures Zeno’s own aims remains disputed."],
-    [127, 7, "C840 90 995 90",
-      "In Physics VI.9 Aristotle answers the Achilles paradox. The distance can be divided endlessly, but so can the time available to cross it."],
-    [5, 129, "C370 294 520 294",
-      "Anaxagoras takes seriously Parmenides’ objection to something arising from nothing. Fragment B17 describes what we call birth as the mixing of things already there."],
-    [5, 128, "C410 350 430 498",
-      "Parmenides asks what could give rise to being. In fragment B8 Empedocles argues that what people call birth and death are the mixing and parting of enduring ingredients."],
-    [129, 128, "C875 294 875 449",
-      "What would you find in a drop of blood? Empedocles describes a balance of four roots. For Anaxagoras, even this tiny sample contains a share of everything.", true],
-    [128, 130, "C850 498 985 498",
-      "Both explain how a new object can appear while its ingredients endure. Empedocles mixes four kinds of root. Leucippus rearranges indivisible bodies in empty space.", true],
-    [130, 23, "C1330 450 1330 294",
-      "Aristotle treats Leucippus and Democritus together in Metaphysics I.4. The same letters in a different order can spell a different word, just as a new arrangement of atoms can make a different object."],
+    [
+      5,
+      127,
+      "C360 130 490 90",
+      "In Plato’s Parmenides, Zeno turns the tables on critics of Parmenides by asking what contradictions follow if there are many things. How far this captures Zeno’s own aims remains disputed.",
+    ],
+    [
+      127,
+      7,
+      "C840 90 995 90",
+      "In Physics VI.9 Aristotle answers the Achilles paradox. The distance can be divided endlessly, but so can the time available to cross it.",
+    ],
+    [
+      5,
+      129,
+      "C370 294 520 294",
+      "Anaxagoras takes seriously Parmenides’ objection to something arising from nothing. Fragment B17 describes what we call birth as the mixing of things already there.",
+    ],
+    [
+      5,
+      128,
+      "C410 350 430 498",
+      "Parmenides asks what could give rise to being. In fragment B8 Empedocles argues that what people call birth and death are the mixing and parting of enduring ingredients.",
+    ],
+    [
+      129,
+      128,
+      "C875 294 875 449",
+      "What would you find in a drop of blood? Empedocles describes a balance of four roots. For Anaxagoras, even this tiny sample contains a share of everything.",
+      true,
+    ],
+    [
+      128,
+      130,
+      "C850 498 985 498",
+      "Both explain how a new object can appear while its ingredients endure. Empedocles mixes four kinds of root. Leucippus rearranges indivisible bodies in empty space.",
+      true,
+    ],
+    [
+      130,
+      23,
+      "C1330 450 1330 294",
+      "Aristotle treats Leucippus and Democritus together in Metaphysics I.4. The same letters in a different order can spell a different word, just as a new arrangement of atoms can make a different object.",
+    ],
   ],
 });
 
@@ -1250,410 +1313,917 @@ chapters.push(
     "Persuasion and Doubt",
     [
       132,
-      [131, "Gorgias asks how speech can change a listener’s convictions. Protagoras asks what would make one person’s judgment a measure for another.", true],
-      [6, "In the Theaetetus, Plato’s Socrates tests Protagoras’ measure doctrine by asking why anyone should defer to an expert if every judgment is true for its maker."],
+      [
+        131,
+        "Gorgias asks how speech can change a listener’s convictions. Protagoras asks what would make one person’s judgment a measure for another.",
+        true,
+      ],
+      [
+        6,
+        "In the Theaetetus, Plato’s Socrates tests Protagoras’ measure doctrine by asking why anyone should defer to an expert if every judgment is true for its maker.",
+      ],
     ],
     [
       3,
-      [133, "Xenophon’s Memorabilia defends Socrates against the charge of corrupting the young by showing how he tried to improve his companions’ judgment."],
-      [134, "In Memorabilia II.1 Xenophon stages a debate with Aristippus over whether self-control prepares a person for freedom or for the burdens of ruling.", true],
+      [
+        133,
+        "Xenophon’s Memorabilia defends Socrates against the charge of corrupting the young by showing how he tried to improve his companions’ judgment.",
+      ],
+      [
+        134,
+        "In Memorabilia II.1 Xenophon stages a debate with Aristippus over whether self-control prepares a person for freedom or for the burdens of ruling.",
+        true,
+      ],
     ],
     [
       135,
-      [136, "Sextus names his skeptical tradition for Pyrrho in Outlines I.7. Centuries separate the surviving accounts, so Sextus’ methods cannot simply be read back into Pyrrho’s life."],
-      [112, "Montaigne draws on Sextus in the Apology for Raymond Sebond. Differences between animals and people give him reasons to question human confidence in the senses."],
+      [
+        136,
+        "Sextus names his skeptical tradition for Pyrrho in Outlines I.7. Centuries separate the surviving accounts, so Sextus’ methods cannot simply be read back into Pyrrho’s life.",
+      ],
+      [
+        112,
+        "Montaigne draws on Sextus in the Apology for Raymond Sebond. Differences between animals and people give him reasons to question human confidence in the senses.",
+      ],
     ],
   ),
   strands(
     "Reason and Revelation",
     [
       137,
-      [27, "Al-Kindi begins from the unity of composite things. Avicenna asks whether their existence is necessary. Both arguments seek a first cause by examining what ordinary things lack.", true],
-      [140, "Avicenna asks why a contingent thing exists at all. Ibn Arabi asks how the one divine reality appears in the particular forms of the world.", true],
+      [
+        27,
+        "Al-Kindi begins from the unity of composite things. Avicenna asks whether their existence is necessary. Both arguments seek a first cause by examining what ordinary things lack.",
+        true,
+      ],
+      [
+        140,
+        "Avicenna asks why a contingent thing exists at all. Ibn Arabi asks how the one divine reality appears in the particular forms of the world.",
+        true,
+      ],
     ],
     [
       6,
-      [138, "Al-Farabi takes up Plato’s question about the philosopher as ruler. For him, a good ruler must also communicate truths to people who do not follow a demonstration."],
-      [141, "Al-Farabi asks what end should unite a city. Ibn Khaldun asks which bonds actually keep a ruling group together as its circumstances change.", true],
+      [
+        138,
+        "Al-Farabi takes up Plato’s question about the philosopher as ruler. For him, a good ruler must also communicate truths to people who do not follow a demonstration.",
+      ],
+      [
+        141,
+        "Al-Farabi asks what end should unite a city. Ibn Khaldun asks which bonds actually keep a ruling group together as its circumstances change.",
+        true,
+      ],
     ],
     [
       142,
-      [139, "Ibn Tufayl discusses Ibn Bajja in the prologue to Hayy ibn Yaqzan. His island story gives a new setting to the question of what a solitary thinker can attain."],
-      [28, "Ibn Tufayl’s island philosopher reaches a kind of insight he struggles to put into words. Al-Ghazali describes a similar gap between knowing a definition of an experience and undergoing it.", true],
+      [
+        139,
+        "Ibn Tufayl discusses Ibn Bajja in the prologue to Hayy ibn Yaqzan. His island story gives a new setting to the question of what a solitary thinker can attain.",
+      ],
+      [
+        28,
+        "Ibn Tufayl’s island philosopher reaches a kind of insight he struggles to put into words. Al-Ghazali describes a similar gap between knowing a definition of an experience and undergoing it.",
+        true,
+      ],
     ],
   ),
   strands(
     "Mind, Matter and Education",
     [
       33,
-      [143, "In their 1643 correspondence Elisabeth asks Descartes how his distinction between thinking and extended substance leaves room for voluntary movement."],
-      [145, "Elisabeth presses the problem of interaction. Conway changes the starting point by treating body and spirit as degrees of a single created nature.", true],
+      [
+        143,
+        "In their 1643 correspondence Elisabeth asks Descartes how his distinction between thinking and extended substance leaves room for voluntary movement.",
+      ],
+      [
+        145,
+        "Elisabeth presses the problem of interaction. Conway changes the starting point by treating body and spirit as degrees of a single created nature.",
+        true,
+      ],
     ],
     [
       113,
-      [144, "Bacon calls for instruments to help the senses. Cavendish’s discussion of magnification asks how we can tell when an instrument creates an appearance of its own.", true],
-      [147, "Cavendish asks how much confidence to put in an instrument. Du Châtelet asks how an experiment might disqualify a proposed explanation.", true],
+      [
+        144,
+        "Bacon calls for instruments to help the senses. Cavendish’s discussion of magnification asks how we can tell when an instrument creates an appearance of its own.",
+        true,
+      ],
+      [
+        147,
+        "Cavendish asks how much confidence to put in an instrument. Du Châtelet asks how an experiment might disqualify a proposed explanation.",
+        true,
+      ],
     ],
     [
       148,
-      [146, "Masham emphasizes the education of women who teach children at home. Astell imagines a separate community in which women could study with one another.", true],
-      [42, "Astell and Wollstonecraft both question judgments about women’s intellectual capacities made under unequal conditions of education. Their proposals for schooling differ.", true],
+      [
+        146,
+        "Masham emphasizes the education of women who teach children at home. Astell imagines a separate community in which women could study with one another.",
+        true,
+      ],
+      [
+        42,
+        "Astell and Wollstonecraft both question judgments about women’s intellectual capacities made under unequal conditions of education. Their proposals for schooling differ.",
+        true,
+      ],
     ],
   ),
   strands(
     "Freedom and Social Change",
     [
       40,
-      [149, "Fichte takes Kant’s question about the conditions of experience and seeks a single starting point for both knowing and acting in the activity of the self."],
-      [150, "Schelling’s early work adopts Fichte’s language of the self. His philosophy of nature then asks how nature itself could develop into a conscious subject."],
+      [
+        149,
+        "Fichte takes Kant’s question about the conditions of experience and seeks a single starting point for both knowing and acting in the activity of the self.",
+      ],
+      [
+        150,
+        "Schelling’s early work adopts Fichte’s language of the self. His philosophy of nature then asks how nature itself could develop into a conscious subject.",
+      ],
     ],
     [
       43,
-      [151, "Feuerbach turns Hegel’s treatment of religion around. He asks what apparently divine predicates reveal about the human beings who attribute them to God."],
-      [152, "Stirner argues that Feuerbach’s appeal to humanity still places a sacred ideal above the particular person who is supposed to embody it."],
+      [
+        151,
+        "Feuerbach turns Hegel’s treatment of religion around. He asks what apparently divine predicates reveal about the human beings who attribute them to God.",
+      ],
+      [
+        152,
+        "Stirner argues that Feuerbach’s appeal to humanity still places a sacred ideal above the particular person who is supposed to embody it.",
+      ],
     ],
     [
       153,
-      [45, "Engels brought his observations of English industry to a collaboration with Marx. Together they described how factories and markets reshape class relations in the Communist Manifesto."],
-      [154, "Luxemburg draws on Marx’s analysis of accumulation to challenge the hope that trade unions and parliamentary reforms alone can overcome capitalist ownership."],
+      [
+        45,
+        "Engels brought his observations of English industry to a collaboration with Marx. Together they described how factories and markets reshape class relations in the Communist Manifesto.",
+      ],
+      [
+        154,
+        "Luxemburg draws on Marx’s analysis of accumulation to challenge the hope that trade unions and parliamentary reforms alone can overcome capitalist ownership.",
+      ],
     ],
   ),
   strands(
     "Names and Nature",
     [
       157,
-      [63, "The Zhuangzi casts Hui Shi as a debating partner. On the bridge over the Hao, he asks how Zhuangzi could know that the fish are happy."],
-      [158, "The Zhuangzi plays with the boundaries of a standpoint. The White Horse Dialogue tests a different boundary by changing which horses can satisfy a request.", true],
+      [
+        63,
+        "The Zhuangzi casts Hui Shi as a debating partner. On the bridge over the Hao, he asks how Zhuangzi could know that the fish are happy.",
+      ],
+      [
+        158,
+        "The Zhuangzi plays with the boundaries of a standpoint. The White Horse Dialogue tests a different boundary by changing which horses can satisfy a request.",
+        true,
+      ],
     ],
     [
       62,
-      [155, "Wang Bi reads the empty spaces in the Laozi’s wheel, vessel and room as clues to the role of nonbeing in making ordinary things useful."],
-      [156, "Wang Bi gives nonbeing a fundamental role. Guo Xiang asks how what does not exist could possibly bring anything into existence.", true],
+      [
+        155,
+        "Wang Bi reads the empty spaces in the Laozi’s wheel, vessel and room as clues to the role of nonbeing in making ordinary things useful.",
+      ],
+      [
+        156,
+        "Wang Bi gives nonbeing a fundamental role. Guo Xiang asks how what does not exist could possibly bring anything into existence.",
+        true,
+      ],
     ],
     [
       159,
-      [160, "Zhou Dunyi traces the emergence of the world through activity and stillness. Zhang Zai describes how qi gathers and disperses to form and dissolve things.", true],
-      [64, "Zhu Xi’s commentary on Zhang Zai’s Western Inscription asks how one shared principle can support different obligations to relatives and strangers."],
+      [
+        160,
+        "Zhou Dunyi traces the emergence of the world through activity and stillness. Zhang Zai describes how qi gathers and disperses to form and dissolve things.",
+        true,
+      ],
+      [
+        64,
+        "Zhu Xi’s commentary on Zhang Zai’s Western Inscription asks how one shared principle can support different obligations to relatives and strangers.",
+      ],
     ],
   ),
   strands(
     "Proof and Computation",
     [
       50,
-      [163, "Gödel’s 1931 paper explicitly addresses the system of Russell and Whitehead’s Principia Mathematica. It shows how arithmetic can encode claims about proofs in such a system."],
-      [164, "Gödel studies what a formal theory can prove. Tarski asks what resources a language needs to define truth for another language. Truth and provability pose different limits.", true],
+      [
+        163,
+        "Gödel’s 1931 paper explicitly addresses the system of Russell and Whitehead’s Principia Mathematica. It shows how arithmetic can encode claims about proofs in such a system.",
+      ],
+      [
+        164,
+        "Gödel studies what a formal theory can prove. Tarski asks what resources a language needs to define truth for another language. Truth and provability pose different limits.",
+        true,
+      ],
     ],
     [
       49,
-      [162, "Church takes up Frege’s distinction between sense and reference in A Formulation of the Logic of Sense and Denotation. He asks how to represent what a name conveys as well as what it names."],
-      [161, "Church and Turing independently approached effective calculation. In an appendix to On Computable Numbers, Turing relates his machines to Church’s lambda-definability."],
+      [
+        162,
+        "Church takes up Frege’s distinction between sense and reference in A Formulation of the Logic of Sense and Denotation. He asks how to represent what a name conveys as well as what it names.",
+      ],
+      [
+        161,
+        "Church and Turing independently approached effective calculation. In an appendix to On Computable Numbers, Turing relates his machines to Church’s lambda-definability.",
+      ],
     ],
     [
       51,
-      [165, "Carnap recalls the Vienna Circle’s close reading of Wittgenstein’s Tractatus. The group took up its questions about which sentences have a meaningful logical form."],
-      [166, "Quine’s Two Dogmas challenges the distinction between truths grounded in meaning and those grounded in fact, a distinction central to Carnap’s account of linguistic frameworks."],
+      [
+        165,
+        "Carnap recalls the Vienna Circle’s close reading of Wittgenstein’s Tractatus. The group took up its questions about which sentences have a meaningful logical form.",
+      ],
+      [
+        166,
+        "Quine’s Two Dogmas challenges the distinction between truths grounded in meaning and those grounded in fact, a distinction central to Carnap’s account of linguistic frameworks.",
+      ],
     ],
   ),
   strands(
     "Power, Recognition and Critique",
     [
       114,
-      [167, "Merleau-Ponty builds on Husserl’s phenomenology of the lifeworld, arguing that perception is rooted in an active, embodied perspective rather than pure consciousness."],
-      [168, "Both draw on phenomenology to challenge a detached spectator model of the self. Merleau-Ponty starts from bodily perception; Levinas starts from the ethical demand of another person’s face.", true],
+      [
+        167,
+        "Merleau-Ponty builds on Husserl’s phenomenology of the lifeworld, arguing that perception is rooted in an active, embodied perspective rather than pure consciousness.",
+      ],
+      [
+        168,
+        "Both draw on phenomenology to challenge a detached spectator model of the self. Merleau-Ponty starts from bodily perception; Levinas starts from the ethical demand of another person’s face.",
+        true,
+      ],
     ],
     [
       116,
-      [169, "In Black Skin, White Masks, Fanon engages Sartre’s account of the gaze and anti-Semitism, showing how colonial racism traps the colonized subject in an imposed image."],
-      [170, "Fanon examines how colonial institutions and clinics shape subjectivity. Foucault traces how hospitals, prisons and norms produce modern subjects.", true],
+      [
+        169,
+        "In Black Skin, White Masks, Fanon engages Sartre’s account of the gaze and anti-Semitism, showing how colonial racism traps the colonized subject in an imposed image.",
+      ],
+      [
+        170,
+        "Fanon examines how colonial institutions and clinics shape subjectivity. Foucault traces how hospitals, prisons and norms produce modern subjects.",
+        true,
+      ],
     ],
     [
       45,
-      [171, "Adorno draws on Marx’s analysis of commodity fetishism to show how mass culture and instrumental reason turn even art and leisure into standardized products."],
-      [172, "Habermas was Adorno’s assistant at Frankfurt. Where Adorno grew skeptical of Enlightenment reason, Habermas looks to everyday communicative agreement for a fairer ground of critique."],
+      [
+        171,
+        "Adorno draws on Marx’s analysis of commodity fetishism to show how mass culture and instrumental reason turn even art and leisure into standardized products.",
+      ],
+      [
+        172,
+        "Habermas was Adorno’s assistant at Frankfurt. Where Adorno grew skeptical of Enlightenment reason, Habermas looks to everyday communicative agreement for a fairer ground of critique.",
+      ],
     ],
   ),
   strands(
     "Cause, Custom and Liberty",
     [
       33,
-      [173, "Malebranche takes up Descartes’s sharp distinction between mind and body, arguing that finite creatures have no causal power of their own and God alone moves both bodies and thoughts."],
-      [174, "Malebranche asks how finite minds know eternal truths in God. Vico turns away from Cartesian geometry to argue that we understand history best because human beings made it.", true],
+      [
+        173,
+        "Malebranche takes up Descartes’s sharp distinction between mind and body, arguing that finite creatures have no causal power of their own and God alone moves both bodies and thoughts.",
+      ],
+      [
+        174,
+        "Malebranche asks how finite minds know eternal truths in God. Vico turns away from Cartesian geometry to argue that we understand history best because human beings made it.",
+        true,
+      ],
     ],
     [
       35,
-      [175, "Montesquieu adapts Locke’s case for limited government into a comparative study of laws, arguing that separating legislative, executive and judicial powers guards liberty."],
-      [176, "Both satirized French absolutism and admired English liberties. Montesquieu looked to institutional checks and local customs, while Voltaire championed religious toleration and sharp public critique.", true],
+      [
+        175,
+        "Montesquieu adapts Locke’s case for limited government into a comparative study of laws, arguing that separating legislative, executive and judicial powers guards liberty.",
+      ],
+      [
+        176,
+        "Both satirized French absolutism and admired English liberties. Montesquieu looked to institutional checks and local customs, while Voltaire championed religious toleration and sharp public critique.",
+        true,
+      ],
     ],
     [
       38,
-      [177, "Reid responds directly to Hume’s skepticism by rejecting the assumption that we perceive only mental ideas rather than objects in the world."],
-      [178, "Both appealed to inherited judgment against radical theory. Reid defended common-sense beliefs in perception and agency, while Burke defended gradual institutional wisdom against revolutionary redesign.", true],
+      [
+        177,
+        "Reid responds directly to Hume’s skepticism by rejecting the assumption that we perceive only mental ideas rather than objects in the world.",
+      ],
+      [
+        178,
+        "Both appealed to inherited judgment against radical theory. Reid defended common-sense beliefs in perception and agency, while Burke defended gradual institutional wisdom against revolutionary redesign.",
+        true,
+      ],
     ],
   ),
   strands(
     "Meaning and Reference",
     [
       50,
-      [182, "In On Referring, Strawson challenges Russell’s analysis of the present king of France. He distinguishes what a sentence means from what a speaker manages to refer to on a particular occasion."],
-      [184, "Strawson asks whether a speaker has successfully picked someone out. Kripke asks how a name can keep picking out the same person when we imagine a different history.", true],
+      [
+        182,
+        "In On Referring, Strawson challenges Russell’s analysis of the present king of France. He distinguishes what a sentence means from what a speaker manages to refer to on a particular occasion.",
+      ],
+      [
+        184,
+        "Strawson asks whether a speaker has successfully picked someone out. Kripke asks how a name can keep picking out the same person when we imagine a different history.",
+        true,
+      ],
     ],
     [
       51,
-      [180, "Wittgenstein’s language games and Austin’s speech acts both invite us to watch words at work. Austin singles out the conditions under which acts such as naming a ship succeed.", true],
-      [181, "Austin distinguishes what speakers do in speaking from the effects they produce. Grice asks how listeners work out what a speaker leaves unsaid.", true],
+      [
+        180,
+        "Wittgenstein’s language games and Austin’s speech acts both invite us to watch words at work. Austin singles out the conditions under which acts such as naming a ship succeed.",
+        true,
+      ],
+      [
+        181,
+        "Austin distinguishes what speakers do in speaking from the effects they produce. Grice asks how listeners work out what a speaker leaves unsaid.",
+        true,
+      ],
     ],
     [
       164,
-      [183, "In Truth and Meaning, Davidson adapts Tarski’s work on formal languages to a new task. Could a finite theory give the truth conditions of every sentence in a natural language?"],
-      [179, "Davidson asks what beliefs an interpreter must credit to a stranger. Moore starts with ordinary certainties he thinks his audience already shares, including the existence of their bodies.", true],
+      [
+        183,
+        "In Truth and Meaning, Davidson adapts Tarski’s work on formal languages to a new task. Could a finite theory give the truth conditions of every sentence in a natural language?",
+      ],
+      [
+        179,
+        "Davidson asks what beliefs an interpreter must credit to a stranger. Moore starts with ordinary certainties he thinks his audience already shares, including the existence of their bodies.",
+        true,
+      ],
     ],
   ),
   strands(
     "Time, Mind and Possibility",
     [
       121,
-      [185, "James describes a stream of thought and Bergson asks how notes persist in a melody. Both find that slicing experience into separate states loses something about its flow.", true],
-      [186, "Bergson starts from the experience of duration. Whitehead makes becoming fundamental even to events that no human being experiences.", true],
+      [
+        185,
+        "James describes a stream of thought and Bergson asks how notes persist in a melody. Both find that slicing experience into separate states loses something about its flow.",
+        true,
+      ],
+      [
+        186,
+        "Bergson starts from the experience of duration. Whitehead makes becoming fundamental even to events that no human being experiences.",
+        true,
+      ],
     ],
     [
       43,
-      [187, "In his Studies in the Hegelian Dialectic, McTaggart examines whether the movement between stages of Hegel’s logic can be understood as a process in time."],
-      [188, "Broad studied under McTaggart and devoted two volumes to examining his philosophy. Where McTaggart argues against the reality of time, Broad explores what it would mean for new moments to come into existence."],
+      [
+        187,
+        "In his Studies in the Hegelian Dialectic, McTaggart examines whether the movement between stages of Hegel’s logic can be understood as a process in time.",
+      ],
+      [
+        188,
+        "Broad studied under McTaggart and devoted two volumes to examining his philosophy. Where McTaggart argues against the reality of time, Broad explores what it would mean for new moments to come into existence.",
+      ],
     ],
     [
       33,
-      [189, "Ryle opens The Concept of Mind by attacking the picture he associates with Descartes. He argues that treating mind as a hidden companion to the body confuses logical categories."],
-      [190, "Ryle describes intelligence through what someone is disposed to do. Lewis’s work on counterfactuals asks how to evaluate claims about what would happen in circumstances that never arise.", true],
+      [
+        189,
+        "Ryle opens The Concept of Mind by attacking the picture he associates with Descartes. He argues that treating mind as a hidden companion to the body confuses logical categories.",
+      ],
+      [
+        190,
+        "Ryle describes intelligence through what someone is disposed to do. Lewis’s work on counterfactuals asks how to evaluate claims about what would happen in circumstances that never arise.",
+        true,
+      ],
     ],
   ),
   strands(
     "Moral Choice and Identity",
     [
       44,
-      [191, "Sidgwick examines Mill’s attempt to move from each person’s desire for happiness to the general happiness. The Methods of Ethics asks what independent principle could justify that step."],
-      [196, "In The Point of View of the Universe, Singer and Katarzyna de Lazari-Radek revisit Sidgwick’s case for giving equal weight to good wherever it occurs."],
+      [
+        191,
+        "Sidgwick examines Mill’s attempt to move from each person’s desire for happiness to the general happiness. The Methods of Ethics asks what independent principle could justify that step.",
+      ],
+      [
+        196,
+        "In The Point of View of the Universe, Singer and Katarzyna de Lazari-Radek revisit Sidgwick’s case for giving equal weight to good wherever it occurs.",
+      ],
     ],
     [
       40,
-      [192, "Hare takes up Kant’s test of universal law. He asks what a speaker commits to in prescribing an action for anyone in relevantly similar circumstances."],
-      [193, "Hare tests the consistency of a verdict across cases. Murdoch asks how love or prejudice shapes the description of a case before we reach a verdict.", true],
+      [
+        192,
+        "Hare takes up Kant’s test of universal law. He asks what a speaker commits to in prescribing an action for anyone in relevantly similar circumstances.",
+      ],
+      [
+        193,
+        "Hare tests the consistency of a verdict across cases. Murdoch asks how love or prejudice shapes the description of a case before we reach a verdict.",
+        true,
+      ],
     ],
     [
       35,
-      [195, "Parfit’s Reasons and Persons develops a psychological account of survival from Locke’s discussion of consciousness. A branching case tests what remains when two successors have equal claims."],
-      [194, "Parfit asks which ties to a future self make survival matter. Williams asks which projects make a person want to have a future at all.", true],
+      [
+        195,
+        "Parfit’s Reasons and Persons develops a psychological account of survival from Locke’s discussion of consciousness. A branching case tests what remains when two successors have equal claims.",
+      ],
+      [
+        194,
+        "Parfit asks which ties to a future self make survival matter. Williams asks which projects make a person want to have a future at all.",
+        true,
+      ],
     ],
   ),
   strands(
     "Justice and Opportunity",
     [
       55,
-      [197, "Nozick’s Wilt Chamberlain example challenges patterned accounts of distribution, including Rawls’s difference principle. A series of voluntary payments can undo a pattern without anyone seizing another’s share."],
-      [202, "Nozick asks whether a holding can be traced to a just acquisition. Mills asks how racial exclusion shaped who could acquire property and whose claims were enforced.", true],
+      [
+        197,
+        "Nozick’s Wilt Chamberlain example challenges patterned accounts of distribution, including Rawls’s difference principle. A series of voluntary payments can undo a pattern without anyone seizing another’s share.",
+      ],
+      [
+        202,
+        "Nozick asks whether a holding can be traced to a just acquisition. Mills asks how racial exclusion shaped who could acquire property and whose claims were enforced.",
+        true,
+      ],
     ],
     [
       95,
-      [198, "Sen draws on Smith’s example of the linen shirt. What someone needs to appear in public without shame depends on the customs of the society in which they live."],
-      [199, "Nussbaum develops Sen’s capability approach into a proposal for constitutional guarantees. She specifies central capabilities where Sen leaves more of the selection to public reasoning."],
+      [
+        198,
+        "Sen draws on Smith’s example of the linen shirt. What someone needs to appear in public without shame depends on the customs of the society in which they live.",
+      ],
+      [
+        199,
+        "Nussbaum develops Sen’s capability approach into a proposal for constitutional guarantees. She specifies central capabilities where Sen leaves more of the selection to public reasoning.",
+      ],
     ],
     [
       53,
-      [200, "Young’s Throwing Like a Girl takes up Beauvoir’s account of woman as Other. She examines how social expectations can restrict the space someone feels able to occupy."],
-      [201, "Young asks how institutions reproduce oppression even without an individual oppressor. Fraser asks when institutional rules deny people the standing to participate as equals.", true],
+      [
+        200,
+        "Young’s Throwing Like a Girl takes up Beauvoir’s account of woman as Other. She examines how social expectations can restrict the space someone feels able to occupy.",
+      ],
+      [
+        201,
+        "Young asks how institutions reproduce oppression even without an individual oppressor. Fraser asks when institutional rules deny people the standing to participate as equals.",
+        true,
+      ],
     ],
   ),
   strands(
     "Culture and Critique",
     [
       171,
-      [204, "Adorno and Horkheimer wrote Dialectic of Enlightenment together. Its chapter on the culture industry asks how commercially produced entertainment trains audiences to expect familiar formulas."],
-      [205, "Marcuse joined the Institute for Social Research under Horkheimer. In One-Dimensional Man he brings its critique of industrial society into the home through the goods consumers learn to desire."],
+      [
+        204,
+        "Adorno and Horkheimer wrote Dialectic of Enlightenment together. Its chapter on the culture industry asks how commercially produced entertainment trains audiences to expect familiar formulas.",
+      ],
+      [
+        205,
+        "Marcuse joined the Institute for Social Research under Horkheimer. In One-Dimensional Man he brings its critique of industrial society into the home through the goods consumers learn to desire.",
+      ],
     ],
     [
       45,
-      [203, "Benjamin opens his essay on reproducible art by recalling Marx’s analysis of production. He turns to photography and film to ask how new methods of making art change its political possibilities."],
-      [206, "Benjamin asks what a copy does to the authority of an original artwork. Derrida asks why an apparently unique signature must already be repeatable.", true],
+      [
+        203,
+        "Benjamin opens his essay on reproducible art by recalling Marx’s analysis of production. He turns to photography and film to ask how new methods of making art change its political possibilities.",
+      ],
+      [
+        206,
+        "Benjamin asks what a copy does to the authority of an original artwork. Derrida asks why an apparently unique signature must already be repeatable.",
+        true,
+      ],
     ],
     [
       48,
-      [207, "In Nietzsche and Philosophy, Deleuze reads Nietzsche’s eternal return as a test of affirmation. He asks what it would mean to will the return of becoming itself."],
-      [208, "Deleuze asks what a concept leaves out when it treats different things as instances of the same kind. Lyotard asks what happens when a dispute must be judged in the language of just one party.", true],
+      [
+        207,
+        "In Nietzsche and Philosophy, Deleuze reads Nietzsche’s eternal return as a test of affirmation. He asks what it would mean to will the return of becoming itself.",
+      ],
+      [
+        208,
+        "Deleuze asks what a concept leaves out when it treats different things as instances of the same kind. Lyotard asks what happens when a dispute must be judged in the language of just one party.",
+        true,
+      ],
     ],
   ),
   strands(
     "Scripture and the Infinite",
     [
       15,
-      [209, "Philo reads the stories of Genesis as accounts of the soul as well as the world. Origen draws on this Alexandrian tradition when he looks for spiritual instruction in difficult passages."],
-      [210, "Gregory takes up Origen’s practice of reading a biblical journey as the education of a soul. In The Life of Moses, the ascent of Sinai becomes a model of growth in virtue."],
+      [
+        209,
+        "Philo reads the stories of Genesis as accounts of the soul as well as the world. Origen draws on this Alexandrian tradition when he looks for spiritual instruction in difficult passages.",
+      ],
+      [
+        210,
+        "Gregory takes up Origen’s practice of reading a biblical journey as the education of a soul. In The Life of Moses, the ascent of Sinai becomes a model of growth in virtue.",
+      ],
     ],
     [
       25,
-      [211, "Proclus develops Plotinus’s account of how many things can depend on the One. His Elements of Theology traces a pattern of remaining, proceeding and returning at each level of reality."],
-      [212, "The Divine Names draws on Proclus’s account of evil as a lack of good. Its Christian author asks how anything could be wholly evil if it depends on divine goodness for its existence."],
+      [
+        211,
+        "Proclus develops Plotinus’s account of how many things can depend on the One. His Elements of Theology traces a pattern of remaining, proceeding and returning at each level of reality.",
+      ],
+      [
+        212,
+        "The Divine Names draws on Proclus’s account of evil as a lack of good. Its Christian author asks how anything could be wholly evil if it depends on divine goodness for its existence.",
+      ],
     ],
     [
       26,
-      [213, "Augustine asks whether we love God for God’s own sake. Eckhart’s sermon on the temple merchants asks what we are trying to buy when we expect a return for our devotion.", true],
+      [
+        213,
+        "Augustine asks whether we love God for God’s own sake. Eckhart’s sermon on the temple merchants asks what we are trying to buy when we expect a return for our devotion.",
+        true,
+      ],
     ],
   ),
   strands(
     "Testimony and Definition",
     [
       84,
-      [214, "Deuteronomy 4 asks witnesses at Horeb to teach their children what they saw. Saadia’s account of reliable reports asks how later generations can know what happened there."],
-      [215, "Saadia examines the grounds for trusting a report. Halevi’s rabbi puts a particular report at the center of his case by recalling the exodus before discussing creation.", true],
+      [
+        214,
+        "Deuteronomy 4 asks witnesses at Horeb to teach their children what they saw. Saadia’s account of reliable reports asks how later generations can know what happened there.",
+      ],
+      [
+        215,
+        "Saadia examines the grounds for trusting a report. Halevi’s rabbi puts a particular report at the center of his case by recalling the exodus before discussing creation.",
+        true,
+      ],
     ],
     [
       27,
-      [218, "Al-Razi challenges Avicenna’s account of essential definition. If you can already tell that a proposed definition includes every essential feature, what does the definition teach you?"],
-      [217, "Al-Razi doubts that definitions can reveal essences. Ibn Taymiyya also asks how a definition could be necessary for learning when people acquire concepts by seeing examples.", true],
+      [
+        218,
+        "Al-Razi challenges Avicenna’s account of essential definition. If you can already tell that a proposed definition includes every essential feature, what does the definition teach you?",
+      ],
+      [
+        217,
+        "Al-Razi doubts that definitions can reveal essences. Ibn Taymiyya also asks how a definition could be necessary for learning when people acquire concepts by seeing examples.",
+        true,
+      ],
     ],
     [
       216,
-      [30, "In the Summa Theologiae I.50.2, Aquinas rejects the view he attributes to Avicebron, the Latin name for Ibn Gabirol. He argues that an angel can receive existence without being made of matter."],
+      [
+        30,
+        "In the Summa Theologiae I.50.2, Aquinas rejects the view he attributes to Avicebron, the Latin name for Ibn Gabirol. He argues that an angel can receive existence without being made of matter.",
+      ],
     ],
   ),
   strands(
     "Faith, Judgment and Encounter",
     [
       35,
-      [220, "Edwards adapts Locke’s language of simple ideas to religious experience. Hearing that honey is sweet differs from tasting it, just as hearing about holiness differs from sensing its beauty."],
-      [219, "Edwards asks how to distinguish a genuine religious affection from excitement. Newman asks how a person judges that several individually uncertain signs warrant firm assent.", true],
+      [
+        220,
+        "Edwards adapts Locke’s language of simple ideas to religious experience. Hearing that honey is sweet differs from tasting it, just as hearing about holiness differs from sensing its beauty.",
+      ],
+      [
+        219,
+        "Edwards asks how to distinguish a genuine religious affection from excitement. Newman asks how a person judges that several individually uncertain signs warrant firm assent.",
+        true,
+      ],
     ],
     [
       221,
-      [222, "Buber and Rosenzweig collaborated on a German translation of the Hebrew Bible. Their attention to repeated words and the rhythm of speech invited readers to hear a voice addressing them."],
-      [168, "Rosenzweig describes revelation as an address that calls for an answer. Levinas acknowledges The Star of Redemption in the preface to Totality and Infinity as he asks how another person interrupts a closed system of thought."],
+      [
+        222,
+        "Buber and Rosenzweig collaborated on a German translation of the Hebrew Bible. Their attention to repeated words and the rhythm of speech invited readers to hear a voice addressing them.",
+      ],
+      [
+        168,
+        "Rosenzweig describes revelation as an address that calls for an answer. Levinas acknowledges The Star of Redemption in the preface to Totality and Infinity as he asks how another person interrupts a closed system of thought.",
+      ],
     ],
     [
       223,
-      [193, "Murdoch draws on Weil’s account of attention in The Idea of Perfection. She asks how looking patiently at another person can loosen the hold of a flattering story about oneself."],
+      [
+        193,
+        "Murdoch draws on Weil’s account of attention in The Idea of Perfection. She asks how looking patiently at another person can loosen the hold of a flattering story about oneself.",
+      ],
     ],
   ),
   strands(
     "Words, Evidence and the Self",
     [
       228,
-      [70, "Bhartṛhari asks how a sequence of sounds yields a single understanding. Dignāga asks how hearing a word such as cow can rule out what the speaker does not mean.", true],
-      [224, "In the Ślokavārttika, Kumārila attacks Dignāga’s account of word meaning through exclusion. How could we rule out non-cows unless we already understood what counts as a cow?"],
-      [225, "Kumārila asks what warrants trust in a cognition when no error has surfaced. Gaṅgeśa asks how we come to know that a particular cognition is accurate.", true],
+      [
+        70,
+        "Bhartṛhari asks how a sequence of sounds yields a single understanding. Dignāga asks how hearing a word such as cow can rule out what the speaker does not mean.",
+        true,
+      ],
+      [
+        224,
+        "In the Ślokavārttika, Kumārila attacks Dignāga’s account of word meaning through exclusion. How could we rule out non-cows unless we already understood what counts as a cow?",
+      ],
+      [
+        225,
+        "Kumārila asks what warrants trust in a cognition when no error has surfaced. Gaṅgeśa asks how we come to know that a particular cognition is accurate.",
+        true,
+      ],
     ],
     [
       73,
-      [227, "Rāmānuja describes souls and the world as the body of Brahman. Madhva also defends the reality of individual souls but insists on a permanent distinction between God and every soul.", true],
+      [
+        227,
+        "Rāmānuja describes souls and the world as the body of Brahman. Madhva also defends the reality of individual souls but insists on a permanent distinction between God and every soul.",
+        true,
+      ],
     ],
     [
       66,
-      [226, "Śāntideva brings the Buddhist teaching that no permanent self can be found into an argument about compassion. If pain has no fixed owner, why restrict relief to the pain we call ours?"],
+      [
+        226,
+        "Śāntideva brings the Buddhist teaching that no permanent self can be found into an argument about compassion. If pain has no fixed owner, why restrict relief to the pain we call ours?",
+      ],
     ],
   ),
   strands(
     "Mind and Cultivation in China",
     [
       68,
-      [229, "Zhiyi reads the verse on dependent arising in Nāgārjuna’s Fundamental Verses 24.18 as a guide to three truths. A thing is empty, provisionally named and understood through the middle way."],
-      [230, "Zhiyi finds a whole world of possibilities in one moment of mind. Fazang starts with a building and asks how a single rafter can implicate the whole structure.", true],
+      [
+        229,
+        "Zhiyi reads the verse on dependent arising in Nāgārjuna’s Fundamental Verses 24.18 as a guide to three truths. A thing is empty, provisionally named and understood through the middle way.",
+      ],
+      [
+        230,
+        "Zhiyi finds a whole world of possibilities in one moment of mind. Fazang starts with a building and asks how a single rafter can implicate the whole structure.",
+        true,
+      ],
     ],
     [
       160,
-      [231, "Zhang Zai’s Western Inscription pictures strangers as siblings. Cheng Hao compares indifference to the numbness of a limb. Both ask how far a person’s concern can reach.", true],
-      [232, "The Cheng brothers taught many of the same students. Cheng Hao’s image of a single body emphasizes humaneness, while Cheng Yi’s advice on study emphasizes discerning principle in particular affairs.", true],
+      [
+        231,
+        "Zhang Zai’s Western Inscription pictures strangers as siblings. Cheng Hao compares indifference to the numbness of a limb. Both ask how far a person’s concern can reach.",
+        true,
+      ],
+      [
+        232,
+        "The Cheng brothers taught many of the same students. Cheng Hao’s image of a single body emphasizes humaneness, while Cheng Yi’s advice on study emphasizes discerning principle in particular affairs.",
+        true,
+      ],
     ],
     [
       64,
-      [233, "At their meeting at Goose Lake in 1175, Lu and Zhu Xi disputed how students should begin. Lu worried that extensive study could distract a learner from recovering the moral heart-mind."],
-      [65, "Later scholars paired Lu and Wang as teachers of the School of Mind. Both locate moral understanding in the heart-mind, though Wang gives special prominence to the unity of knowing and acting."],
+      [
+        233,
+        "At their meeting at Goose Lake in 1175, Lu and Zhu Xi disputed how students should begin. Lu worried that extensive study could distract a learner from recovering the moral heart-mind.",
+      ],
+      [
+        65,
+        "Later scholars paired Lu and Wang as teachers of the School of Mind. Both locate moral understanding in the heart-mind, though Wang gives special prominence to the unity of knowing and acting.",
+      ],
     ],
   ),
   strands(
     "Awakening and Other Power",
     [
       234,
-      [76, "Kūkai coordinates gesture, sound and visualization. Dōgen asks practitioners to sit. Both give bodily practice a role in expressing awakening here and now.", true],
-      [238, "Dōgen speaks of practice and realization as one. Jinul distinguishes a sudden awakening from the gradual work of loosening old habits. Both leave a reason to keep practicing.", true],
+      [
+        76,
+        "Kūkai coordinates gesture, sound and visualization. Dōgen asks practitioners to sit. Both give bodily practice a role in expressing awakening here and now.",
+        true,
+      ],
+      [
+        238,
+        "Dōgen speaks of practice and realization as one. Jinul distinguishes a sudden awakening from the gradual work of loosening old habits. Both leave a reason to keep practicing.",
+        true,
+      ],
     ],
     [
       235,
-      [236, "In Philosophy as Metanoetics, Tanabe borrows Shinran’s language of Other Power to ask what can transform a thinker who has exhausted the resources of self-criticism."],
-      [78, "Tanabe turns to repentance when reason reaches its limits. In his final essay on religion, Nishida explores how a self can open to what exceeds it through self-negation.", true],
+      [
+        236,
+        "In Philosophy as Metanoetics, Tanabe borrows Shinran’s language of Other Power to ask what can transform a thinker who has exhausted the resources of self-criticism.",
+      ],
+      [
+        78,
+        "Tanabe turns to repentance when reason reaches its limits. In his final essay on religion, Nishida explores how a self can open to what exceeds it through self-negation.",
+        true,
+      ],
     ],
     [
       48,
-      [237, "In The Self-Overcoming of Nihilism, Nishitani studies Nietzsche’s attempt to affirm life after the collapse of inherited values. He asks how far this affirmation overcomes nihilism."],
+      [
+        237,
+        "In The Self-Overcoming of Nihilism, Nishitani studies Nietzsche’s attempt to affirm life after the collapse of inherited values. He asks how far this affirmation overcomes nihilism.",
+      ],
     ],
   ),
   strands(
     "Lotus, Vow and Aesthetics",
     [
       229,
-      [239, "Saichō traveled to China to study Zhiyi’s Tiantai teachings and established Japanese Tendai on Mount Hiei, bringing Zhiyi’s Lotus Sutra framework into Japanese Buddhism."],
-      [240, "Hōnen trained for decades in the Tendai monastery founded by Saichō on Mount Hiei before departing from its comprehensive practices to advocate exclusive recitation of the nembutsu."],
-      [235, "Shinran became Hōnen’s disciple in Kyoto and shared his exile in 1207. He radicalized Hōnen’s teaching of Other Power by treating even the trusting heart as Amida’s gift."],
+      [
+        239,
+        "Saichō traveled to China to study Zhiyi’s Tiantai teachings and established Japanese Tendai on Mount Hiei, bringing Zhiyi’s Lotus Sutra framework into Japanese Buddhism.",
+      ],
+      [
+        240,
+        "Hōnen trained for decades in the Tendai monastery founded by Saichō on Mount Hiei before departing from its comprehensive practices to advocate exclusive recitation of the nembutsu.",
+      ],
+      [
+        235,
+        "Shinran became Hōnen’s disciple in Kyoto and shared his exile in 1207. He radicalized Hōnen’s teaching of Other Power by treating even the trusting heart as Amida’s gift.",
+      ],
     ],
     [
       234,
-      [241, "In his polemical treatises, Nichiren sharply challenged Shingon esotericism founded by Kūkai, arguing that devotion to the Lotus Sutra should supersede esoteric rituals in protecting the realm."],
+      [
+        241,
+        "In his polemical treatises, Nichiren sharply challenged Shingon esotericism founded by Kūkai, arguing that devotion to the Lotus Sutra should supersede esoteric rituals in protecting the realm.",
+      ],
     ],
     [
       76,
-      [242, "Dōgen treats seated meditation and daily monastic work as embodying awakening, while Zeami trains the actor’s body until performance achieves effortless grace. Both ground insight in disciplined bodily practice.", true],
-      [247, "Zeami examines yūgen as subtle grace realized in disciplined Noh performance, while Kuki analyzes iki as an Edo urban aesthetic balancing allure, pride and resignation.", true],
+      [
+        242,
+        "Dōgen treats seated meditation and daily monastic work as embodying awakening, while Zeami trains the actor’s body until performance achieves effortless grace. Both ground insight in disciplined bodily practice.",
+        true,
+      ],
+      [
+        247,
+        "Zeami examines yūgen as subtle grace realized in disciplined Noh performance, while Kuki analyzes iki as an Edo urban aesthetic balancing allure, pride and resignation.",
+        true,
+      ],
     ],
   ),
   strands(
     "Way, Feeling and Modernity",
     [
       64,
-      [243, "Itō Jinsai rejected Zhu Xi’s dualism of static principle and material force, returning to the Analects and Mencius to locate the Way in living humaneness and everyday relationships."],
-      [244, "Ogyū Sorai praised Jinsai’s turn to ancient texts but criticized his account of the Way as natural, arguing instead that the ancient sage-kings instituted rites and language to bring social peace."],
-      [245, "Motoori Norinaga adopted Ogyū Sorai’s philological rigor in reading ancient classics, yet turned it against Confucianism itself to recover mono no aware in Japanese literature."],
+      [
+        243,
+        "Itō Jinsai rejected Zhu Xi’s dualism of static principle and material force, returning to the Analects and Mencius to locate the Way in living humaneness and everyday relationships.",
+      ],
+      [
+        244,
+        "Ogyū Sorai praised Jinsai’s turn to ancient texts but criticized his account of the Way as natural, arguing instead that the ancient sage-kings instituted rites and language to bring social peace.",
+      ],
+      [
+        245,
+        "Motoori Norinaga adopted Ogyū Sorai’s philological rigor in reading ancient classics, yet turned it against Confucianism itself to recover mono no aware in Japanese literature.",
+      ],
     ],
     [
       44,
-      [246, "Fukuzawa Yukichi engaged Mill’s writings on liberty and representative government while adapting ideals of personal independence and civic equality to Meiji Japan."],
-      [79, "Fukuzawa urges citizens to cultivate individual independence against feudal deference, whereas Watsuji argues that Western individualism overlooks the relational betweenness that makes human life possible.", true],
+      [
+        246,
+        "Fukuzawa Yukichi engaged Mill’s writings on liberty and representative government while adapting ideals of personal independence and civic equality to Meiji Japan.",
+      ],
+      [
+        79,
+        "Fukuzawa urges citizens to cultivate individual independence against feudal deference, whereas Watsuji argues that Western individualism overlooks the relational betweenness that makes human life possible.",
+        true,
+      ],
     ],
     [
       78,
-      [248, "Miki studied under Nishida at Kyoto University and extended his inquiry into historical reality by bringing Kyoto School philosophy into dialogue with phenomenology and Marxism."],
-      [236, "Both Nishida’s students wrestled with history and political crisis in wartime Japan: Miki turned to the creative imagination and humanism, while Tanabe later called for philosophical repentance.", true],
+      [
+        248,
+        "Miki studied under Nishida at Kyoto University and extended his inquiry into historical reality by bringing Kyoto School philosophy into dialogue with phenomenology and Marxism.",
+      ],
+      [
+        236,
+        "Both Nishida’s students wrestled with history and political crisis in wartime Japan: Miki turned to the creative imagination and humanism, while Tanabe later called for philosophical repentance.",
+        true,
+      ],
     ],
   ),
   strands(
     "Cosmos, Ritual and Creation",
     [
       25,
-      [249, "Porphyry studied with Plotinus in Rome, organized and edited the Enneads, and wrote a biography that shaped how later readers understood Neoplatonism."],
-      [250, "In On the Mysteries, Iamblichus directly answered Porphyry’s Letter to Anebo, rejecting the view that intellect alone suffices for union with the divine and defending sacred ritual."],
-      [211, "Proclus built his systematic Neoplatonism on Iamblichus’s expanded hierarchy of intelligible principles and his defense of theurgy."],
+      [
+        249,
+        "Porphyry studied with Plotinus in Rome, organized and edited the Enneads, and wrote a biography that shaped how later readers understood Neoplatonism.",
+      ],
+      [
+        250,
+        "In On the Mysteries, Iamblichus directly answered Porphyry’s Letter to Anebo, rejecting the view that intellect alone suffices for union with the divine and defending sacred ritual.",
+      ],
+      [
+        211,
+        "Proclus built his systematic Neoplatonism on Iamblichus’s expanded hierarchy of intelligible principles and his defense of theurgy.",
+      ],
     ],
     [
       7,
-      [251, "In his commentaries on Aristotle’s Physics, Philoponus challenged both Aristotle’s account of projectile motion and his claim that the cosmos has existed from eternity."],
-      [252, "Simplicius wrote sustained rebuttals against Philoponus in his commentaries on Aristotle, defending the eternity of the world and the harmony of Plato and Aristotle."],
+      [
+        251,
+        "In his commentaries on Aristotle’s Physics, Philoponus challenged both Aristotle’s account of projectile motion and his claim that the cosmos has existed from eternity.",
+      ],
+      [
+        252,
+        "Simplicius wrote sustained rebuttals against Philoponus in his commentaries on Aristotle, defending the eternity of the world and the harmony of Plato and Aristotle.",
+      ],
     ],
     [
       212,
-      [253, "Eriugena translated the corpus of Pseudo-Dionysius into Latin for the Carolingian court and wove its negative theology into the Periphyseon."],
+      [
+        253,
+        "Eriugena translated the corpus of Pseudo-Dionysius into Latin for the Carolingian court and wove its negative theology into the Periphyseon.",
+      ],
     ],
   ),
   strands(
     "Motion, Infinity and Dignity",
     [
       31,
-      [254, "Buridan took up the nominalist logic associated with Ockham at the University of Paris while developing his own accounts of supposition, impetus and rational choice."],
-      [255, "Working in Buridan’s Parisian circle, Oresme extended medieval natural philosophy by graphing changing qualities and questioning whether sense perception can prove the Earth stands still."],
+      [
+        254,
+        "Buridan took up the nominalist logic associated with Ockham at the University of Paris while developing his own accounts of supposition, impetus and rational choice.",
+      ],
+      [
+        255,
+        "Working in Buridan’s Parisian circle, Oresme extended medieval natural philosophy by graphing changing qualities and questioning whether sense perception can prove the Earth stands still.",
+      ],
     ],
     [
       213,
-      [256, "Nicholas of Cusa read and defended Meister Eckhart’s writings in his Apologia Doctae Ignorantiae, drawing on negative theology to develop the coincidence of opposites."],
+      [
+        256,
+        "Nicholas of Cusa read and defended Meister Eckhart’s writings in his Apologia Doctae Ignorantiae, drawing on negative theology to develop the coincidence of opposites.",
+      ],
     ],
     [
       25,
-      [257, "Ficino translated Plotinus’s Enneads into Latin alongside Plato’s complete dialogues, bringing Neoplatonic metaphysics and contemplation into Renaissance Florence."],
-      [258, "Pico joined Ficino’s Florentine circle and drew on his Platonism, while pushing further toward a synthesis of Greek, Hebrew and Arabic wisdom and emphasizing human self-fashioning."],
-      [100, "Both Renaissance humanists defended human dignity and free moral choice while seeking to reconcile classical learning with Christian renewal.", true],
+      [
+        257,
+        "Ficino translated Plotinus’s Enneads into Latin alongside Plato’s complete dialogues, bringing Neoplatonic metaphysics and contemplation into Renaissance Florence.",
+      ],
+      [
+        258,
+        "Pico joined Ficino’s Florentine circle and drew on his Platonism, while pushing further toward a synthesis of Greek, Hebrew and Arabic wisdom and emphasizing human self-fashioning.",
+      ],
+      [
+        100,
+        "Both Renaissance humanists defended human dignity and free moral choice while seeking to reconcile classical learning with Christian renewal.",
+        true,
+      ],
+    ],
+  ),
+  strands(
+    "Strategy and Statecraft in China",
+    [
+      60,
+      [
+        259,
+        "Mozi asks whether attacking a neighbor can be right. Chapter 3 of The Art of War asks how to subdue one at the least cost. Both give reasons to spare a city, even when their judgments about conquest differ.",
+        true,
+      ],
+      [
+        260,
+        "The Book of Lord Shang asks how to build an army by rewarding battlefield achievements. The Art of War asks when a commander can achieve more by keeping that army out of battle.",
+        true,
+      ],
+    ],
+    [
+      62,
+      [
+        261,
+        "The Laozi imagines people who barely notice their ruler. In Shen Buhai’s fragments, a ruler who holds back can learn more about what his ministers are doing.",
+        true,
+      ],
+      [
+        61,
+        "Chapter 43 of the Han Feizi credits Shen Buhai with techniques for supervising officials. Han Fei argues that even a skilled ruler will struggle if ministers can pick among contradictory laws.",
+      ],
+    ],
+  ),
+  strands(
+    "Liberty, Fear and Power",
+    [
+      44,
+      [
+        262,
+        "In Two Concepts of Liberty, Berlin takes up Mill’s defense of individuality. He asks whether freedom from interference always produces the independent character Mill prized.",
+      ],
+      [
+        264,
+        "Pettit challenges the division Berlin drew between negative and positive liberty. Someone at the mercy of a kindly master can suffer domination without experiencing interference.",
+      ],
+    ],
+    [
+      112,
+      [
+        263,
+        "In Putting Cruelty First, Shklar reads Montaigne’s accounts of torture and religious conflict to ask what changes when cruelty ranks as the worst human vice.",
+      ],
+      [
+        54,
+        "Shklar asks what it takes to speak without fear of punishment. Arendt asks what people can begin together once they have a public space in which to speak and act.",
+        true,
+      ],
     ],
   ),
 );
@@ -1745,61 +2315,268 @@ branch(
   "Both founded twentieth-century Reformed study centers, L’Abri and Ligonier, while differing over presuppositional versus classical apologetics.",
   true,
 );
+branch(
+  42,
+  260,
+  61,
+  "C1170 152 1170 253",
+  "M200 260 Q394 260 394 376 V547 Q394 640 249 640",
+  "Chapter 43 of the Han Feizi credits Shang Yang’s laws with making Qin strong. Han Fei warns that without a way to check ministers, that strength can serve their private ambitions.",
+);
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
-  [239, 234, "Saichō and Kūkai sailed on the same 804 embassy to Tang China and shaped Heian Buddhism, though they later parted ways over esoteric initiation and the supremacy of the Lotus Sutra.", true],
-  [240, 241, "In Risshō Ankokuron, Nichiren sharply criticized Hōnen’s Senchakushū for setting aside the Lotus Sutra in favor of exclusive recitation of the nembutsu."],
-  [115, 247, "Kuki studied with Heidegger in Marburg and Freiburg, engaging phenomenology in his analysis of iki while their conversations helped inspire Heidegger’s later dialogue on Japanese aesthetics."],
-  [115, 248, "Miki studied with Heidegger at Marburg in 1923–1924 and drew on his hermeneutics of facticity in developing philosophical anthropology."],
-  [58, 243, "Itō Jinsai treated the Mencius alongside the Analects as the clearest guide to moral cultivation, locating virtue in the growth of innate moral beginnings rather than abstract principle."],
-  [245, 247, "Norinaga’s mono no aware and Kuki’s iki both analyze how Japanese aesthetic sensibilities organize feeling without reducing it to abstract moral rules.", true],
-  [224, 71, "Dharmakīrti develops Dignāga’s account of exclusion in response to objections from Kumārila. He asks why distinct objects can prompt the same judgment when they serve the same purpose."],
-  [71, 225, "Dharmakīrti and Gaṅgeśa both test what makes smoke evidence for fire. Dharmakīrti looks to causal dependence, while Gaṅgeśa examines how a reasoner knows that the sign never strays from what it indicates.", true],
-  [232, 64, "Zhu Xi draws on Cheng Yi in his reconstruction of the missing discussion of investigating things in the Great Learning. Patient inquiry into particular cases prepares the way for wider understanding."],
-  [75, 238, "Jinul reports an awakening while reading the Platform Sutra attributed to Huineng. He later asks why someone who recognizes their own nature still needs to cultivate it."],
-  [212, 30, "Aquinas wrote a commentary on The Divine Names. He asks how names such as good can apply to both God and creatures without meaning exactly the same thing in each case."],
-  [212, 213, "Dionysius asks the reader to let go of familiar ways of naming God. Eckhart asks the listener to let go of the wish to possess God as a reward.", true],
-  [221, 168, "In his essay Martin Buber and the Theory of Knowledge, Levinas asks whether the reciprocity of I–Thou captures the responsibility I owe another person even if they never respond."],
-  [94, 219, "Pascal’s reflections on the heart and Newman’s account of practiced judgment both explore convictions that outrun a formal proof. Newman focuses on how particular pieces of evidence converge.", true],
-  [49, 184, "In Naming and Necessity, Kripke challenges the idea he associates with Frege and Russell that a description gives the meaning of an ordinary name."],
-  [180, 206, "Derrida returns to Austin’s treatment of words spoken on stage. He argues that the possibility of quotation belongs to everyday speech as well as theatrical performance."],
-  [55, 198, "In Equality of What?, Sen argues that Rawls’s index of primary goods can miss differences in what people are actually able to do with the same resources."],
-  [55, 202, "In Rawls on Race/Race in Rawls, Mills questions whether starting with a well-ordered society gives us the tools to confront the history of white supremacy."],
-  [41, 196, "Singer takes up Bentham’s question about an animal’s capacity for suffering and uses it to challenge the exclusion of animals from moral consideration."],
-  [52, 169, "Du Bois’s double consciousness and Fanon’s analysis of colonial alienation both examine what happens when a marginalized person is forced to see themselves through a dominant gaze.", true],
-  [115, 168, "Levinas studied with Heidegger at Freiburg, then argued that Western ontology’s focus on Being subordinated our responsibility to the concrete other person."],
-  [48, 170, "Foucault adapts Nietzsche’s genealogical method to show that institutions like the asylum and prison have contingent histories rather than inevitable rational progress."],
-  [55, 172, "In their 1995 exchange, Rawls and Habermas debate whether principles of justice should be tested by a hypothetical original position or by actual public discourse.", true],
-  [116, 167, "Once collaborators on Les Temps Modernes, Merleau-Ponty challenges Sartre’s sharp contrast between absolute freedom and inert things by emphasizing situated, habitual freedom.", true],
-  [173, 38, "Hume cites Malebranche’s critique of necessary connection in the Enquiry, adopting his doubts about perceiving causal power while dropping his appeal to divine agency."],
-  [175, 39, "Rousseau engages Montesquieu’s Spirit of the Laws in The Social Contract, agreeing that climate and custom shape institutions while insisting that legitimate authority rests on the general will."],
-  [36, 176, "Voltaire’s Candide lampoons the claim, associated with Leibniz, that this is the best of all possible worlds after the 1755 Lisbon earthquake."],
-  [178, 42, "Wollstonecraft wrote A Vindication of the Rights of Men in direct reply to Burke’s Reflections on the Revolution in France, challenging his defense of inherited rank and property."],
-  [131, 3, "In Plato’s Protagoras the two speakers argue over whether virtue can be taught. Protagoras points to the way an entire city trains children in justice, while Socrates asks why accomplished statesmen cannot pass their excellence to their sons.", true],
-  [135, 63, "Pyrrho’s followers and the Zhuangzi both question how securely we can rank things as good or bad. Compare their responses to uncertainty without assuming any contact between the traditions.", true],
-  [7, 137, "Al-Kindi’s On First Philosophy takes up Aristotle’s search for first causes. It also challenges the Aristotelian view that the world has always existed."],
-  [138, 142, "Al-Farabi describes cooperation in a virtuous city. Ibn Bajja asks what the pursuit of intellectual excellence looks like when the city falls short of that ideal.", true],
-  [33, 145, "Conway explicitly challenges Descartes in chapter IX of her Principles. She questions how a body defined by extension could acquire the capacity for life."],
-  [144, 145, "Cavendish and Conway both give matter a life of its own. Cavendish distinguishes kinds of matter within nature, while Conway describes creatures changing along a continuum of body and spirit.", true],
-  [149, 43, "Hegel’s 1801 Difference essay compares Fichte’s and Schelling’s systems, asking whether a philosophy that starts from the self can overcome the opposition between subject and object."],
-  [152, 45, "Marx and Engels devote the Saint Max section of The German Ideology to answering Stirner. They ask what a declaration of personal independence can change about material dependence."],
-  [158, 59, "The White Horse Dialogue exploits a difference between two requests. Xunzi’s chapter on rectifying names asks when clever distinctions make it harder for a community to communicate.", true],
-  [164, 165, "Carnap credits Tarski’s work on truth in the development of his own approach to semantics. It gave him a way to discuss how the expressions of a formal language relate to what they designate."],
-  [132, 6, "In the Gorgias, Plato has Socrates press Gorgias to distinguish teaching someone from persuading them."],
-  [3, 134, "Ancient accounts count Aristippus among Socrates’ companions. Xenophon portrays him testing Socrates’ view that discipline is essential to freedom."],
-  [24, 134, "Would the best pleasure be an intense sensation or lasting freedom from disturbance? Later Cyrenaics and Epicureans disagree about the answer.", true],
-  [138, 27, "In his autobiography Avicenna credits a work by Al-Farabi with helping him understand the aim of Aristotle’s Metaphysics."],
-  [35, 148, "Masham and Locke exchanged letters about the conduct of life. Their writings on education both emphasize early habits, with Masham drawing attention to the education of mothers."],
-  [36, 147, "Du Châtelet takes up Leibniz’s principle of sufficient reason in the Foundations of Physics and asks what counts as an adequate explanation of a physical event."],
-  [151, 45, "In the Theses on Feuerbach, Marx argues that an account of human beings must include the practical activity through which they change their circumstances."],
-  [159, 64, "Zhu Xi wrote a commentary on Zhou Dunyi’s diagram and made its account of activity and stillness central to his teaching about principle."],
-  [63, 156, "The commentary transmitted under Guo Xiang’s name shaped the received text of the Zhuangzi and its account of freedom for creatures with different capacities."],
-  [161, 51, "Turing and Wittgenstein debated the consequences of contradictions during Wittgenstein’s 1939 lectures on the foundations of mathematics.", true],
   [
-    60,
-    58,
-    "Mencius rejects Mohist inclusive care when it seems to erase the special claims of parents and family.",
+    239,
+    234,
+    "Saichō and Kūkai sailed on the same 804 embassy to Tang China and shaped Heian Buddhism, though they later parted ways over esoteric initiation and the supremacy of the Lotus Sutra.",
+    true,
   ],
+  [
+    240,
+    241,
+    "In Risshō Ankokuron, Nichiren sharply criticized Hōnen’s Senchakushū for setting aside the Lotus Sutra in favor of exclusive recitation of the nembutsu.",
+  ],
+  [
+    115,
+    247,
+    "Kuki studied with Heidegger in Marburg and Freiburg, engaging phenomenology in his analysis of iki while their conversations helped inspire Heidegger’s later dialogue on Japanese aesthetics.",
+  ],
+  [
+    115,
+    248,
+    "Miki studied with Heidegger at Marburg in 1923–1924 and drew on his hermeneutics of facticity in developing philosophical anthropology.",
+  ],
+  [
+    58,
+    243,
+    "Itō Jinsai treated the Mencius alongside the Analects as the clearest guide to moral cultivation, locating virtue in the growth of innate moral beginnings rather than abstract principle.",
+  ],
+  [
+    245,
+    247,
+    "Norinaga’s mono no aware and Kuki’s iki both analyze how Japanese aesthetic sensibilities organize feeling without reducing it to abstract moral rules.",
+    true,
+  ],
+  [
+    224,
+    71,
+    "Dharmakīrti develops Dignāga’s account of exclusion in response to objections from Kumārila. He asks why distinct objects can prompt the same judgment when they serve the same purpose.",
+  ],
+  [
+    71,
+    225,
+    "Dharmakīrti and Gaṅgeśa both test what makes smoke evidence for fire. Dharmakīrti looks to causal dependence, while Gaṅgeśa examines how a reasoner knows that the sign never strays from what it indicates.",
+    true,
+  ],
+  [
+    232,
+    64,
+    "Zhu Xi draws on Cheng Yi in his reconstruction of the missing discussion of investigating things in the Great Learning. Patient inquiry into particular cases prepares the way for wider understanding.",
+  ],
+  [
+    75,
+    238,
+    "Jinul reports an awakening while reading the Platform Sutra attributed to Huineng. He later asks why someone who recognizes their own nature still needs to cultivate it.",
+  ],
+  [
+    212,
+    30,
+    "Aquinas wrote a commentary on The Divine Names. He asks how names such as good can apply to both God and creatures without meaning exactly the same thing in each case.",
+  ],
+  [
+    212,
+    213,
+    "Dionysius asks the reader to let go of familiar ways of naming God. Eckhart asks the listener to let go of the wish to possess God as a reward.",
+    true,
+  ],
+  [
+    221,
+    168,
+    "In his essay Martin Buber and the Theory of Knowledge, Levinas asks whether the reciprocity of I–Thou captures the responsibility I owe another person even if they never respond.",
+  ],
+  [
+    94,
+    219,
+    "Pascal’s reflections on the heart and Newman’s account of practiced judgment both explore convictions that outrun a formal proof. Newman focuses on how particular pieces of evidence converge.",
+    true,
+  ],
+  [
+    49,
+    184,
+    "In Naming and Necessity, Kripke challenges the idea he associates with Frege and Russell that a description gives the meaning of an ordinary name.",
+  ],
+  [
+    180,
+    206,
+    "Derrida returns to Austin’s treatment of words spoken on stage. He argues that the possibility of quotation belongs to everyday speech as well as theatrical performance.",
+  ],
+  [
+    55,
+    198,
+    "In Equality of What?, Sen argues that Rawls’s index of primary goods can miss differences in what people are actually able to do with the same resources.",
+  ],
+  [
+    55,
+    202,
+    "In Rawls on Race/Race in Rawls, Mills questions whether starting with a well-ordered society gives us the tools to confront the history of white supremacy.",
+  ],
+  [
+    41,
+    196,
+    "Singer takes up Bentham’s question about an animal’s capacity for suffering and uses it to challenge the exclusion of animals from moral consideration.",
+  ],
+  [
+    52,
+    169,
+    "Du Bois’s double consciousness and Fanon’s analysis of colonial alienation both examine what happens when a marginalized person is forced to see themselves through a dominant gaze.",
+    true,
+  ],
+  [
+    115,
+    168,
+    "Levinas studied with Heidegger at Freiburg, then argued that Western ontology’s focus on Being subordinated our responsibility to the concrete other person.",
+  ],
+  [
+    48,
+    170,
+    "Foucault adapts Nietzsche’s genealogical method to show that institutions like the asylum and prison have contingent histories rather than inevitable rational progress.",
+  ],
+  [
+    55,
+    172,
+    "In their 1995 exchange, Rawls and Habermas debate whether principles of justice should be tested by a hypothetical original position or by actual public discourse.",
+    true,
+  ],
+  [
+    116,
+    167,
+    "Once collaborators on Les Temps Modernes, Merleau-Ponty challenges Sartre’s sharp contrast between absolute freedom and inert things by emphasizing situated, habitual freedom.",
+    true,
+  ],
+  [
+    173,
+    38,
+    "Hume cites Malebranche’s critique of necessary connection in the Enquiry, adopting his doubts about perceiving causal power while dropping his appeal to divine agency.",
+  ],
+  [
+    175,
+    39,
+    "Rousseau engages Montesquieu’s Spirit of the Laws in The Social Contract, agreeing that climate and custom shape institutions while insisting that legitimate authority rests on the general will.",
+  ],
+  [
+    36,
+    176,
+    "Voltaire’s Candide lampoons the claim, associated with Leibniz, that this is the best of all possible worlds after the 1755 Lisbon earthquake.",
+  ],
+  [
+    178,
+    42,
+    "Wollstonecraft wrote A Vindication of the Rights of Men in direct reply to Burke’s Reflections on the Revolution in France, challenging his defense of inherited rank and property.",
+  ],
+  [
+    131,
+    3,
+    "In Plato’s Protagoras the two speakers argue over whether virtue can be taught. Protagoras points to the way an entire city trains children in justice, while Socrates asks why accomplished statesmen cannot pass their excellence to their sons.",
+    true,
+  ],
+  [
+    135,
+    63,
+    "Pyrrho’s followers and the Zhuangzi both question how securely we can rank things as good or bad. Compare their responses to uncertainty without assuming any contact between the traditions.",
+    true,
+  ],
+  [
+    7,
+    137,
+    "Al-Kindi’s On First Philosophy takes up Aristotle’s search for first causes. It also challenges the Aristotelian view that the world has always existed.",
+  ],
+  [
+    138,
+    142,
+    "Al-Farabi describes cooperation in a virtuous city. Ibn Bajja asks what the pursuit of intellectual excellence looks like when the city falls short of that ideal.",
+    true,
+  ],
+  [
+    33,
+    145,
+    "Conway explicitly challenges Descartes in chapter IX of her Principles. She questions how a body defined by extension could acquire the capacity for life.",
+  ],
+  [
+    144,
+    145,
+    "Cavendish and Conway both give matter a life of its own. Cavendish distinguishes kinds of matter within nature, while Conway describes creatures changing along a continuum of body and spirit.",
+    true,
+  ],
+  [
+    149,
+    43,
+    "Hegel’s 1801 Difference essay compares Fichte’s and Schelling’s systems, asking whether a philosophy that starts from the self can overcome the opposition between subject and object.",
+  ],
+  [
+    152,
+    45,
+    "Marx and Engels devote the Saint Max section of The German Ideology to answering Stirner. They ask what a declaration of personal independence can change about material dependence.",
+  ],
+  [
+    158,
+    59,
+    "The White Horse Dialogue exploits a difference between two requests. Xunzi’s chapter on rectifying names asks when clever distinctions make it harder for a community to communicate.",
+    true,
+  ],
+  [
+    164,
+    165,
+    "Carnap credits Tarski’s work on truth in the development of his own approach to semantics. It gave him a way to discuss how the expressions of a formal language relate to what they designate.",
+  ],
+  [132, 6, "In the Gorgias, Plato has Socrates press Gorgias to distinguish teaching someone from persuading them."],
+  [
+    3,
+    134,
+    "Ancient accounts count Aristippus among Socrates’ companions. Xenophon portrays him testing Socrates’ view that discipline is essential to freedom.",
+  ],
+  [
+    24,
+    134,
+    "Would the best pleasure be an intense sensation or lasting freedom from disturbance? Later Cyrenaics and Epicureans disagree about the answer.",
+    true,
+  ],
+  [
+    138,
+    27,
+    "In his autobiography Avicenna credits a work by Al-Farabi with helping him understand the aim of Aristotle’s Metaphysics.",
+  ],
+  [
+    35,
+    148,
+    "Masham and Locke exchanged letters about the conduct of life. Their writings on education both emphasize early habits, with Masham drawing attention to the education of mothers.",
+  ],
+  [
+    36,
+    147,
+    "Du Châtelet takes up Leibniz’s principle of sufficient reason in the Foundations of Physics and asks what counts as an adequate explanation of a physical event.",
+  ],
+  [
+    151,
+    45,
+    "In the Theses on Feuerbach, Marx argues that an account of human beings must include the practical activity through which they change their circumstances.",
+  ],
+  [
+    159,
+    64,
+    "Zhu Xi wrote a commentary on Zhou Dunyi’s diagram and made its account of activity and stillness central to his teaching about principle.",
+  ],
+  [
+    63,
+    156,
+    "The commentary transmitted under Guo Xiang’s name shaped the received text of the Zhuangzi and its account of freedom for creatures with different capacities.",
+  ],
+  [
+    161,
+    51,
+    "Turing and Wittgenstein debated the consequences of contradictions during Wittgenstein’s 1939 lectures on the foundations of mathematics.",
+    true,
+  ],
+  [60, 58, "Mencius rejects Mohist inclusive care when it seems to erase the special claims of parents and family."],
   [
     57,
     59,
@@ -1816,22 +2593,9 @@ export const bridges: [number, number, string, boolean?][] = [
     "The Zhuangzi and Chan teaching both use unexpected reversals to unsettle fixed judgments. Their goals and religious settings differ.",
     true,
   ],
-  [
-    68,
-    80,
-    "Wŏnhyo engages Madhyamaka arguments about emptiness in reconciling competing Buddhist interpretations.",
-  ],
-  [
-    66,
-    76,
-    "The Buddha’s awakening is a central reference point for Dōgen’s account of practice and realization.",
-  ],
-  [
-    76,
-    78,
-    "Dōgen and Nishida each challenge a sharp division between a perceiving subject and its world.",
-    true,
-  ],
+  [68, 80, "Wŏnhyo engages Madhyamaka arguments about emptiness in reconciling competing Buddhist interpretations."],
+  [66, 76, "The Buddha’s awakening is a central reference point for Dōgen’s account of practice and realization."],
+  [76, 78, "Dōgen and Nishida each challenge a sharp division between a perceiving subject and its world.", true],
   [
     7,
     57,
@@ -1890,31 +2654,15 @@ export const bridges: [number, number, string, boolean?][] = [
     29,
     "Maimonides uses Aristotelian physics and metaphysics while disputing whether the eternity of the world has been proved.",
   ],
-  [
-    35,
-    36,
-    "Leibniz’s New Essays replies to Locke chapter by chapter, arguing that the mind has native dispositions.",
-  ],
-  [
-    38,
-    41,
-    "Bentham credits reading Hume with helping him recognize the importance of utility for moral judgment.",
-  ],
+  [35, 36, "Leibniz’s New Essays replies to Locke chapter by chapter, arguing that the mind has native dispositions."],
+  [38, 41, "Bentham credits reading Hume with helping him recognize the importance of utility for moral judgment."],
   [
     40,
     55,
     "Rawls draws on Kant’s idea of autonomy to explain how free and equal people could give themselves principles of justice.",
   ],
-  [
-    43,
-    53,
-    "Beauvoir uses Hegel’s analysis of recognition to ask why women have so often been cast as the Other.",
-  ],
-  [
-    44,
-    55,
-    "Rawls develops justice as fairness as an alternative to the utilitarian tradition represented by Mill.",
-  ],
+  [43, 53, "Beauvoir uses Hegel’s analysis of recognition to ask why women have so often been cast as the Other."],
+  [44, 55, "Rawls develops justice as fairness as an alternative to the utilitarian tradition represented by Mill."],
   [
     46,
     53,
@@ -2057,11 +2805,7 @@ export const bridges: [number, number, string, boolean?][] = [
     101,
     "Barth’s Epistle to the Romans draws on Kierkegaard’s infinite qualitative distinction between eternity and time to resist equating God with human culture.",
   ],
-  [
-    102,
-    26,
-    "In the Confessions, Augustine credits Cicero’s Hortensius with kindling his lifelong passion for wisdom.",
-  ],
+  [102, 26, "In the Confessions, Augustine credits Cicero’s Hortensius with kindling his lifelong passion for wisdom."],
   [
     28,
     108,
@@ -2140,11 +2884,5 @@ export const bridges: [number, number, string, boolean?][] = [
 ];
 export const links: Chapter["links"] = [
   ...chapters.flatMap((c) => c.links),
-  ...bridges.map(([a, b, note, d]): Chapter["links"][number] => [
-    a,
-    b,
-    "",
-    note,
-    d,
-  ]),
+  ...bridges.map(([a, b, note, d]): Chapter["links"][number] => [a, b, "", note, d]),
 ];

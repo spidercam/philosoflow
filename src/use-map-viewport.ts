@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Person } from "./data";
 import { isFullTimelineMap, type useNavigation } from "./navigation";
 
-export const clampVal = (v: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, v));
+export const clampVal = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 function center(width: number, title: string) {
   if (width < 950 && title === "Foundations") return 895;
@@ -35,9 +34,7 @@ export function useMapViewport(
   const [size, setSize] = useState([innerWidth, innerHeight]);
   useEffect(() => {
     const observer = new ResizeObserver(
-      ([e]) =>
-        e.contentRect.width &&
-        setSize([e.contentRect.width, e.contentRect.height]),
+      ([e]) => e.contentRect.width && setSize([e.contentRect.width, e.contentRect.height]),
     );
     if (map.current) observer.observe(map.current);
     return () => observer.disconnect();
@@ -49,9 +46,7 @@ export function useMapViewport(
         ? Array.from({ length: Math.ceil(visible.length / 2) }, (_, i) =>
             visible.slice(i * 2, i * 2 + 2).map((p) => p.id),
           )
-        : current.rows
-            .map((row) => row.filter((id) => shown.has(id)))
-            .filter((row) => row.length),
+        : current.rows.map((row) => row.filter((id) => shown.has(id))).filter((row) => row.length),
     [current, shown, isTimelineMap, trad, visible],
   );
   const [w, h] = size;
@@ -59,36 +54,29 @@ export function useMapViewport(
   const phoneScale = Math.min(w / 400, h < 355 ? 0.96 : 1.2);
   const phonePositions = useMemo(() => {
     const points: Record<number, [number, number]> = {};
-    rows.forEach((row, i) =>
+    rows.forEach((row, i) => {
       row.forEach((id, j) => {
         points[id] = [row.length === 1 ? 200 : 100 + j * 200, 70 + i * 190];
-      }),
-    );
+      });
+    });
     return points;
   }, [rows]);
   const positions = phone ? phonePositions : current.positions;
   const worldW = isTimelineMap ? current.width : 1400;
   const worldH = isTimelineMap ? current.height : 640;
   const fit = Math.min(w / 1400, h / worldH);
-  const scale =
-    Math.max(root !== undefined ? 0.55 : isTimelineMap ? 0.5 : 0.65, fit) *
-    zoom;
+  const scale = Math.max(root !== undefined ? 0.55 : isTimelineMap ? 0.5 : 0.65, fit) * zoom;
   const defaultTimelineX = useMemo(() => {
     if (!isTimelineMap) return 700;
     if (trad !== "All" && visible.length) {
-      const firstX = Math.min(
-        ...visible.map((p) => current.positions[p.id][0]),
-      );
+      const firstX = Math.min(...visible.map((p) => current.positions[p.id][0]));
       return Math.max(firstX - 140 + (w / 2 - 48) / scale, 220);
     }
     return Math.min(worldW / 2, Math.max(480, (w / 2 - 36) / scale));
   }, [isTimelineMap, trad, visible, current, w, scale, worldW]);
   const [cx, cy] =
     target === undefined || !(target in current.positions)
-      ? [
-          isTimelineMap ? defaultTimelineX : center(w, current.title),
-          isTimelineMap ? worldH / 2 : 320,
-        ]
+      ? [isTimelineMap ? defaultTimelineX : center(w, current.title), isTimelineMap ? worldH / 2 : 320]
       : current.positions[target];
   const left = w / 2 - cx * scale;
   const top = h / 2 - cy * scale;
@@ -109,16 +97,8 @@ export function useMapViewport(
       };
   function clampOffset(nx: number, ny: number): [number, number] {
     return [
-      clampVal(
-        nx,
-        Math.min(panBounds.minX, panBounds.maxX),
-        Math.max(panBounds.minX, panBounds.maxX),
-      ),
-      clampVal(
-        ny,
-        Math.min(panBounds.minY, panBounds.maxY),
-        Math.max(panBounds.minY, panBounds.maxY),
-      ),
+      clampVal(nx, Math.min(panBounds.minX, panBounds.maxX), Math.max(panBounds.minX, panBounds.maxX)),
+      clampVal(ny, Math.min(panBounds.minY, panBounds.maxY), Math.max(panBounds.minY, panBounds.maxY)),
     ];
   }
   function triggerGlide() {
@@ -134,9 +114,7 @@ export function useMapViewport(
   function changeZoom(next: number) {
     const clamped = clampVal(Math.round(next * 100) / 100, 0.5, 2);
     if (clamped === zoom) return;
-    setOffset(([ox, oy]) =>
-      clampOffset((ox * clamped) / zoom, (oy * clamped) / zoom),
-    );
+    setOffset(([ox, oy]) => clampOffset((ox * clamped) / zoom, (oy * clamped) / zoom));
     setZoom(clamped);
   }
   const wheelZoomRef = useRef({ zoom, phone, changeZoom });
@@ -145,11 +123,7 @@ export function useMapViewport(
     const el = map.current;
     if (!el) return;
     function onWheelZoom(e: WheelEvent) {
-      const {
-        zoom: z,
-        phone: isPhone,
-        changeZoom: applyZoom,
-      } = wheelZoomRef.current;
+      const { zoom: z, phone: isPhone, changeZoom: applyZoom } = wheelZoomRef.current;
       if (isPhone || !(e.ctrlKey || e.metaKey) || !e.deltaY) return;
       e.preventDefault();
       const factor = Math.exp(-e.deltaY * 0.0025);

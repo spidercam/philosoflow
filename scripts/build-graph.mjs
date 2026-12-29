@@ -1,14 +1,16 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const cwd = resolve(import.meta.dirname, "../graph");
 const output = resolve(cwd, "../src/graph-wasm.ts");
 const hash = createHash("sha256");
-const sources = readdirSync(cwd).filter(file => file.endsWith(".blood")).sort();
+const sources = readdirSync(cwd)
+  .filter((file) => file.endsWith(".blood"))
+  .sort();
 for (const file of sources) {
   hash.update(file);
   hash.update("\0");

@@ -8,28 +8,17 @@ import "./support.css";
 
 function BuyMeACoffeeIcon() {
   return (
-    <svg
-      viewBox="0 0 884 1279"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 884 1279" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path
         d="M791.109 297.518L790.231 297.002L788.201 296.383C789.018 297.072 790.04 297.472 791.109 297.518Z"
         fill="#000000"
       />
-      <path
-        d="M803.896 388.891L802.916 389.166L803.896 388.891Z"
-        fill="#000000"
-      />
+      <path d="M803.896 388.891L802.916 389.166L803.896 388.891Z" fill="#000000" />
       <path
         d="M791.484 297.377C791.359 297.361 791.237 297.332 791.118 297.29C791.111 297.371 791.111 297.453 791.118 297.534C791.252 297.516 791.379 297.462 791.484 297.377Z"
         fill="#000000"
       />
-      <path
-        d="M791.113 297.529H791.244V297.447L791.113 297.529Z"
-        fill="#000000"
-      />
+      <path d="M791.113 297.529H791.244V297.447L791.113 297.529Z" fill="#000000" />
       <path
         d="M803.111 388.726L804.591 387.883L805.142 387.573L805.641 387.04C804.702 387.444 803.846 388.016 803.111 388.726Z"
         fill="#000000"
@@ -90,26 +79,15 @@ function SupportPage() {
             Support <em>Philosoflow</em>
           </h1>
           <p className="intro">
-            I built Philosoflow to make it easier to trace philosophical
-            ideas and influences across traditions and centuries. If it’s helped
-            you in your studies, I’d be grateful for your support.
+            I built Philosoflow to make it easier to trace philosophical ideas and influences across traditions and
+            centuries. If it’s helped you in your studies, I’d be grateful for your support.
           </p>
           <div className="giving">
-            <a
-              className="coffee"
-              href="https://buymeacoffee.com/spidercam"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="coffee" href="https://buymeacoffee.com/spidercam" target="_blank" rel="noreferrer">
               <BuyMeACoffeeIcon />
               <span>Buy me a coffee</span>
             </a>
-            <a
-              className="sponsor"
-              href="https://github.com/sponsors/spidercam"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="sponsor" href="https://github.com/sponsors/spidercam" target="_blank" rel="noreferrer">
               <svg
                 width="21"
                 height="21"
@@ -125,20 +103,16 @@ function SupportPage() {
             </a>
           </div>
           <p className="support-note">
-            One-time or monthly support is available through either service.
-            GitHub requires an account.
+            One-time or monthly support is available through either service. GitHub requires an account.
           </p>
           <section className="support-section">
             <h2>Keeping the site online</h2>
             <p>
-              Philosoflow has no ads, subscriptions, or paywalls.
-              Contributions go toward domain and hosting expenses as well as the
-              ongoing maintenance needed to keep the site running&nbsp;smoothly.
+              Philosoflow has no ads, subscriptions, or paywalls. Contributions go toward domain and hosting expenses as
+              well as the ongoing maintenance needed to keep the site running&nbsp;smoothly.
             </p>
           </section>
-          <p className="thanks">
-            Philosoflow is free to explore. Thank you for being&nbsp;here.
-          </p>
+          <p className="thanks">Philosoflow is free to explore. Thank you for being&nbsp;here.</p>
         </div>
       </main>
     </div>

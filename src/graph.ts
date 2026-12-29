@@ -1,4 +1,4 @@
-import { links, people, type Chapter } from "./data.ts";
+import { links, people } from "./data.ts";
 import wasm from "./graph-wasm.ts";
 
 type GraphModule = {
@@ -7,31 +7,80 @@ type GraphModule = {
   blood_alloc(bytes: number, alignment: number): number;
   blood_free(ptr: number, bytes: number): void;
   shortest_path(
-    ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
-    comparisons: number, flags: number, start: number, goal: number, prev: number, vertices: number, queue: number, size: number,
+    ends: number,
+    count: number,
+    offsets: number,
+    rows: number,
+    edges: number,
+    capacity: number,
+    comparisons: number,
+    flags: number,
+    start: number,
+    goal: number,
+    prev: number,
+    vertices: number,
+    queue: number,
+    size: number,
   ): number;
   shared_lineage(
-    ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
-    comparisons: number, flags: number, a: number, b: number, direction: number,
-    distA: number, sizeA: number, distB: number, sizeB: number, queue: number, sizeQ: number, out: number, sizeO: number,
+    ends: number,
+    count: number,
+    offsets: number,
+    rows: number,
+    edges: number,
+    capacity: number,
+    comparisons: number,
+    flags: number,
+    a: number,
+    b: number,
+    direction: number,
+    distA: number,
+    sizeA: number,
+    distB: number,
+    sizeB: number,
+    queue: number,
+    sizeQ: number,
+    out: number,
+    sizeO: number,
   ): number;
   connected_components(
-    ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
-    component: number, vertices: number, queue: number, size: number,
+    ends: number,
+    count: number,
+    offsets: number,
+    rows: number,
+    edges: number,
+    capacity: number,
+    component: number,
+    vertices: number,
+    queue: number,
+    size: number,
   ): number;
   historical_cycle_count(
-    ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number,
-    comparisons: number, flags: number, indegree: number, vertices: number, queue: number, size: number,
+    ends: number,
+    count: number,
+    offsets: number,
+    rows: number,
+    edges: number,
+    capacity: number,
+    comparisons: number,
+    flags: number,
+    indegree: number,
+    vertices: number,
+    queue: number,
+    size: number,
   ): number;
   index_edges(ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number): void;
 };
 
-const module = new WebAssembly.Module(Uint8Array.from(atob(wasm), c => c.charCodeAt(0)));
+const module = new WebAssembly.Module(Uint8Array.from(atob(wasm), (c) => c.charCodeAt(0)));
 
 const graph = new WebAssembly.Instance(module).exports as unknown as GraphModule;
 graph.__wasm_call_ctors();
 
-export function indexConnections<E extends readonly [number, number, ...unknown[]]>(ids: readonly number[], connections: readonly E[]) {
+export function indexConnections<E extends readonly [number, number, ...unknown[]]>(
+  ids: readonly number[],
+  connections: readonly E[],
+) {
   const vertices = new Map(ids.map((id, i) => [id, i]));
   if (vertices.size !== ids.length) throw new Error("Duplicate thinker ID");
   // One allocation holds three u32 slices. Blood takes byte addresses and
@@ -46,7 +95,8 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
   try {
     const ends = new Uint32Array(graph.memory.buffer, ptr, count);
     connections.forEach(([a, b], i) => {
-      const from = vertices.get(a), to = vertices.get(b);
+      const from = vertices.get(a),
+        to = vertices.get(b);
       if (from === undefined || to === undefined) throw new Error(`Unknown thinker in ${a} → ${b}`);
       ends[2 * i] = from;
       ends[2 * i + 1] = to;
@@ -72,10 +122,11 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
 
   // Filtered maps that only use adjacency never need comparison flags.
   let comparisonFlags: Uint32Array | undefined;
-  const getFlags = () => (comparisonFlags ??= Uint32Array.from(connections, edge => edge[4] ? 1 : 0));
+  const getFlags = () => (comparisonFlags ??= Uint32Array.from(connections, (edge) => (edge[4] ? 1 : 0)));
 
   function shortestPath(from: number, to: number, mode: "all" | "historical" = "all"): E[] {
-    const start = vertices.get(from), goal = vertices.get(to);
+    const start = vertices.get(from),
+      goal = vertices.get(to);
     if (start === undefined || goal === undefined || start === goal) return [];
     const size = vertices.size;
     const flags = mode === "historical" ? connections.length : 0;
@@ -90,18 +141,31 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
       const prev = comparisons + flags * 4;
       const queue = prev + size * 4;
       const length = graph.shortest_path(
-        base, count, offsets, rows, offsets + rows * 4, count,
-        comparisons, flags, start, goal, prev, size, queue, size,
+        base,
+        count,
+        offsets,
+        rows,
+        offsets + rows * 4,
+        count,
+        comparisons,
+        flags,
+        start,
+        goal,
+        prev,
+        size,
+        queue,
+        size,
       );
       const result = new Uint32Array(graph.memory.buffer, queue, length);
-      return Array.from(result.reverse(), edge => connections[edge]);
+      return Array.from(result.reverse(), (edge) => connections[edge]);
     } finally {
       graph.blood_free(base, total);
     }
   }
 
   function sharedLineage(from: number, to: number, direction: "ancestors" | "descendants"): number[] {
-    const a = vertices.get(from), b = vertices.get(to);
+    const a = vertices.get(from),
+      b = vertices.get(to);
     if (a === undefined || b === undefined || a === b) return [];
     const size = vertices.size;
     const flags = connections.length;
@@ -118,12 +182,28 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
       const queue = distB + size * 4;
       const out = queue + size * 4;
       const length = graph.shared_lineage(
-        base, count, offsets, rows, offsets + rows * 4, count,
-        comparisons, flags, a, b, direction === "ancestors" ? 0 : 1,
-        distA, size, distB, size, queue, size, out, size,
+        base,
+        count,
+        offsets,
+        rows,
+        offsets + rows * 4,
+        count,
+        comparisons,
+        flags,
+        a,
+        b,
+        direction === "ancestors" ? 0 : 1,
+        distA,
+        size,
+        distB,
+        size,
+        queue,
+        size,
+        out,
+        size,
       );
       const result = new Uint32Array(graph.memory.buffer, out, length);
-      return Array.from(result, v => ids[v]);
+      return Array.from(result, (v) => ids[v]);
     } finally {
       graph.blood_free(base, total);
     }
@@ -141,8 +221,16 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
       const componentPtr = base + bytes;
       const queuePtr = componentPtr + size * 4;
       const totalComponents = graph.connected_components(
-        base, count, offsets, rows, offsets + rows * 4, count,
-        componentPtr, size, queuePtr, size,
+        base,
+        count,
+        offsets,
+        rows,
+        offsets + rows * 4,
+        count,
+        componentPtr,
+        size,
+        queuePtr,
+        size,
       );
       const labels = new Uint32Array(graph.memory.buffer, componentPtr, size);
       const groups: number[][] = Array.from({ length: totalComponents }, () => []);
@@ -168,8 +256,18 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
       const indegree = comparisons + flags * 4;
       const queue = indegree + size * 4;
       return graph.historical_cycle_count(
-        base, count, offsets, rows, offsets + rows * 4, count,
-        comparisons, flags, indegree, size, queue, size,
+        base,
+        count,
+        offsets,
+        rows,
+        offsets + rows * 4,
+        count,
+        comparisons,
+        flags,
+        indegree,
+        size,
+        queue,
+        size,
       );
     } finally {
       graph.blood_free(base, total);
@@ -184,4 +282,7 @@ export function indexConnections<E extends readonly [number, number, ...unknown[
   });
 }
 
-export const connectionsFor = indexConnections(people.map(p => p.id), links);
+export const connectionsFor = indexConnections(
+  people.map((p) => p.id),
+  links,
+);

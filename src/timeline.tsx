@@ -1,19 +1,22 @@
-import {useRef,useLayoutEffect} from "react";
-import {Orbit, Eye, HeartHandshake, Scale, Waypoints,ArrowRight} from "./icons";
-import {links,byId,type Person} from "./data";
-import {flows} from "./flows";
-import {flowPath,thinkerPath} from "./slugs";
-import {Portrait,navClick} from "./common";
+import { useLayoutEffect, useRef } from "react";
+import { navClick, Portrait } from "./common";
+import { byId, links, type Person } from "./data";
+import { flows } from "./flows";
+import { ArrowRight, Eye, HeartHandshake, Orbit, Scale, Waypoints } from "./icons";
+import { flowPath, thinkerPath } from "./slugs";
+
 const icons = [Orbit, Eye, HeartHandshake, Scale, Waypoints];
 const era = (who: Person) => who.era;
 
 export function Timeline({
-  explore, category,
+  explore,
+  category,
   focus,
   choose,
   open,
 }: {
-  explore:()=>void; category: number;
+  explore: () => void;
+  category: number;
   focus?: number;
   choose: (i: number) => void;
   open: (p: Person) => void;
@@ -71,18 +74,13 @@ export function Timeline({
         <div className="intro">
           <span>{flow.title}</span>
           <h1>{flow.question}</h1>
-          <p>
-            Follow the question through time. Select a thinker to see influences
-            and related ideas.
-          </p>
-          <button className="box journey-entry" onClick={explore}>Guided journeys <ArrowRight/></button><div className="eras">
+          <p>Follow the question through time. Select a thinker to see influences and related ideas.</p>
+          <button className="box journey-entry" onClick={explore}>
+            Guided journeys <ArrowRight />
+          </button>
+          <div className="eras">
             {eras.map((e) => (
-              <button
-                key={e}
-                onClick={() =>
-                  jump(flow.steps.find(([id]) => era(byId(id)) === e)![0])
-                }
-              >
+              <button key={e} onClick={() => jump(flow.steps.find(([id]) => era(byId(id)) === e)![0])}>
                 {e}
               </button>
             ))}
@@ -96,11 +94,7 @@ export function Timeline({
             return (
               <li key={id} data-id={id} data-focus={focus === id}>
                 {(!prev || era(prev) !== era(p)) && <h2>{era(p)}</h2>}
-                <a
-                  className="step-link"
-                  href={thinkerPath(p.name)}
-                  onClick={(e) => navClick(e, () => open(p))}
-                >
+                <a className="step-link" href={thinkerPath(p.name)} onClick={(e) => navClick(e, () => open(p))}>
                   <Portrait p={p} />
                   <span className="passage">
                     <span className="who">
@@ -114,12 +108,7 @@ export function Timeline({
                 </a>
                 <div className="responses">
                   {links
-                    .filter(
-                      ([a, b, , , d]) =>
-                        a === id &&
-                        !d &&
-                        flow.steps.slice(i + 1).some(([next]) => b === next),
-                    )
+                    .filter(([a, b, , , d]) => a === id && !d && flow.steps.slice(i + 1).some(([next]) => b === next))
                     .map(([, b, , note]) => (
                       <button key={b} title={note} onClick={() => jump(b)}>
                         Follow to {byId(b).name}
@@ -143,4 +132,3 @@ export function Timeline({
     </div>
   );
 }
-
