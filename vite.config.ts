@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  server: { port: 4309, strictPort: true },
   // Production prerenders each branch. In development serve the same entry
   // point on direct visits, keeping the browser URL for the branch router.
   plugins: [{

@@ -1,6 +1,7 @@
 [tasks.dev]
-description = "Start the Vite dev server"
-run = "pnpm run dev"
+description = "Start the Vite dev server on http://localhost:${PORT:-4309}"
+run = 'pnpm run dev -- --port "${PORT:-4309}"'
+raw = true
 
 [tasks.build]
 description = "Check data, typecheck, build, and prerender"
