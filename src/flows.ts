@@ -655,6 +655,11 @@ export const flows: Flow[] = [
         "James asks when a forced, momentous choice justifies committing to a belief before conclusive evidence arrives.",
       ],
       [
+        316,
+        "Common grace",
+        "Bavinck argues that sin distorts human judgment without destroying the ability to discover truth. That gives Christians a theological reason to study the work of people outside the church.",
+      ],
+      [
         114,
         "Back to the things themselves",
         "Husserl brackets everyday assumptions to examine how perception, memory and meaning actually appear to consciousness.",
@@ -765,9 +770,24 @@ export const flows: Flow[] = [
         "Gettier separates the reason a belief is held from the fact that makes it true. The two can come apart even when the believer reasons well.",
       ],
       [
+        319,
+        "Learning from consensus",
+        "Oden tests a reading of scripture against interpreters separated by centuries and cultures. Which assumptions might readers in one place share without realizing it?",
+      ],
+      [
         266,
         "Thinking across languages",
         "Wiredu uses translation to test whether a puzzle belongs to the world or to one way of talking about it.",
+      ],
+      [
+        318,
+        "Properly basic belief",
+        "A memory can give you reason to believe you ate breakfast without an argument about the reliability of memory. Plantinga asks whether belief in God can have the same starting point.",
+      ],
+      [
+        320,
+        "Cumulative evidence",
+        "For Swinburne, a fact can count in favor of theism even if it leaves theism improbable. The first question is whether learning that fact raises the probability at all.",
       ],
       [
         296,
@@ -778,6 +798,11 @@ export const flows: Flow[] = [
         90,
         "Natural theology and reason",
         "Sproul defends the classical view that human reason can recognize objective order in creation, preparing the ground for faith rather than bypassing logic.",
+      ],
+      [
+        317,
+        "Three perspectives",
+        "Frame calls the rule, the situation and the person judging it the normative, situational and existential perspectives. How can you know which rule applies before you understand the facts?",
       ],
       [
         297,
@@ -1143,6 +1168,11 @@ export const flows: Flow[] = [
         "Sowell draws on Adam Smith to ask how people can cooperate despite the limits of their sympathy for strangers.",
       ],
       [
+        321,
+        "Training for virtue",
+        "Willard distinguishes deciding to forgive an insult from training to become someone who readily forgives. What habits could prepare a person for an insult that comes without warning?",
+      ],
+      [
         280,
         "Listening for care",
         "Gilligan hears moral reasoning in a child’s effort to keep a relationship intact even when the child hesitates to state a rule.",
@@ -1363,6 +1393,11 @@ export const flows: Flow[] = [
         246,
         "Independence and self-respect",
         "Fukuzawa argues that a free nation cannot be built on passive subjects: citizens must cultivate independent judgment and equal standing rather than relying on hereditary rank.",
+      ],
+      [
+        315,
+        "Limits of state power",
+        "Kuyper asks where a university gets the authority to judge a discovery. If that authority comes from the work of inquiry itself, a minister cannot settle a scientific dispute by decree.",
       ],
       [
         271,

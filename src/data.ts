@@ -2839,8 +2839,116 @@ chapters.push({
     ],
   ],
 });
+chapters.push({
+  title: "Modern Christian Thought",
+  positions: {
+    315: [170, 150],
+    316: [510, 150],
+    319: [890, 150],
+    125: [1230, 150],
+    320: [170, 420],
+    318: [510, 420],
+    317: [890, 420],
+    321: [1230, 420],
+  },
+  rows: [
+    [315, 316],
+    [125, 319],
+    [321, 317],
+    [320, 318],
+  ],
+  routes: {},
+  links: [
+    [
+      315,
+      316,
+      "C300 115 380 115",
+      "Kuyper and Bavinck both appeal to common grace. Kuyper asks how people of different faiths can sustain public institutions together. Bavinck asks what they can learn from one another.",
+      true,
+    ],
+    [
+      316,
+      319,
+      "C640 115 760 115",
+      "Bavinck looks beyond the church for insights Christians might overlook. Oden looks across the early churches for agreement that a local tradition might have lost.",
+      true,
+    ],
+    [
+      125,
+      319,
+      "C1100 115 1020 115",
+      "For MacIntyre, a living tradition sustains an argument about its own goods. Oden looks for teachings that survived centuries of argument. What gives a tradition its continuity?",
+      true,
+    ],
+    [
+      125,
+      321,
+      "C1340 220 1340 350",
+      "MacIntyre asks how playing chess can teach a child to value excellence over a reward. Willard asks how practicing silence can teach a disciple to listen. What can practice change about what we want?",
+      true,
+    ],
+    [
+      321,
+      317,
+      "C1100 385 1020 385",
+      "Frame asks what motives shape a decision. Willard asks how a person can cultivate better motives long before the decision arrives.",
+      true,
+    ],
+    [
+      317,
+      318,
+      "C760 385 640 385",
+      "Plantinga asks when belief in God could count as knowledge. Frame asks how a commitment to God shapes the standards a believer uses to judge any claim.",
+      true,
+    ],
+    [
+      320,
+      318,
+      "C300 385 380 385",
+      "Swinburne builds a case for God by weighing evidence. Plantinga asks whether someone who has never considered that case could already know that God exists.",
+      true,
+    ],
+  ],
+});
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
+  [
+    111,
+    315,
+    "In Lectures on Calvinism, Kuyper extends Calvin’s account of divine sovereignty to explain why the state must respect the authority of families and other associations.",
+  ],
+  [
+    111,
+    316,
+    "In Common Grace, Bavinck draws on Calvin’s advice to recognize truth wherever we find it, even in the work of pagan authors.",
+  ],
+  [
+    111,
+    318,
+    "Plantinga takes up Calvin’s sensus divinitatis, a natural awareness of God, to explain how a person might acquire a warranted belief without making an inference.",
+  ],
+  [
+    26,
+    319,
+    "Oden recommends Augustine’s Confessions as an introduction to the early church. It lets a reader follow a theologian working through his own mistakes.",
+  ],
+  [
+    114,
+    321,
+    "Willard translated and edited Husserl’s early writings on logic and mathematics, tracing how acts of thinking relate to the objects we think about.",
+  ],
+  [
+    90,
+    317,
+    "Sproul argues from features of the world to its creator. Frame asks what a person already assumes about God when deciding what counts as evidence.",
+    true,
+  ],
+  [
+    30,
+    320,
+    "Aquinas reasons from change to a first mover. Swinburne asks how much more probable an orderly universe would be if God existed. What would each argument establish if it succeeded?",
+    true,
+  ],
   [
     67,
     285,

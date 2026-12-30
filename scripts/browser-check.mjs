@@ -135,10 +135,11 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
       await button("Search thinkers").click();
       await button("Recently added").click();
       assert.equal(await panel.getByRole("option").count(), 12);
-      await search.fill("Musonius");
+      const newest = people.reduce((a, b) => (a.id > b.id ? a : b));
+      await search.fill(newest.name);
       await search.press("Enter");
-      await page.waitForURL("**/thinkers/musonius-rufus/");
-      for (const slug of ["epictetus", "musonius-rufus"]) {
+      await page.waitForURL("**" + thinkerPath(newest.name));
+      for (const slug of ["musonius-rufus", "epictetus", "musonius-rufus"]) {
         await page.goto("https://site.test/thinkers/" + slug + "/");
         await button("Compare").waitFor();
       }

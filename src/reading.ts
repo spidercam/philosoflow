@@ -952,6 +952,31 @@ export const reading: Record<number, [string, string]> = {
     "Tyranny and Wisdom",
     "How could a philosopher discover an error that everyone in a small circle of pupils shares?",
   ],
+  315: [
+    "Lectures on Calvinism, lecture 3",
+    "When would protecting a university’s independence require the state to intervene?",
+  ],
+  316: ["Common Grace", "What would a Christian scholar miss by reading only other Christians?"],
+  317: [
+    "The Doctrine of the Christian Life, the three perspectives",
+    "How might learning why you made a promise change your understanding of what you promised?",
+  ],
+  318: [
+    "Warranted Christian Belief, chapter 6",
+    "What would distinguish a reliable awareness of God from a strong feeling of certainty?",
+  ],
+  319: [
+    "Bringing Forward Tradition, interview with Thomas C. Oden",
+    "What could agreement between early Christian readers in Africa and Asia tell us that agreement within one congregation could not?",
+  ],
+  320: [
+    "The Existence of God, chapter 1",
+    "When would a second clue add nothing to the evidence supplied by the first?",
+  ],
+  321: [
+    "The Disciple, the Disciplines and the Triumphant Life",
+    "How could time spent alone change the way you listen to a difficult neighbor?",
+  ],
 };
 export const excerpts: Record<number, [string, string, string]> = {
   6: [
