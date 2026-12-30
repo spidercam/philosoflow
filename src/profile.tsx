@@ -29,6 +29,13 @@ export function Profile({
   open,
   focus,
 }: ProfileProps) {
+  const adjacent = connectionsFor(selected.id);
+  const upstream = connectionsFor.historicalReach(selected.id, "ancestors").length;
+  const downstream = connectionsFor.historicalReach(selected.id, "descendants").length;
+  const reachParts = [
+    upstream ? `${upstream} upstream ${upstream === 1 ? "influence" : "influences"}` : "",
+    downstream ? `${downstream} downstream ${downstream === 1 ? "heir" : "heirs"}` : "",
+  ].filter(Boolean);
   return (
     <>
       {" "}
@@ -94,8 +101,9 @@ export function Profile({
         )}
       </div>
       <h2 className="connections-heading">Connections</h2>
+      {reachParts.length > 0 && <p className="meta">Historical reach · {reachParts.join(" · ")}</p>}
       <div className="connections">
-        {connectionsFor(selected.id).map(([a, b, , note, d]) => {
+        {adjacent.map(([a, b, , note, d]) => {
           const other = byId(a === selected.id ? b : a);
           const direction = relationshipLabel(a, b, d, selected.id);
           return (

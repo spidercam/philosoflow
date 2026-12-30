@@ -1100,6 +1100,7 @@ for (let i = 0; i < branches.length; i++) {
 export const branchGraph = indexConnections(
   branches.map((_, i) => i),
   branchEdges,
+  { persistent: true },
 );
 
 export function relatedBranches(branch: Branch) {

@@ -11,6 +11,21 @@ export const flows: Flow[] = [
     theme: "Reality",
     question: "What stays the same when everything changes?",
     steps: [
+      [
+        0,
+        "A shared source",
+        "Thales asks whether the diversity of nature can be traced to a single underlying element. Looking to water turns explanation from myth toward natural principle.",
+      ],
+      [
+        1,
+        "The boundless",
+        "If one definite element dominated everything, Anaximander asks, how could its opposites survive? He traces changing things to an indefinite source he calls the apeiron.",
+      ],
+      [
+        4,
+        "Number as structure",
+        "Pythagoras and his followers noticed that musical harmonies obey simple numerical ratios and asked whether mathematical order structures the whole cosmos.",
+      ],
       [2, "Order in change", "A river endures through the movement of its water. Change itself can sustain a pattern."],
       [
         5,
@@ -43,6 +58,11 @@ export const flows: Flow[] = [
         "Leucippus gives empty space a job. Without gaps between solid atoms, they could never move into new arrangements.",
       ],
       [
+        23,
+        "Atoms and the void",
+        "Democritus argues that sweet, bitter and color belong to convention; in reality there are only indivisible atoms moving and recombining in empty space.",
+      ],
+      [
         6,
         "The Forms",
         "Plato gives stability a home in the Forms. Beautiful objects alter and decay, yet beauty itself remains an object of thought.",
@@ -61,6 +81,11 @@ export const flows: Flow[] = [
         103,
         "Atoms and the swerve",
         "Lucretius pictures a wholly material cosmos of atoms falling and swerving in void, leaving room for novelty and freedom without divine intervention.",
+      ],
+      [
+        15,
+        "The Logos as blueprint",
+        "Philo of Alexandria compares the divine Logos to an architect’s plan, bridging Greek accounts of intelligible form with biblical creation.",
       ],
       [
         68,
@@ -837,6 +862,11 @@ export const flows: Flow[] = [
     question: "What makes a life good or an action right?",
     steps: [
       [
+        12,
+        "Discerning judgment",
+        "In the traditions gathered around Solomon, wisdom is not abstract theory but the practical discernment to see what a dispute or moment calls for.",
+      ],
+      [
         67,
         "How far does nonviolence reach?",
         "The Jain commitment to nonviolence extends moral attention to the smallest living beings. Even an ordinary step can demand care.",
@@ -857,6 +887,11 @@ export const flows: Flow[] = [
         "Socrates asks whether doing wrong harms the wrongdoer more deeply than suffering it harms the victim.",
       ],
       [
+        16,
+        "Virtue as self-sufficiency",
+        "Antisthenes holds that virtue is enough for a good life, needing no wealth or reputation once a person has Socratic strength of character.",
+      ],
+      [
         134,
         "Pleasure and independence",
         "Aristippus tests self-command by asking whether someone who enjoys a comfort can also do without it.",
@@ -870,6 +905,21 @@ export const flows: Flow[] = [
         7,
         "Character through practice",
         "For Aristotle we become just by doing just things. Practical wisdom helps us see what a particular situation calls for.",
+      ],
+      [
+        17,
+        "Living according to nature",
+        "Diogenes of Sinope puts self-sufficiency on public display, challenging citizens to ask which conventions actually serve a free life.",
+      ],
+      [
+        18,
+        "Freedom in simplicity",
+        "Crates of Thebes gives away his fortune to practice Cynic philosophy in the streets, treating detachment from status as a source of cheerfulness and candor.",
+      ],
+      [
+        19,
+        "Choosing philosophy",
+        "Hipparchia defends her decision to study and argue in public, asking why time spent on education should count as a loss.",
       ],
       [
         58,
@@ -887,9 +937,19 @@ export const flows: Flow[] = [
         "The Stoic answer is more demanding. For Zeno, losing health or wealth cannot by itself take away a good life.",
       ],
       [
+        21,
+        "Willing consent to order",
+        "In his Hymn to Zeus, Cleanthes asks how human beings can align their choices with a rational cosmos rather than resist what reason requires.",
+      ],
+      [
         59,
         "Virtue as an achievement",
         "Xunzi challenges the image of a sprout. Teachers and rituals reshape spontaneous desires much as a craftsperson straightens bent wood.",
+      ],
+      [
+        13,
+        "Living with fleetingness",
+        "Qohelet tests wealth, toil and reputation against the brevity of life, commending honest enjoyment of ordinary work and companionship.",
       ],
       [
         14,
@@ -1218,6 +1278,21 @@ export const flows: Flow[] = [
         300,
         "Judgment for sale",
         "Micah pictures a city where the wealthy can buy a favorable verdict and a prophet’s reassurance. Who can still challenge those in power?",
+      ],
+      [
+        9,
+        "Defending the vulnerable",
+        "Isaiah insists that public worship loses its meaning when a society neglects widows, orphans and the poor in its courts and policies.",
+      ],
+      [
+        10,
+        "Law written on the heart",
+        "Jeremiah warns that sacred institutions cannot shield an unjust city, imagining a covenant internalized by every member rather than enforced only from outside.",
+      ],
+      [
+        11,
+        "Individual responsibility",
+        "Ezekiel rejects the proverb that children pay for their parents’ wrongs, holding each person accountable for their own conduct.",
       ],
       [
         303,

@@ -95,7 +95,7 @@ fn bfs_historical(
     direction: u32,
     mut dist: [u32],
     mut queue: [u32],
-) {
+) -> u64 {
     for i in 0..dist.len() {
         dist[i] = 0u32
     }
@@ -132,6 +132,7 @@ fn bfs_historical(
             }
         }
     }
+    tail
 }
 
 fn lineage_before(dist_a: [u32], dist_b: [u32], left: u32, right: u32) -> bool {
@@ -155,7 +156,8 @@ fn lineage_before(dist_a: [u32], dist_b: [u32], left: u32, right: u32) -> bool {
 // Collect vertices reachable from both a and b along directed historical arrows
 // (skipping comparisons and excluding a and b). direction == 0 traces upstream
 // (shared influences); direction != 0 traces downstream (shared legacy).
-// Results in `out` are sorted by combined hop distance, then max hop distance.
+// When a == b, returns single-source historical reach from a in BFS hop order.
+// Otherwise results in `out` are sorted by combined hop distance, then max hop distance.
 @export("shared_lineage")
 pub fn shared_lineage(
     ends: [u32],
@@ -170,8 +172,14 @@ pub fn shared_lineage(
     mut queue: [u32],
     mut out: [u32],
 ) -> u32 {
-    bfs_historical(ends, offsets, edges, comparisons, a, direction, mut dist_a, mut queue)
-    bfs_historical(ends, offsets, edges, comparisons, b, direction, mut dist_b, mut queue)
+    let tail = bfs_historical(ends, offsets, edges, comparisons, a, direction, mut dist_a, mut queue)
+    if a == b {
+        for i in 1..tail {
+            out[i - 1] = queue[i]
+        }
+        return (tail - 1).to_u32()
+    }
+    let _ = bfs_historical(ends, offsets, edges, comparisons, b, direction, mut dist_b, mut queue)
     let count = 0u64
     for v in 0..dist_a.len() {
         let id = v.to_u32()
@@ -229,18 +237,25 @@ pub fn connected_components(
 }
 
 // Run Kahn's topological sort over directed historical arrows (non-comparisons).
-// Returns the number of vertices that cannot be ordered (0 means acyclic).
-@export("historical_cycle_count")
-pub fn historical_cycle_count(
+// When `depth` is non-empty, records each vertex's longest incoming historical
+// chain length (0 for roots). Returns the number of vertices that cannot be
+// ordered (0 means acyclic).
+@export("topological_depths")
+pub fn topological_depths(
     ends: [u32],
     offsets: [u32],
     edges: [u32],
     comparisons: [u32],
     mut indegree: [u32],
     mut queue: [u32],
+    mut depth: [u32],
 ) -> u32 {
+    let track_depth = depth.len() > 0
     for i in 0..indegree.len() {
         indegree[i] = 0u32
+        if track_depth {
+            depth[i] = 0u32
+        }
     }
     for i in 0..comparisons.len() {
         if comparisons[i] == 0u32 {
@@ -260,6 +275,7 @@ pub fn historical_cycle_count(
         let v = queue[head]
         head += 1
         let row = v.to_u64()
+        let next_depth = if track_depth { depth[row] + 1u32 } else { 0u32 }
         for j in offsets[row].to_u64()..offsets[row + 1].to_u64() {
             let edge = edges[j]
             let i = edge.to_u64()
@@ -267,6 +283,9 @@ pub fn historical_cycle_count(
                 continue
             }
             let next = ends[i * 2 + 1].to_u64()
+            if track_depth && next_depth > depth[next] {
+                depth[next] = next_depth
+            }
             indegree[next] -= 1u32
             if indegree[next] == 0u32 {
                 queue[tail] = next.to_u32()
@@ -275,6 +294,82 @@ pub fn historical_cycle_count(
         }
     }
     (indegree.len() - tail).to_u32()
+}
+
+// Iterative Tarjan bridge-finding over the undirected graph.
+// Writes original edge indices of all bridge edges into `out` and returns the count.
+// Handles disconnected graphs, self-loops, and parallel edges without recursion.
+@export("bridge_edges")
+pub fn bridge_edges(
+    ends: [u32],
+    offsets: [u32],
+    edges: [u32],
+    mut disc: [u32],
+    mut low: [u32],
+    mut parent_edge: [u32],
+    mut cursor: [u32],
+    mut stack: [u32],
+    mut out: [u32],
+) -> u32 {
+    let n = disc.len()
+    for i in 0..n {
+        disc[i] = 0u32
+        low[i] = 0u32
+        parent_edge[i] = 0u32
+        cursor[i] = offsets[i]
+    }
+    let timer = 0u32
+    let bridges = 0u64
+    for root in 0..n {
+        if disc[root] != 0u32 {
+            continue
+        }
+        timer += 1u32
+        disc[root] = timer
+        low[root] = timer
+        let top = 1u64
+        stack[0] = root.to_u32()
+        while top > 0 {
+            let v = stack[top - 1]
+            let vi = v.to_u64()
+            let j = cursor[vi].to_u64()
+            let end = offsets[vi + 1].to_u64()
+            if j < end {
+                cursor[vi] = (j + 1).to_u32()
+                let edge = edges[j]
+                let next = other_end(ends, edge, v)
+                if next == v {
+                    continue
+                }
+                let ni = next.to_u64()
+                if disc[ni] == 0u32 {
+                    timer += 1u32
+                    disc[ni] = timer
+                    low[ni] = timer
+                    parent_edge[ni] = edge + 1u32
+                    stack[top] = next
+                    top += 1
+                } else if edge + 1u32 != parent_edge[vi] {
+                    if disc[ni] < low[vi] {
+                        low[vi] = disc[ni]
+                    }
+                }
+            } else {
+                top -= 1
+                if top > 0 {
+                    let p = stack[top - 1].to_u64()
+                    if low[vi] < low[p] {
+                        low[p] = low[vi]
+                    }
+                    if low[vi] > disc[p] {
+                        out[bridges] = parent_edge[vi] - 1u32
+                        bridges += 1
+                    }
+                }
+            }
+        }
+    }
+    bridges.to_u32()
 }
 
 test "paths follow either direction and break ties in source order" {
@@ -339,8 +434,53 @@ test "connected components and historical cycle detection" {
     assert connected_components(ends, offsets, edges, mut scratch, mut queue) == 3u32
     assert scratch[0] == 1u32 && scratch[1] == 1u32 && scratch[2] == 1u32
     assert scratch[3] == 2u32 && scratch[4] == 2u32 && scratch[5] == 3u32
-    assert historical_cycle_count(ends, offsets, edges, comparisons, mut scratch, mut queue) == 3u32
+    let empty_buf = [0u32; 1]
+    assert topological_depths(ends, offsets, edges, comparisons, mut scratch, mut queue, mut empty_buf[0..0]) == 3u32
     // Marking edge 2->0 as a comparison breaks the historical cycle.
     let acyclic = [0u32, 0u32, 1u32, 0u32, 1u32]
-    assert historical_cycle_count(ends, offsets, edges, acyclic, mut scratch, mut queue) == 0u32
+    assert topological_depths(ends, offsets, edges, acyclic, mut scratch, mut queue, mut empty_buf[0..0]) == 0u32
+}
+
+test "historical reach and topological depths follow directed arrows" {
+    // 0 -> 1 -> 2 -> 3, 0 -> 2, comparison 3 -> 4
+    let ends = [0u32, 1u32, 1u32, 2u32, 2u32, 3u32, 0u32, 2u32, 3u32, 4u32]
+    let comparisons = [0u32, 0u32, 0u32, 0u32, 1u32]
+    let offsets = [0u32; 6]
+    let edges = [0u32; 10]
+    let dist = [0u32; 5]
+    let unused = [0u32; 1]
+    let queue = [0u32; 5]
+    let out = [0u32; 5]
+    let depth = [0u32; 5]
+    index_edges(ends, mut offsets, mut edges)
+
+    // Downstream from 0: 1, 2 (1 hop), then 3 (2 hops); 4 is a comparison so excluded.
+    let down = shared_lineage(ends, offsets, edges, comparisons, 0u32, 0u32, 1u32, mut dist, mut unused[0..0], mut queue, mut out)
+    assert down == 3u32
+    assert out[0] == 1u32 && out[1] == 2u32 && out[2] == 3u32
+    // Upstream from 3: 2 (1 hop), then 1 and 0 (2 hops).
+    let up = shared_lineage(ends, offsets, edges, comparisons, 3u32, 3u32, 0u32, mut dist, mut unused[0..0], mut queue, mut out)
+    assert up == 3u32
+    assert out[0] == 2u32 && out[1] == 1u32 && out[2] == 0u32
+    // Longest chain depths: 0->0, 1->1, 2->2 (via 0->1->2), 3->3, 4->0.
+    assert topological_depths(ends, offsets, edges, comparisons, mut dist, mut queue, mut depth) == 0u32
+    assert depth == [0u32, 1u32, 2u32, 3u32, 0u32]
+}
+
+test "bridge edges detect cut edges and ignore cycles and parallel edges" {
+    // Triangle 0-1-2-0 (edges 0,1,2), bridge 2-3 (edge 3), parallel edges 3-4 (edges 4,5), bridge 4-5 (edge 6)
+    let ends = [0u32, 1u32, 1u32, 2u32, 2u32, 0u32, 2u32, 3u32, 3u32, 4u32, 3u32, 4u32, 4u32, 5u32]
+    let offsets = [0u32; 7]
+    let edges = [0u32; 14]
+    let disc = [0u32; 6]
+    let low = [0u32; 6]
+    let parent_edge = [0u32; 6]
+    let cursor = [0u32; 6]
+    let stack = [0u32; 6]
+    let out = [0u32; 7]
+    index_edges(ends, mut offsets, mut edges)
+    let count = bridge_edges(ends, offsets, edges, mut disc, mut low, mut parent_edge, mut cursor, mut stack, mut out)
+    assert count == 2u32
+    // Bridges are edges 3 (2-3) and 6 (4-5), discovered in post-order (6 then 3).
+    assert (out[0] == 6u32 && out[1] == 3u32) || (out[0] == 3u32 && out[1] == 6u32)
 }

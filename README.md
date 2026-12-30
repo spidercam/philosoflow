@@ -1,6 +1,6 @@
 # Philosoflow
 
-An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 315 thinkers, 456 explained connections, 53 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
+An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 322 thinkers, 524 explained connections, 54 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
 
 The site uses React and TypeScript with Vite for development and esbuild for production, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
 
@@ -72,17 +72,18 @@ Select **Follow historical arrows only** to trace reception from the first think
 
 Blood’s `shortest_path` runs a breadth-first search over the same index, visiting links in source order to settle ties. It returns the original edge numbers in reverse order. The adapter restores traversal order and retrieves the annotated links. The graph checks compare path lengths in both modes for every ordered pair against an independent JavaScript traversal.
 
-Blood also powers three additional analyses over the same CSR index:
+Blood also powers four additional analyses over the same CSR index (kept resident in WASM memory for persistent graphs):
 
-- `shared_lineage` runs paired directed searches in **Library → Compare** to surface common historical influences and thinkers influenced by both, ordered by combined hop distance.
-- `connected_components` verifies graph connectivity across the thinker atlas and the 75 [Branches of thought](/branches/) diagrams.
-- `historical_cycle_count` runs Kahn’s topological sort during `pnpm check` to guarantee that directed historical arrows remain acyclic.
+- `shared_lineage` runs directed historical searches for both single-thinker profile reach (`historicalReach`) and paired comparisons in **Library → Compare** (common historical influences and thinkers influenced by both, ordered by combined hop distance).
+- `connected_components` verifies that both the 322-thinker atlas and the 75 [Branches of thought](/branches/) diagrams form single connected graphs.
+- `topological_depths` runs Kahn’s topological sort during `pnpm check` to guarantee that directed historical arrows remain acyclic and measure longest reception chains.
+- `bridge_edges` runs an iterative Tarjan bridge search to identify single-edge structural bridges across the atlas.
 
 ### Working on the graph engine
 
 The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
 
-To change the Blood code, install Blood (tested with 0.0.24) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
+To change the Blood code, install Blood (tested with 0.0.25) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
 
 ## Local verification
 

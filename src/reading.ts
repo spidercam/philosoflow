@@ -984,6 +984,76 @@ export const excerpts: Record<number, [string, string, string]> = {
     "Republic VII · translated by Benjamin Jowett",
     "https://www.gutenberg.org/files/1497/1497-h/1497-h.htm",
   ],
+  7: [
+    "we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts",
+    "Nicomachean Ethics II.1 · translated by W. D. Ross",
+    "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+  ],
+  8: [
+    "Rather let justice surge like waters, and righteousness like an unfailing stream.",
+    "Amos 5:24 · New American Bible, Revised Edition",
+    "https://bible.usccb.org/bible/amos/5",
+  ],
+  13: [
+    "There is an appointed time for everything, and a time for every affair under the heavens.",
+    "Ecclesiastes 3:1 · New American Bible, Revised Edition",
+    "https://bible.usccb.org/bible/ecclesiastes/3",
+  ],
+  24: [
+    "death, the most awful of evils, is nothing to us, seeing that, when we are, death is not come, and, when death is come, we are not",
+    "Letter to Menoeceus · translated by Robert Drew Hicks",
+    "https://classics.mit.edu/Epicurus/menoec.html",
+  ],
+  30: [
+    "good is to be done and pursued, and evil is to be avoided",
+    "Summa Theologiae I–II, question 94, article 2",
+    "https://www.gutenberg.org/ebooks/17897",
+  ],
+  32: [
+    "Hereby it is manifest, that during the time men live without a common Power to keep them all in awe, they are in that condition which is called Warre",
+    "Leviathan XIII · 1651",
+    "https://www.gutenberg.org/ebooks/3207",
+  ],
+  34: [
+    "By substance, I mean that which is in itself, and is conceived through itself",
+    "Ethics I, definition 3 · translated by R. H. M. Elwes",
+    "https://www.gutenberg.org/ebooks/3800",
+  ],
+  35: [
+    "Let us then suppose the mind to be, as we say, white paper, void of all characters, without any ideas",
+    "An Essay Concerning Human Understanding II.1 · 1690",
+    "https://www.gutenberg.org/ebooks/10615",
+  ],
+  40: [
+    "Act only on that maxim whereby thou canst at the same time will that it should become a universal law.",
+    "Groundwork of the Metaphysics of Morals · translated by Thomas Kingsmill Abbott",
+    "https://www.gutenberg.org/ebooks/5682",
+  ],
+  42: [
+    "I do not wish them to have power over men; but over themselves.",
+    "A Vindication of the Rights of Woman IV · 1792",
+    "https://www.gutenberg.org/ebooks/3420",
+  ],
+  44: [
+    "If all mankind minus one, were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.",
+    "On Liberty II · 1859",
+    "https://www.gutenberg.org/ebooks/34901",
+  ],
+  47: [
+    "The design of the following treatise is to investigate the fundamental laws of those operations of the mind by which reasoning is performed",
+    "An Investigation of the Laws of Thought I · 1854",
+    "https://www.gutenberg.org/ebooks/15114",
+  ],
+  52: [
+    "Self-assertion, especially in political lines, was the main programme",
+    "The Souls of Black Folk III · 1903",
+    "https://www.gutenberg.org/files/408/408-h/408-h.htm",
+  ],
+  74: [
+    "Caste is not just a division of labour, it is a division of labourers.",
+    "Annihilation of Caste · 1936",
+    "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/section_4.html",
+  ],
   91: [
     "From that moment, I understood the pathway from slavery to freedom.",
     "Narrative, chapter VI · 1845",
@@ -994,10 +1064,20 @@ export const excerpts: Record<number, [string, string, string]> = {
     "A Voice from the South · 1892",
     "https://www.gutenberg.org/files/61741/61741-h/61741-h.htm",
   ],
-  52: [
-    "Self-assertion, especially in political lines, was the main programme",
-    "The Souls of Black Folk III · 1903",
-    "https://www.gutenberg.org/files/408/408-h/408-h.htm",
+  105: [
+    "Some things are in our control and others not.",
+    "Enchiridion 1 · translated by Elizabeth Carter",
+    "https://classics.mit.edu/Epictetus/epicench.html",
+  ],
+  115: [
+    "There are, then, cases where a fact cannot come at all unless a preliminary faith exists in its coming.",
+    "The Will to Believe · 1896",
+    "https://www.gutenberg.org/ebooks/26659",
+  ],
+  122: [
+    "A democracy is more than a form of government; it is primarily a mode of associated living, of conjoint communicated experience.",
+    "Democracy and Education VII · 1916",
+    "https://www.gutenberg.org/ebooks/852",
   ],
 };
 export const names: Record<number, string> = {
@@ -1022,20 +1102,54 @@ export const names: Record<number, string> = {
   261: "Shēn Bùhài · 申不害",
 };
 export const glossary = [
+  ["Apeiron", "In Anaximander, the boundless, indefinite source from which opposing elements emerge.", 1],
+  ["Ataraxia", "Tranquility or freedom from mental disturbance, prized by Epicureans and Pyrrhonists.", 24],
   ["Atomism", "The view that complex things arise from combinations of indivisible units.", 23],
+  [
+    "Categorical imperative",
+    "Kant’s test of moral duty: act only on a principle you could consistently will as a universal law.",
+    40,
+  ],
   ["Consequentialism", "Judging actions by the outcomes they produce.", 41],
+  ["Dao", "The Way: in Daoism, the unnameable pattern through which the cosmos unfolds.", 62],
+  [
+    "Dependent arising",
+    "The Buddhist insight that things come into being and change only in dependence on conditions.",
+    68,
+  ],
+  ["Dialectic", "Inquiry or historical development proceeding through tension, critique and synthesis.", 43],
   ["Dualism", "In philosophy of mind, the view that mind and matter are fundamentally distinct.", 33],
   ["Empiricism", "The view that experience is a central source of knowledge.", 38],
   ["Epistemology", "The study of knowledge, evidence and justified belief.", 70],
+  ["Eudaimonia", "Human flourishing or living well through sustained exercise of virtue.", 7],
+  ["Fallibilism", "The recognition that any empirical belief or scientific theory remains open to revision.", 114],
   ["Forms", "In Plato, intelligible objects such as Beauty itself that particular things can share in.", 6],
+  [
+    "Four–Seven debate",
+    "The Korean Neo-Confucian debate over how moral beginnings and everyday emotions relate to principle and material force.",
+    81,
+  ],
   ["Metaphysics", "Inquiry into what exists and how reality is structured.", 7],
+  ["Natural law", "Moral principles grounded in human nature and accessible to practical reason.", 30],
   ["Nonduality", "In Advaita Vedānta, the ultimate identity of the self and Brahman.", 72],
   [
     "Not-self",
     "The Buddhist teaching that changing aspects of experience should not be taken as a permanent self.",
     66,
   ],
+  ["Phenomenology", "Close description of how objects, space and time appear to conscious experience.", 113],
   ["Ritual", "In Confucian thought, patterned conduct that can cultivate respect and shape character.", 57],
+  [
+    "Sage philosophy",
+    "Oruka’s method of documenting critical, reflective reasoning by individual African thinkers in oral traditions.",
+    268,
+  ],
   ["Skepticism", "Questioning whether a belief or a class of beliefs can be justified.", 38],
+  ["Social contract", "The idea that political authority is justified by the consent of those governed.", 39],
   ["Virtue", "A cultivated excellence of character or intellect.", 7],
+  [
+    "Wu wei",
+    "Effortless or unforced action aligned with the grain of a situation rather than straining against it.",
+    62,
+  ],
 ] as const;

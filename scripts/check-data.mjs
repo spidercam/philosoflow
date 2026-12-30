@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { asia } from "../src/asia.ts";
 import { debates, histories, workUrl } from "../src/branch-history.ts";
 import { contrasts, trails } from "../src/branch-journeys.ts";
 import { questions } from "../src/branch-questions.ts";
@@ -11,7 +10,6 @@ import { flows } from "../src/flows.ts";
 import { routes } from "../src/genealogies.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { journeys } from "../src/journeys.ts";
-import { later } from "../src/later.ts";
 import { neighborhood } from "../src/map-layout.ts";
 import { excerpts, glossary, names, reading } from "../src/reading.ts";
 import { flowSlug, mapSlug, slugify, thinkerSlug } from "../src/slugs.ts";
@@ -95,10 +93,10 @@ for (const { title, steps } of flows) {
     used.add(id);
   }
 }
-for (const [id] of [...later, ...asia])
+for (const { id, name } of people)
   assert(
     flows.some((f) => f.steps.some(([p]) => p === id)),
-    "Missing flow for " + id,
+    "Missing flow for " + name + " (" + id + ")",
   );
 console.log(flows.length + " flows, " + flows.flatMap((f) => f.steps).length + " entries verified");
 
@@ -322,7 +320,11 @@ for (const [a, b, note] of contrasts) {
   assert(branchIds.has(a) && branchIds.has(b) && a !== b && note, a + " / " + b);
 }
 assert.equal(connectionsFor.historicalCycleCount(), 0, "Historical connections must be acyclic");
+const { cycles, maxDepth } = connectionsFor.topologicalDepths();
+assert.equal(cycles, 0, "Topological depth pass must find 0 historical cycles");
+assert.equal(connectionsFor.connectedComponents().length, 1, "Thinker atlas must form a single connected graph");
 assert.equal(branchGraph.connectedComponents().length, 1, "Branches of thought must form a single connected graph");
+const atlasBridges = connectionsFor.bridgeEdges();
 assert(decks.length > 0, "Symposium decks must not be empty");
 let symposiumClues = 0;
 for (const [theme, clues] of decks) {
@@ -341,7 +343,5 @@ console.log(
   trails.length,
   "branch journeys,",
   decks.length,
-  `symposium decks (${symposiumClues} clues), and`,
-  connectionsFor.connectedComponents().length,
-  "atlas components verified (0 historical cycles)",
+  `symposium decks (${symposiumClues} clues), 1 atlas component verified (0 historical cycles, max depth ${maxDepth}, ${atlasBridges.length} bridge edges)`,
 );

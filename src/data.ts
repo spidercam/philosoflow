@@ -3784,6 +3784,16 @@ export const bridges: [number, number, string, boolean?][] = [
     "Oruka asks whose reasoning gets recorded as philosophy. Fricker asks what happens when an audience discounts someone’s words before considering their reasons.",
     true,
   ],
+  [
+    224,
+    72,
+    "In his Brahmasūtrabhāṣya and Upadeśasāhasrī, Śaṅkara challenges Kumārila Bhaṭṭa’s Mīmāṃsā claim that Vedic ritual action brings liberation, arguing that only knowledge of non-dual Brahman removes ignorance.",
+  ],
+  [
+    69,
+    72,
+    "In Brahmasūtrabhāṣya II.2.28–32, Śaṅkara critiques Yogācāra idealism—developed by Vasubandhu—arguing that waking experience presupposes external objects distinct from awareness itself.",
+  ],
 ];
 export const links: Chapter["links"] = [
   ...chapters.flatMap((c) => c.links),

@@ -135,6 +135,8 @@ const challenges = new Set([
   "44-55",
   "56-86",
   "38-90",
+  "224-72",
+  "69-72",
 ]);
 const indirect = new Set([
   "67-285",

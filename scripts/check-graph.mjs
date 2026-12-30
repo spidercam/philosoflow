@@ -49,8 +49,23 @@ assert.deepEqual(lineageGraph.sharedLineage(30, 40, "ancestors"), [20, 10]);
 assert.deepEqual(lineageGraph.sharedLineage(30, 40, "descendants"), [50]);
 assert.deepEqual(lineageGraph.sharedLineage(30, 30, "ancestors"), []);
 assert.deepEqual(lineageGraph.sharedLineage(30, 999, "ancestors"), []);
+assert.deepEqual(lineageGraph.historicalReach(10, "descendants"), [20, 30, 40, 50]);
+assert.deepEqual(lineageGraph.historicalReach(50, "ancestors"), [30, 40, 20, 10]);
+assert.deepEqual(lineageGraph.historicalReach(60, "descendants"), []);
+assert.deepEqual(lineageGraph.historicalReach(999, "ancestors"), []);
 assert.deepEqual(lineageGraph.connectedComponents(), [[10, 20, 30, 40, 50, 60], [70]]);
 assert.equal(lineageGraph.historicalCycleCount(), 0);
+const lineageDepths = lineageGraph.topologicalDepths();
+assert.equal(lineageDepths.cycles, 0);
+assert.equal(lineageDepths.maxDepth, 3);
+assert.equal(lineageDepths.depths.get(10), 0);
+assert.equal(lineageDepths.depths.get(20), 1);
+assert.equal(lineageDepths.depths.get(50), 3);
+assert.equal(lineageDepths.depths.get(60), 0);
+// Edge 10->20 is the only bridge in lineageGraph (20-30-50-40-20 and 60-30-50-40-60 form cycles).
+assert.deepEqual(lineageGraph.bridgeEdges(), [lineageEdges[0]]);
+assert.deepEqual(indexConnections([], []).bridgeEdges(), []);
+assert.deepEqual(indexConnections([], []).topologicalDepths(), { cycles: 0, depths: new Map(), maxDepth: 0 });
 
 const cyclicGraph = indexConnections(
   [1, 2, 3, 4],
@@ -102,10 +117,69 @@ for (const [a, b] of [
 }
 assert.equal(connectionsFor.historicalCycleCount(), 0);
 const atlasComponents = connectionsFor.connectedComponents();
+assert.equal(atlasComponents.length, 1);
 assert.equal(
   atlasComponents.reduce((sum, group) => sum + group.length, 0),
   people.length,
 );
+
+// Cross-check historicalReach against independent JS BFS on representative thinkers.
+function jsHistoricalReach(start, direction) {
+  const seen = new Set([start]);
+  const order = [];
+  const queue = [start];
+  for (let i = 0; i < queue.length; i++) {
+    const id = queue[i];
+    for (const [a, b, , , shared] of connectionsFor(id)) {
+      if (shared) continue;
+      const next = direction === "ancestors" ? (b === id ? a : undefined) : a === id ? b : undefined;
+      if (next !== undefined && !seen.has(next)) {
+        seen.add(next);
+        order.push(next);
+        queue.push(next);
+      }
+    }
+  }
+  return order;
+}
+for (const id of [6, 7, 33, 45, 57, 72, 288]) {
+  for (const dir of ["ancestors", "descendants"]) {
+    assert.deepEqual(connectionsFor.historicalReach(id, dir), jsHistoricalReach(id, dir));
+  }
+}
+
+// Cross-check topologicalDepths against independent JS longest-path DP.
+const atlasDepths = connectionsFor.topologicalDepths();
+assert.equal(atlasDepths.cycles, 0);
+assert.equal(atlasDepths.depths.size, people.length);
+for (const { id } of people) {
+  const preds = connectionsFor(id)
+    .filter(([_a, b, , , shared]) => !shared && b === id)
+    .map(([a]) => a);
+  const expected = preds.length ? Math.max(...preds.map((p) => atlasDepths.depths.get(p) + 1)) : 0;
+  assert.equal(atlasDepths.depths.get(id), expected);
+}
+
+// Cross-check bridgeEdges: removing any bridge must split the graph; removing a non-bridge must not.
+const bridgeSet = new Set(connectionsFor.bridgeEdges());
+const nonBridge = links.find((edge) => !bridgeSet.has(edge));
+assert.ok(nonBridge);
+assert.equal(
+  indexConnections(
+    people.map((p) => p.id),
+    links.filter((edge) => edge !== nonBridge),
+  ).connectedComponents().length,
+  1,
+);
+for (const bridge of [...bridgeSet].slice(0, 5)) {
+  assert.equal(
+    indexConnections(
+      people.map((p) => p.id),
+      links.filter((edge) => edge !== bridge),
+    ).connectedComponents().length,
+    2,
+  );
+}
 
 // Check every ordered pair against independent distances and original edges.
 for (const mode of ["all", "historical"]) {
@@ -141,7 +215,10 @@ const chain = ids.slice(1).map((id) => [id - 1, id, "", "chain"]);
 const hub = ids.slice(2).map((id) => [0, id, "", "hub"]);
 const large = indexConnections(ids, [...chain, ...hub]);
 assert.deepEqual(large.shortestPath(ids.at(-1), 0), [hub.at(-1)]);
-assert.deepEqual(indexConnections(ids, chain).shortestPath(0, ids.at(-1)), chain);
+const chainGraph = indexConnections(ids, chain);
+assert.deepEqual(chainGraph.shortestPath(0, ids.at(-1)), chain);
+assert.equal(chainGraph.bridgeEdges().length, chain.length);
+assert.equal(large.bridgeEdges().length, 0);
 assert.equal(connectionsFor.shortestPath(6, 57).length, 2);
 const branchPath = branchPathBetween(branches[0], branches.at(-1));
 assert.ok(branchPath.length >= 2, "Expected multi-hop branch path");
