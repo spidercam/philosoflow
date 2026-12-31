@@ -38,13 +38,13 @@ export const histories: Thread[] = [
   ],
   [
     "Can anything stand on its own?",
-    ["no-self", "Early Buddhism", "Discourse on Not-Self", "SN 22.59", sutra + "sn22.59/en/sujato"],
+    ["no-self", "Early Buddhism", "Pāli Canon", "Discourse on Not-Self (SN 22.59)", sutra + "sn22.59/en/sujato"],
     ["madhyamaka", "2nd–3rd c.", "Nāgārjuna", "Fundamental Verses on the Middle Way"],
     ["compassion", "8th c.", "Śāntideva", "The Way of the Bodhisattva"],
   ],
   [
     "What can we know with certainty?",
-    ["skepticism", "c. 200", "Sextus Empiricus", "Outlines of Pyrrhonism I", 17556],
+    ["skepticism", "c. 200", "Sextus Empiricus", "Outlines of Pyrrhonism I (in Patrick, 1899)", 17556],
     ["rationalism", "1641", "René Descartes", "Meditations on First Philosophy"],
     ["empiricism", "1690", "John Locke", "An Essay Concerning Human Understanding", 10615],
     ["causation", "1748", "David Hume", "An Enquiry Concerning Human Understanding VII", hume + "7"],
@@ -86,7 +86,7 @@ export const histories: Thread[] = [
   ],
   [
     "How does practice shape what we notice?",
-    ["buddhist-ethics", "Early Buddhism", "Penetrative Discourse", "AN 6.63", sutra + "an6.63/en/sujato"],
+    ["buddhist-ethics", "Early Buddhism", "Pāli Canon", "Penetrative Discourse (AN 6.63)", sutra + "an6.63/en/sujato"],
     ["confucianism", "Early China", "Confucian tradition", "Analects", texts + "analects"],
     ["neo-confucianism", "12th c.", "Zhu Xi", "Commentary on the Great Learning"],
     ["moral-attention", "1970 collection", "Iris Murdoch", "The Sovereignty of Good"],

@@ -219,7 +219,7 @@ export const exchanges: Record<string, Exchange | undefined> = {
     "epicureanism",
   ],
   "social-contract/general-will": [
-    "Hobbes argues that escaping mutual insecurity requires transferring our right of self-defense to a sovereign whose word is law.",
+    "Hobbes argues that escaping mutual insecurity requires laying down our right to govern ourselves at will and authorizing a sovereign whose word is law.",
     "Rousseau counters that trading liberty for peace only replaces anarchy with subjection; legitimacy requires citizens to obey laws they author together through the general will.",
     "How can a minority know whether a vote expresses the general will or merely the interest of a faction?",
     "social-contract",

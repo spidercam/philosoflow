@@ -102,7 +102,7 @@ export const reading: Record<number, [string, string]> = {
   ],
   54: ["The Human Condition V", "Why might beginning something new depend on other people?"],
   55: ["A Theory of Justice §§3–4", "What rules would you choose before learning your place in society?"],
-  56: ["Intention §§5–8", "If someone moves a handle and pumps water, how many actions have they performed?"],
+  56: ["Intention §23", "If someone moves a handle and pumps water, how many actions have they performed?"],
   57: ["Analects 2.3 and 12.1", "What changes when a person behaves well from respect instead of fear?"],
   58: ["Mencius 2A6", "A child is about to fall into a well. What does your first impulse reveal?"],
   59: ["Xunzi 23", "If goodness needs training, where does the desire to train come from?"],
@@ -303,7 +303,7 @@ export const reading: Record<number, [string, string]> = {
   ],
   126: [
     "The Problem of Abortion and the Doctrine of the Double Effect",
-    "Why do many people judge diverting a runaway trolley differently from pushing someone onto the tracks?",
+    "Why do many people judge steering a runaway trolley away from five people differently from framing one innocent person to save five?",
   ],
   127: [
     "Aristotle, Physics VI.9, 239b14–29",
@@ -733,7 +733,7 @@ export const reading: Record<number, [string, string]> = {
     "What changes when you include both what exists and what exceeds our grasp inside a single account of nature?",
   ],
   254: [
-    "Questions on Aristotle’s On the Heavens II.12, on impetus",
+    "Questions on Aristotle’s Physics VIII.12, on impetus",
     "Why does a heavy stone travel farther than a feather when thrown with the same effort?",
   ],
   255: [
@@ -1050,7 +1050,7 @@ export const excerpts: Record<number, [string, string, string]> = {
     "https://www.gutenberg.org/files/408/408-h/408-h.htm",
   ],
   74: [
-    "Caste is not just a division of labour, it is a division of labourers.",
+    "Caste System is not merely division of labour. It is also a division of labourers.",
     "Annihilation of Caste · 1936",
     "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/section_4.html",
   ],
@@ -1069,7 +1069,7 @@ export const excerpts: Record<number, [string, string, string]> = {
     "Enchiridion 1 · translated by Elizabeth Carter",
     "https://classics.mit.edu/Epictetus/epicench.html",
   ],
-  115: [
+  121: [
     "There are, then, cases where a fact cannot come at all unless a preliminary faith exists in its coming.",
     "The Will to Believe · 1896",
     "https://www.gutenberg.org/ebooks/26659",
@@ -1122,7 +1122,7 @@ export const glossary = [
   ["Empiricism", "The view that experience is a central source of knowledge.", 38],
   ["Epistemology", "The study of knowledge, evidence and justified belief.", 70],
   ["Eudaimonia", "Human flourishing or living well through sustained exercise of virtue.", 7],
-  ["Fallibilism", "The recognition that any empirical belief or scientific theory remains open to revision.", 114],
+  ["Fallibilism", "The recognition that any empirical belief or scientific theory remains open to revision.", 120],
   ["Forms", "In Plato, intelligible objects such as Beauty itself that particular things can share in.", 6],
   [
     "Four–Seven debate",
@@ -1137,7 +1137,7 @@ export const glossary = [
     "The Buddhist teaching that changing aspects of experience should not be taken as a permanent self.",
     66,
   ],
-  ["Phenomenology", "Close description of how objects, space and time appear to conscious experience.", 113],
+  ["Phenomenology", "Close description of how objects, space and time appear to conscious experience.", 114],
   ["Ritual", "In Confucian thought, patterned conduct that can cultivate respect and shape character.", 57],
   [
     "Sage philosophy",

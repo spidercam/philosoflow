@@ -585,7 +585,7 @@ export const people = [
     10,
     "Hebrew",
     "Jeremiah",
-    "c. 627–586 BCE",
+    "fl. c. 627–586 BCE",
     "Covenant and conscience",
     "What would it mean to carry a law inside oneself? Jeremiah 31 imagines a renewed covenant in which instruction is written on the heart.",
     "jeremiah/31",
@@ -1232,14 +1232,14 @@ chapters.push(
       ],
       [
         43,
-        "Colleagues and rivals at the University of Berlin, Hegel sharply criticized Schleiermacher’s appeal to religious feeling, insisting that spirit must be comprehended through conceptual reason.",
+        "Though colleagues at the University of Berlin, Hegel sharply criticized Schleiermacher’s appeal to religious feeling, insisting that spirit must be comprehended through conceptual reason.",
       ],
     ],
     [
       38,
       [
         95,
-        "Lifelong friends in the Scottish Enlightenment, Smith built on Hume’s account of sympathy while developing the impartial spectator in The Theory of Moral Sentiments.",
+        "Building on his lifelong friendship with Hume in the Scottish Enlightenment, Smith developed Hume’s account of sympathy alongside the impartial spectator in The Theory of Moral Sentiments.",
       ],
       [
         97,
@@ -1532,7 +1532,7 @@ chapters.push(
       ],
       [
         134,
-        "In Memorabilia II.1 Xenophon stages a debate with Aristippus over whether self-control prepares a person for freedom or for the burdens of ruling.",
+        "In Memorabilia II.1 Xenophon stages a debate between Socrates and Aristippus over whether self-control prepares a person for freedom or for the burdens of ruling.",
         true,
       ],
     ],
@@ -2281,7 +2281,7 @@ chapters.push(
       ],
       [
         236,
-        "Both Nishida’s students wrestled with history and political crisis in wartime Japan: Miki turned to the creative imagination and humanism, while Tanabe later called for philosophical repentance.",
+        "Both Kyoto School thinkers wrestled with history and political crisis in wartime Japan: Nishida’s student Miki turned to the creative imagination and humanism, while Nishida’s colleague Tanabe later called for philosophical repentance.",
         true,
       ],
     ],
@@ -3179,7 +3179,8 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     304,
     305,
-    "Musonius’s teaching shaped the later Stoic Hierocles. Both turn household relationships into exercises in moral responsibility, from educating children to caring for extended family.",
+    "Both Stoics turn household relationships into exercises in moral responsibility, from educating children to caring for extended family.",
+    true,
   ],
   [
     239,
@@ -3195,7 +3196,7 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     115,
     247,
-    "Kuki studied with Heidegger in Marburg and Freiburg, engaging phenomenology in his analysis of iki while their conversations helped inspire Heidegger’s later dialogue on Japanese aesthetics.",
+    "Kuki met Heidegger in Freiburg and studied with him in Marburg, engaging phenomenology in his analysis of iki while their conversations helped inspire Heidegger’s later dialogue on Japanese aesthetics.",
   ],
   [
     115,
@@ -3787,7 +3788,7 @@ export const bridges: [number, number, string, boolean?][] = [
   [
     224,
     72,
-    "In his Brahmasūtrabhāṣya and Upadeśasāhasrī, Śaṅkara challenges Kumārila Bhaṭṭa’s Mīmāṃsā claim that Vedic ritual action brings liberation, arguing that only knowledge of non-dual Brahman removes ignorance.",
+    "In his Brahmasūtrabhāṣya and Upadeśasāhasrī, Śaṅkara challenges Kumārila Bhaṭṭa’s Mīmāṃsā insistence on Vedic ritual duty, arguing that only knowledge of non-dual Brahman removes ignorance and brings liberation.",
   ],
   [
     69,
