@@ -5,7 +5,7 @@ nav{gap:clamp(12px,1.5vw,28px);position:static;transform:none}
 header{gap:10px}
 .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .theme-toggle{width:40px;height:40px;padding:0;justify-content:center;flex:none}
-@media(min-width:901px) and (max-width:1200px){nav{gap:10px}nav svg.lucide{display:none}.search{width:210px}}
+@media(min-width:901px) and (max-width:1320px){nav{gap:10px}nav svg.lucide{display:none}.search{width:210px}}
 @media(max-width:900px){header{gap:0}nav{justify-content:space-evenly;gap:0}.header-actions{margin-left:auto}.search{margin-left:0}}
 @media(max-width:740px){.theme-toggle{width:44px;height:44px}.tools:has(.chapters) .active-filters{grid-column:1/-1;grid-row:3;padding-bottom:8px}}
 @media(max-width:580px){nav svg.lucide{display:none}nav{font-size:.94rem;justify-content:space-between}nav a,nav button{padding-inline:2px}}
@@ -126,7 +126,7 @@ select:hover{border-color:var(--rust)}
 [data-theme=evening] :is(.timeline-eras .active,.stream .intro span,.connection-rel,.subjects [aria-current=page],button:hover){color:var(--rust)}
 [data-theme=evening] .portrait{border-color:var(--line)}
 [data-theme=evening] :is(article,dialog){--scroll-track:var(--paper);--scroll-thumb:var(--border)}
-@media(min-width:901px) and (max-width:1020px){.site-header .search{width:40px;padding:0;justify-content:center}.site-header .search :is(span,kbd){display:none}}
+@media(min-width:901px) and (max-width:1100px){.site-header .search{width:40px;padding:0;justify-content:center}.site-header .search :is(span,kbd){display:none}}
 
 /* Full timeline navigation */
 .era-picker {

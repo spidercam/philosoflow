@@ -12,6 +12,7 @@ import { connectionsFor } from "../src/graph.ts";
 import { journeys } from "../src/journeys.ts";
 import { neighborhood } from "../src/map-layout.ts";
 import { excerpts, glossary, names, reading } from "../src/reading.ts";
+import { books, picks, recommend, search } from "../src/recommendations.ts";
 import { flowSlug, mapSlug, slugify, thinkerSlug } from "../src/slugs.ts";
 import { decks } from "../src/symposium.ts";
 import { fullTimeline } from "../src/timeline-map.ts";
@@ -345,3 +346,33 @@ console.log(
   decks.length,
   `symposium decks (${symposiumClues} clues), 1 atlas component verified (0 historical cycles, max depth ${maxDepth}, ${atlasBridges.length} bridge edges)`,
 );
+
+for (const book of books) {
+  assert.equal(new URL(book.url).protocol, "https:", book.name);
+  assert(
+    book.topics.every((topic) => branchIds.has(topic)),
+    book.name,
+  );
+  assert(
+    book.ids.every((id) => people.some((p) => p.id === id)),
+    book.name,
+  );
+}
+for (const pick of picks.values()) {
+  const matches = recommend([pick]);
+  assert(matches.length, pick.key);
+  assert(
+    matches.every(({ book, reasons }) => book.key !== pick.key && reasons.length > 0),
+    pick.key,
+  );
+  assert.equal(new Set(matches.map(({ book }) => book.key)).size, matches.length, pick.key);
+}
+assert.equal(search("The Republic", [])[0].name, "Republic");
+assert.equal(search("Soren Kierkegaard", [])[0].name, "Søren Kierkegaard");
+const stoicism = picks.get("branch:stoicism");
+const marcus = picks.get("thinker:106");
+assert.equal(recommend([stoicism, marcus])[0].book.name, "Meditations");
+assert(recommend([stoicism], true).every(({ book }) => !book.topics.includes("stoicism")));
+assert(recommend([marcus], true).every(({ book }) => !book.ids.includes(106)));
+assert.equal(recommend([picks.get("branch:induction")])[0].book.guide, "/branches/induction/");
+console.log(`${picks.size} Discover choices and ${books.length} readings verified`);

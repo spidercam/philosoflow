@@ -576,7 +576,7 @@ export const branches: Branch[] = [
     "Justice",
     "Republicanism",
     "Rome to today",
-    [102, 109],
+    [102, 109, 264],
     "A generous master might never interfere with a servant. Republican accounts ask whether the servant can be free while still depending on the master’s goodwill.",
     ["Citizenship", "Taking part in public decisions makes citizens authors of common rules."],
     ["Roman liberty", "Dependence on a master supplies a model of political unfreedom."],

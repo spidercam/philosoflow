@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { debatesFor, historyByBranch } from "./branch-history";
 import { itemHref, navigateBranch, saveHash, thinkersFor } from "./branch-nav";
 import { questions } from "./branch-questions";
+import { categories } from "./categories";
 import { byId } from "./data";
 import { banks, developments } from "./developments";
-import { flows } from "./flows";
 import { ArrowRight, X } from "./icons";
 import { branchUrl, normalizeText } from "./slugs";
 import { branches } from "./traditions";
@@ -135,7 +135,7 @@ export function BranchIndex({
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="filters" role="group" aria-label="Filter by category">
-          {["", ...flows.map((f) => f.theme)].map((name) => (
+          {["", ...categories.map((f) => f.theme)].map((name) => (
             <button type="button" key={name} aria-pressed={category === name} onClick={() => filter(name)}>
               {name || "All"}
             </button>

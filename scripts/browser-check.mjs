@@ -31,7 +31,7 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     page.on("pageerror", (error) => errors.push(error.message));
     // Page-specific actions must not move the primary navigation.
     const positions = new Map();
-    for (const route of ["/", "/branches/", "/daily/", "/support/"]) {
+    for (const route of ["/", "/branches/", "/daily/", "/discover/", "/support/"]) {
       await page.goto("https://site.test" + route);
       await page.locator(".site-actions button").first().waitFor();
       const primary = page.locator(".site-nav > a:nth-child(-n+3)");
@@ -54,6 +54,32 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
         else assert.deepEqual(boxes, positions.get(width), route + " header at " + width);
       }
     }
+    await page.getByRole("link", { name: "Discover", exact: true }).click();
+    const picker = page.getByRole("combobox");
+    for (const term of ["Stoicism", "Plato", "Meditations"]) {
+      await picker.fill(term);
+      await picker.press("Enter");
+      await page.getByRole("button", { name: `Remove ${term}`, exact: true }).waitFor();
+    }
+    assert.equal(await page.locator(".picker button").count(), 3);
+    assert.equal(await page.locator("article").count(), 0);
+    await page.reload();
+    await page.getByRole("button", { name: "Find books" }).click();
+    await page.locator("article").first().waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Meditations", exact: true }).count(), 0);
+    await page.getByRole("checkbox").check();
+    await page.reload();
+    await page.getByRole("button", { name: "Remove Plato" }).waitFor();
+    assert(await page.getByRole("checkbox").isChecked());
+    await page.locator("article").first().waitFor();
+    await picker.press("Backspace");
+    assert.equal(await page.locator(".picker button").count(), 2);
+    assert.equal(await page.locator("article").count(), 0);
+    await picker.press("Enter");
+    await page.locator("article").first().waitFor();
+    await page.getByRole("button", { name: "Clear all" }).click();
+    await page.getByText("Starting points").waitFor();
+    assert.equal(new URL(page.url()).search, "");
     await page.goto("https://site.test/");
     const worldTransform = () =>
       page.locator(".world").evaluate((el) => {

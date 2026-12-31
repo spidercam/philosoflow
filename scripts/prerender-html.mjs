@@ -102,7 +102,7 @@ export function renderPage({
 
 export function siteHeaderHtml() {
   const iconSpace = '<svg class="lucide" aria-hidden="true"></svg>';
-  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="/branches/">${iconSpace}Branches</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
+  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="/branches/">${iconSpace}Branches</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
 }
 
 export function renderSitemapXml(sitemapUrls) {

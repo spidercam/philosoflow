@@ -15,7 +15,7 @@ if (!stage || !metaPath || !donePath) {
 
 // Kick off all directory creations on libuv threads immediately so they overlap
 // with data/graph verification and esbuild.
-for (const sub of ["maps", "flows", "thinkers", "support", "daily", "branches"]) {
+for (const sub of ["maps", "flows", "thinkers", "support", "discover", "daily", "branches"]) {
   mkdirSync(join(stage, sub), { recursive: true });
 }
 const dirsReady = Promise.all([
@@ -73,6 +73,7 @@ const templates = {
   main: prepareTemplate("index.html", "/src/main.tsx"),
   branches: prepareTemplate("branches/index.html", "/src/branches.tsx"),
   daily: prepareTemplate("daily/index.html", "/src/daily.tsx"),
+  discover: prepareTemplate("discover/index.html", "/src/discover.tsx"),
   support: prepareTemplate("support/index.html", "/src/support.tsx"),
 };
 

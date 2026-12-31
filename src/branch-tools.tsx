@@ -1,8 +1,8 @@
 import { type MouseEvent, useRef, useState } from "react";
 import { contrasts, trails } from "./branch-journeys";
+import { categories } from "./categories";
 import { byId } from "./data";
 import { bankLabels } from "./developments";
-import { flows } from "./flows";
 import { ArrowLeft, ArrowRight, Columns2, Waypoints, X } from "./icons";
 import { branchPath, branchUrl } from "./slugs";
 import { branches, branchPathBetween } from "./traditions";
@@ -72,7 +72,7 @@ function Comparison({ branch, close, navigate }: { branch: Branch; close: () => 
           <p>{connection}</p>
         ) : (
           [...new Set(pair.map((item) => item.category))].map((category) => (
-            <p key={category}>{flows.find((f) => f.theme === category)?.question}</p>
+            <p key={category}>{categories.find((f) => f.theme === category)?.question}</p>
           ))
         )}
         {!!shared.length && <p>Shared thinkers · {shared.join(", ")}</p>}

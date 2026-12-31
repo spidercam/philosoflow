@@ -23,6 +23,13 @@
       "fontKiB": 41,
       "totalKiB": 450
     },
+    "/discover/": {
+      "jsKiB": 280,
+      "cssKiB": 10,
+      "imageKiB": 271,
+      "fontKiB": 41,
+      "totalKiB": 650
+    },
     "/daily/": {
       "jsKiB": 165,
       "cssKiB": 10,

@@ -3,7 +3,7 @@ import { ChevronDown, GitBranch, List, Moon, Network, Search, Sun, TreeDeciduous
 import "@fontsource/eb-garamond/latin-500-italic.css";
 import "./site-header.css";
 
-export type SiteHeaderPage = "map" | "flows" | "branches" | "index" | "daily" | "support";
+export type SiteHeaderPage = "map" | "flows" | "branches" | "index" | "discover" | "daily" | "support";
 
 const READER_KEY = "philosophy-flow.reader.v1";
 
@@ -103,6 +103,9 @@ export function SiteHeader({
         <a href={flowsHref} aria-current={current === "flows" ? "page" : undefined} onClick={onFlowsClick}>
           <GitBranch />
           Flows
+        </a>
+        <a href="/discover/" aria-current={current === "discover" ? "page" : undefined}>
+          Discover
         </a>
         {onIndexClick ? (
           <button type="button" aria-pressed={current === "index"} onClick={onIndexClick}>

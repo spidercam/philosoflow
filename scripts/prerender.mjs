@@ -48,12 +48,14 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
           main: templatesArg,
           branches: readFileSync(join(DIST, "branches", "index.html"), "utf8"),
           daily: readFileSync(join(DIST, "daily", "index.html"), "utf8"),
+          discover: readFileSync(join(DIST, "discover", "index.html"), "utf8"),
           support: readFileSync(join(DIST, "support", "index.html"), "utf8"),
         }
       : (templatesArg ?? {
           main: readFileSync(join(DIST, "index.html"), "utf8"),
           branches: readFileSync(join(DIST, "branches", "index.html"), "utf8"),
           daily: readFileSync(join(DIST, "daily", "index.html"), "utf8"),
+          discover: readFileSync(join(DIST, "discover", "index.html"), "utf8"),
           support: readFileSync(join(DIST, "support", "index.html"), "utf8"),
         });
 
@@ -63,7 +65,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
   const leafDirsReady = [];
 
   if (!dirsReady) {
-    for (const sub of ["maps", "flows", "thinkers", "branches", "daily", "support"]) {
+    for (const sub of ["maps", "flows", "thinkers", "branches", "daily", "discover", "support"]) {
       const full = join(DIST, sub);
       dirs.add(full);
       mkdirSync(full, { recursive: true });
@@ -101,7 +103,13 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     }
   }
 
-  const sitemapUrls = [`${SITE_URL}/`, `${SITE_URL}/branches/`, `${SITE_URL}/daily/`, `${SITE_URL}/support/`];
+  const sitemapUrls = [
+    `${SITE_URL}/`,
+    `${SITE_URL}/branches/`,
+    `${SITE_URL}/daily/`,
+    `${SITE_URL}/discover/`,
+    `${SITE_URL}/support/`,
+  ];
 
   // 1. Homepage: dist/index.html
   {
@@ -661,6 +669,22 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     );
   }
 
+  {
+    const description =
+      "Find philosophy books and shorter readings based on thinkers, philosophies and works you already enjoy.";
+    writeHtml(
+      "discover/index.html",
+      renderPage({
+        template: templates.discover,
+        title: `Discover books — ${SITE_NAME}`,
+        description,
+        canonical: `${SITE_URL}/discover/`,
+        bodyHtml: `${siteHeaderHtml()}<main><h1>Discover books</h1><p>${esc(description)}</p><p>Enable JavaScript for personalized recommendations or <a href="/branches/">browse the reading guides</a>.</p></main>`,
+      }),
+      "src/discover.tsx",
+    );
+  }
+
   // 8. Support page: dist/support/index.html
   {
     const canonical = `${SITE_URL}/support/`;
@@ -714,7 +738,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
   }
 
   console.log(
-    `Prerendered 1 home, ${allMaps.length} maps, ${flows.length} flows, ${people.length} thinkers, ${branches.length + 1} branch pages, daily, support, 404.html, and sitemap.xml (${sitemapUrls.length} URLs)`,
+    `Prerendered 1 home, ${allMaps.length} maps, ${flows.length} flows, ${people.length} thinkers, ${branches.length + 1} branch pages, daily, discover, support, 404.html, and sitemap.xml (${sitemapUrls.length} URLs)`,
   );
 }
 

@@ -15,7 +15,7 @@ import {
 } from "./branch-nav";
 import { questions } from "./branch-questions";
 import { StudyTools, Trail } from "./branch-tools";
-import { flows } from "./flows";
+import { categories } from "./categories";
 import { concepts, conceptUrl, routes } from "./genealogies";
 import { GenealogyPlayer } from "./genealogy-player";
 import {
@@ -102,7 +102,7 @@ function Categories({ browse }: { browse: (category: string, trigger: HTMLButton
         Choose a category
       </h2>
       <div className="category-list">
-        {flows.map(({ theme, title, question }) => {
+        {categories.map(({ theme, title, question }) => {
           const Icon = categoryIcons[theme];
           const count = branches.filter((b) => b.category === theme).length;
           return (
@@ -160,7 +160,7 @@ function Explorer({
   return (
     <>
       <nav className="traditions" aria-label="Philosophical categories">
-        {flows.map(({ theme, title }) => {
+        {categories.map(({ theme, title }) => {
           const active = branch.category === theme;
           const first = branches.find((b) => b.category === theme)!;
           const href = branchPath((active ? branch : first).id);

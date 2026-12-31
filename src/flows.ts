@@ -1,3 +1,5 @@
+import { categories } from "./categories.ts";
+
 // The sequence is thematic. Only the separately curated map edges assert influence.
 type Flow = {
   title: string;
@@ -7,9 +9,7 @@ type Flow = {
 };
 export const flows: Flow[] = [
   {
-    title: "Metaphysics",
-    theme: "Reality",
-    question: "What stays the same when everything changes?",
+    ...categories[0],
     steps: [
       [
         0,
@@ -425,9 +425,7 @@ export const flows: Flow[] = [
     ],
   },
   {
-    title: "Epistemology",
-    theme: "Knowledge",
-    question: "What makes a belief worth trusting?",
+    ...categories[1],
     steps: [
       [
         131,
@@ -857,9 +855,7 @@ export const flows: Flow[] = [
     ],
   },
   {
-    title: "Ethics",
-    theme: "Morality",
-    question: "What makes a life good or an action right?",
+    ...categories[2],
     steps: [
       [
         12,
@@ -1250,9 +1246,7 @@ export const flows: Flow[] = [
     ],
   },
   {
-    title: "Political & Social Philosophy",
-    theme: "Justice",
-    question: "Who should have power, and on what terms?",
+    ...categories[3],
     steps: [
       [
         84,
@@ -1662,9 +1656,7 @@ export const flows: Flow[] = [
     ],
   },
   {
-    title: "Logic",
-    theme: "Reasoning",
-    question: "What makes a conclusion follow?",
+    ...categories[4],
     steps: [
       [
         60,

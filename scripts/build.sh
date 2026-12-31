@@ -65,7 +65,7 @@ pid_tsc=$!
 # 2. Bundle client JS, CSS, and fonts via native esbuild binary
 (
   set +e
-  GOMAXPROCS=4 "$ESBUILD" src/main.tsx src/support.tsx src/daily.tsx src/branches.tsx \
+  GOMAXPROCS=4 "$ESBUILD" src/main.tsx src/support.tsx src/daily.tsx src/discover.tsx src/branches.tsx \
     --bundle --splitting --format=esm --minify --target=es2022 --jsx=automatic \
     '--define:process.env.NODE_ENV="production"' \
     '--entry-names=assets/[name]-[hash]' \
