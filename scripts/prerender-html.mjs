@@ -127,10 +127,30 @@ ${sitemapUrls
   .map(
     (loc) => `  <url>
     <loc>${esc(loc)}</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>`,
   )
   .join("\n")}
 </urlset>
+`;
+}
+
+export function renderFeedXml(people, thinkerPath) {
+  const items = people
+    .slice()
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(
+      (p) =>
+        `<item><title>${esc(p.name)}</title><link>https://www.philosoflow.org${thinkerPath(p.name)}</link><guid>https://www.philosoflow.org${thinkerPath(p.name)}</guid><description>${esc(p.summary)}</description></item>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Philosoflow</title>
+<link>https://www.philosoflow.org/</link>
+<description>Thinker profiles and reading notes from Philosoflow.</description>
+${items}
+</channel></rss>
 `;
 }
 

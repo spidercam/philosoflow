@@ -37,6 +37,7 @@ import {
 import {
   esc,
   parseIsoYears,
+  renderFeedXml,
   renderNotFoundHtml,
   renderPage as renderPageHtml,
   renderSitemapXml,
@@ -83,7 +84,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
         leafDirsReady.push(mkdir(dir, { recursive: true }));
       }
     }
-    if (getAssets && relPath !== "sitemap.xml" && relPath !== "404.html") {
+    if (getAssets && relPath !== "sitemap.xml" && relPath !== "feed.xml" && relPath !== "404.html") {
       pendingPages.push([full, html, entryPoint]);
     } else {
       immediateWrites.push([full, html]);
@@ -129,7 +130,9 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
       "How to read the maps, connections and reading guides in Philosoflow.",
       `<h2>Reading a map</h2><p>Start with a question, such as <a href="/flows/reality/">what is real?</a> Follow the steps to see how different thinkers framed it. The order gives you a reading path. Two adjacent thinkers may never have read each other.</p>
       <h2>How to interpret connections</h2><p>Read the note on each connection before inferring influence. A shared problem, a disagreement and a teacher’s relationship with a student are different kinds of evidence. School labels group thinkers for navigation and can obscure changes across a lifetime.</p>
-      <h2>Checking a claim</h2><p>Choose a <a href="/thinkers/">thinker</a>, consult the linked reading and compare the summary with the original argument in context. Dates marked circa are approximate. The selection is a starting point for study and leaves many traditions and authors open for further exploration.</p>`,
+      <h2>Sources and limits</h2><p>Thinker summaries and connection notes are written for orientation. Further-reading links usually point to the Stanford Encyclopedia of Philosophy, the Internet Encyclopedia of Philosophy, or a public-domain or widely cited primary text. Dates marked circa are approximate. The atlas currently includes ${people.length} thinkers across Western, Islamic, Jewish, South Asian, Chinese, Korean, Japanese, African and Latin American traditions. It is a curated starting point, not a complete history of philosophy.</p>
+      <h2>Checking a claim</h2><p>Choose a <a href="/thinkers/">thinker</a>, consult the linked reading and compare the summary with the original argument in context. If a note overstates influence, treat the linked sources as the authority.</p>
+      <h2>Who made this</h2><p>Philosoflow is built by <a href="https://www.cammorgan.com/">Cam Morgan</a>. The maps, essays and reading guides are editorial selections meant for study, teaching and independent reading.</p>`,
     ],
   ]) {
     const canonical = `${SITE_URL}/${slug}/`;
@@ -383,7 +386,8 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     <h1>${esc(p.name)}</h1>
     <p class="meta">${esc(p.date)} · ${esc(p.tradition)} · ${esc(p.school)}</p>
     <p>${esc(p.summary)}</p>
-    ${essays[p.name] ? `<p>${esc(essays[p.name])}</p>` : ""}
+    ${essays[p.name] ? `<h2>A question to carry into the reading</h2><p>${esc(essays[p.name])}</p>` : ""}
+    <p>Built by <a href="https://www.cammorgan.com/">Cam Morgan</a>. <a href="/about/">How to read these maps</a>.</p>
     ${guide ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>` : ""}
     <p><a href="${esc(p.url)}" rel="noreferrer">Further reading</a></p>
     <h2>Maps</h2>
@@ -748,8 +752,9 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     );
   }
 
-  // 9. Auto-generated sitemap.xml
+  // 9. Auto-generated sitemap.xml and RSS feed
   writeHtml("sitemap.xml", renderSitemapXml(sitemapUrls));
+  writeHtml("feed.xml", renderFeedXml(people, thinkerPath));
 
   // 10. Clean 404.html
   writeHtml("404.html", renderNotFoundHtml());

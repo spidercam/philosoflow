@@ -1,6 +1,6 @@
 # Philosoflow
 
-An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Currently includes 330 thinkers, 537 explained connections, 56 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
+An interactive atlas of philosophical traditions from antiquity through modern thought, published at [philosoflow.org](https://www.philosoflow.org/). Start with [Plato](https://www.philosoflow.org/thinkers/plato/), the [Philosophers A–Z](https://www.philosoflow.org/thinkers/) directory, or [About](https://www.philosoflow.org/about/). Currently includes 330 thinkers, 537 explained connections, 56 thematic and historical maps alongside an interactive full timeline, and five cross-tradition flows.
 
 The site uses React and TypeScript with Vite for development and esbuild for production, static prerendering for individual map, flow and thinker pages, and [Blood](https://blood-lang.org/) compiled to WebAssembly to [index connections between thinkers](#how-the-site-uses-blood).
 

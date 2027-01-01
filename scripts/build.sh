@@ -126,3 +126,4 @@ fi
 if [ -e "$prev/.git" ]; then
   mv "$prev/.git" dist/.git
 fi
+python3 scripts/og-images.py
