@@ -759,4 +759,6 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+if (!document.querySelector("main.reference")) {
+  createRoot(document.getElementById("root")!).render(<App />);
+}

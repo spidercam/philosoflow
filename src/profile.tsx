@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { navClick, Portrait } from "./common";
 import { byId, chapters, type Person } from "./data";
 import { flows } from "./flows";
@@ -29,6 +30,10 @@ export function Profile({
   open,
   focus,
 }: ProfileProps) {
+  const [essays, setEssays] = useState<Record<string, string>>({});
+  useEffect(() => {
+    void import("./essays").then((module) => setEssays(module.essays));
+  }, []);
   const adjacent = connectionsFor(selected.id);
   const upstream = connectionsFor.historicalReach(selected.id, "ancestors").length;
   const downstream = connectionsFor.historicalReach(selected.id, "descendants").length;
@@ -51,6 +56,8 @@ export function Profile({
         {selected.date} · {selected.tradition} · {selected.school}
       </p>
       <p>{selected.summary}</p>
+      {essays[selected.name] && <p>{essays[selected.name]}</p>}
+      <a href="/thinkers/">All thinkers A–Z</a>
       <ProfileTools key={selected.id} reader={reader} p={selected} library={library} focus={focus} />
       <a href={selected.url} target="_blank" rel="noreferrer">
         {selected.url.includes("usccb")

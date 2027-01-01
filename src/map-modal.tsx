@@ -283,7 +283,8 @@ export function MapModal({
                   <a href="https://bible.usccb.org/bible/sirach/49">Sirach 49</a>.
                 </p>
                 <p>
-                  Philosoflow is free and ad-free. <a href="/support/">Support the site</a>.
+                  <a href="/about/">How to read the maps</a> · <a href="/thinkers/">Thinkers A–Z</a>. Philosoflow is
+                  free and ad-free. <a href="/support/">Support the site</a>.
                 </p>
                 <p className="about-disclosure">Some book links are Amazon affiliate links. {amazonDisclosure}</p>
               </>

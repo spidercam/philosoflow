@@ -1805,3 +1805,19 @@ dialog.search-dialog {
   .search-summary { margin-block: 3px; }
   .search-scopes { margin-top: 0; }
 }
+
+.reference {
+  overflow: auto;
+  padding: 2rem max(5vw, (100% - 44rem) / 2);
+  line-height: 1.75;
+}
+.reference :is(h1, h2) {
+  margin-top: 1em;
+  font-family: var(--serif);
+}
+.reference a {
+  color: var(--rust);
+}
+.reference ul {
+  padding: 1rem;
+}

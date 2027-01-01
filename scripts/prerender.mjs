@@ -8,6 +8,7 @@ import { contrasts, trails } from "../src/branch-journeys.ts";
 import { questions } from "../src/branch-questions.ts";
 import { byId, chapters, people } from "../src/data.ts";
 import { bankLabels, developments } from "../src/developments.ts";
+import { essays } from "../src/essays.ts";
 import { flows } from "../src/flows.ts";
 import { connectionsFor } from "../src/graph.ts";
 import { journeys } from "../src/journeys.ts";
@@ -112,6 +113,38 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     `${SITE_URL}/support/`,
   ];
 
+  for (const [slug, heading, description, content] of [
+    [
+      "thinkers",
+      "Philosophers A–Z",
+      "Browse philosophers by name, dates and school of thought.",
+      `<ul>${[...people]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((p) => `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> · ${esc(p.date)} · ${esc(p.school)}</li>`)
+        .join("")}</ul>`,
+    ],
+    [
+      "about",
+      "About Philosoflow",
+      "How to read the maps, connections and reading guides in Philosoflow.",
+      `<h2>Reading a map</h2><p>Start with a question, such as <a href="/flows/reality/">what is real?</a> Follow the steps to see how different thinkers framed it. The order gives you a reading path. Two adjacent thinkers may never have read each other.</p>
+      <h2>How to interpret connections</h2><p>Read the note on each connection before inferring influence. A shared problem, a disagreement and a teacher’s relationship with a student are different kinds of evidence. School labels group thinkers for navigation and can obscure changes across a lifetime.</p>
+      <h2>Checking a claim</h2><p>Choose a <a href="/thinkers/">thinker</a>, consult the linked reading and compare the summary with the original argument in context. Dates marked circa are approximate. The selection is a starting point for study and leaves many traditions and authors open for further exploration.</p>`,
+    ],
+  ]) {
+    const canonical = `${SITE_URL}/${slug}/`;
+    sitemapUrls.push(canonical);
+    writeHtml(
+      `${slug}/index.html`,
+      renderPage({
+        title: `${heading} | ${SITE_NAME}`,
+        canonical,
+        description,
+        bodyHtml: `<main class="reference"><nav><a href="/">Philosoflow</a> · <a href="/thinkers/">Thinkers</a> · <a href="/about/">About</a></nav><h1>${heading}</h1><p>${description}</p>${content}</main>`,
+      }),
+    );
+  }
+
   // 1. Homepage: dist/index.html
   {
     const sortedPeople = [...people].sort((a, b) => a.name.localeCompare(b.name));
@@ -143,7 +176,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
             .join(" → ")})</li>`,
       )
       .join("")}</ul>
-    <h2>All Thinkers (${people.length})</h2>
+    <p><a href="/thinkers/">Browse A–Z</a> · <a href="/about/">About the maps</a></p><h2>All Thinkers (${people.length})</h2>
     <ul>${sortedPeople
       .map((p) => `<li><a href="${thinkerPath(p.name)}">${esc(p.name)}</a> (${esc(p.date)}) — ${esc(p.school)}</li>`)
       .join("")}</ul>
@@ -350,6 +383,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     <h1>${esc(p.name)}</h1>
     <p class="meta">${esc(p.date)} · ${esc(p.tradition)} · ${esc(p.school)}</p>
     <p>${esc(p.summary)}</p>
+    ${essays[p.name] ? `<p>${esc(essays[p.name])}</p>` : ""}
     ${guide ? `<h2>Reading Guide</h2><p><strong>${esc(guide[0])}</strong> — ${esc(guide[1])}</p>` : ""}
     <p><a href="${esc(p.url)}" rel="noreferrer">Further reading</a></p>
     <h2>Maps</h2>
