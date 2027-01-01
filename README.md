@@ -83,7 +83,7 @@ Blood also powers four additional analyses over the same CSR index (kept residen
 
 The browser and Node.js load the same [embedded WebAssembly module](src/graph-wasm.ts). You can edit the collection and run `pnpm check` without installing Blood. The check verifies that the module matches the source fingerprint and runs the WebAssembly tests.
 
-To change the Blood code, install Blood (tested with 0.0.25) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
+To change the Blood code, install Blood (tested with 0.0.30) and LLVM’s `wasm-ld` (tested with LLD 22). Set `BLOOD` and `BLOOD_WASM_LD` if the executables are outside the usual locations. Run `pnpm build:graph` to run native tests, regenerate the embedded module and test it against the collection and a synthetic graph. Include the generated file with your source changes.
 
 ## Local verification
 

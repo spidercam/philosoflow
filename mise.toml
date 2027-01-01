@@ -1,5 +1,5 @@
 [env]
-_.path = ["{{env.HOME}}/.blood/bin"]
+_.path = ["{{env.HOME}}/.blood/toolchains/v0.0.30", "{{env.HOME}}/.blood/bin"]
 
 [tasks.dev]
 description = "Start the Vite dev server on http://localhost:${PORT:-4309}"

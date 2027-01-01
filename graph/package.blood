@@ -1,7 +1,7 @@
 Package {
     name: "graph"
     version: "0.1.0"
-    toolchain: "0.0.25"
+    toolchain: "0.0.30"
     ffi: Ffi {
         symbols: ["index_edges", "shortest_path", "shared_lineage", "connected_components", "topological_depths", "bridge_edges"]
     }
