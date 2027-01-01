@@ -67,7 +67,7 @@ function SupportPage() {
   return (
     <div className="support-shell">
       <SiteHeader current="support" />
-      <main className="support-main" id="main-content">
+      <main className="support-main" id="main-content" tabIndex={-1}>
         <div className="support">
           <p className="support-back">
             <a href="/">

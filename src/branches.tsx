@@ -264,7 +264,7 @@ function App() {
   return (
     <>
       <SiteHeader current="branches" />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <div className="masthead">
           <h1>
             Branches <i>of thought</i>

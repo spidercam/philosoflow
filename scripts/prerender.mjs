@@ -114,7 +114,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
   // 1. Homepage: dist/index.html
   {
     const sortedPeople = [...people].sort((a, b) => a.name.localeCompare(b.name));
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <h1>Philosoflow — From antiquity to modern thought</h1>
     <p>${esc(DEFAULT_DESCRIPTION)}</p>
     <h2>Historical Maps</h2>
@@ -211,7 +211,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
       `Explore ${mapPeople.length} thinkers in ${c.title} (${sample}, and more) on Philosoflow’s interactive philosophy map.`,
     );
 
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <h1>${esc(c.title)}</h1>
     <p>${esc(description)}</p>
     <h2>Thinkers on this map</h2>
@@ -268,7 +268,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
       `${f.question} Trace ${f.title.toLowerCase()} across ${f.steps.length} thinkers from antiquity to modern thought.`,
     );
 
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <p>${esc(f.title)} · ${esc(f.theme)}</p>
     <h1>${esc(f.theme)} (${esc(f.title)}) — ${esc(f.question)}</h1>
     <ol>${f.steps
@@ -344,7 +344,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     const thinkerBranches = branchesByThinker.get(p.id) ?? [];
     const isoYears = parseIsoYears(p.date);
 
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <img src="/portraits/${p.id}.webp" alt="${esc(p.name)}" width="98" height="98" />
     <h1>${esc(p.name)}</h1>
     <p class="meta">${esc(p.date)} · ${esc(p.tradition)} · ${esc(p.school)}</p>
@@ -438,7 +438,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     const canonical = `${SITE_URL}/branches/`;
     const title = `Branches of thought · ${SITE_NAME}`;
     const description = `Explore ${branches.length} branches of thought across metaphysics, epistemology, ethics, political and social philosophy, and logic.`;
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <h1>Branches of thought</h1>
     <p>${esc(description)}</p>
     ${flows
@@ -524,7 +524,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     const labels = bankLabels(b.id);
     const relation = (item) => " · " + esc(guideSteps.relations[item.name]);
 
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <p class="meta">${esc(b.category)} · ${esc(flow.title)} · ${esc(b.theme ?? "")}</p>
     <h1>${esc(b.name)}</h1>
     <p><strong>${esc(prompt)}</strong></p>
@@ -627,7 +627,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     const title = `The Symposium — Daily philosophy game · ${SITE_NAME}`;
     const description =
       "Five ideas, five mystery thinkers. Match each idea to a philosopher in a new illustrated quiz every day.";
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <h1>The Symposium — Daily philosophy game</h1>
     <p>${esc(description)}</p>
     <p>Test your knowledge of philosophers from antiquity to modern thought in a new five-round daily quiz with optional hints and local streak tracking.</p>
@@ -679,7 +679,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
         title: `Discover books — ${SITE_NAME}`,
         description,
         canonical: `${SITE_URL}/discover/`,
-        bodyHtml: `${siteHeaderHtml()}<main><h1>Discover books</h1><p>${esc(description)}</p><p>Enable JavaScript for personalized recommendations or <a href="/branches/">browse the reading guides</a>.</p></main>`,
+        bodyHtml: `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><h1>Discover books</h1><p>${esc(description)}</p><p>Enable JavaScript for personalized recommendations or <a href="/branches/">browse the reading guides</a>.</p></main>`,
       }),
       "src/discover.tsx",
     );
@@ -690,7 +690,7 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     const canonical = `${SITE_URL}/support/`;
     const title = `Support ${SITE_NAME}`;
     const description = "Support Philosoflow and help cover domain, hosting, and ongoing maintenance costs.";
-    const bodyHtml = `${siteHeaderHtml()}<main><article class="prerender">
+    const bodyHtml = `${siteHeaderHtml()}<main id="main-content" tabindex="-1"><article class="prerender">
     <h1>Support Philosoflow</h1>
     <p>${esc(description)}</p>
     <p><a href="/">Return to the Philosophy Map</a></p>

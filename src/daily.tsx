@@ -129,7 +129,7 @@ function Game({ day }: { day: number }) {
   return (
     <>
       <SiteHeader current="daily" />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <div className="date">{date}</div>
         <h1>
           The <i>Symposium</i>

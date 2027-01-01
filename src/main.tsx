@@ -321,7 +321,7 @@ function App() {
         onAboutClick={() => setPanel("About")}
         onSearchClick={() => setPanel("Search")}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {timeline ? (
           <Timeline
             explore={() => library("Journeys")}
@@ -447,6 +447,43 @@ function App() {
               className={(phone ? "map vertical" : "map") + (isTimelineMap ? " full-timeline" : "")}
               hidden={index}
               ref={map}
+              tabIndex={index ? undefined : 0}
+              role="region"
+              aria-label={
+                phone
+                  ? "Philosophy map. Use arrow keys to scroll."
+                  : "Philosophy map. Use arrow keys to pan, plus and minus to zoom, and 0 to reset the view."
+              }
+              onKeyDown={(e) => {
+                if (index || e.target !== e.currentTarget || modal.current?.open) return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const key = e.key;
+                if (key === "ArrowLeft" || key === "ArrowRight" || key === "ArrowUp" || key === "ArrowDown") {
+                  e.preventDefault();
+                  const step = e.shiftKey ? 160 : 72;
+                  const dx = key === "ArrowLeft" ? step : key === "ArrowRight" ? -step : 0;
+                  const dy = key === "ArrowUp" ? step : key === "ArrowDown" ? -step : 0;
+                  if (phone) {
+                    map.current?.scrollBy({ top: -dy, left: -dx });
+                    return;
+                  }
+                  setGliding(false);
+                  setHoveredEdge(undefined);
+                  setOffset(([ox, oy]) => clampOffset(ox + dx, oy + dy));
+                  return;
+                }
+                if (phone) return;
+                if (key === "+" || key === "=") {
+                  e.preventDefault();
+                  changeZoom(zoom + 0.25);
+                } else if (key === "-" || key === "_") {
+                  e.preventDefault();
+                  changeZoom(zoom - 0.25);
+                } else if (key === "0") {
+                  e.preventDefault();
+                  reset();
+                }
+              }}
               onScroll={(e) => {
                 if (phone) setScrolled(e.currentTarget.scrollTop > 24);
               }}

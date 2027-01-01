@@ -85,6 +85,9 @@ export function SiteHeader({
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <a className="brand" href="/" onClick={onBrandClick}>
         <img src="/temple.svg" alt="" />
         <span>

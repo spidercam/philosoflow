@@ -71,7 +71,7 @@ function Discover() {
   return (
     <>
       <SiteHeader current="discover" />
-      <main className="discover">
+      <main className="discover" id="main-content" tabIndex={-1}>
         <h1>Discover books</h1>
         <p>Choose up to five thinkers, philosophies or works to find your next read.</p>
         <form

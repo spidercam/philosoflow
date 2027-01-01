@@ -100,9 +100,24 @@ export function renderPage({
     .replace(/<head>[\s\S]*?<\/head>/, (head) => head.replace(/>\n</g, "><"));
 }
 
+function lucideIcon(name, inner) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-${name}" aria-hidden="true">${inner}</svg>`;
+}
+
 export function siteHeaderHtml() {
-  const iconSpace = '<svg class="lucide" aria-hidden="true"></svg>';
-  return `<header class="site-header"><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${iconSpace}Map</a><a href="/branches/">${iconSpace}Branches</a><a href="${flowPath(flows[0].theme)}">${iconSpace}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
+  const mapIcon = lucideIcon(
+    "network",
+    '<rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path>',
+  );
+  const branchesIcon = lucideIcon(
+    "tree-deciduous",
+    '<path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"></path><path d="M12 19v3"></path>',
+  );
+  const flowsIcon = lucideIcon(
+    "git-branch",
+    '<path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>',
+  );
+  return `<header class="site-header"><a class="skip-link" href="#main-content">Skip to main content</a><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${mapIcon}Map</a><a href="/branches/">${branchesIcon}Branches</a><a href="${flowPath(flows[0].theme)}">${flowsIcon}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
 }
 
 export function renderSitemapXml(sitemapUrls) {
@@ -172,7 +187,7 @@ export function renderNotFoundHtml() {
     </style>
   </head>
   <body>
-    <main>
+    <main id="main-content" tabindex="-1">
       <img src="/temple.svg" alt="" />
       <h1>Page not found</h1>
       <p>The map, flow, branch, or thinker you were looking for isn’t at this address.</p>
