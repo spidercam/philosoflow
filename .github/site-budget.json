@@ -3,14 +3,14 @@
   "loadMs": 5000,
   "routes": {
     "/": {
-      "jsKiB": 230,
+      "jsKiB": 232,
       "cssKiB": 18,
       "imageKiB": 271,
       "fontKiB": 76,
       "totalKiB": 1900
     },
     "/maps/foundations/": {
-      "jsKiB": 230,
+      "jsKiB": 232,
       "cssKiB": 18,
       "imageKiB": 271,
       "fontKiB": 41,
@@ -31,7 +31,7 @@
       "totalKiB": 650
     },
     "/daily/": {
-      "jsKiB": 165,
+      "jsKiB": 166,
       "cssKiB": 10,
       "imageKiB": 271,
       "fontKiB": 41,

@@ -977,6 +977,38 @@ export const reading: Record<number, [string, string]> = {
     "The Disciple, the Disciplines and the Triumphant Life",
     "How could time spent alone change the way you listen to a difficult neighbor?",
   ],
+  322: [
+    "On Light, or the Beginning of Forms",
+    "If light is the first bodily form, what could a rainbow or a burning glass reveal about the structure of nature?",
+  ],
+  323: [
+    "Physica I.1 and the zoological books, on experience",
+    "When a received authority and a careful observation disagree, which should a student of nature trust first?",
+  ],
+  324: [
+    "Opus maius, Part Six, on experimental science",
+    "What can an experiment certify that a chain of authorities cannot?",
+  ],
+  325: [
+    "On the Intellective Soul, questions 3 and 9",
+    "If one intellect thinks in every human being, what would remain of your own act of understanding?",
+  ],
+  326: [
+    "De occulta philosophia I.2 and De vanitate, opening chapters",
+    "Can a search for hidden powers in nature be distinguished from vanity and superstition?",
+  ],
+  327: [
+    "Paragranum, on the four pillars of medicine",
+    "What should a physician learn from minerals and plants that a commentary on Galen cannot supply?",
+  ],
+  328: [
+    "Disputationes de medicina nova Paracelsi, opening disputations",
+    "When a new medical system claims secret causes, what public evidence should a physician demand?",
+  ],
+  329: [
+    "Six Books of the Commonwealth I.8, on sovereignty",
+    "If several powers can each veto the others, who actually holds the authority to make law?",
+  ],
 };
 export const excerpts: Record<number, [string, string, string]> = {
   6: [
@@ -1100,6 +1132,8 @@ export const names: Record<number, string> = {
   259: "Sūnzǐ · 孫子",
   260: "Shāng Yāng · 商鞅",
   261: "Shēn Bùhài · 申不害",
+  323: "Albert the Great",
+  327: "Theophrastus von Hohenheim",
 };
 export const glossary = [
   ["Apeiron", "In Anaximander, the boundless, indefinite source from which opposing elements emerge.", 1],
@@ -1152,4 +1186,10 @@ export const glossary = [
     "Effortless or unforced action aligned with the grain of a situation rather than straining against it.",
     62,
   ],
+  [
+    "Scientia experimentalis",
+    "Roger Bacon’s experimental science, which tests and certifies conclusions that argument from authority cannot settle.",
+    324,
+  ],
+  ["Sovereignty", "In Bodin, the undivided and perpetual power to make law in a commonwealth.", 329],
 ] as const;

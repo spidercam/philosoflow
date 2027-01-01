@@ -275,7 +275,8 @@ export const people = [
               id === 108 ||
               (id >= 137 && id <= 142) ||
               (id >= 213 && id <= 218) ||
-              (id >= 253 && id <= 256)
+              (id >= 253 && id <= 256) ||
+              (id >= 322 && id <= 325)
             ? "Medieval"
             : id <= 40 ||
                 id === 94 ||
@@ -286,7 +287,8 @@ export const people = [
                 (id >= 173 && id <= 178) ||
                 id === 220 ||
                 id === 308 ||
-                (id >= 257 && id <= 258)
+                (id >= 257 && id <= 258) ||
+                (id >= 326 && id <= 329)
               ? "Early Modern"
               : "Modern",
       name,
@@ -2910,6 +2912,114 @@ chapters.push({
     ],
   ],
 });
+chapters.push({
+  title: "Light, Experience and the Intellect",
+  positions: {
+    322: [180, 150],
+    323: [520, 150],
+    30: [860, 150],
+    98: [180, 420],
+    324: [520, 420],
+    325: [860, 420],
+  },
+  rows: [
+    [322, 323],
+    [30, 98],
+    [325, 324],
+  ],
+  routes: {},
+  links: [
+    [
+      322,
+      324,
+      "C350 150 350 420",
+      "Bacon took up Grosseteste’s optics and appeal to experience, then argued that a scientia experimentalis could certify conclusions that demonstration alone left uncertain.",
+    ],
+    [
+      323,
+      30,
+      "C690 150 690 150",
+      "Aquinas studied with Albert in Paris and Cologne. Albert’s paraphrases of Aristotle helped make natural philosophy a serious Dominican study.",
+    ],
+    [
+      323,
+      324,
+      "C520 285 520 285",
+      "In the Opus maius, Bacon criticizes Albert for claiming authority in philosophy without sufficient languages or experiment.",
+    ],
+    [
+      98,
+      324,
+      "C350 420 350 420",
+      "Bonaventure was among the first readers of Bacon’s Opus maius. Both Franciscans sought to order the sciences toward theology, while Bacon pressed further into languages, mathematics and experiment.",
+    ],
+    [
+      98,
+      325,
+      "C400 510 640 510",
+      "Bonaventure warned that philosophy pursued without theology could treat the world as eternal. Siger argued that the arts faculty could follow Aristotle even where revelation taught otherwise.",
+    ],
+    [
+      325,
+      30,
+      "C860 285 860 285",
+      "In On the Unity of the Intellect, Aquinas rejects the Averroist claim, associated with Siger’s Paris teaching, that one intellect thinks in all human beings.",
+    ],
+  ],
+});
+chapters.push({
+  title: "Hidden Arts and Their Critics",
+  positions: {
+    257: [170, 150],
+    258: [170, 430],
+    326: [500, 290],
+    327: [830, 150],
+    328: [1160, 150],
+    100: [830, 430],
+    329: [1160, 430],
+  },
+  rows: [[257, 258], [326, 327], [328, 100], [329]],
+  routes: {},
+  links: [
+    [
+      257,
+      326,
+      "C335 150 335 290",
+      "Agrippa’s De occulta philosophia draws on Ficino’s De vita, especially the account of attracting celestial virtues through natural magic.",
+    ],
+    [
+      258,
+      326,
+      "C335 430 335 290",
+      "Agrippa takes up Pico’s defense of magic as the completion of philosophy, then treats magic as a comprehensive knowledge of natural, celestial and intellectual powers.",
+    ],
+    [
+      100,
+      326,
+      "C665 430 665 290",
+      "Agrippa sought Erasmus’s favor and echoed humanist criticism of scholastic learning. Erasmus mocked occult pretension, while Agrippa later attacked the vanity of the arts themselves.",
+    ],
+    [
+      326,
+      327,
+      "C665 290 665 150",
+      "Both Renaissance writers sought hidden correspondences in nature. Agrippa organized them as learned magic; Paracelsus turned the search toward chemical remedies and a reform of medicine.",
+      true,
+    ],
+    [
+      327,
+      328,
+      "C995 150 995 150",
+      "In the Disputationes de medicina nova Paracelsi, Erastus defends Galen and Aristotle against Paracelsus’s chemical medicine and appeal to secret causes.",
+    ],
+    [
+      326,
+      329,
+      "C830 290 995 430",
+      "In the Démonomanie, Bodin names Agrippa among the masters of occult arts and attacks Johann Weyer, Agrippa’s former servant, for trying to spare accused witches from punishment.",
+    ],
+  ],
+});
 // Cross-map relationships stay accessible from profiles and the timelines.
 export const bridges: [number, number, string, boolean?][] = [
   [
@@ -3794,6 +3904,11 @@ export const bridges: [number, number, string, boolean?][] = [
     69,
     72,
     "In Brahmasūtrabhāṣya II.2.28–32, Śaṅkara critiques Yogācāra idealism—developed by Vasubandhu—arguing that waking experience presupposes external objects distinct from awareness itself.",
+  ],
+  [
+    324,
+    113,
+    "Francis Bacon later praised Roger Bacon as a schoolman who turned from disputation toward the secrets of nature, even while developing a different program of experiment and induction.",
   ],
 ];
 export const links: Chapter["links"] = [

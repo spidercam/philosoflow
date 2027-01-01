@@ -203,6 +203,11 @@ export const flows: Flow[] = [
         "Dōgen asks us to consider a mountain, a bamboo stalk or a person as an expression of time. Time is woven into what each thing is.",
       ],
       [
+        325,
+        "One intellect",
+        "Siger of Brabant asks whether understanding belongs to each person or to a single intellect shared by all. He treats the unity of the intellect as a philosophical conclusion drawn from Aristotle and Averroes.",
+      ],
+      [
         30,
         "The act of existing",
         "Aquinas takes up Avicenna’s distinction. In created things, existence is something received. In God, essence and existence coincide.",
@@ -226,6 +231,11 @@ export const flows: Flow[] = [
         257,
         "The soul as cosmic bond",
         "Ficino places the rational soul at the midpoint of creation, linking timeless intelligible forms with changing material bodies.",
+      ],
+      [
+        326,
+        "Hidden powers and vanity",
+        "Agrippa gathers natural, celestial and ceremonial magic into one philosophy, then asks how much of learned inquiry is vanity when it loses sight of divine wisdom.",
       ],
       [
         33,
@@ -558,6 +568,21 @@ export const flows: Flow[] = [
         "In The Journey of the Mind to God, Bonaventure argues that certain knowledge of unchanging truths depends on the mind’s participation in eternal light.",
       ],
       [
+        322,
+        "Light and experience",
+        "Grosseteste treats light as the first bodily form and asks how mathematics and experience together can certify what a demonstration claims about nature.",
+      ],
+      [
+        323,
+        "Looking at particulars",
+        "Albert paraphrases Aristotle while insisting that natural philosophy answer to observation, including plants, stones and animals he has examined himself.",
+      ],
+      [
+        324,
+        "Experimental science",
+        "In the Opus maius, Roger Bacon argues that authority without experience cannot certify a conclusion, and that experiment can test what demonstration leaves uncertain.",
+      ],
+      [
         255,
         "Appearances in motion",
         "A sailor on a smoothly moving ship sees the shore drift past. Oresme argues that everyday observation alone cannot settle whether the sky turns around the Earth or the Earth rotates on its axis.",
@@ -576,6 +601,16 @@ export const flows: Flow[] = [
         65,
         "Knowing and acting",
         "Wang Yangming asks whether someone who can describe filial care but never practices it really understands it. Genuine moral knowledge is already active.",
+      ],
+      [
+        327,
+        "A chemical workshop",
+        "Paracelsus rejects much university medicine and reads the body and its remedies through salt, sulfur and mercury rather than through Galen’s commentary tradition alone.",
+      ],
+      [
+        328,
+        "Defending Galen",
+        "Erastus asks what public evidence a physician should demand before abandoning Aristotelian and Galenic medicine for Paracelsus’s appeal to secret causes.",
       ],
       [
         112,
@@ -1367,6 +1402,11 @@ export const flows: Flow[] = [
         111,
         "Vocation and lawful rule",
         "Calvin treats ordinary work as a calling and argues that lesser magistrates have a duty to restrain tyrannical rulers.",
+      ],
+      [
+        329,
+        "Undivided sovereignty",
+        "Bodin defines sovereignty as the perpetual power to make law, and asks what a commonwealth can do when several authorities each claim the last word.",
       ],
       [
         32,
