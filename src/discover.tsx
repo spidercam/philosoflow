@@ -30,6 +30,7 @@ function Discover() {
   const [shown, setShown] = useState(6);
   const [notice, setNotice] = useState("");
   const [examples, setExamples] = useState(starters);
+  const shuffleId = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const submit = useRef<HTMLButtonElement>(null);
   const [submitted, setSubmitted] = useState(initial.length > 0 && params.has("results"));
@@ -60,16 +61,24 @@ function Discover() {
     change([...selected, p]);
     requestAnimationFrame(() => (selected.length + 1 === limit ? submit : input).current?.focus());
   }
-  function shuffle() {
+  async function shuffle() {
+    const id = ++shuffleId.current;
     const pool = [...picks.values()];
-    setExamples(
-      starters.map((p) => {
-        const group = pool.filter((item) => item.kind === p.kind);
-        const item = group[Math.floor(Math.random() * group.length)];
-        pool.splice(pool.indexOf(item), 1);
-        return item;
+    const next = starters.map((p) => {
+      const group = pool.filter((item) => item.kind === p.kind);
+      const item = group[Math.floor(Math.random() * group.length)];
+      pool.splice(pool.indexOf(item), 1);
+      return item;
+    });
+    // Keep the current cards visible until the latest shuffle's portraits are ready.
+    await Promise.allSettled(
+      next.map((p) => {
+        const image = new Image();
+        image.src = `/portraits/${p.ids[0]}.webp`;
+        return image.decode();
       }),
     );
+    if (id === shuffleId.current) setExamples(next);
   }
   return (
     <>
@@ -198,18 +207,18 @@ function Discover() {
           <>
             <div className="row">
               <h2>Starting points</h2>
-              <button onClick={shuffle}>
+              <button className="shuffle" onClick={shuffle}>
                 <Shuffle />
                 Shuffle
               </button>
             </div>
             <div className="starters">
               {examples.map((p) => (
-                <button key={p.key} onClick={() => choose(p)}>
+                <button key={p.key} title={p.name} onClick={() => choose(p)}>
                   <img src={`/portraits/${p.ids[0]}.webp`} alt="" />
                   <span>
                     <small>{p.kind}</small>
-                    {p.name}
+                    <span className="starter-name">{p.name}</span>
                   </span>
                   <Plus />
                 </button>

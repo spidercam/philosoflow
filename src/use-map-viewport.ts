@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Person } from "./data";
 import { isFullTimelineMap, type useNavigation } from "./navigation";
 
@@ -32,11 +32,16 @@ export function useMapViewport(
   const glideTimer = useRef<number | undefined>(undefined);
   const map = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState([innerWidth, innerHeight]);
-  useEffect(() => {
-    const observer = new ResizeObserver(
-      ([e]) => e.contentRect.width && setSize([e.contentRect.width, e.contentRect.height]),
-    );
-    if (map.current) observer.observe(map.current);
+  useLayoutEffect(() => {
+    const el = map.current;
+    if (!el) return;
+    const applySize = (width: number, height: number) => {
+      if (width) setSize([width, height]);
+    };
+    // Measure before paint so the first transform uses the map, not the window.
+    applySize(el.clientWidth, el.clientHeight);
+    const observer = new ResizeObserver(([e]) => applySize(e.contentRect.width, e.contentRect.height));
+    observer.observe(el);
     return () => observer.disconnect();
   }, [timeline]);
   useEffect(() => () => window.clearTimeout(glideTimer.current), []);

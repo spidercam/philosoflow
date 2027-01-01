@@ -8,6 +8,12 @@ import { thinkerPath } from "../src/slugs.ts";
 import { localDay, puzzle } from "../src/symposium.ts";
 import { branches } from "../src/traditions.ts";
 
+// Firefox and WebKit omit a 0px Y value, serializing translate(36px, 0px) as translate(36px).
+function parseWorldTransform(transform) {
+  const match = transform.match(/translate\(([-\d.]+)px(?:,\s*([-\d.]+)px)?\)(?:\s*scale\(([-\d.]+)\))?/);
+  return match ? [Number(match[1]), Number(match[2] ?? 0), match[3] == null ? null : Number(match[3])] : null;
+}
+
 for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [chromium]) {
   console.log("Testing", engine.name());
   const browser = await engine.launch();
@@ -55,6 +61,27 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
       }
     }
     await page.getByRole("link", { name: "Discover", exact: true }).click();
+    const starters = page.locator(".starters");
+    const shuffle = page.getByRole("button", { name: "Shuffle" });
+    await shuffle.waitFor();
+    for (const width of [390, 835, 1280]) {
+      await page.setViewportSize({ width, height: 720 });
+      await shuffle.scrollIntoViewIfNeeded();
+      const cards = starters.locator("button");
+      const layout = () =>
+        cards.evaluateAll((items) =>
+          items.map((item) => {
+            const { x, y, width, height } = item.getBoundingClientRect();
+            return [x, y, width, height];
+          }),
+        );
+      const before = await layout();
+      const names = await starters.textContent();
+      await shuffle.click();
+      await page.waitForFunction((old) => document.querySelector(".starters").textContent !== old, names);
+      assert.deepEqual(await layout(), before, `Shuffle moved cards at ${width}px`);
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
     const picker = page.getByRole("combobox");
     for (const term of ["Stoicism", "Plato", "Meditations"]) {
       await picker.fill(term);
@@ -88,28 +115,31 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.getByText("Starting points").waitFor();
     assert.equal(new URL(page.url()).search, "");
     await page.goto("https://site.test/");
-    const worldTransform = () =>
-      page.locator(".world").evaluate((el) => {
-        const match = el.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/);
-        return match ? match.slice(1).map(Number) : null;
-      });
+    await page.locator(".map.full-timeline").waitFor();
+    const worldTransform = async () =>
+      parseWorldTransform(await page.locator(".world").evaluate((el) => el.style.transform));
     const initialTransform = await worldTransform();
-    assert.ok(initialTransform, "Full Timeline should set a world transform");
+    assert.ok(initialTransform?.[2] != null, "Full Timeline should set a world transform");
     await page.locator(".map .node").filter({ hasText: "Jeremiah" }).click();
     await page.getByRole("button", { name: "Focus map" }).click();
     await page.getByRole("button", { name: "Exit focus · Jeremiah" }).click();
     await page.locator(".map.full-timeline").waitFor();
     await page.waitForFunction(
       ([expectedX, expectedY]) => {
-        const el = document.querySelector(".world");
-        const match = el?.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-        return match && Math.abs(Number(match[1]) - expectedX) < 1 && Math.abs(Number(match[2]) - expectedY) < 1;
+        const match = document
+          .querySelector(".world")
+          ?.style.transform.match(/translate\(([-\d.]+)px(?:,\s*([-\d.]+)px)?\)/);
+        return match && Math.abs(Number(match[1]) - expectedX) < 1 && Math.abs(Number(match[2] ?? 0) - expectedY) < 1;
       },
       [initialTransform[0], initialTransform[1]],
     );
     const slider = page.getByRole("slider", { name: "Pan timeline" });
+    const timelineProgress = async () => Number(await slider.getAttribute("aria-valuenow"));
     await page.getByRole("button", { name: "Later thinkers" }).click();
-    assert.ok(Number(await slider.getAttribute("aria-valuenow")) > 0);
+    await page.waitForFunction(
+      () => Number(document.querySelector("[aria-label='Pan timeline']")?.getAttribute("aria-valuenow")) > 0,
+    );
+    assert.ok((await timelineProgress()) > 0);
     await slider.press("End");
     assert.equal(await slider.getAttribute("aria-valuenow"), "100");
     await slider.press("Home");
@@ -120,7 +150,10 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     assert.equal(await slider.getAttribute("aria-valuenow"), "0");
     await page.mouse.move(thumb.x + 200, thumb.y + thumb.height / 2);
     await page.mouse.up();
-    assert.ok(Number(await slider.getAttribute("aria-valuenow")) > 0);
+    await page.waitForFunction(
+      () => Number(document.querySelector("[aria-label='Pan timeline']")?.getAttribute("aria-valuenow")) > 0,
+    );
+    assert.ok((await timelineProgress()) > 0);
     await page.goto("https://site.test/maps/foundations/");
     await page.getByRole("button", { name: "Search thinkers" }).click();
     const search = page.getByRole("searchbox");
