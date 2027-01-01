@@ -16,9 +16,33 @@ type Progress = { index: number; hint: boolean; picks: number[]; points: number[
 type History = Record<number, Progress>;
 const key = "philosoflow.symposium.v1";
 
+function isValidProgress(value: unknown): value is Progress {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Record<string, unknown>;
+  return (
+    typeof entry.index === "number" &&
+    Number.isInteger(entry.index) &&
+    entry.index >= 0 &&
+    typeof entry.hint === "boolean" &&
+    Array.isArray(entry.picks) &&
+    entry.picks.every((n) => typeof n === "number" && Number.isFinite(n)) &&
+    Array.isArray(entry.points) &&
+    entry.points.every((n) => typeof n === "number" && Number.isFinite(n))
+  );
+}
+
 function read(): History {
   try {
-    return JSON.parse(localStorage.getItem(key) || "{}") ?? {};
+    const parsed: unknown = JSON.parse(localStorage.getItem(key) || "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const valid: History = {};
+    for (const [dayKey, entry] of Object.entries(parsed)) {
+      const dayNum = Number(dayKey);
+      if (Number.isInteger(dayNum) && isValidProgress(entry)) {
+        valid[dayNum] = entry;
+      }
+    }
+    return valid;
   } catch {
     return {};
   }

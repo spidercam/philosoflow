@@ -40,21 +40,41 @@ function restore(): RecordBook {
   return empty;
 }
 export function useReader(person?: Person) {
-  const [book, set] = useState(restore);
+  const [book, setBook] = useState(restore);
   const [temporary, warn] = useState(false);
   const [pair, pairWith] = useState([6, 7]);
   const [journey, visit] = useState<number>();
   const [tab, switchTab] = useState(() =>
     new URLSearchParams(location.search).get("tab") === "notebook" ? "Notebook" : "Journeys",
   );
-  useEffect(() => {
-    document.documentElement.dataset.theme = book.night ? "evening" : "day";
+  function set(update: RecordBook | ((prev: RecordBook) => RecordBook)) {
+    const base = restore();
+    const next = typeof update === "function" ? update(base) : update;
+    if (next === base) return;
     try {
-      localStorage.setItem(key, JSON.stringify(book));
+      localStorage.setItem(key, JSON.stringify(next));
+      warn(false);
     } catch {
       warn(true);
     }
-  }, [book]);
+    setBook(next);
+  }
+  useEffect(() => {
+    document.documentElement.dataset.theme = book.night ? "evening" : "day";
+  }, [book.night]);
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== key) return;
+      setBook(restore());
+    };
+    const onPageShow = () => setBook(restore());
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
   useEffect(() => {
     if (person)
       set((b) =>

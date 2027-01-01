@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { navClick } from "./common";
 import { byId, type links, type Person } from "./data";
 import { ArrowRight, Check, X } from "./icons";
@@ -6,8 +7,9 @@ import { relation } from "./map-layout";
 import { allMaps } from "./navigation";
 import { Profile } from "./profile";
 import type { SearchResult } from "./search";
-import { SearchPanel } from "./search-panel";
 import { mapPath } from "./slugs";
+
+const SearchPanel = lazy(() => import("./search-panel").then((m) => ({ default: m.SearchPanel })));
 
 type Link = (typeof links)[number];
 
@@ -159,14 +161,16 @@ export function MapModal({
                 ))}
               </>
             ) : panel === "Search" ? (
-              <SearchPanel
-                compare={() => {
-                  reader.pairWith(reader.book.recent.slice(0, 2));
-                  library("Compare");
-                }}
-                recent={reader.book.recent}
-                openSearchResult={openSearchResult}
-              />
+              <Suspense fallback={null}>
+                <SearchPanel
+                  compare={() => {
+                    reader.pairWith(reader.book.recent.slice(0, 2));
+                    library("Compare");
+                  }}
+                  recent={reader.book.recent}
+                  openSearchResult={openSearchResult}
+                />
+              </Suspense>
             ) : panel === "Choose map" ? (
               <div className="map-options">
                 {allMaps.map((c, i) => {
