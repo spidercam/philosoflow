@@ -117,6 +117,12 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.goto("https://site.test/maps/foundations/");
     await page.getByRole("button", { name: "Search thinkers" }).click();
     const search = page.getByRole("searchbox");
+    await search.waitFor();
+    assert(await search.evaluate((input) => input === document.activeElement));
+    await search.fill("Kant");
+    await search.press("Escape");
+    assert.equal(await search.inputValue(), "");
+    assert.equal(await page.locator("dialog[open]").count(), 1);
     const scopes = page.getByRole("group", { name: "Result type" });
     await scopes.getByRole("button", { name: "Maps" }).click();
     await search.press("ArrowUp");

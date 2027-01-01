@@ -40,12 +40,25 @@ export function SearchPanel({
   }
 
   useLayoutEffect(() => {
+    input.current?.focus();
+  }, []);
+
+  useLayoutEffect(() => {
     setActiveIdx(0);
     searchListRef.current?.scrollTo(0, 0);
   }, [query, scope]);
 
   function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.nativeEvent.isComposing || !searchResults.length) return;
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "Escape") {
+      // type=search clears on Escape; keep that from also dismissing the dialog.
+      if (e.currentTarget.value) {
+        e.preventDefault();
+        setQuery("");
+      }
+      return;
+    }
+    if (!searchResults.length) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       const next = (activeIdx + 1) % searchResults.length;

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { navClick } from "./common";
 import { byId, type links, type Person } from "./data";
 import { ArrowRight, Check, X } from "./icons";
@@ -76,16 +76,22 @@ export function MapModal({
   reset,
   phone,
 }: MapModalProps) {
+  const backdropPointer = useRef(false);
   return (
     <dialog
       ref={modal}
       className={panel === "Library" ? "library" : panel === "Search" ? "search-dialog" : ""}
       onCancel={(e) => {
         e.preventDefault();
+        // Search fields and other controls can emit cancel; only the dialog should dismiss.
+        if (e.target !== e.currentTarget) return;
         close();
       }}
+      onPointerDown={(e) => {
+        backdropPointer.current = e.target === modal.current;
+      }}
       onClick={(e) => {
-        if (e.target === modal.current) close();
+        if (e.target === modal.current && backdropPointer.current) close();
       }}
       aria-label={panel === "Thinker" ? selected?.name : panel}
     >

@@ -1800,7 +1800,7 @@ dialog.search-dialog {
 }
 @media (max-height: 500px) {
   .search-dialog .flow h1 { display: none; }
-  .search-dialog .flow input { margin-top: 0; width: calc(100% - 48px); }
+  .search-dialog .flow input { margin-top: 36px; }
   .search-dialog .flow .close { position: absolute; }
   .search-summary { margin-block: 3px; }
   .search-scopes { margin-top: 0; }
