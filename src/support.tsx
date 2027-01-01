@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { amazonDisclosure } from "./amazon";
 import { ArrowLeft } from "./icons";
 import { SiteHeader } from "./site-header";
 import "@fontsource-variable/source-sans-3/index.css";
@@ -111,6 +112,7 @@ function SupportPage() {
               Philosoflow has no ads, subscriptions, or paywalls. Contributions go toward domain and hosting expenses as
               well as the ongoing maintenance needed to keep the site running&nbsp;smoothly.
             </p>
+            <small>Some book links are Amazon affiliate links. {amazonDisclosure}</small>
           </section>
           <p className="thanks">Philosoflow is free to explore. Thank you for being&nbsp;here.</p>
         </div>

@@ -1,3 +1,4 @@
+import { amazonBookUrl, amazonWorkUrl } from "./amazon.ts";
 import { histories, historyByBranch, type Work, workUrl } from "./branch-history.ts";
 import { categories } from "./categories.ts";
 import { byId, people } from "./data.ts";
@@ -21,6 +22,7 @@ type Book = Pick & {
   url: string;
   action: string;
   guide: string;
+  amazon?: string;
 };
 export const picks = new Map<string, Pick>();
 export const books: Book[] = [];
@@ -84,6 +86,7 @@ for (const [id, works] of grouped) {
     guide: branchPath(id),
     url: workUrl(work),
     action: edition ? "Open edition" : "Find in a library",
+    amazon: amazonWorkUrl(work),
   });
 }
 
@@ -134,18 +137,22 @@ for (const p of people) {
     ids,
     p.name,
   );
+  const url =
+    p.id === 106
+      ? "https://www.gutenberg.org/ebooks/2680"
+      : shortTitles[p.id]
+        ? `https://search.worldcat.org/search?q=${encodeURIComponent(
+            pick.name.toLowerCase().includes(p.name.toLowerCase()) ? pick.name : `${pick.name} ${p.name}`,
+          )}`
+        : p.url;
   books.push({
     ...pick,
     topics: related[p.id] ?? [],
     question,
     guide: thinkerPath(p.name),
-    url:
-      p.id === 106
-        ? "https://www.gutenberg.org/ebooks/2680"
-        : shortTitles[p.id]
-          ? `https://search.worldcat.org/search?q=${encodeURIComponent(pick.name)}`
-          : p.url,
+    url,
     action: p.id === 106 ? "Open edition" : shortTitles[p.id] ? "Find in a library" : "Further reading",
+    amazon: amazonBookUrl({ key: pick.key, name: pick.name, detail: pick.detail, url, ids }),
   });
 }
 for (const b of branches) {
@@ -224,6 +231,7 @@ export function recommend(selected: Pick[], outside = false) {
           guide: branchPath(topic),
           url: workUrl(work),
           action: work[4] ? "Open edition" : "Find in a library",
+          amazon: amazonWorkUrl(work),
         };
       }
       const hits = matches.map((match) => match(book)).filter((hit) => hit !== undefined);

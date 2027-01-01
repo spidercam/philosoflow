@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { amazonDisclosure } from "./amazon";
+import { AmazonLink } from "./amazon-link";
 import { ArrowUpRight, Plus, Search, Shuffle, X } from "./icons";
 import { limit, picks, recommend, search } from "./recommendations";
 import { SiteHeader } from "./site-header";
@@ -34,6 +36,7 @@ function Discover() {
   const options = search(query, selected);
   const expanded = open && !!query.trim();
   const results = useMemo(() => (submitted ? recommend(selected, outside) : []), [selected, outside, submitted]);
+  const visible = results.slice(0, shown);
   function change(next: typeof selected, filter = outside, showResults = false) {
     setSubmitted(showResults);
     if (!next.length) filter = false;
@@ -235,7 +238,10 @@ function Discover() {
             </div>
             <div role="status">{notice}</div>
             {!results.length && <p>Try including your selected thinkers or adding another pick.</p>}
-            {results.slice(0, shown).map(({ book, reasons }) => (
+            {visible.some(({ book }) => book.amazon) && (
+              <small>Amazon links are affiliate links. {amazonDisclosure}</small>
+            )}
+            {visible.map(({ book, reasons }) => (
               <article key={book.key}>
                 <img src={`/portraits/${book.ids[0]}.webp`} alt="" loading="lazy" />
                 <div>
@@ -251,6 +257,7 @@ function Discover() {
                       {book.action}
                       <ArrowUpRight />
                     </a>
+                    <AmazonLink href={book.amazon} title={book.name} />
                   </div>
                 </div>
               </article>

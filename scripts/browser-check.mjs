@@ -67,6 +67,13 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     await page.getByRole("button", { name: "Find books" }).click();
     await page.locator("article").first().waitFor();
     assert.equal(await page.getByRole("heading", { name: "Meditations", exact: true }).count(), 0);
+    const discoverAmazon = page.locator("article .amazon-link").first();
+    await discoverAmazon.waitFor();
+    assert.match(await discoverAmazon.getAttribute("href"), /[?&]tag=philosoflow-20$/);
+    assert.match(
+      await page.locator(".discover > small").textContent(),
+      /As an Amazon Associate I earn from qualifying purchases\./,
+    );
     await page.getByRole("checkbox").check();
     await page.reload();
     await page.getByRole("button", { name: "Remove Plato" }).waitFor();
@@ -252,8 +259,18 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     for (const [id, guide] of Object.entries(developments)) {
       await page.setViewportSize({ width: id === "social-contract" ? 320 : 390, height: 844 });
       await page.goto("https://site.test/branches/" + id + "/");
-      await page.locator(".work-line a").waitFor();
-      assert.equal(await page.locator(".work-line a").getAttribute("href"), workUrl(historyByBranch.get(id).work));
+      await page.locator(".work-line a").first().waitFor();
+      assert.equal(
+        await page.locator(".work-line a").first().getAttribute("href"),
+        workUrl(historyByBranch.get(id).work),
+      );
+      const amazon = page.locator(".work-line .amazon-link");
+      assert.equal(await amazon.count(), 1, id);
+      assert.match(await amazon.getAttribute("href"), /[?&]tag=philosoflow-20$/);
+      assert.equal(
+        await page.locator(".work-line small").textContent(),
+        "As an Amazon Associate I earn from qualifying purchases.",
+      );
       await button("How this idea developed").click();
       const chart = page.locator(".chart");
       assert.equal(await chart.getAttribute("data-kind"), guide.kind);

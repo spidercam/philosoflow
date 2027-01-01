@@ -63,6 +63,10 @@ dialog.library:not(:has(.duo)){width:min(580px,96%)}
 .guide{padding:5px 16px;border-radius:8px;background:var(--wash);--flow-space:.75rem}
 .guide[open]{padding-bottom:14px}
 .guide h2{--flow-space:1.1rem}
+.guide-book{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px}
+.guide-book a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--muted)}
+.guide-book small{flex:1 1 22ch;color:var(--muted)}
+.about-disclosure{color:var(--muted);font-size:15px;line-height:1.4}
 .duo,.definition,.lesson small,.path small,.duo p{margin-block:8px}
 blockquote{font:1.35rem/1.32 var(--serif);border-left:2px solid var(--rust);margin-block:18px;padding-left:14px}
 blockquote a{display:block;margin-top:8px;font: .85rem/1.4 "Source Sans 3 Variable",sans-serif}

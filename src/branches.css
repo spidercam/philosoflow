@@ -402,6 +402,10 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
 .branch-context a {color:var(--rust);font-weight:600;text-underline-offset:3px}
 .branch-context svg {vertical-align:middle}
 .work-line {flex-wrap:wrap;padding:12px 0;color:var(--muted);border-top:1px solid var(--line)}
+.work-links {display:flex;flex-wrap:wrap;column-gap:18px}
+.work-links a {display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.work-line small {width:100%;margin:0}
+.work-line small,.gene-stop small {font-size:15px;line-height:1.35}
 .work-line strong,.branch-context details strong {color:var(--blue)}
 .branch-context details {border-top:1px solid var(--line);scroll-margin-top:18px}
 .branch-context summary {padding:13px 0;cursor:pointer;font:500 22px/1.2 var(--serif)}
@@ -440,6 +444,9 @@ dialog::backdrop {background:rgb(15 22 26 / .52)}
 .exchange p {margin:10px 0}
 .exchange strong {color:var(--blue);font-weight:600}
 .exchange a,.genealogy a {display:inline-block;margin:6px 18px 6px 0;font-weight:550}
+.exchange a,.gene-stop a {margin-block:0;padding-block:10px}
+.work-links .amazon-link,.exchange .amazon-link,.gene-stop .amazon-link {color:var(--muted);font-weight:450}
+.exchange small {display:block;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.35}
 .exchange svg,.genealogy svg {vertical-align:middle}
 
 .genealogy {max-width:1100px;margin:auto;border-block:1px solid var(--line);padding:20px 0;text-align:center;outline:none}

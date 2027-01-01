@@ -1,4 +1,5 @@
 import { lazy, Suspense, useRef } from "react";
+import { amazonDisclosure } from "./amazon-meta";
 import { navClick } from "./common";
 import { byId, type links, type Person } from "./data";
 import { ArrowRight, Check, X } from "./icons";
@@ -284,6 +285,7 @@ export function MapModal({
                 <p>
                   Philosoflow is free and ad-free. <a href="/support/">Support the site</a>.
                 </p>
+                <p className="about-disclosure">Some book links are Amazon affiliate links. {amazonDisclosure}</p>
               </>
             )}
           </>

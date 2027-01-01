@@ -9,6 +9,7 @@ import { journeys } from "./journeys";
 import { excerpts, glossary, names, reading } from "./reading";
 
 const Comparison = lazy(() => import("./comparison"));
+const GuideAmazon = lazy(() => import("./guide-amazon").then((m) => ({ default: m.GuideAmazon })));
 const key = "philosophy-flow.reader.v1";
 type RecordBook = {
   saved: number[];
@@ -313,6 +314,9 @@ export function ProfileTools({
         <h2>Where to start</h2>
         <p>{work}</p>
         <p>{prompt}</p>
+        <Suspense fallback={null}>
+          <GuideAmazon id={p.id} title={work} author={p.name} url={p.url} />
+        </Suspense>
         {quote && (
           <blockquote>
             “{quote[0]}”

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { amazonDisclosure, amazonTag, amazonUrl, amazonWorkUrl } from "../src/amazon.ts";
 import { debates, histories, workUrl } from "../src/branch-history.ts";
 import { contrasts, trails } from "../src/branch-journeys.ts";
 import { questions } from "../src/branch-questions.ts";
@@ -347,6 +348,9 @@ console.log(
   `symposium decks (${symposiumClues} clues), 1 atlas component verified (0 historical cycles, max depth ${maxDepth}, ${atlasBridges.length} bridge edges)`,
 );
 
+assert.equal(amazonTag, "philosoflow-20");
+assert.equal(amazonDisclosure, "As an Amazon Associate I earn from qualifying purchases.");
+assert.equal(amazonUrl("Plato Republic"), "https://www.amazon.com/s?k=Plato+Republic&tag=philosoflow-20");
 for (const book of books) {
   assert.equal(new URL(book.url).protocol, "https:", book.name);
   assert(
@@ -357,7 +361,22 @@ for (const book of books) {
     book.ids.every((id) => people.some((p) => p.id === id)),
     book.name,
   );
+  if (book.amazon) {
+    const amazon = new URL(book.amazon);
+    assert.equal(amazon.protocol, "https:", book.name);
+    assert.equal(amazon.hostname, "www.amazon.com", book.name);
+    assert.equal(amazon.searchParams.get("tag"), amazonTag, book.name);
+    assert.equal([...amazon.searchParams.keys()].at(-1), "tag", book.name);
+    assert(amazon.searchParams.get("k")?.trim(), book.name);
+  }
 }
+for (const work of histories.flatMap(([, ...items]) => items)) {
+  const amazon = amazonWorkUrl(work);
+  assert(amazon, work[0]);
+  assert.equal(new URL(amazon).searchParams.get("tag"), amazonTag, work[0]);
+}
+assert.equal(books.find((book) => book.key === "reading:26")?.url.includes("Augustine"), true);
+assert.equal(books.find((book) => book.key === "reading:12")?.amazon, undefined);
 for (const pick of picks.values()) {
   const matches = recommend([pick]);
   assert(matches.length, pick.key);

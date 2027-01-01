@@ -1,4 +1,6 @@
 import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { amazonDisclosure, amazonWorkUrl } from "./amazon";
+import { AmazonLink } from "./amazon-link";
 import { debatesFor, historyByBranch, workUrl } from "./branch-history";
 import { type Branch, itemHref, navigateBranch, pushBranch, saveHash, thinkersFor } from "./branch-nav";
 import { questions } from "./branch-questions";
@@ -179,6 +181,7 @@ function Walkthrough({ guide, step, move }: { guide: Development; step: number; 
 
 function Context({ branch, current }: { branch: Branch; current?: string }) {
   const { question, works, work } = historyByBranch.get(branch.id)!;
+  const amazon = amazonWorkUrl(work);
   const disputes = debatesFor(branch.id);
   const timeline = timelines.find((t) => t.question === question)!;
   const playback = conceptUrl(timeline, works.indexOf(work));
@@ -206,9 +209,13 @@ function Context({ branch, current }: { branch: Branch; current?: string }) {
         <span>
           <strong>{work[1]}</strong> · {work[2]}, <cite>{work[3]}</cite>
         </span>
-        <a href={workUrl(work)}>
-          {work[4] ? "Read text" : "Find in WorldCat"} <ArrowUpRight />
-        </a>
+        <span className="work-links">
+          <a href={workUrl(work)}>
+            {work[4] ? "Read text" : "Find in WorldCat"} <ArrowUpRight />
+          </a>
+          <AmazonLink href={amazon} title={work[3]} />
+        </span>
+        {amazon && <small>{amazonDisclosure}</small>}
       </div>
       <details id="trace-works">
         <summary>
@@ -302,16 +309,20 @@ function Exchange({ branch, item }: { branch: Branch; item: Current }) {
             ? "https://www.gutenberg.org/files/4280/4280-h/4280-h.htm#:~:text=B.%20SECOND%20ANALOGY"
             : workUrl(work);
           return (
-            <a key={id} href={href}>
-              {work[4] ? "Read" : "WorldCat"} · {work[2]},{" "}
-              <cite>
-                {work[3]}
-                {analogy && " · Second Analogy"}
-              </cite>{" "}
-              <ArrowUpRight />
-            </a>
+            <div key={id}>
+              <a href={href}>
+                {work[4] ? "Read" : "WorldCat"} · {work[2]},{" "}
+                <cite>
+                  {work[3]}
+                  {analogy && " · Second Analogy"}
+                </cite>{" "}
+                <ArrowUpRight />
+              </a>
+              <AmazonLink href={amazonWorkUrl(id)} title={work[3]} />
+            </div>
           );
         })}
+        {readings.some((id) => id && amazonWorkUrl(id)) && <small>{amazonDisclosure}</small>}
       </div>
       {pair && (
         <details>

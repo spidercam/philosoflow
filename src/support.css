@@ -207,6 +207,13 @@ body:has(.support-shell) #root {
   line-height: 1.65;
 }
 
+.support-section small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .support .thanks {
   font: italic 1.35rem/1.4 var(--serif);
   max-width: none;
@@ -221,6 +228,7 @@ body:has(.support-shell) #root {
 }
 
 [data-theme="evening"] .support-note,
-[data-theme="evening"] .support-section p {
+[data-theme="evening"] .support-section p,
+[data-theme="evening"] .support-section small {
   color: var(--muted);
 }

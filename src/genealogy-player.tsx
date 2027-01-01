@@ -1,4 +1,6 @@
 import { type MouseEvent, useEffect, useState } from "react";
+import { amazonDisclosure, amazonWorkUrl } from "./amazon";
+import { AmazonLink } from "./amazon-link";
 import { debatesFor, workUrl } from "./branch-history";
 import { exchanges } from "./exchanges";
 import { concepts, conceptUrl, hegel, type Route, routes, timelines } from "./genealogies";
@@ -26,6 +28,7 @@ export function GenealogyPlayer({
   const otherRoutes = routes.filter((r) => r !== route && r.stops.some((s) => s.work === work));
   const debates = debatesFor(id);
   const workId = work === hegel ? "hegel" : id;
+  const amazon = amazonWorkUrl(workId);
   const connections = Object.entries(exchanges).flatMap(([key, pair]) => {
     if (!pair?.[4]) return [];
     const other = pair[3] === workId ? pair[4] : pair[4] === workId ? pair[3] : undefined;
@@ -162,7 +165,9 @@ export function GenealogyPlayer({
           <a href={workUrl(work)}>
             {edition ? "Read" : "Find in WorldCat"} · <cite>{book}</cite> <ArrowUpRight />
           </a>
+          <AmazonLink href={amazon} title={book} />
           {link(branchPath(id), "Explore " + branch.name)}
+          {amazon && <small>{amazonDisclosure}</small>}
         </div>
       </div>
       {(otherRoutes.length > 0 || debates.length > 0 || connections.length > 0) && (

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { amazonDisclosure, amazonWorkUrl } from "../src/amazon.ts";
 import { historyByBranch, workUrl } from "../src/branch-history.ts";
 import { contrasts, trails } from "../src/branch-journeys.ts";
 import { questions } from "../src/branch-questions.ts";
@@ -529,7 +530,11 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     <h1>${esc(b.name)}</h1>
     <p><strong>${esc(prompt)}</strong></p>
     <p>${esc(b.note)}</p>
-    <p>${esc(work[1])} · ${esc(work[2])}, <a href="${esc(workUrl(work))}">${esc(work[3])}${work[4] ? "" : " (WorldCat)"}</a></p>
+    <p>${esc(work[1])} · ${esc(work[2])}, <a href="${esc(workUrl(work))}">${esc(work[3])}${work[4] ? "" : " (WorldCat)"}</a>${
+      amazonWorkUrl(work)
+        ? ` · <a href="${esc(amazonWorkUrl(work))}" rel="sponsored noopener noreferrer">Amazon</a>`
+        : ""
+    }</p>${amazonWorkUrl(work) ? `<p>${esc(amazonDisclosure)}</p>` : ""}
     <h2>${esc(guideSteps.kind)} · How this idea developed</h2>
       <ol>${guideSteps.steps.map(([title, text]) => `<li><strong>${esc(title)}</strong> ${esc(text)}</li>`).join("")}</ol>
       <h2>What changed in ${esc(b.name)}?</h2>
