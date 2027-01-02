@@ -45,17 +45,19 @@ async function waitForMeta(timeoutMs = 60_000) {
   return JSON.parse(readFileSync(metaPath, "utf8"));
 }
 
-function assetTags(meta, entryPoint) {
+function assetTags(meta, entryPoint, { cssOnly = false } = {}) {
   for (const [outFile, info] of Object.entries(meta.outputs)) {
     if (info.entryPoint !== entryPoint) continue;
     const toUrl = (file) => "/" + relative(stage, file).replaceAll("\\", "/");
+    const css = info.cssBundle ? [toUrl(info.cssBundle)] : [];
+    const cssTags = css.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`);
+    if (cssOnly) return cssTags.join("\n");
     // Empty shared chunks need no preload tag on every prerendered page.
     const preloads = (info.imports ?? [])
       .filter((imp) => imp.kind === "import-statement" && imp.path.endsWith(".js") && meta.outputs[imp.path]?.bytes)
       .map((imp) => toUrl(imp.path));
-    const css = info.cssBundle ? [toUrl(info.cssBundle)] : [];
     return [
-      ...css.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
+      ...cssTags,
       `<script type="module" crossorigin src="${toUrl(outFile)}"></script>`,
       ...preloads.map((href) => `<link rel="modulepreload" crossorigin href="${href}">`),
     ].join("\n");
@@ -79,4 +81,12 @@ const templates = {
 
 const metaPromise = waitForMeta();
 
-await prerender(stage, templates, async (entryPoint) => assetTags(await metaPromise, entryPoint), dirsReady);
+await prerender(
+  stage,
+  templates,
+  async (entryPoint) => {
+    const cssOnly = entryPoint.endsWith(":css");
+    return assetTags(await metaPromise, cssOnly ? entryPoint.slice(0, -4) : entryPoint, { cssOnly });
+  },
+  dirsReady,
+);

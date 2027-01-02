@@ -51,13 +51,22 @@ export function SiteHeader({
   useEffect(() => {
     if (isControlledTheme) return;
     document.documentElement.dataset.theme = localNight ? "evening" : "day";
-    try {
-      const saved = JSON.parse(localStorage.getItem(READER_KEY) ?? "{}") || {};
-      localStorage.setItem(READER_KEY, JSON.stringify({ ...saved, night: localNight }));
-    } catch {
-      /* Storage is optional. */
-    }
   }, [isControlledTheme, localNight]);
+
+  useEffect(() => {
+    if (isControlledTheme) return;
+    const sync = () => setLocalNight(readNight());
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== READER_KEY) return;
+      sync();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, [isControlledTheme]);
 
   useEffect(() => {
     if (onSearchClick) return;
@@ -81,7 +90,20 @@ export function SiteHeader({
     return () => window.removeEventListener("keydown", onKey);
   }, [onSearchClick]);
 
-  const handleToggleNight = onToggleNight ?? (() => setLocalNight((v) => !v));
+  const handleToggleNight =
+    onToggleNight ??
+    (() => {
+      setLocalNight((prev) => {
+        const next = !prev;
+        try {
+          const saved = JSON.parse(localStorage.getItem(READER_KEY) ?? "{}") || {};
+          localStorage.setItem(READER_KEY, JSON.stringify({ ...saved, night: next }));
+        } catch {
+          /* Storage is optional. */
+        }
+        return next;
+      });
+    });
 
   return (
     <header className="site-header">

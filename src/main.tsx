@@ -589,7 +589,7 @@ function App() {
                       ? rows
                           .flat()
                           .map(byId)
-                          .filter((p) => visible.includes(p))
+                          .filter((p) => shown.has(p.id))
                       : visible
                     ).map((p) => (
                       <a

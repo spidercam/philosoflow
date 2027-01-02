@@ -92,6 +92,9 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
   }
 
   const renderPage = (options) => renderPageHtml({ template: templates.main, ...options });
+  const referenceTemplate = templates.main
+    .replace(/\s*<link\s+rel="preload"\s+as="image"\s+href="\/athens(?:-sm)?\.webp"[^>]*>/g, "")
+    .replace(/\s*<script type="module" src="\/src\/main\.tsx"><\/script>/g, "");
 
   // Precompute thinker -> branches index for rich internal linking.
   const branchesByThinker = new Map();
@@ -140,11 +143,13 @@ export async function prerender(DIST = "dist", templatesArg = null, getAssets = 
     writeHtml(
       `${slug}/index.html`,
       renderPage({
+        template: referenceTemplate,
         title: `${heading} | ${SITE_NAME}`,
         canonical,
         description,
-        bodyHtml: `<main class="reference"><nav><a href="/">Philosoflow</a> · <a href="/thinkers/">Thinkers</a> · <a href="/about/">About</a></nav><h1>${heading}</h1><p>${description}</p>${content}</main>`,
+        bodyHtml: `${siteHeaderHtml()}<main id="main-content" class="reference" tabindex="-1"><nav aria-label="Reference"><a href="/">Philosoflow</a> · <a href="/thinkers/">Thinkers</a> · <a href="/about/">About</a></nav><h1>${heading}</h1><p>${description}</p>${content}</main>`,
       }),
+      "src/main.tsx:css",
     );
   }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navClick, Portrait } from "./common";
 import { byId, chapters, type Person } from "./data";
 import { flows } from "./flows";
@@ -31,9 +31,13 @@ export function Profile({
   focus,
 }: ProfileProps) {
   const [essays, setEssays] = useState<Record<string, string>>({});
+  const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     void import("./essays").then((module) => setEssays(module.essays));
   }, []);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, [selected.id]);
   const adjacent = connectionsFor(selected.id);
   const upstream = connectionsFor.historicalReach(selected.id, "ancestors").length;
   const downstream = connectionsFor.historicalReach(selected.id, "descendants").length;
@@ -51,7 +55,9 @@ export function Profile({
         </button>
       )}
       <Portrait p={selected} eager />
-      <h1 tabIndex={-1}>{selected.name}</h1>
+      <h1 ref={headingRef} tabIndex={-1}>
+        {selected.name}
+      </h1>
       <p className="meta">
         {selected.date} · {selected.tradition} · {selected.school}
       </p>

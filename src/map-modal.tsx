@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from "react";
+import { Component, lazy, type ReactNode, Suspense, useRef } from "react";
 import { amazonDisclosure } from "./amazon-meta";
 import { navClick } from "./common";
 import { byId, type links, type Person } from "./data";
@@ -12,6 +12,35 @@ import { mapPath } from "./slugs";
 const Library = lazy(() => import("./library").then((m) => ({ default: m.Library })));
 const Profile = lazy(() => import("./profile").then((m) => ({ default: m.Profile })));
 const SearchPanel = lazy(() => import("./search-panel").then((m) => ({ default: m.SearchPanel })));
+
+class ModalErrorBoundary extends Component<{ resetKey: string; children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
+  }
+  render() {
+    if (!this.state.hasError) return this.props.children;
+    return (
+      <div role="alert">
+        <p>Could not load this view. The site may have updated or your connection dropped.</p>
+        <button type="button" className="box" onClick={() => location.reload()}>
+          Reload page
+        </button>
+      </div>
+    );
+  }
+}
+
+const modalLoadingFallback = (
+  <p className="modal-loading" role="status">
+    Loading…
+  </p>
+);
 
 type Link = (typeof links)[number];
 
@@ -102,26 +131,30 @@ export function MapModal({
           <X />
         </button>
         {selected && panel === "Thinker" ? (
-          <Suspense fallback={null}>
-            <Profile
-              selected={selected}
-              history={history}
-              setHistory={setHistory}
-              reader={reader}
-              library={library}
-              switchMap={switchMap}
-              showFlow={showFlow}
-              open={open}
-              focus={() => focusThinker(selected.id)}
-            />
-          </Suspense>
+          <ModalErrorBoundary resetKey={`${panel}:${selected.id}`}>
+            <Suspense fallback={modalLoadingFallback}>
+              <Profile
+                selected={selected}
+                history={history}
+                setHistory={setHistory}
+                reader={reader}
+                library={library}
+                switchMap={switchMap}
+                showFlow={showFlow}
+                open={open}
+                focus={() => focusThinker(selected.id)}
+              />
+            </Suspense>
+          </ModalErrorBoundary>
         ) : (
           <>
             <h1 tabIndex={-1}>{panel}</h1>
             {panel === "Library" ? (
-              <Suspense fallback={null}>
-                <Library reader={reader} open={open} />
-              </Suspense>
+              <ModalErrorBoundary resetKey={panel}>
+                <Suspense fallback={modalLoadingFallback}>
+                  <Library reader={reader} open={open} />
+                </Suspense>
+              </ModalErrorBoundary>
             ) : panel === "Connection" && edge ? (
               <>
                 <small>{relation(edge[0], edge[1], edge[4])}</small>
@@ -173,16 +206,18 @@ export function MapModal({
                 ))}
               </>
             ) : panel === "Search" ? (
-              <Suspense fallback={null}>
-                <SearchPanel
-                  compare={() => {
-                    reader.pairWith(reader.book.recent.slice(0, 2));
-                    library("Compare");
-                  }}
-                  recent={reader.book.recent}
-                  openSearchResult={openSearchResult}
-                />
-              </Suspense>
+              <ModalErrorBoundary resetKey={panel}>
+                <Suspense fallback={modalLoadingFallback}>
+                  <SearchPanel
+                    compare={() => {
+                      reader.pairWith(reader.book.recent.slice(0, 2));
+                      library("Compare");
+                    }}
+                    recent={reader.book.recent}
+                    openSearchResult={openSearchResult}
+                  />
+                </Suspense>
+              </ModalErrorBoundary>
             ) : panel === "Choose map" ? (
               <div className="map-options">
                 {allMaps.map((c, i) => {

@@ -117,7 +117,7 @@ export function siteHeaderHtml() {
     "git-branch",
     '<path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>',
   );
-  return `<header class="site-header"><a class="skip-link" href="#main-content">Skip to main content</a><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav"><a href="/">${mapIcon}Map</a><a href="/branches/">${branchesIcon}Branches</a><a href="${flowPath(flows[0].theme)}">${flowsIcon}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
+  return `<header class="site-header"><a class="skip-link" href="#main-content">Skip to main content</a><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav" aria-label="Primary"><a href="/">${mapIcon}Map</a><a href="/branches/">${branchesIcon}Branches</a><a href="${flowPath(flows[0].theme)}">${flowsIcon}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
 }
 
 export function renderSitemapXml(sitemapUrls) {
@@ -127,7 +127,6 @@ ${sitemapUrls
   .map(
     (loc) => `  <url>
     <loc>${esc(loc)}</loc>
-    <lastmod>2027-01-01</lastmod>
   </url>`,
   )
   .join("\n")}
