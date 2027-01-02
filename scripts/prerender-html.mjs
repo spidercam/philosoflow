@@ -100,11 +100,12 @@ export function renderPage({
     .replace(/<head>[\s\S]*?<\/head>/, (head) => head.replace(/>\n</g, "><"));
 }
 
-function lucideIcon(name, inner) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-${name}" aria-hidden="true">${inner}</svg>`;
+function lucideIcon(name, inner, extraClass = "") {
+  const cls = extraClass ? `lucide lucide-${name} ${extraClass}` : `lucide lucide-${name}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${inner}</svg>`;
 }
 
-export function siteHeaderHtml() {
+export function siteHeaderHtml(current, { interactive = true } = {}) {
   const mapIcon = lucideIcon(
     "network",
     '<rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path>',
@@ -117,7 +118,29 @@ export function siteHeaderHtml() {
     "git-branch",
     '<path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>',
   );
-  return `<header class="site-header"><a class="skip-link" href="#main-content">Skip to main content</a><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav" aria-label="Primary"><a href="/">${mapIcon}Map</a><a href="/branches/">${branchesIcon}Branches</a><a href="${flowPath(flows[0].theme)}">${flowsIcon}Flows</a><a href="/discover/">Discover</a><a href="/daily/">Daily</a><a href="/support/">Support</a></nav><div class="site-actions"></div></header>`;
+  const listIcon = lucideIcon(
+    "list",
+    '<path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path>',
+  );
+  const chevronIcon = lucideIcon("chevron-down", '<path d="m6 9 6 6 6-6"></path>');
+  const searchIcon = lucideIcon("search", '<path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle>');
+  const moonIcon = lucideIcon(
+    "moon",
+    '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>',
+    "prerender-moon",
+  );
+  const sunIcon = lucideIcon(
+    "sun",
+    '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
+    "prerender-sun",
+  );
+  const cur = (page) => (current === page ? ' aria-current="page"' : "");
+  const secondaryLinks = `<a class="prerender-secondary" href="/?panel=about">About</a><a class="prerender-secondary" href="/daily/"${cur("daily")}>Daily</a><a class="prerender-secondary" href="/support/"${cur("support")}>Support</a>`;
+  const mobileMore = `<button type="button" class="more-toggle prerender-more" popovertarget="more-links">More ${chevronIcon}</button><div id="more-links" popover="auto"><a href="/?panel=about">About</a><a href="/daily/"${cur("daily")}>Daily</a><a href="/support/"${cur("support")}>Support</a></div>`;
+  const themeToggle = interactive
+    ? `<span class="site-theme-toggle" aria-hidden="true">${moonIcon}${sunIcon}</span>`
+    : "";
+  return `<header class="site-header"><a class="skip-link" href="#main-content">Skip to main content</a><a class="brand" href="/"><img src="/temple.svg" alt="" /><span>Philoso<i>flow</i></span></a><nav class="site-nav" aria-label="Primary"><a href="/"${cur("map")}>${mapIcon}Map</a><a href="/branches/"${cur("branches")}>${branchesIcon}Branches</a><a href="${flowPath(flows[0].theme)}"${cur("flows")}>${flowsIcon}Flows</a><a href="/discover/"${cur("discover")}>Discover</a><a href="/?view=index"${cur("index")}>${listIcon}Index</a><a href="/?panel=library">Library</a>${secondaryLinks}${mobileMore}</nav><div class="site-actions"><a class="site-search" href="/?panel=search" aria-label="Search thinkers… ⌘K" title="Search thinkers (/ or ⌘K)">${searchIcon}<span>Search thinkers…</span><kbd>⌘K</kbd></a>${themeToggle}</div></header>`;
 }
 
 export function renderSitemapXml(sitemapUrls) {
