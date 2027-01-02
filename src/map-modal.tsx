@@ -3,13 +3,14 @@ import { amazonDisclosure } from "./amazon-meta";
 import { navClick } from "./common";
 import { byId, type links, type Person } from "./data";
 import { ArrowRight, Check, X } from "./icons";
-import { Library, type useReader } from "./library";
 import { relation } from "./map-layout";
 import { allMaps } from "./navigation";
-import { Profile } from "./profile";
+import type { useReader } from "./reader";
 import type { SearchResult } from "./search";
 import { mapPath } from "./slugs";
 
+const Library = lazy(() => import("./library").then((m) => ({ default: m.Library })));
+const Profile = lazy(() => import("./profile").then((m) => ({ default: m.Profile })));
 const SearchPanel = lazy(() => import("./search-panel").then((m) => ({ default: m.SearchPanel })));
 
 type Link = (typeof links)[number];
@@ -101,22 +102,26 @@ export function MapModal({
           <X />
         </button>
         {selected && panel === "Thinker" ? (
-          <Profile
-            selected={selected}
-            history={history}
-            setHistory={setHistory}
-            reader={reader}
-            library={library}
-            switchMap={switchMap}
-            showFlow={showFlow}
-            open={open}
-            focus={() => focusThinker(selected.id)}
-          />
+          <Suspense fallback={null}>
+            <Profile
+              selected={selected}
+              history={history}
+              setHistory={setHistory}
+              reader={reader}
+              library={library}
+              switchMap={switchMap}
+              showFlow={showFlow}
+              open={open}
+              focus={() => focusThinker(selected.id)}
+            />
+          </Suspense>
         ) : (
           <>
             <h1 tabIndex={-1}>{panel}</h1>
             {panel === "Library" ? (
-              <Library reader={reader} open={open} />
+              <Suspense fallback={null}>
+                <Library reader={reader} open={open} />
+              </Suspense>
             ) : panel === "Connection" && edge ? (
               <>
                 <small>{relation(edge[0], edge[1], edge[4])}</small>

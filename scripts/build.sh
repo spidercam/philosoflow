@@ -72,7 +72,7 @@ pid_tsc=$!
     '--chunk-names=assets/[name]-[hash]' \
     '--asset-names=assets/[name]-[hash]' \
     --loader:.woff2=file --loader:.woff=file \
-    --external:/athens.webp --external:/temple.svg --external:/og-image.png \
+    --external:/athens.webp --external:/athens-sm.webp --external:/temple.svg --external:/og-image.png \
     --external:/apple-touch-icon.png --external:/icon-192.png --external:/icon-512.png \
     --external:/portraits/* \
     --public-path=/ \

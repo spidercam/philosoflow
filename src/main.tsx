@@ -16,9 +16,9 @@ import {
   SlidersHorizontal,
   X,
 } from "./icons";
-import { useReader } from "./library";
 import { relation } from "./map-layout";
 import { MapModal } from "./map-modal";
+import { useReader } from "./reader";
 import { Timeline } from "./timeline";
 import { TimelineBar } from "./timeline-bar";
 import { clampVal, useMapViewport } from "./use-map-viewport";

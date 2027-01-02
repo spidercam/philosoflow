@@ -90,6 +90,27 @@ svg.lucide {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse, #fffdf6aa, transparent 75%),
+    linear-gradient(#f9f5ea, #f6efdf);
+  position: relative;
+  isolation: isolate;
+}
+#root:before,
+#root:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+#root:before {
+  background: url(/athens.webp) bottom center/100% min(17vw, 24.5vh) no-repeat;
+  opacity: 0.33;
+}
+#root:after {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.12' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
 }
 header,
 nav,
@@ -171,27 +192,7 @@ main {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse, #fffdf6aa, transparent 75%),
-    linear-gradient(#f9f5ea, #f6efdf);
   position: relative;
-  isolation: isolate;
-}
-main:before,
-main:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  z-index: -1;
-}
-main:before {
-  background: url(/athens.webp) bottom center/100% min(34vw, 49vh) no-repeat;
-  opacity: 0.33;
-}
-main:after {
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.12' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
 }
 .tools,
 footer {
@@ -719,8 +720,8 @@ h1 + .option {
   .help {
     margin: 0;
   }
-  main:before {
-    background-size: auto 32vh;
+  #root:before {
+    background-size: auto 16vh;
   }
 }
 @media (max-width: 490px) {
@@ -758,7 +759,7 @@ h1 + .option {
   }
 }
 @media (max-width: 480px) {
-  main:before {
+  #root:before {
     background-size: 145% auto;
     background-position: right bottom;
   }
@@ -1057,8 +1058,9 @@ h1 + .option {
     width: 22px;
     margin-right: 6px;
   }
-  main:before {
-    background-size: auto 210px;
+  #root:before {
+    background-image: url(/athens-sm.webp);
+    background-size: auto 105px;
     background-position: bottom right;
     opacity: 0.18;
   }

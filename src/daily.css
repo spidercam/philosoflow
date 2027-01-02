@@ -24,10 +24,15 @@ body::before {
   content:"";
   position:fixed;
   inset:0;
-  background:linear-gradient(var(--paper) 0%,transparent 75%) bottom/100% min(48vh,37vw) no-repeat,
-    url(/athens.webp) center bottom/100% min(48vh,37vw) no-repeat;
+  background:linear-gradient(var(--paper) 0%,transparent 75%) bottom/100% min(24vh,18.5vw) no-repeat,
+    url(/athens.webp) center bottom/100% min(24vh,18.5vw) no-repeat;
   opacity:.55;
   z-index:-1;
+}
+@media (max-width:740px) {
+  body::before {
+    background-image:linear-gradient(var(--paper) 0%,transparent 75%), url(/athens-sm.webp);
+  }
 }
 a {color:var(--rust);text-underline-offset:3px}
 main button,dialog button,.review {display:flex;align-items:center;justify-content:center;gap:8px}

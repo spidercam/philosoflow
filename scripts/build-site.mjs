@@ -55,9 +55,9 @@ function assetTags(meta, entryPoint) {
       .map((imp) => toUrl(imp.path));
     const css = info.cssBundle ? [toUrl(info.cssBundle)] : [];
     return [
+      ...css.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
       `<script type="module" crossorigin src="${toUrl(outFile)}"></script>`,
       ...preloads.map((href) => `<link rel="modulepreload" crossorigin href="${href}">`),
-      ...css.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
     ].join("\n");
   }
   throw new Error(`Missing esbuild output for ${entryPoint}`);
