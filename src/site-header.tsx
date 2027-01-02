@@ -71,6 +71,11 @@ export function SiteHeader({
   useEffect(() => {
     if (onSearchClick) return;
     function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        location.href = "/?panel=search";
+        return;
+      }
       if (
         e.key === "/" &&
         !e.metaKey &&
@@ -154,16 +159,27 @@ export function SiteHeader({
       </nav>
       <div className={onSearchClick ? "header-actions site-actions" : "site-actions"}>
         {onSearchClick ? (
-          <button type="button" className="search box" aria-label="Search thinkers" onClick={onSearchClick}>
+          <button
+            type="button"
+            className="search box"
+            aria-label="Search thinkers"
+            title="Search thinkers (/ or ⌘K)"
+            onClick={onSearchClick}
+          >
             <Search />
             <span>Search thinkers…</span>
-            <kbd>/</kbd>
+            <kbd>⌘K</kbd>
           </button>
         ) : (
-          <a className="site-search" href="/?panel=search" aria-label="Search thinkers">
+          <a
+            className="site-search"
+            href="/?panel=search"
+            aria-label="Search thinkers"
+            title="Search thinkers (/ or ⌘K)"
+          >
             <Search />
             <span>Search thinkers…</span>
-            <kbd>/</kbd>
+            <kbd>⌘K</kbd>
           </a>
         )}
         <button

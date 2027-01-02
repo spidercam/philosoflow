@@ -94,16 +94,23 @@ type GraphModule = {
   index_edges(ends: number, count: number, offsets: number, rows: number, edges: number, capacity: number): void;
 };
 
-const module = new WebAssembly.Module(Uint8Array.from(atob(wasm), (c) => c.charCodeAt(0)));
-
-const graph = new WebAssembly.Instance(module).exports as unknown as GraphModule;
-graph.__wasm_call_ctors();
+let graphInstance: GraphModule | undefined;
+function getGraph(): GraphModule {
+  if (!graphInstance) {
+    const module = new WebAssembly.Module(Uint8Array.from(atob(wasm), (c) => c.charCodeAt(0)));
+    const instance = new WebAssembly.Instance(module).exports as unknown as GraphModule;
+    instance.__wasm_call_ctors();
+    graphInstance = instance;
+  }
+  return graphInstance;
+}
 
 export function indexConnections<E extends readonly [number, number, ...unknown[]]>(
   ids: readonly number[],
   connections: readonly E[],
   options?: { persistent?: boolean },
 ) {
+  const graph = getGraph();
   const persistent = options?.persistent === true;
   const vertices = new Map(ids.map((id, i) => [id, i]));
   if (vertices.size !== ids.length) throw new Error("Duplicate thinker ID");

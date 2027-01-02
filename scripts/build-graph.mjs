@@ -32,7 +32,22 @@ function compile() {
   const run = (...args) => execFileSync(compiler, args, { cwd, env, stdio: "inherit" });
   run("check");
   run("test");
-  run("build", "graph.index_edges", "--target", "wasm32", "--emit", "cdylib", "--opt", "z", "-o", "graph.wasm");
+  run(
+    "build",
+    "graph.index_edges",
+    "--target",
+    "wasm32",
+    "--emit",
+    "cdylib",
+    "--opt",
+    "z",
+    "--lto",
+    "full",
+    "--wasm-stack-size",
+    "16384",
+    "-o",
+    "graph.wasm",
+  );
   const bytes = readFileSync(resolve(cwd, "graph.wasm"));
   writeFileSync(output, `${header}\nexport default "${bytes.toString("base64")}";\n`);
 }

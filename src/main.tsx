@@ -1,4 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { navClick, Portrait } from "./common";
 import { type EdgeHover, Edges } from "./edges";
@@ -19,7 +29,6 @@ import {
 import { relation } from "./map-layout";
 import { MapModal } from "./map-modal";
 import { useReader } from "./reader";
-import { Timeline } from "./timeline";
 import { TimelineBar } from "./timeline-bar";
 import { clampVal, useMapViewport } from "./use-map-viewport";
 import "@fontsource-variable/source-sans-3/index.css";
@@ -32,6 +41,58 @@ import { flows } from "./flows";
 import type { SearchResult } from "./search";
 import { SiteHeader } from "./site-header";
 import { flowPath, mapPath, thinkerPath } from "./slugs";
+
+const Timeline = lazy(() => import("./timeline").then((m) => ({ default: m.Timeline })));
+
+interface EdgeTooltipHandle {
+  move: (x: number, y: number) => void;
+}
+
+function EdgeTooltip({
+  link,
+  mapRef,
+  handleRef,
+}: {
+  link?: EdgeHover["link"];
+  mapRef: React.RefObject<HTMLDivElement | null>;
+  handleRef: React.RefObject<EdgeTooltipHandle | null>;
+}) {
+  const tipRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef<{ x: number; y: number } | undefined>(undefined);
+
+  const position = useCallback(
+    (x: number, y: number) => {
+      posRef.current = { x, y };
+      const tip = tipRef.current;
+      const rect = mapRef.current?.getBoundingClientRect();
+      if (!tip || !rect) return;
+      const tipX = clampVal(x - rect.left, 158, rect.width - 158);
+      const tipY = clampVal(y - rect.top - 16, 86, Math.max(86, rect.height - 24));
+      tip.style.left = `${tipX}px`;
+      tip.style.top = `${tipY}px`;
+    },
+    [mapRef],
+  );
+
+  useImperativeHandle(handleRef, () => ({ move: position }), [position]);
+
+  useLayoutEffect(() => {
+    if (link && posRef.current) {
+      position(posRef.current.x, posRef.current.y);
+    }
+  }, [link, position]);
+
+  if (!link) return null;
+  const [a, b, , , d] = link;
+  return (
+    <div ref={tipRef} className="edge-tooltip" role="tooltip">
+      <strong>
+        {byId(a).name} {d ? "&" : "→"} {byId(b).name}
+      </strong>
+      <small>{relation(a, b, d)} · Click to read</small>
+    </div>
+  );
+}
 
 const periods = [
   "Ancient",
@@ -127,7 +188,7 @@ function App() {
     setChapter(i);
     setIsHome(asHome);
     setHover(undefined);
-    setHoveredEdge(undefined);
+    setHoveredEdgeLink(undefined);
     setPanel("");
     setIndex(false);
     setTrad("All");
@@ -138,12 +199,21 @@ function App() {
   }
 
   const [hover, setHover] = useState<number>();
-  const [hoveredEdge, setHoveredEdge] = useState<EdgeHover>();
+  const [hoveredEdgeLink, setHoveredEdgeLink] = useState<EdgeHover["link"]>();
+  const edgeTooltipRef = useRef<EdgeTooltipHandle>(null);
+  const handleEdgeHoverMove = useCallback((x: number, y: number) => {
+    edgeTooltipRef.current?.move(x, y);
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const drag = useRef<number[]>([]);
   useEffect(() => {
     function keys(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPanel("Search");
+        return;
+      }
       if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || modal.current?.open) return;
       const target = e.target as HTMLElement | null;
       if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
@@ -195,6 +265,10 @@ function App() {
   const shown = useMemo(() => new Set(visible.map((p) => p.id)), [visible]);
   const {
     map,
+    world,
+    liveOffset,
+    applyLivePan,
+    flushLivePan,
     rows,
     w,
     h,
@@ -249,7 +323,7 @@ function App() {
     () => (isTimelineMap && trad === "All" && kind === "All" ? connectionsFor : indexConnections([...shown], edges)),
     [isTimelineMap, trad, kind, shown, edges],
   );
-  const hoveredLink = !phone && isTimelineMap ? hoveredEdge?.link : undefined;
+  const hoveredLink = !phone && isTimelineMap ? hoveredEdgeLink : undefined;
   const highlighted = useMemo(() => {
     if (hoveredLink) return new Set([hoveredLink[0], hoveredLink[1]]);
     if (hover === undefined) return;
@@ -324,13 +398,21 @@ function App() {
       />
       <main id="main-content" tabIndex={-1}>
         {timeline ? (
-          <Timeline
-            explore={() => library("Journeys")}
-            category={category}
-            focus={focus}
-            choose={showFlow}
-            open={open}
-          />
+          <Suspense
+            fallback={
+              <p className="modal-loading" role="status">
+                Loading…
+              </p>
+            }
+          >
+            <Timeline
+              explore={() => library("Journeys")}
+              category={category}
+              focus={focus}
+              choose={showFlow}
+              open={open}
+            />
+          </Suspense>
         ) : (
           <>
             {!index && <h1 className="sr-only">Philosoflow — {current.title}</h1>}
@@ -476,7 +558,7 @@ function App() {
                     return;
                   }
                   setGliding(false);
-                  setHoveredEdge(undefined);
+                  setHoveredEdgeLink(undefined);
                   setOffset(([ox, oy]) => clampOffset(ox + dx, oy + dy));
                   return;
                 }
@@ -500,23 +582,34 @@ function App() {
                 const delta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
                 if (!delta) return;
                 setGliding(false);
-                setHoveredEdge(undefined);
-                setOffset(([ox, oy]) => clampOffset(ox - delta, oy));
+                setHoveredEdgeLink(undefined);
+                const [ox, oy] = liveOffset.current;
+                applyLivePan(ox - delta, oy, 120);
               }}
               onPointerDown={(e) => {
                 if (phone || (e.target as Element).closest("button, a, .timeline-bar, .edge")) return;
                 setGliding(false);
-                setHoveredEdge(undefined);
+                setHoveredEdgeLink(undefined);
                 e.currentTarget.setPointerCapture(e.pointerId);
-                drag.current = [e.clientX - offset[0], e.clientY - effectiveOffsetY];
+                const [ox, oy] = liveOffset.current;
+                drag.current = [e.clientX - ox, e.clientY - (fitsVertically ? 0 : oy)];
               }}
               onPointerMove={(e) => {
                 if (phone || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                setOffset(clampOffset(e.clientX - drag.current[0], fitsVertically ? 0 : e.clientY - drag.current[1]));
+                applyLivePan(e.clientX - drag.current[0], fitsVertically ? 0 : e.clientY - drag.current[1]);
+              }}
+              onPointerUp={(e) => {
+                if (phone || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                flushLivePan();
+              }}
+              onPointerCancel={(e) => {
+                if (phone || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                flushLivePan();
               }}
             >
               <div className="page-frame" style={phone ? { height: height * phoneScale } : undefined}>
                 <div
+                  ref={world}
                   className={
                     (gliding ? "world gliding" : "world") + (zoom < 0.8 ? " overview" : zoom > 1.2 ? " detail" : "")
                   }
@@ -589,7 +682,8 @@ function App() {
                       hover={hover}
                       hoveredLink={hoveredLink}
                       inspect={inspect}
-                      onHoverEdge={setHoveredEdge}
+                      onHoverLink={setHoveredEdgeLink}
+                      onHoverMove={handleEdgeHoverMove}
                     />
                   </svg>
                   {!index &&
@@ -635,23 +729,7 @@ function App() {
                     ))}
                 </div>
               </div>
-              {!phone &&
-                hoveredEdge &&
-                (() => {
-                  const rect = map.current?.getBoundingClientRect();
-                  if (!rect) return null;
-                  const [a, b, , , d] = hoveredEdge.link;
-                  const tipX = clampVal(hoveredEdge.x - rect.left, 158, rect.width - 158);
-                  const tipY = clampVal(hoveredEdge.y - rect.top - 16, 86, Math.max(86, rect.height - 24));
-                  return (
-                    <div className="edge-tooltip" role="tooltip" style={{ left: tipX, top: tipY }}>
-                      <strong>
-                        {byId(a).name} {d ? "&" : "→"} {byId(b).name}
-                      </strong>
-                      <small>{relation(a, b, d)} · Click to read</small>
-                    </div>
-                  );
-                })()}
+              {!phone && <EdgeTooltip link={hoveredEdgeLink} mapRef={map} handleRef={edgeTooltipRef} />}
               {!phone && isTimelineMap && !index && (
                 <TimelineBar
                   eras={current.eras}
