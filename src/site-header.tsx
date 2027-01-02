@@ -162,7 +162,7 @@ export function SiteHeader({
           <button
             type="button"
             className="search box"
-            aria-label="Search thinkers"
+            aria-label="Search thinkers… ⌘K"
             title="Search thinkers (/ or ⌘K)"
             onClick={onSearchClick}
           >
@@ -174,7 +174,7 @@ export function SiteHeader({
           <a
             className="site-search"
             href="/?panel=search"
-            aria-label="Search thinkers"
+            aria-label="Search thinkers… ⌘K"
             title="Search thinkers (/ or ⌘K)"
           >
             <Search />

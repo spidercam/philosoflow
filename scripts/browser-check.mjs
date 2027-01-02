@@ -155,7 +155,7 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     );
     assert.ok((await timelineProgress()) > 0);
     await page.goto("https://site.test/maps/foundations/");
-    await page.getByRole("button", { name: "Search thinkers" }).click();
+    await page.getByRole("button", { name: "Search thinkers… ⌘K" }).click();
     const search = page.getByRole("searchbox");
     await search.waitFor();
     assert(await search.evaluate((input) => input === document.activeElement));
@@ -204,7 +204,7 @@ for (const engine of process.env.ALL_BROWSERS ? [chromium, firefox, webkit] : [c
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto("https://site.test/maps/philosophy-in-rome/");
-      await button("Search thinkers").click();
+      await button("Search thinkers… ⌘K").click();
       await button("Recently added").click();
       assert.equal(await panel.getByRole("option").count(), 12);
       const newest = people.reduce((a, b) => (a.id > b.id ? a : b));

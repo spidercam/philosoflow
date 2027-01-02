@@ -46,7 +46,7 @@
     }
   },
   "search": {
-    "open": "button[aria-label=\"Search thinkers\"]",
+    "open": "button.search",
     "input": "input[type=search]",
     "query": "Aristotle",
     "result": "[role=option]:has-text(\"Aristotle\")",
