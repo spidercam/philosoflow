@@ -36,6 +36,7 @@ export function Timeline({
     }
   }
   const list = useRef<HTMLElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll to focused thinker when flow category or focus target changes
   useLayoutEffect(() => {
     const el = list.current!;
     const node = el.querySelector<HTMLElement>('[data-focus="true"]');
@@ -77,12 +78,12 @@ export function Timeline({
           <span>{flow.title}</span>
           <h1>{flow.question}</h1>
           <p>Follow the question through time. Select a thinker to see influences and related ideas.</p>
-          <button className="box journey-entry" onClick={explore}>
+          <button type="button" className="box journey-entry" onClick={explore}>
             Guided journeys <ArrowRight />
           </button>
           <div className="eras">
             {eras.map((e) => (
-              <button key={e} onClick={() => jump(flow.steps.find(([id]) => era(byId(id)) === e)![0])}>
+              <button type="button" key={e} onClick={() => jump(flow.steps.find(([id]) => era(byId(id)) === e)![0])}>
                 {e}
               </button>
             ))}
@@ -112,7 +113,7 @@ export function Timeline({
                   {connectionsFor(id)
                     .filter(([a, b, , , d]) => a === id && !d && (stepIndex.get(b) ?? -1) > i)
                     .map(([, b, , note]) => (
-                      <button key={b} title={note} onClick={() => jump(b)}>
+                      <button type="button" key={b} title={note} onClick={() => jump(b)}>
                         Follow to {byId(b).name}
                         <ArrowRight />
                       </button>

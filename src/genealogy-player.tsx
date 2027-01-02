@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useState } from "react";
 import { amazonDisclosure, amazonWorkUrl } from "./amazon";
 import { AmazonLink } from "./amazon-link";
 import { debatesFor, workUrl } from "./branch-history";
@@ -38,11 +38,14 @@ export function GenealogyPlayer({
     return [{ href: branchUrl(branchId, current), author: neighbour.work[2] }];
   });
 
-  function seek(next: number) {
-    // A run is one history entry. Back returns to the route the reader came from.
-    history.replaceState(null, "", conceptUrl(route, next));
-    window.dispatchEvent(new Event("branch:nav"));
-  }
+  const seek = useCallback(
+    (next: number) => {
+      // A run is one history entry. Back returns to the route the reader came from.
+      history.replaceState(null, "", conceptUrl(route, next));
+      window.dispatchEvent(new Event("branch:nav"));
+    },
+    [route],
+  );
   useEffect(() => {
     if (!playing) return;
     if (last) {
@@ -61,7 +64,7 @@ export function GenealogyPlayer({
       document.removeEventListener("visibilitychange", pause);
       window.removeEventListener("popstate", pause);
     };
-  }, [playing, index, delay, last]);
+  }, [playing, index, delay, last, seek]);
 
   function link(url: string, label: string) {
     return (
@@ -103,6 +106,7 @@ export function GenealogyPlayer({
       <nav className="gene-line" aria-label="Historical stops">
         {route.stops.map((s, i) => (
           <button
+            type="button"
             key={s.work[0]}
             aria-current={index === i ? "step" : undefined}
             className={i <= index ? "reached" : ""}
@@ -119,6 +123,7 @@ export function GenealogyPlayer({
       </nav>
       <div className="gene-controls">
         <button
+          type="button"
           disabled={!index}
           onClick={() => {
             play(false);
@@ -129,6 +134,7 @@ export function GenealogyPlayer({
           <ArrowLeft />
         </button>
         <button
+          type="button"
           className="play"
           onClick={() => {
             if (last) seek(0);
@@ -138,6 +144,7 @@ export function GenealogyPlayer({
           {last ? "Replay" : playing ? "Pause" : "Play"}
         </button>
         <button
+          type="button"
           disabled={last}
           onClick={() => {
             play(false);

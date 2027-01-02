@@ -202,7 +202,7 @@ function Context({ branch, current }: { branch: Branch; current?: string }) {
       target.querySelector("summary")?.focus({ preventScroll: true });
       target.scrollIntoView({ block: "start" });
     }
-  }, [current, branch]);
+  }, [current]);
   return (
     <div className="branch-context" ref={root}>
       <div className="work-line">
@@ -358,8 +358,10 @@ export function Diagram({
 }) {
   const guide = developments[branch.id];
   const labels = bankLabels(branch.id);
-  const [step, setStep] = useState(-1);
-  useEffect(() => setStep(-1), [selection, current]);
+  const resetKey = `${selection.name}:${current ?? ""}`;
+  const [stepState, setStepState] = useState({ key: resetKey, value: -1 });
+  const step = stepState.key === resetKey ? stepState.value : -1;
+  const setStep = (value: number) => setStepState({ key: resetKey, value });
   const readingStep = guide.steps[step];
   const selected = readingStep ? branch : selection;
   const saves = useBranchSaves();

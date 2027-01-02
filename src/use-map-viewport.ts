@@ -33,6 +33,7 @@ export function useMapViewport(
   const map = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState([innerWidth, innerHeight]);
   useLayoutEffect(() => {
+    if (timeline) return;
     const el = map.current;
     if (!el) return;
     const applySize = (width: number, height: number) => {
@@ -140,6 +141,7 @@ export function useMapViewport(
   const wheelZoomRef = useRef({ zoom, phone, changeZoom });
   wheelZoomRef.current = { zoom, phone, changeZoom };
   useEffect(() => {
+    if (timeline) return;
     const el = map.current;
     if (!el) return;
     function onWheelZoom(e: WheelEvent) {

@@ -83,6 +83,7 @@ export function BranchIndex({
     });
   });
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset scroll position to top when search filters change
   useEffect(() => {
     results.current?.scrollTo(0, 0);
   }, [category, query, kind, debating]);

@@ -136,12 +136,12 @@ export function StudyTools({ branch, navigate }: { branch?: Branch; navigate: Na
   return (
     <>
       {branch && (
-        <button onClick={() => open("Compare branches")} aria-haspopup="dialog">
+        <button type="button" onClick={() => open("Compare branches")} aria-haspopup="dialog">
           <Columns2 />
           Compare
         </button>
       )}
-      <button onClick={() => open("Guided journeys")} aria-haspopup="dialog">
+      <button type="button" onClick={() => open("Guided journeys")} aria-haspopup="dialog">
         <Waypoints />
         Journeys
       </button>
@@ -157,7 +157,7 @@ export function StudyTools({ branch, navigate }: { branch?: Branch; navigate: Na
         <div className="study-body">
           <div className="index-heading">
             <h2 id="study-title">{mode}</h2>
-            <button aria-label="Close" onClick={close}>
+            <button type="button" aria-label="Close" onClick={close}>
               <X />
             </button>
           </div>

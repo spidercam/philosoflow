@@ -23,11 +23,12 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
   const j = i === undefined ? undefined : journeys[i];
   const n = i === undefined ? 0 : (b.progress[i] ?? 0);
   const step = j?.steps[n];
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll modal to top when switching tab, journey, or step
   useEffect(() => {
     document.querySelector("dialog")?.scrollTo(0, 0);
   }, [n, i, tab]);
   const path = (k: number) => (
-    <button className="option path" key={k} onClick={() => r.go(k)}>
+    <button type="button" className="option path" key={k} onClick={() => r.go(k)}>
       <span>
         <strong>{journeys[k].question}</strong>
         <small>
@@ -47,6 +48,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
       <div className="shelf">
         {["Journeys", "Compare", "Notebook", "Glossary"].map((t) => (
           <button
+            type="button"
             aria-pressed={tab === t}
             key={t}
             onClick={() => {
@@ -65,8 +67,10 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
         (i !== undefined && j ? (
           <div className="lesson flow" key={i + "-" + n}>
             <div className="actions">
-              <button onClick={() => r.visit(undefined)}>‹ All journeys</button>
-              <button aria-pressed={b.paths.includes(i)} onClick={() => r.toggle("paths", i)}>
+              <button type="button" onClick={() => r.visit(undefined)}>
+                ‹ All journeys
+              </button>
+              <button type="button" aria-pressed={b.paths.includes(i)} onClick={() => r.toggle("paths", i)}>
                 <Bookmark />
                 {b.paths.includes(i) ? "Saved" : "Save journey"}
               </button>
@@ -79,7 +83,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
                 <small>
                   Perspective {n + 1} of {j.steps.length}
                 </small>
-                <button className="author" onClick={() => open(byId(step[0]))}>
+                <button type="button" className="author" onClick={() => open(byId(step[0]))}>
                   <Portrait p={byId(step[0])} eager />
                   <strong>{byId(step[0]).name}</strong>
                   <ArrowRight />
@@ -95,8 +99,12 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
               </>
             )}
             <div className="actions">
-              {n > 0 && <button onClick={() => r.go(i, n - 1)}>Previous</button>}
-              <button className="box" onClick={() => r.go(i, step ? n + 1 : 0)}>
+              {n > 0 && (
+                <button type="button" onClick={() => r.go(i, n - 1)}>
+                  Previous
+                </button>
+              )}
+              <button type="button" className="box" onClick={() => r.go(i, step ? n + 1 : 0)}>
                 {!step ? "Read again" : n + 1 === j.steps.length ? "Reflect" : "Next perspective"} <ArrowRight />
               </button>
             </div>
@@ -130,7 +138,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
               return (
                 <div className="actions" key={item.hash}>
                   <a href={`/branches/${id}/${current ? "#" + current : ""}`}>{item.title}</a>
-                  <button aria-label={"Remove " + item.title} onClick={() => discoveries.toggle(item)}>
+                  <button type="button" aria-label={"Remove " + item.title} onClick={() => discoveries.toggle(item)}>
                     Remove
                   </button>
                 </div>
@@ -148,7 +156,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
               <h2>{field === "saved" ? "Bookmarks" : "Recently viewed"}</h2>
               {b[field].length ? (
                 (field === "recent" ? b.recent : b.saved).map((id, k) => (
-                  <button className="option" key={k} onClick={() => open(byId(id))}>
+                  <button type="button" className="option" key={k} onClick={() => open(byId(id))}>
                     {byId(id).name} <ArrowRight />
                   </button>
                 ))
@@ -158,6 +166,7 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
             </div>
           ))}
           <button
+            type="button"
             onClick={() => {
               if (confirm) {
                 discoveries.clear();
@@ -168,7 +177,11 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
           >
             {confirm ? "Confirm clearing bookmarks, progress and history" : "Clear reading data"}
           </button>
-          {confirm && <button onClick={() => ask(false)}>Cancel</button>}
+          {confirm && (
+            <button type="button" onClick={() => ask(false)}>
+              Cancel
+            </button>
+          )}
         </>
       )}
       {tab === "Glossary" &&
@@ -176,12 +189,12 @@ export function Library({ reader: r, open }: { reader: Reader; open: Open }) {
           <div className="definition" key={term}>
             <strong>{term}</strong>
             <p>{body}</p>
-            <button onClick={() => open(byId(id))}>
+            <button type="button" onClick={() => open(byId(id))}>
               {byId(id).name} <ArrowRight />
             </button>
           </div>
         ))}
-      <button className="theme" onClick={() => r.set({ ...b, night: !b.night })}>
+      <button type="button" className="theme" onClick={() => r.set({ ...b, night: !b.night })}>
         {b.night ? <Sun /> : <Moon />} Switch to {b.night ? "day" : "evening"} theme
       </button>
     </>
@@ -205,11 +218,12 @@ export function ProfileTools({
   return (
     <>
       <div className="actions">
-        <button aria-pressed={saved} onClick={() => r.toggle("saved", p.id)}>
+        <button type="button" aria-pressed={saved} onClick={() => r.toggle("saved", p.id)}>
           {saved ? <Check /> : <Bookmark />}
           {saved ? "Saved" : "Save"}
         </button>
         <button
+          type="button"
           onClick={() => {
             const partner = connectionsFor(p.id)[0]
               ?.slice(0, 2)
@@ -221,7 +235,7 @@ export function ProfileTools({
           <Columns2 />
           Compare
         </button>
-        <button onClick={focus}>
+        <button type="button" onClick={focus}>
           <Network />
           Focus map
         </button>
@@ -255,7 +269,7 @@ export function ProfileTools({
               </div>
             )),
         )}
-        <button onClick={() => library("Glossary")}>
+        <button type="button" onClick={() => library("Glossary")}>
           Browse glossary <ArrowRight />
         </button>
       </details>

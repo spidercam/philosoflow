@@ -154,6 +154,7 @@ function App() {
     return () => window.removeEventListener("keydown", keys);
   }, [setPanel]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll modal to top when switching thinkers while panel stays "Thinker"
   useEffect(() => {
     if (panel) {
       if (!modal.current?.open) modal.current?.showModal();
@@ -166,7 +167,7 @@ function App() {
       if (modal.current?.open) modal.current?.close();
       setHistory([]);
     }
-  }, [panel, selected]);
+  }, [panel, selected, setHistory]);
 
   function openSearchResult(item: SearchResult) {
     if (item.kind === "thinker") {
@@ -228,12 +229,12 @@ function App() {
   const start = 0;
   const height = rows.length * 190 + 12;
   useLayoutEffect(() => {
-    if (!phone || index || !map.current) return;
+    if (timeline || !phone || index || !map.current) return;
     const el = map.current;
     const y = target === undefined || !(target in phonePositions) ? 0 : phonePositions[target][1] - start;
     el.scrollTop = y * phoneScale - el.clientHeight / 2;
     setScrolled(el.scrollTop > 24);
-  }, [phone, index, chapter, root, trad, target, w, timeline]);
+  }, [phone, index, phonePositions, phoneScale, target, timeline, map]);
   const edges = useMemo(
     () =>
       current.links.filter(
@@ -337,6 +338,7 @@ function App() {
               {!index && (
                 <div className="chapters" role="group" aria-label="Maps">
                   <button
+                    type="button"
                     className="chapter-picker"
                     aria-label={root === undefined ? "Choose map · " + current.title : "Exit focus · " + current.title}
                     onClick={() => (root === undefined ? setPanel("Choose map") : switchMap(0, byId(root), true))}
@@ -347,7 +349,7 @@ function App() {
                   </button>
                 </div>
               )}
-              <button className="box filters" aria-label="Filters" onClick={() => setPanel("Filters")}>
+              <button type="button" className="box filters" aria-label="Filters" onClick={() => setPanel("Filters")}>
                 <SlidersHorizontal />
                 <span>Filters</span>
                 {kind !== "All" || trad !== "All" ? " •" : ""}
@@ -356,6 +358,7 @@ function App() {
                 <div className="active-filters" role="group" aria-label="Active filters">
                   {trad !== "All" && (
                     <button
+                      type="button"
                       className="filter-chip"
                       aria-label={`Remove ${trad} filter`}
                       onClick={() => {
@@ -369,6 +372,7 @@ function App() {
                   )}
                   {!index && kind !== "All" && (
                     <button
+                      type="button"
                       className="filter-chip"
                       aria-label={`Remove ${kind === "Shared" ? "Shared ideas" : kind} filter`}
                       onClick={() => setKind("All")}
@@ -383,6 +387,7 @@ function App() {
                 isGreekHebrewMap &&
                 ["Greek", "Hebrew"].map((t) => (
                   <button
+                    type="button"
                     key={t}
                     className={t}
                     aria-pressed={trad === "All" || trad === t}
@@ -396,7 +401,9 @@ function App() {
                   </button>
                 ))}
               {root !== undefined ? (
-                <button onClick={() => open(byId(root))}>View profile</button>
+                <button type="button" onClick={() => open(byId(root))}>
+                  View profile
+                </button>
               ) : phone && isTimelineMap && !index && trad === "All" ? (
                 <label className="period era-picker">
                   Jump to era <ChevronDown />
@@ -420,19 +427,20 @@ function App() {
                 </label>
               ) : (
                 (index || !isGreekHebrewMap) && (
-                  <button className="period" onClick={() => setPanel("Filters")}>
+                  <button type="button" className="period" onClick={() => setPanel("Filters")}>
                     {trad === "All" ? "All periods" : trad}
                     <ChevronDown />
                   </button>
                 )
               )}
               {!index && (
-                <button className="schools" aria-pressed={schools} onClick={() => setSchools(!schools)}>
+                <button type="button" className="schools" aria-pressed={schools} onClick={() => setSchools(!schools)}>
                   <span className="switch" />
                   Schools
                 </button>
               )}
               <button
+                type="button"
                 className="random"
                 aria-label="Random thinker"
                 onClick={() => {
@@ -675,6 +683,7 @@ function App() {
               <footer>
                 {phone ? (
                   <button
+                    type="button"
                     className="box help"
                     aria-label="Back to top"
                     title={scrolled ? "Back to top" : "Already at top"}
@@ -686,6 +695,7 @@ function App() {
                 ) : (
                   <div className="box zoom">
                     <button
+                      type="button"
                       aria-label="Zoom out"
                       title="Zoom out"
                       disabled={zoom <= 0.5}
@@ -697,6 +707,7 @@ function App() {
                       {Math.round(zoom * 100)}%
                     </span>
                     <button
+                      type="button"
                       aria-label="Zoom in"
                       title="Zoom in"
                       disabled={zoom >= 2}
@@ -704,16 +715,27 @@ function App() {
                     >
                       <Plus />
                     </button>
-                    <button aria-label="Reset view" title="Reset view" onClick={reset}>
+                    <button type="button" aria-label="Reset view" title="Reset view" onClick={reset}>
                       <Maximize />
                     </button>
                   </div>
                 )}
-                <button className="legend" title="Browse connections" onClick={() => setPanel("Connections")}>
+                <button
+                  type="button"
+                  className="legend"
+                  title="Browse connections"
+                  onClick={() => setPanel("Connections")}
+                >
                   <span hidden={kind === "Shared"}>{kind === "Critique" ? "Critique" : "Influence"}</span>
                   <span hidden={kind === "Influence" || kind === "Critique"}>Shared ideas</span>
                 </button>
-                <button className="box help" aria-label="Map help" title="Map help" onClick={() => setPanel("About")}>
+                <button
+                  type="button"
+                  className="box help"
+                  aria-label="Map help"
+                  title="Map help"
+                  onClick={() => setPanel("About")}
+                >
                   <CircleHelp />
                 </button>
               </footer>

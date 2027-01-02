@@ -1,6 +1,6 @@
 import Chart from "lucide-react/icons/chart-no-axes-column";
 import Bulb from "lucide-react/icons/lightbulb";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { byId } from "./data";
 import { ArrowRight, Check, CircleHelp, X } from "./icons";
@@ -76,24 +76,30 @@ function Game({ day }: { day: number }) {
     day: "numeric",
     year: "numeric",
   });
-  function save(update: Partial<Progress>) {
-    const updated = { ...history, [day]: { ...game, ...update } };
-    setHistory(updated);
-    try {
-      localStorage.setItem(key, JSON.stringify(updated));
-    } catch {
-      setTemporary(true);
-    }
-  }
-  function pick(id: number) {
-    if (answered || finished || (hint && id === round.hidden)) return;
-    const earned = id === round.answer ? (hint ? 1 : 2) : 0;
-    save({ picks: [...picks, id], points: [...points, earned] });
-    requestAnimationFrame(() => {
-      next.current?.focus({ preventScroll: true });
-      next.current?.scrollIntoView({ block: "nearest" });
-    });
-  }
+  const save = useCallback(
+    (update: Partial<Progress>) => {
+      const updated = { ...history, [day]: { ...game, ...update } };
+      setHistory(updated);
+      try {
+        localStorage.setItem(key, JSON.stringify(updated));
+      } catch {
+        setTemporary(true);
+      }
+    },
+    [day, game, history],
+  );
+  const pick = useCallback(
+    (id: number) => {
+      if (answered || finished || (hint && id === round.hidden)) return;
+      const earned = id === round.answer ? (hint ? 1 : 2) : 0;
+      save({ picks: [...picks, id], points: [...points, earned] });
+      requestAnimationFrame(() => {
+        next.current?.focus({ preventScroll: true });
+        next.current?.scrollIntoView({ block: "nearest" });
+      });
+    },
+    [answered, finished, hint, picks, points, round.answer, round.hidden, save],
+  );
   useEffect(() => {
     if (finished || answered) return;
     function choose(event: KeyboardEvent) {
@@ -103,7 +109,7 @@ function Game({ day }: { day: number }) {
     }
     document.addEventListener("keydown", choose);
     return () => document.removeEventListener("keydown", choose);
-  }, [finished, answered, day, index, hint, history]);
+  }, [finished, answered, pick, round.choices]);
 
   function advance() {
     save({ index: index + 1, hint: false });
@@ -135,10 +141,10 @@ function Game({ day }: { day: number }) {
           The <i>Symposium</i>
         </h1>
         <div className="daily-tools">
-          <button onClick={() => show(false)}>
+          <button type="button" onClick={() => show(false)}>
             <Chart /> Statistics
           </button>
-          <button onClick={() => show(true)}>
+          <button type="button" onClick={() => show(true)}>
             <CircleHelp /> How to play
           </button>
         </div>
@@ -160,7 +166,7 @@ function Game({ day }: { day: number }) {
                 <ArrowRight />
               </a>
             ))}
-            <button className="primary" onClick={copy}>
+            <button type="button" className="primary" onClick={copy}>
               {share === "Copied!" ? share : "Copy results"}
             </button>
             {share && share !== "Copied!" && <pre>{share}</pre>}
@@ -192,6 +198,7 @@ function Game({ day }: { day: number }) {
                   const wrong = answered && picks[index] === id && !correct;
                   return (
                     <button
+                      type="button"
                       key={id}
                       aria-keyshortcuts={"ABC"[i]}
                       disabled={answered || hidden}
@@ -215,14 +222,14 @@ function Game({ day }: { day: number }) {
                       <a href={thinkerPath(person.name)}>{person.name}</a>
                     </strong>
                     <p>{person.summary}</p>
-                    <button ref={next} className="primary" onClick={advance}>
+                    <button type="button" ref={next} className="primary" onClick={advance}>
                       {index === 4 ? "See results" : "Next idea"} <ArrowRight />
                     </button>
                   </div>
                 ) : hint ? (
                   <p>One choice removed · 1 point available</p>
                 ) : (
-                  <button className="hint" onClick={() => save({ hint: true })}>
+                  <button type="button" className="hint" onClick={() => save({ hint: true })}>
                     <Bulb /> Remove one choice <span>−1 pt</span>
                   </button>
                 )}
@@ -232,7 +239,7 @@ function Game({ day }: { day: number }) {
         )}
       </main>
       <dialog ref={dialog} aria-labelledby="dialog-title">
-        <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>
+        <button type="button" className="close" aria-label="Close" onClick={() => dialog.current?.close()}>
           <X />
         </button>
         <h2 id="dialog-title">{help ? "How to play" : "Your statistics"}</h2>

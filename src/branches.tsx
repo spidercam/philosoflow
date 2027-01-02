@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { Diagram } from "./branch-diagram";
 import { BranchIndex } from "./branch-index";
@@ -41,6 +41,7 @@ import "./branches.css";
 
 function BranchList({ group, branch }: { group: Branch[]; branch: Branch }) {
   const list = useRef<HTMLElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll sidebar to keep active branch visible on navigation
   useEffect(() => {
     const nav = list.current;
     const active = nav?.querySelector<HTMLElement>("[aria-current]");
@@ -242,13 +243,13 @@ function App() {
   const currentHash = branch && selected ? saveHash(branch, selected) : "";
   const dialog = useRef<HTMLDialogElement>(null);
   const [filter, setFilter] = useState("");
-  function browse(category = "", trigger?: HTMLButtonElement) {
+  const browse = useCallback((category = "", trigger?: HTMLButtonElement) => {
     // WebKit does not focus a button on pointer activation. Give Escape a return target.
     trigger?.focus({ preventScroll: true });
     setFilter(category);
     dialog.current?.showModal();
     if (!category && matchMedia("(pointer: fine)").matches) dialog.current?.querySelector("input")?.focus();
-  }
+  }, []);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (event.key !== "b" || event.ctrlKey || event.altKey || event.metaKey || document.querySelector("dialog[open]"))
@@ -260,7 +261,7 @@ function App() {
     }
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
-  }, []);
+  }, [browse]);
   return (
     <>
       <SiteHeader current="branches" />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { byId, type Person } from "./data";
 import { journeys } from "./journeys";
 
@@ -51,7 +51,7 @@ export function useReader(person?: Person) {
   const [tab, switchTab] = useState(() =>
     new URLSearchParams(location.search).get("tab") === "notebook" ? "Notebook" : "Journeys",
   );
-  function set(update: RecordBook | ((prev: RecordBook) => RecordBook)) {
+  const set = useCallback((update: RecordBook | ((prev: RecordBook) => RecordBook)) => {
     const base = restore();
     const next = typeof update === "function" ? update(base) : update;
     if (next === base) return;
@@ -62,7 +62,7 @@ export function useReader(person?: Person) {
       warn(true);
     }
     setBook(next);
-  }
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = book.night ? "evening" : "day";
   }, [book.night]);
@@ -86,7 +86,7 @@ export function useReader(person?: Person) {
           ? b
           : { ...b, recent: [person.id, ...b.recent.filter((id) => id !== person.id)].slice(0, 40) },
       );
-  }, [person]);
+  }, [person, set]);
   function toggle(field: "saved" | "paths", id: number) {
     set((b) => ({ ...b, [field]: b[field].includes(id) ? b[field].filter((n) => n !== id) : [id, ...b[field]] }));
   }

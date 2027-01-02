@@ -35,6 +35,7 @@ export function Profile({
   useEffect(() => {
     void import("./essays").then((module) => setEssays(module.essays));
   }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-focus heading whenever the selected thinker changes
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, [selected.id]);
@@ -49,7 +50,7 @@ export function Profile({
     <>
       {" "}
       {history.length > 1 && (
-        <button onClick={() => setHistory(history.slice(0, -1))}>
+        <button type="button" onClick={() => setHistory(history.slice(0, -1))}>
           <ChevronLeft />
           {history.at(-2)?.name}
         </button>

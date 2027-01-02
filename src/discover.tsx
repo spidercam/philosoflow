@@ -207,14 +207,14 @@ function Discover() {
           <>
             <div className="row">
               <h2>Starting points</h2>
-              <button className="shuffle" onClick={shuffle}>
+              <button type="button" className="shuffle" onClick={shuffle}>
                 <Shuffle />
                 Shuffle
               </button>
             </div>
             <div className="starters">
               {examples.map((p) => (
-                <button key={p.key} title={p.name} onClick={() => choose(p)}>
+                <button type="button" key={p.key} title={p.name} onClick={() => choose(p)}>
                   <img src={`/portraits/${p.ids[0]}.webp`} alt="" />
                   <span>
                     <small>{p.kind}</small>
@@ -233,6 +233,7 @@ function Discover() {
                 {results.length} {results.length === 1 ? "recommendation" : "recommendations"}
               </h2>
               <button
+                type="button"
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(location.href);
@@ -272,7 +273,7 @@ function Discover() {
               </article>
             ))}
             {shown < results.length && (
-              <button className="more" onClick={() => setShown(shown + 6)}>
+              <button type="button" className="more" onClick={() => setShown(shown + 6)}>
                 Show more
               </button>
             )}

@@ -54,7 +54,7 @@ function ConnectionPath({ from, to, open, historical }: { from: number; to: numb
               </strong>
               <p>{note}</p>
               {current !== to && (
-                <button onClick={() => open(next)}>
+                <button type="button" onClick={() => open(next)}>
                   Read about {next.name} <ArrowRight />
                 </button>
               )}
@@ -90,7 +90,7 @@ function SharedLineage({ from, to, open }: { from: number; to: number; open: Ope
           {ids.slice(0, 8).map((id) => {
             const p = byId(id);
             return (
-              <button key={id} className="box" onClick={() => open(p)}>
+              <button type="button" key={id} className="box" onClick={() => open(p)}>
                 {p.name} <ArrowRight />
               </button>
             );
@@ -237,7 +237,12 @@ export default function Comparison({ reader: r, open }: { reader: Reader; open: 
             aria-label="Filter thinkers to compare"
           />
         </label>
-        <button className="box swap-btn" aria-label="Swap thinkers" onClick={() => r.pairWith([r.pair[1], r.pair[0]])}>
+        <button
+          type="button"
+          className="box swap-btn"
+          aria-label="Swap thinkers"
+          onClick={() => r.pairWith([r.pair[1], r.pair[0]])}
+        >
           <ArrowLeftRight />
           Swap
         </button>
@@ -316,7 +321,7 @@ export default function Comparison({ reader: r, open }: { reader: Reader; open: 
             <a href={p.url} target="_blank" rel="noreferrer">
               {reading[p.id][0]} · Further reading
             </a>
-            <button onClick={() => open(p)}>
+            <button type="button" onClick={() => open(p)}>
               Read profile <ArrowRight />
             </button>
           </div>

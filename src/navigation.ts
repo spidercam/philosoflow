@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { byId, type Chapter, chapters, type Person, people } from "./data";
 import { flows } from "./flows";
 
@@ -146,7 +146,7 @@ export function useNavigation() {
     }
   }, [initialRoute]);
 
-  function applyRoute(route: ParsedRoute) {
+  const applyRoute = useCallback((route: ParsedRoute) => {
     skipNextPush.current = true;
     if (route.kind === "flow") {
       setPanel("");
@@ -185,7 +185,7 @@ export function useNavigation() {
       setOffset(v.offset);
       setZoom(v.zoom);
     }
-  }
+  }, []);
 
   useEffect(() => {
     function onPopState() {
@@ -197,7 +197,7 @@ export function useNavigation() {
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("hashchange", onPopState);
     };
-  }, []);
+  }, [applyRoute]);
 
   // Compute current canonical path + head metadata
   const currentPath =
@@ -227,6 +227,7 @@ export function useNavigation() {
   const url = currentPath + (params.size ? "?" + params : "");
   const pageKey = currentPath + (showingMap ? (index ? "index" : (root ?? "")) : "");
   const previous = useRef(pageKey);
+  const hasOffset = offset.some(Boolean);
   useEffect(() => {
     const push = previous.current !== pageKey;
     previous.current = pageKey;
@@ -243,13 +244,13 @@ export function useNavigation() {
       if (location.pathname === currentPath && location.pathname + location.search !== url)
         window.history.replaceState(window.history.state, "", url);
     };
-    if (!offset.some(Boolean)) {
+    if (!hasOffset) {
       update();
       return;
     }
     const timer = setTimeout(update, 150);
     return () => clearTimeout(timer);
-  }, [url, pageKey]);
+  }, [url, pageKey, currentPath, hasOffset]);
 
   useEffect(() => {
     if (panel === "Thinker" && selected) {
@@ -279,7 +280,7 @@ export function useNavigation() {
         mapPath(current.title),
       );
     }
-  }, [currentPath, panel, selected, timeline, category, isHome, index, current]);
+  }, [panel, selected, timeline, category, isHome, index, current]);
 
   return {
     root,

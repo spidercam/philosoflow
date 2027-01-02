@@ -43,6 +43,7 @@ export function SearchPanel({
     input.current?.focus();
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset active selection and scroll position when query or scope changes
   useLayoutEffect(() => {
     setActiveIdx(0);
     searchListRef.current?.scrollTo(0, 0);
@@ -116,7 +117,7 @@ export function SearchPanel({
           {searchResults.length} {searchResults.length === 1 ? "result" : "results"}
         </span>
         {scope === "viewed" && !query && recent.length >= 2 ? (
-          <button className="compare-recent" onClick={compare}>
+          <button type="button" className="compare-recent" onClick={compare}>
             Compare last two
           </button>
         ) : (
